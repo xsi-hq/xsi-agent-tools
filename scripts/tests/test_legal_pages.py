@@ -85,5 +85,31 @@ class LegalPagesTests(unittest.TestCase):
             self.assertIn(f"https://tools.xsi-ai.com/{name}", sm)
 
 
+    def test_no_broken_apify_legal_url(self):
+        """D1: never link to https://apify.com/legal (HTTP 404). Use the docs URLs that return 200."""
+        forbidden = "https://apify.com/legal"
+        terms = (ROOT / "terms.html").read_text()
+        privacy = (ROOT / "privacy.html").read_text()
+        self.assertNotIn(forbidden, terms)
+        self.assertNotIn(forbidden, privacy)
+        self.assertIn("https://docs.apify.com/legal/general-terms-and-conditions", terms)
+        self.assertIn("https://docs.apify.com/legal/privacy-policy", privacy)
+        for name in LEGAL:
+            self.assertNotIn(forbidden, (ROOT / name).read_text())
+
+    def test_titles_use_xsi_ai_brand(self):
+        """D2: title, og:title and twitter:title say XSI-Ai Agent Tools, not xsi Agent Tools."""
+        for name in LEGAL:
+            text = (ROOT / name).read_text()
+            self.assertNotIn("xsi Agent Tools", text)
+            for attr in (
+                r"<title>(.*?)</title>",
+                r'<meta property="og:title" content="([^"]*)"',
+                r'<meta name="twitter:title" content="([^"]*)"',
+            ):
+                m = re.search(attr, text)
+                self.assertIsNotNone(m, f"{name} missing {attr}")
+                self.assertIn("XSI-Ai Agent Tools", m.group(1), f"{name} {attr}")
+
 if __name__ == "__main__":
     unittest.main()
