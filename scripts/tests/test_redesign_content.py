@@ -60,6 +60,9 @@ class RedesignContentTests(unittest.TestCase):
                 continue
             if p in GENERATED:
                 old_html = re.sub(r'<section class="hero">.*?</section>', "", old_html, count=1, flags=re.S)
+            for snippet in P3_ADDITIONS.get(p, ()):
+                self.assertEqual(new_html.count(snippet), 1, f"{p}: approved P3 addition missing or duplicated")
+                new_html = new_html.replace(snippet, "")
             old_t, old_l = zone(old_html)
             new_t, new_l = zone(new_html, skip_classes={"console"})
             self.assertEqual(old_t, new_t, f"{p}: visible content text differs")
@@ -78,6 +81,17 @@ class RedesignContentTests(unittest.TestCase):
             for block in old:
                 for href in re.findall(r'href="([^"]+)"', block):
                     self.assertIn(f'href="{href}"', new, f"{p}: nav link {href} lost")
+
+
+# P3 follow-ups to the Quality PASS on 5cf9022a (06/12/2026): the only content added after the redesign.
+P3_ADDITIONS = {
+    "actors.html": ('<form class="hsearch" action="index.html" method="get" role="search"><label for="hq" class="skip">Search the tools</label>'
+                    '<input id="hq" name="q" type="search" placeholder="Search tools: ads, Clay, ChatGPT, robots.txt…">'
+                    '<button class="btn btn-p" type="submit">Search</button></form>',),
+    "privacy.html": ('\n<p>The colour-theme button remembers your choice (light or dark) in your browser\'s local storage, under the key '
+                     '<code>xsi-theme</code>. It only stores that theme preference, on your device: it is not a cookie and is never '
+                     'sent to us or to anyone else. Choosing "system" deletes it.</p>',),
+}
 
 
 class RedesignAdditionsTests(unittest.TestCase):
@@ -138,3 +152,15 @@ class RedesignAdditionsTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class P3Tests(unittest.TestCase):
+    def test_privacy_mentions_theme_storage(self):
+        t = (ROOT / "privacy.html").read_text()
+        self.assertIn("<code>xsi-theme</code>", t)
+        self.assertIn("not a cookie", t)
+
+    def test_actors_has_search_form(self):
+        t = (ROOT / "actors.html").read_text()
+        self.assertIn('<form class="hsearch" action="index.html" method="get" role="search">', t)
+        self.assertEqual(t.count('id="hq"'), 1)
