@@ -12,13 +12,18 @@
 
 - [AI Agent & AI Search Readiness Audit: llms.txt, Schema](https://apify.com/xsi/agent-readiness-audit): Check whether AI search crawlers and agents can read your site, with a 0-100 score. Price: from $4 per 1,000 sites.
 
+## Agent access and payments via Apify
+
+- [XSI-Ai MCP bundle manifest](https://tools.xsi-ai.com/.well-known/mcp.json): Clay ad signals, AI visibility and readiness; the flagship Google Ads Actor is linked separately above.
+- [Prepaid agent credit via Apify x402](https://tools.xsi-ai.com/pricing.html#agent-payments): Experimental Apify AGI prepaid token for eligible Actors, not a direct XSI-Ai checkout. Check [Apify eligibility](https://docs.apify.com/integrations/x402#supported-actors) and [current Apify terms](https://agi.apify.com/) first.
+
 ## API documentation
 
 - [Calling the AI Agent Readiness Audit through Apify (REST and MCP)](https://tools.xsi-ai.com/api/): How to run the public Actor xsi/agent-readiness-audit through Apify's official REST API and MCP. There is no xsi endpoint and no xsi key. The OpenAPI document was checked against the public build 1.0.7 (`GET https://api.apify.com/v2/actor-builds/PdbbPKUSKWvmhDfnq`, read-only, without running the Actor).
 
 ## Optional
 
-- [Full descriptions with FAQs](llms-full.txt)
+- [Full descriptions with FAQs](https://tools.xsi-ai.com/llms-full.txt)
 - [Publisher page](https://apify.com/xsi)
 
 ## Guides and research
