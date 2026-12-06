@@ -36,8 +36,8 @@ sheet([("Avant (site en ligne)", crop(A / "index--desktop-1440.png", 1000, 2200)
        ("Après (refonte, thème clair)", crop(P / "index--desktop-1440.png", 1000, 2200))],
       R / "planche-1-accueil-avant-apres.png", "XSI-Ai Agent Tools : accueil, bureau 1440 px")
 sheet([("Accueil, thème sombre", crop(P / "index--desktop-1440-dark.png", 1000, 2200)),
-       ("Page outil, mobile clair", crop(P / "tools__google-ads-transparency--mobile-390.png", 390 * 1, 1500)),
-       ("Page outil, mobile sombre", crop(P / "tools__google-ads-transparency--mobile-390-dark.png", 390 * 1, 1500))],
+       ("Outil, clair", crop(P / "tools__google-ads-transparency--mobile-390.png", 390 * 1, 1500)),
+       ("Outil, sombre", crop(P / "tools__google-ads-transparency--mobile-390-dark.png", 390 * 1, 1500))],
       R / "planche-2-sombre-et-mobile.png", "Refonte : thème sombre et mobile 390 px")
 sheet([("Avant", crop(A / "tools__google-ads-transparency--mobile-390.png", 390, 1500)),
        ("Après", crop(P / "tools__google-ads-transparency--mobile-390.png", 390, 1500)),
