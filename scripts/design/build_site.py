@@ -81,7 +81,11 @@ def apply(text: str, rel: str) -> str:
     # Scrollable code samples must be reachable with the keyboard (axe "scrollable-region-focusable", WCAG 2.1.1).
     text = text.replace("<pre>", '<pre tabindex="0">')
     # Wide data tables scroll horizontally on small screens: same rule as above.
-    text = text.replace('<div class="tbl">', '<div class="tbl" tabindex="0" role="region" aria-label="Data table (scrolls sideways)">')
+    # Each region needs a unique name (axe "landmark-unique"): number the tables of the page.
+    text = text.replace('<div class="tbl" tabindex="0" role="region" aria-label="Data table (scrolls sideways)">', '<div class="tbl">')
+    text = re.sub(r'<div class="tbl" tabindex="0" role="region" aria-label="Table \d+ \(scrolls sideways\)">', '<div class="tbl">', text)
+    seq = iter(range(1, 1000))
+    text = re.sub(r'<div class="tbl">', lambda m: f'<div class="tbl" tabindex="0" role="region" aria-label="Table {next(seq)} (scrolls sideways)">', text)
     text = text.replace(EARLY_OLD, EARLY_NEW).replace(EARLY_V1, EARLY_NEW)
     if "data-theme-toggle" not in text and '<div class="mpanel" id="menu">' in text:
         # after the menu panel: same focus order as the visual order on desktop and mobile
