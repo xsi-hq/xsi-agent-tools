@@ -1,6 +1,6 @@
 # XSI-Ai Agent Tools
 
-> 4 pay-per-result data tools for AI agents on Apify. Structured data from public and official sources, for AI agents and growth teams. You pay only for results. MCP: https://mcp.apify.com?tools=xsi/ad-signals-clay,xsi/ai-visibility-tracker,xsi/google-ads-transparency,xsi/agent-readiness-audit
+> 10 pay-per-result data tools for AI agents on Apify. Structured data from public and official sources, for AI agents and growth teams. You pay only for results. MCP: https://mcp.apify.com?tools=xsi/ad-signals-clay,xsi/ai-visibility-tracker,xsi/google-ads-transparency,xsi/agent-readiness-audit
 
 ## Ads and AI visibility
 
@@ -11,6 +11,18 @@
 ## Website intelligence
 
 - [AI Agent & AI Search Readiness Audit: llms.txt, Schema](https://apify.com/xsi/agent-readiness-audit): Check whether AI search crawlers and agents can read your site, with a 0-100 score. Price: from $4 per 1,000 sites.
+
+## Jobs, company and pricing data
+
+- [Career Site Jobs API: Company Job Postings Feed](https://apify.com/xsi/ats-jobs-api): Live jobs from Greenhouse, Lever, Ashby and Workable career sites: salary, remote, Markdown, only-new alerts. Price: $2.50 per 1,000 jobs.
+- [Official Company Registries: France SIRENE + GLEIF LEI](https://apify.com/xsi/official-company-registries): Official company records from France's SIRENE and GLEIF LEI. Legal name, status, office, activity, LEI. Price: $0.0035 per company.
+- [SaaS Pricing Page Extractor: plans, prices & limits to JSON](https://apify.com/xsi/saas-pricing-page-extractor): Extract plans, prices, currency, billing period, limits, free tier, trial and enterprise flags from SaaS pricing pages as stable JSON. Price: $5 per 1,000 pages, failures free.
+
+## Developer tools and official sources
+
+- [MCP Tool Change & Agent Skills Security Monitor](https://apify.com/xsi/mcp-tool-change-monitor): Watch MCP tools for rug-pulls and poisoning. Audit public Agent Skills (SKILL.md) and alert on changes. Price: $0.001 per check, $0.01 per skill; unchanged free.
+- [Federal Register and eCFR for AI Agents](https://apify.com/xsi/federal-register-ecfr-for-agents): Official US Federal Register documents and in-force eCFR sections as Markdown for AI agents. No API key. Errors free. Not legal advice.
+- [OpenAPI Spec Finder & Breaking-Change Diff + Agent Tools](https://apify.com/xsi/openapi-spec-finder-diff): Find OpenAPI/Swagger specs, or compare two specs: breaking vs non-breaking changes. MCP, OpenAI and Anthropic tool definitions. Price: $3 per 1,000.
 
 ## API documentation
 
