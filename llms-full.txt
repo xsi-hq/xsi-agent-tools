@@ -7,17 +7,17 @@ Updated 2026-12-01. All tools: Apify Actors by xsi. Call via MCP (`https://mcp.a
 - Tool name: `xsi/google-ads-transparency`
 - Store page: https://apify.com/xsi/google-ads-transparency
 - MCP: `https://mcp.apify.com?tools=xsi/google-ads-transparency` (Apify MCP server, Apify token as Bearer)
-- Price: $1 / 1,000 ads (ad copy included)
+- Current event rates: https://apify.com/xsi/google-ads-transparency/pricing
 
 What it does: Lists any advertiser's Google ads (Search, YouTube, Shopping, Maps, Play) from Google's official Ads Transparency Center as clean JSON: ad copy, formats, first/last seen dates, landing pages, and in the EU the official impression ranges.
 
 Who it's for: Marketers, agencies, e-commerce teams, ad-intelligence tools and AI agents that need competitor ad data via API or MCP.
 
 Q: How do I see all the Google ads a competitor is running?
-A: Enter the competitor's domain, name or advertiser ID (AR…). The Actor returns one row per ad from the Ads Transparency Center, with copy, format, dates and landing page.
+A: Enter the competitor's domain, name or advertiser ID (AR…). The Actor returns one row per ad from the Ads Transparency Center, with creative links, format, dates and copy when available.
 
 Q: Is there an API for the Google Ads Transparency Center?
-A: Google has no official public API for it. This Actor reads the public Transparency Center pages and returns JSON through the Apify API or the Apify MCP server (`https://mcp.apify.com?tools=xsi/google-ads-transparency`).
+A: Google documents API access for ads served in the European Economic Area, subject to its Ads Transparency Center terms. XSI-Ai is a separate tool for researching public ads through Apify, not an official Google API. Google policy: https://support.google.com/adspolicy/answer/13733850
 
 Q: How do I get Google ad impressions by country?
 A: For EU and EEA countries Google publishes impression ranges per country and per platform under the Digital Services Act. Request ad details and the ranges appear in the row. They are not published for the US or the UK.
@@ -26,7 +26,7 @@ Q: How do I get alerted when a competitor launches new Google ads?
 A: Schedule the Actor with the new-ads mode. You pay only for ads first seen since the last check.
 
 Q: How much does it cost to scrape Google Ads Transparency?
-A: $1 per 1,000 ads, ad copy included, with no start fee. Empty results and failures are not charged.
+A: See the Apify Pricing tab for current rates. Monitoring checks can be charged without new ads. OCR, media and details have separate event rates.
 
 Alternatives (public Apify Store data, 26 Nov 2026): scrapesage/google-ads-transparency-scraper $2 / 1,000 ads (+$2/1K for ad text); silva95gustavo/google-ads-scraper $1.90 / 1,000 ads; solidcode/ads-transparency-scraper $1.50 / 1,000 rows
 
