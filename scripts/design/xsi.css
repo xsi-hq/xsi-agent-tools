@@ -556,3 +556,7 @@ body.doc>main h1{font-size:clamp(2.45rem,6vw,4.55rem);letter-spacing:-.057em;lin
   .hero-grid .hsearch{margin-top:.8rem}
 }
 }
+
+@layer pages {
+.console figcaption code{background:#1b2b4a;color:#dde7ff;border-color:#51678e}
+}
