@@ -712,3 +712,27 @@ body.doc>main h1{font-size:clamp(2.45rem,6vw,4.55rem);letter-spacing:-.057em;lin
 html:not(.js) .top.atlas-header .theme{margin-left:auto}
 }
 }
+
+/* Carry the warm palette into unchanged product, pricing and documentation layouts. */
+@layer pages{
+:root{
+ --paper:var(--atlas-paper);--surface:var(--atlas-card);--soft:var(--atlas-tint);--sunken:var(--atlas-paper);
+ --ink:var(--atlas-ink);--ink-2:var(--atlas-soft);--line:var(--atlas-edge);--line-strong:light-dark(#89978d,#80958a);
+ --link:var(--atlas-blue);--link-hover:var(--atlas-blue);--brand:var(--atlas-blue);--brand-hover:var(--atlas-blue);
+ --on-brand:var(--atlas-card);--brand-tint:var(--atlas-tint);--brand-line:var(--atlas-accent);
+ --accent:var(--atlas-blue);--accent-tint:var(--atlas-tint);--focus:var(--atlas-blue);
+ --night:#19261e;--night-2:#24372c;--night-line:#536859;--night-ink:#f3f6f0;
+ --night-ink-2:#e1ece1;--night-ink-3:#c2d3c5;--night-brand:#bbe4ce;--mint:#bbe4ce;
+ --code-bg:#19261e;--code-ink:#eff6ef;--code-line:#536859;
+ --mast:var(--atlas-paper);
+}
+html{scroll-padding-top:1.75rem}
+h2{scroll-margin-top:1.75rem}
+main.atlas-main:not(:has(>.hero)){padding:0;background:var(--atlas-paper)}
+.atlas-main [id]{scroll-margin-top:1.35rem}
+.hero::before,.hero::after{display:none}
+.hero .btn-p,.foot .btn-p{--b-bg:#154c3d;--b-ink:#fff}
+.hero .btn-p:hover,.foot .btn-p:hover{--b-bg:#103a2f}
+.foot::before{background:#638879}
+@media print{.atlas-main .atlas-record-tabs,.atlas-hero .atlas-actions,.atlas-filterbar{display:none!important}.atlas-stage{break-inside:avoid}.atlas-circuit{display:none}}
+}
