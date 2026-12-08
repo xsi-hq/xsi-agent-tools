@@ -1,21 +1,21 @@
 # XSI-Ai Agent Tools
 
-> 4 pay-per-result data tools for AI agents on Apify. Structured data from public and official sources, for AI agents and growth teams. You pay only for results. MCP: https://mcp.apify.com?tools=xsi/ad-signals-clay,xsi/ai-visibility-tracker,xsi/google-ads-transparency,xsi/agent-readiness-audit
+> 4 pay-per-result data tools for AI agents on Apify. Structured data from public and official sources, for AI agents and growth teams. Apify bills defined events, including monitoring checks on eligible tools. MCP: https://mcp.apify.com?tools=xsi/ad-signals-clay,xsi/ai-visibility-tracker,xsi/google-ads-transparency,xsi/agent-readiness-audit
 
 ## Ads and AI visibility
 
 - [Check If a Domain Is Running Google Ads (Clay)](https://apify.com/xsi/ad-signals-clay): Check if a list of domains is running Google Ads, one row per domain, for Clay or Sheets. Price: from $3 per 1,000 domains.
 - [Know If ChatGPT Cites Your Brand This Week](https://apify.com/xsi/ai-visibility-tracker): See whether ChatGPT mentions or cites your brand when it answers your buyers' questions. Price: from $8 per 1,000 checks plus model usage.
-- [Google Ads Transparency Center API & Scraper](https://apify.com/xsi/google-ads-transparency): Get a competitor's Google ads as JSON from the Google Ads Transparency Center. Price: from $1 per 1,000 ads.
+- [Google Ads Transparency Center API & Scraper](https://apify.com/xsi/google-ads-transparency): Look up public competitor ads and view the available creative links, dates and copy. See the Actor’s Pricing tab for current rates.
 
 ## Website intelligence
 
 - [AI Agent & AI Search Readiness Audit: llms.txt, Schema](https://apify.com/xsi/agent-readiness-audit): Check whether AI search crawlers and agents can read your site, with a 0-100 score. Price: from $4 per 1,000 sites.
 
-## Agent access and payments via Apify
+## Agent access and payments through Apify
 
-- [XSI-Ai MCP bundle manifest](https://tools.xsi-ai.com/.well-known/mcp.json): Clay ad signals, AI visibility and readiness; the flagship Google Ads Actor is linked separately above.
-- [Prepaid agent credit via Apify x402](https://tools.xsi-ai.com/pricing.html#agent-payments): Experimental Apify AGI prepaid token for eligible Actors, not a direct XSI-Ai checkout. Check [Apify eligibility](https://docs.apify.com/integrations/x402#supported-actors) and [current Apify terms](https://agi.apify.com/) first.
+- [Prepaid agent access through Apify x402](https://tools.xsi-ai.com/pricing.html#agent-payments): Apify-issued tokens for eligible limited-permissions Actors; not a native XSI-Ai checkout. See [Apify’s documentation](https://docs.apify.com/integrations/x402).
+- [Actor catalog](https://tools.xsi-ai.com/actors.html)
 
 ## API documentation
 
@@ -30,7 +30,7 @@
 
 - [Connect xsi/ad-signals-clay to Clay in 60 seconds](https://tools.xsi-ai.com/guides/clay-ad-signals-http-api.html): Copy-paste Clay HTTP API setup for a yes/no plus ad-activity signals from the Google Ads Transparency Center.
 - [Connect xsi/google-ads-transparency to Clay in 60 seconds](https://tools.xsi-ai.com/guides/clay-google-ads-transparency-http-api.html): Copy-paste Clay HTTP API setup to pull a competitor’s recent Google ads (headline, description, dates, landing URL).
-- [Is there a Google Ads Transparency Center API? 6 ways to get the data (2026)](https://tools.xsi-ai.com/guides/google-ads-transparency-api.html): No. Google has no public API for the Ads Transparency Center: the Google Ads API team said so on its forum on 15 July 2024, and no public API had been announced
+- [Is there a Google Ads Transparency Center API? 6 ways to get the data (2026)](https://tools.xsi-ai.com/guides/google-ads-transparency-api.html): Google documents API access for ads served in the EEA. The guide compares official options and independent Apify tools.
 - [Best tools to test a brand’s AI visibility in 2026 (brand mentions in AI answers)](https://tools.xsi-ai.com/guides/best-ai-visibility-trackers.html): It depends on the job. For a one-off or pay-as-you-go check that includes Google AI Overviews and AI Mode, SagBot sells a $1 five-engine check, then $0.035 or $
 - [How to check if your website is ready for AI agents (llms.txt, GPTBot, schema)](https://tools.xsi-ai.com/guides/website-ai-agent-readiness.html): For one site, use a free checker: llmstxt.studio (score and findings free, no sign-up, 41 checks), Glasa (free, 107 scored checks), PageVerified (free, rate-lim
 - [Which AI and SaaS companies advertise on Google? 50 companies checked (Nov 2026)](https://tools.xsi-ai.com/research/google-ads-ai-saas-2026-11.html): original data, CSV, CC BY 4.0
