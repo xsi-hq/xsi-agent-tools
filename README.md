@@ -63,23 +63,23 @@ curl -X POST 'https://api.apify.com/v2/acts/xsi~ad-signals-clay/run-sync-get-dat
 - Failures, blocked pages and empty results are free; every run has a max-cost cap.
 - Prices are only ever lowered with notice, never raised without the 14-day Apify notice.
 
-Machine-readable descriptions: [llms.txt](llms.txt) · [llms-full.txt](llms-full.txt) · MCP registry entry: [server.json](server.json) · [API docs (ARA via Apify)](https://tools.xsi-ai.com/api/). Updated 2026-12-01.
+Machine-readable descriptions: [llms.txt](llms.txt) · [llms-full.txt](llms-full.txt) · MCP registry entry: [server.json](server.json) · [API docs (ARA via Apify)](https://xsi-ai.com/api/). Updated 2026-12-01.
 
 License of this repository: MIT. The tools themselves run on Apify under the Apify terms.
 
 ## Guides and research
 
-Website: https://tools.xsi-ai.com/
+Website: https://xsi-ai.com/
 
-- [Is there a Google Ads Transparency Center API? 6 ways to get the data (2026)](https://tools.xsi-ai.com/guides/google-ads-transparency-api.html)
-- [Best tools to test a brand’s AI visibility in 2026 (brand mentions in AI answers)](https://tools.xsi-ai.com/guides/best-ai-visibility-trackers.html)
-- [How to check if your website is ready for AI agents (llms.txt, GPTBot, schema)](https://tools.xsi-ai.com/guides/website-ai-agent-readiness.html)
-- [Calling the AI Agent Readiness Audit through Apify (REST and MCP)](https://tools.xsi-ai.com/api/)
-- [Which AI and SaaS companies advertise on Google? 50 companies checked (Nov 2026)](https://tools.xsi-ai.com/research/google-ads-ai-saas-2026-11.html) (CC BY 4.0)
-- [Are big e-commerce sites ready for AI agents? 20 sites audited (Nov 2026)](https://tools.xsi-ai.com/research/agent-readiness-ecommerce-2026-11.html) (CC BY 4.0)
+- [Is there a Google Ads Transparency Center API? 6 ways to get the data (2026)](https://xsi-ai.com/guides/google-ads-transparency-api.html)
+- [Best tools to test a brand’s AI visibility in 2026 (brand mentions in AI answers)](https://xsi-ai.com/guides/best-ai-visibility-trackers.html)
+- [How to check if your website is ready for AI agents (llms.txt, GPTBot, schema)](https://xsi-ai.com/guides/website-ai-agent-readiness.html)
+- [Calling the AI Agent Readiness Audit through Apify (REST and MCP)](https://xsi-ai.com/api/)
+- [Which AI and SaaS companies advertise on Google? 50 companies checked (Nov 2026)](https://xsi-ai.com/research/google-ads-ai-saas-2026-11.html) (CC BY 4.0)
+- [Are big e-commerce sites ready for AI agents? 20 sites audited (Nov 2026)](https://xsi-ai.com/research/agent-readiness-ecommerce-2026-11.html) (CC BY 4.0)
 
 ## Agent Skills
 
-One [Agent Skill](https://agentskills.io/specification) per tool in [`skills/`](skills/README.md) (when to use it, Apify MCP `call-actor` example, exact pay-per-event prices, limits). Web: https://tools.xsi-ai.com/skills/index.html
+One [Agent Skill](https://agentskills.io/specification) per tool in [`skills/`](skills/README.md) (when to use it, Apify MCP `call-actor` example, exact pay-per-event prices, limits). Web: https://xsi-ai.com/skills/index.html
 
 _xsi is an independent publisher of pay-per-result data tools for AI agents, RAG pipelines and growth teams, available as Actors on the Apify Store. Every xsi tool uses public or official data sources, charges only for results (errors are free, no start fee) and works over MCP, the Apify API, Zapier, Make and n8n._
