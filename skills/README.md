@@ -1,6 +1,6 @@
 # xsi Agent Skills
 
-Agent Skills for 6 of the public xsi Actors on the Apify Store (6 skills, updated 2026-12-12). xsi now publishes 20 public tools (see the [catalog](../README.md)); the other 14 are callable the same way via MCP (`https://mcp.apify.com?tools=xsi/<actor>`) and do not have a SKILL.md yet. Each `SKILL.md` says when to use the tool and when not to, shows a `call-actor` example for the [Apify MCP server](https://docs.apify.com/platform/integrations/mcp), lists the exact pay-per-event prices read from the public Apify API, and the tool's limits.
+Agent Skills for 7 of the public xsi Actors on the Apify Store (7 skills, updated 2026-12-12). xsi now publishes 20 public tools (see the [catalog](../README.md)); the other 13 are callable the same way via MCP (`https://mcp.apify.com?tools=xsi/<actor>`) and do not have a SKILL.md yet. Each `SKILL.md` says when to use the tool and when not to, shows a `call-actor` example for the [Apify MCP server](https://docs.apify.com/platform/integrations/mcp), lists the exact pay-per-event prices read from the public Apify API, and the tool's limits.
 
 ## Install
 
@@ -20,6 +20,8 @@ Agent Skills for 6 of the public xsi Actors on the Apify Store (6 skills, update
 | [ats-jobs-api](ats-jobs-api/SKILL.md) | [Career Site Jobs API: Company Job Postings Feed](https://apify.com/xsi/ats-jobs-api) | Live job postings from company career sites on Greenhouse, Lever, Ashby and Workable in one schema: title, department, locations, remote flag, employment type, salary when published, posting date, job and apply links, Markdown description, only-new alerts | $0.0025 per `job` (FREE plan) |
 
 | [official-company-registries](official-company-registries/SKILL.md) | [Official Company Registries: France SIRENE + GLEIF LEI](https://apify.com/xsi/official-company-registries) | Official company records from France's SIRENE and GLEIF LEI in one row: legal name, registration number, status, registered office, activity code, LEI; no directors, no PSC, no emails | $0.0035 per `company` (FREE plan) |
+
+| [saas-pricing-page-extractor](saas-pricing-page-extractor/SKILL.md) | [SaaS Pricing Page Extractor: Plans, Prices & Limits to JSON](https://apify.com/xsi/saas-pricing-page-extractor) | Turns a public SaaS pricing page (or domain) into one normalized JSON row: plans, prices, currency, billing period, monthly equivalent, per-seat unit, limits, free plan/trial and enterprise flags, with a confidence level; static HTML only, failures and low-confidence pages free | $0.005 per `pricing-page` (FREE plan) |
 
 Pay per result. No xsi subscription; volume discount tiers require a paid Apify plan.
 

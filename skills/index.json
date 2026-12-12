@@ -34,5 +34,11 @@
     "title": "Official Company Registries: France SIRENE + GLEIF LEI",
     "what": "Official company records from France's SIRENE and GLEIF LEI in one row: legal name, registration number, status, registered office, activity code, LEI; no directors, no PSC, no emails",
     "price": "$0.0035 per `company` (FREE plan)"
+  },
+  {
+    "name": "saas-pricing-page-extractor",
+    "title": "SaaS Pricing Page Extractor: Plans, Prices & Limits to JSON",
+    "what": "Turns a public SaaS pricing page (or domain) into one normalized JSON row: plans, prices, currency, billing period, monthly equivalent, per-seat unit, limits, free plan/trial and enterprise flags, with a confidence level; static HTML only, failures and low-confidence pages free",
+    "price": "$0.005 per `pricing-page` (FREE plan)"
   }
 ]
