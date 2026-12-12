@@ -100,5 +100,11 @@
     "title": "MCP Conformance & Interop QA: Auth, Staging vs Prod",
     "what": "Pre-flight QA for public remote MCP servers: initialize handshake, tools/resources/prompts inventory, tool schema quality and risk annotations, OAuth discovery (RFC 9728), client interop matrix, staging-vs-prod diff and hashed proof; read-only, tools/call never invoked, failed handshakes free",
     "price": "$0.25 per `conformance-interop-report` + $0.002 per `tool-analyzed` (FREE plan)"
+  },
+  {
+    "name": "sitemap-url-extractor",
+    "title": "Sitemap URL Extractor: All URLs, Lastmod & Status",
+    "what": "Extracts every URL of a website from its sitemaps: robots.txt discovery, nested indexes, .gz, text and RSS/Atom sitemaps, lastmod, hreflang alternates, image/news/video metadata, path and lastmod filters, optional live HTTP status check with redirect target and indexable flag; failed sites, duplicates and filtered URLs free",
+    "price": "$0.0002 per `url` ($0.0005 checked, FREE plan)"
   }
 ]
