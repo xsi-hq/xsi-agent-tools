@@ -1,6 +1,6 @@
 # xsi Agent Skills
 
-Agent Skills for 19 of the public xsi Actors on the Apify Store (19 skills, updated 2026-12-12). xsi now publishes 20 public tools (see the [catalog](../README.md)); the other 1 is callable the same way via MCP (`https://mcp.apify.com?tools=xsi/<actor>`) and do not have a SKILL.md yet. Each `SKILL.md` says when to use the tool and when not to, shows a `call-actor` example for the [Apify MCP server](https://docs.apify.com/platform/integrations/mcp), lists the exact pay-per-event prices read from the public Apify API, and the tool's limits.
+Agent Skills for all 20 public xsi Actors on the Apify Store (20 skills, updated 2026-12-12; see the [catalog](../README.md)). Each `SKILL.md` says when to use the tool and when not to, shows a `call-actor` example for the [Apify MCP server](https://docs.apify.com/platform/integrations/mcp), lists the exact pay-per-event prices read from the public Apify API, and the tool's limits.
 
 ## Install
 
@@ -46,6 +46,8 @@ Agent Skills for 19 of the public xsi Actors on the Apify Store (19 skills, upda
 | [sitemap-url-extractor](sitemap-url-extractor/SKILL.md) | [Sitemap URL Extractor: All URLs, Lastmod & Status](https://apify.com/xsi/sitemap-url-extractor) | Extracts every URL of a website from its sitemaps: robots.txt discovery, nested indexes, .gz, text and RSS/Atom sitemaps, lastmod, hreflang alternates, image/news/video metadata, path and lastmod filters, optional live HTTP status check with redirect target and indexable flag; failed sites, duplicates and filtered URLs free | $0.0002 per `url` ($0.0005 checked, FREE plan) |
 
 | [web-bot-auth-identity-monitor](web-bot-auth-identity-monitor/SKILL.md) | [Web Bot Auth Monitor: JWKS, Agent Card, Key Health](https://apify.com/xsi/web-bot-auth-identity-monitor) | Monitors public Web Bot Auth identity signals: HTTP Message Signatures directory and JWKS discovery, signature agent card, key inventory and health, robots.txt Signature-Agent coherence, separated evidence and rotation change detection via proof_hash; public signals only, error rows free | $0.03 per `agent-domain-checked` (FREE plan) |
+
+| [x402-payment-requirements-verifier](x402-payment-requirements-verifier/SKILL.md) | [x402 Payment Verifier: 402, Bazaar, Expected vs Observed](https://apify.com/xsi/x402-payment-requirements-verifier) | Pre-flight QA for agent-payable x402 endpoints: fetches the unpaid HTTP 402 response and validates accepts (scheme, CAIP-2 network, asset, payTo, amount with USD estimate), Bazaar extension and /.well-known/x402 discovery, expected-vs-observed comparison, SARIF/JUnit/Markdown CI reports; no payment is ever sent, error rows free | $0.02 per `x402-requirements-report` (FREE plan) |
 
 Pay per result. No xsi subscription; volume discount tiers require a paid Apify plan.
 

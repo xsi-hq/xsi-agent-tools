@@ -112,5 +112,11 @@
     "title": "Web Bot Auth Monitor: JWKS, Agent Card, Key Health",
     "what": "Monitors public Web Bot Auth identity signals: HTTP Message Signatures directory and JWKS discovery, signature agent card, key inventory and health, robots.txt Signature-Agent coherence, separated evidence and rotation change detection via proof_hash; public signals only, error rows free",
     "price": "$0.03 per `agent-domain-checked` (FREE plan)"
+  },
+  {
+    "name": "x402-payment-requirements-verifier",
+    "title": "x402 Payment Verifier: 402, Bazaar, Expected vs Observed",
+    "what": "Pre-flight QA for agent-payable x402 endpoints: fetches the unpaid HTTP 402 response and validates accepts (scheme, CAIP-2 network, asset, payTo, amount with USD estimate), Bazaar extension and /.well-known/x402 discovery, expected-vs-observed comparison, SARIF/JUnit/Markdown CI reports; no payment is ever sent, error rows free",
+    "price": "$0.02 per `x402-requirements-report` (FREE plan)"
   }
 ]
