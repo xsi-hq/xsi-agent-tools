@@ -1,37 +1,43 @@
 # XSI-Ai Agent Tools
 
-> 4 pay-per-result data tools for AI agents on Apify. Structured data from public and official sources, for AI agents and growth teams. You pay only for results. MCP: https://mcp.apify.com?tools=xsi/ad-signals-clay,xsi/ai-visibility-tracker,xsi/google-ads-transparency,xsi/agent-readiness-audit
+> 20 pay-per-result data tools for AI agents on Apify (checked 2026-12-12). Structured data from public and official sources, for AI agents and growth teams. You pay only for results; errors are free; no start fee. MCP (all 20): https://mcp.apify.com?tools=xsi/google-ads-transparency,xsi/ad-signals-clay,xsi/ai-visibility-tracker,xsi/agent-readiness-audit,xsi/sitemap-url-extractor,xsi/tech-stack-detector,xsi/pdf-to-markdown,xsi/domain-rdap-checker,xsi/website-brand-kit,xsi/saas-pricing-page-extractor,xsi/openapi-spec-finder-diff,xsi/ats-jobs-api,xsi/official-company-registries,xsi/federal-register-ecfr-for-agents,xsi/mcp-tool-change-monitor,xsi/mcp-remote-conformance-interop-qa,xsi/web-bot-auth-identity-monitor,xsi/agent-tool-schema-linter,xsi/c2pa-ai-disclosure-validator,xsi/x402-payment-requirements-verifier
 
-## Ads and AI visibility
 
-- [Check If a Domain Is Running Google Ads (Clay)](https://apify.com/xsi/ad-signals-clay): Check if a list of domains is running Google Ads, one row per domain, for Clay or Sheets. Price: from $3 per 1,000 domains.
-- [Know If ChatGPT Cites Your Brand This Week](https://apify.com/xsi/ai-visibility-tracker): See whether ChatGPT mentions or cites your brand when it answers your buyers' questions. Price: from $8 per 1,000 checks plus model usage.
-- [Google Ads Transparency Center API & Scraper](https://apify.com/xsi/google-ads-transparency): Get a competitor's Google ads as JSON from the Google Ads Transparency Center. Price: from $1 per 1,000 ads.
+## Marketing, ads and AI search (GEO)
 
-## Website intelligence
+- [Google Ads Transparency Center API & Scraper](https://apify.com/xsi/google-ads-transparency): Lists any advertiser's Google ads (Search, YouTube, Shopping, Maps, Play) from Google's official Ads Transparency Center as clean JSON: ad copy, formats, first/last seen dates, landing pages, and in the EU the official impression ranges. Price: $1 / 1,000 ads (ad copy included).
+- [Check If a Domain Is Running Google Ads (Clay)](https://apify.com/xsi/ad-signals-clay): Checks whether a company runs Google Ads and returns one flat row per domain: running yes/no, ad count range, formats, active, long-running and new ads, first/last seen, verified advertiser name, from Google's public Ads Transparency Center. Price: $3 / 1,000 domains (one row per domain).
+- [Know If ChatGPT Cites Your Brand This Week](https://apify.com/xsi/ai-visibility-tracker): Measures brand mentions in AI answers: sends your buyers' questions to ChatGPT through its API, then reports whether your brand is mentioned, its position, cited sources, competitors named instead and tone, plus share of voice. Price: $0.008 per prompt check (BYOK).
+- [AI Agent & AI Search Readiness Audit: llms.txt, Schema](https://apify.com/xsi/agent-readiness-audit): Scores how well AI assistants, AI search crawlers and AI shopping agents can read a website (0–100): AI crawler rules in robots.txt, bot walls, JavaScript-only content, schema.org, llms.txt, sitemap, OpenGraph, MCP/OpenAPI discovery, with fixes sorted by impact. Price: $4 / 1,000 sites.
 
-- [AI Agent & AI Search Readiness Audit: llms.txt, Schema](https://apify.com/xsi/agent-readiness-audit): Check whether AI search crawlers and agents can read your site, with a 0-100 score. Price: from $4 per 1,000 sites.
+## Website and API intelligence
 
-## API documentation
+- [Sitemap URL Extractor: All URLs, Lastmod & Status](https://apify.com/xsi/sitemap-url-extractor): Extracts every URL from a sitemap, with lastmod and optional status checks. Price: $0.20 / 1,000 URLs ($0.50 / 1,000 checked).
+- [Tech Stack Detector](https://apify.com/xsi/tech-stack-detector): Detects the technologies behind a website. Price: $1.20 / 1,000 sites.
+- [PDF to Markdown for AI & RAG](https://apify.com/xsi/pdf-to-markdown): Converts PDFs to Markdown with tables, OCR and chunks. Price: $2 / 1,000 PDFs.
+- [Domain Availability Checker (RDAP)](https://apify.com/xsi/domain-rdap-checker): RDAP lookup, availability and expiry for domains. Price: $0.40 / 1,000 domains.
+- [Website Brand Kit](https://apify.com/xsi/website-brand-kit): Extracts logo, colors, fonts and social links from a site. Price: $1 / 1,000 sites.
+- [SaaS Pricing Page Extractor](https://apify.com/xsi/saas-pricing-page-extractor): Turns SaaS pricing pages into JSON: plans, prices and limits. Price: $5 / 1,000 pages.
+- [OpenAPI Spec Finder & Breaking-Change Diff](https://apify.com/xsi/openapi-spec-finder-diff): Finds OpenAPI specs and diffs endpoints and schemas for breaking changes. Price: $3 / 1,000 specs.
 
-- [Calling the AI Agent Readiness Audit through Apify (REST and MCP)](https://tools.xsi-ai.com/api/): How to run the public Actor xsi/agent-readiness-audit through Apify's official REST API and MCP. There is no xsi endpoint and no xsi key. The OpenAPI document was checked against the public build 1.0.7 (`GET https://api.apify.com/v2/actor-builds/PdbbPKUSKWvmhDfnq`, read-only, without running the Actor).
+## Official and live data
+
+- [Career Site Jobs API](https://apify.com/xsi/ats-jobs-api): Greenhouse, Lever, Ashby and Workable postings in one schema. Price: $2.50 / 1,000 jobs.
+- [Official Company Registries](https://apify.com/xsi/official-company-registries): Company records from France SIRENE and GLEIF LEI. Price: $3.50 / 1,000 companies.
+- [Federal Register and eCFR for AI Agents](https://apify.com/xsi/federal-register-ecfr-for-agents): Official US Federal Register and eCFR records as JSON/Markdown. Price: $1.40 / 1,000 records.
+
+## Agent infrastructure QA
+
+- [MCP Tool Change & Agent Skills Security Monitor](https://apify.com/xsi/mcp-tool-change-monitor): Detects changes in MCP server tools/list and Agent Skills. Price: $1 / 1,000 checks.
+- [MCP Conformance & Interop QA](https://apify.com/xsi/mcp-remote-conformance-interop-qa): Auth and staging-vs-prod conformance report for remote MCP servers. Price: $0.25 / report + $0.002 / tool.
+- [Web Bot Auth Monitor](https://apify.com/xsi/web-bot-auth-identity-monitor): JWKS, agent card and key-health checks for Web Bot Auth. Price: $0.03 / domain.
+- [Agent Tool Schema Linter](https://apify.com/xsi/agent-tool-schema-linter): Lints agent tool schemas across strict, MCP, Anthropic and Gemini dialects. Price: $0.02 / report.
+- [C2PA & AI Disclosure Validator](https://apify.com/xsi/c2pa-ai-disclosure-validator): Validates Content Credentials, IPTC disclosure and diffs. Price: $0.02 / report.
+- [x402 Payment Verifier](https://apify.com/xsi/x402-payment-requirements-verifier): Verifies x402 payment requirements, expected vs observed. Price: $0.02 / report.
 
 ## Optional
 
 - [Full descriptions with FAQs](llms-full.txt)
 - [Publisher page](https://apify.com/xsi)
+- [XSI-AI private API](https://xsi-ai.com)
 
-## Guides and research
-
-- [Connect xsi/ad-signals-clay to Clay in 60 seconds](https://tools.xsi-ai.com/guides/clay-ad-signals-http-api.html): Copy-paste Clay HTTP API setup for a yes/no plus ad-activity signals from the Google Ads Transparency Center.
-- [Connect xsi/google-ads-transparency to Clay in 60 seconds](https://tools.xsi-ai.com/guides/clay-google-ads-transparency-http-api.html): Copy-paste Clay HTTP API setup to pull a competitor’s recent Google ads (headline, description, dates, landing URL).
-- [Is there a Google Ads Transparency Center API? 6 ways to get the data (2026)](https://tools.xsi-ai.com/guides/google-ads-transparency-api.html): No. Google has no public API for the Ads Transparency Center: the Google Ads API team said so on its forum on 15 July 2024, and no public API had been announced
-- [Best tools to test a brand’s AI visibility in 2026 (brand mentions in AI answers)](https://tools.xsi-ai.com/guides/best-ai-visibility-trackers.html): It depends on the job. For a one-off or pay-as-you-go check that includes Google AI Overviews and AI Mode, SagBot sells a $1 five-engine check, then $0.035 or $
-- [How to check if your website is ready for AI agents (llms.txt, GPTBot, schema)](https://tools.xsi-ai.com/guides/website-ai-agent-readiness.html): For one site, use a free checker: llmstxt.studio (score and findings free, no sign-up, 41 checks), Glasa (free, 107 scored checks), PageVerified (free, rate-lim
-- [Which AI and SaaS companies advertise on Google? 50 companies checked (Nov 2026)](https://tools.xsi-ai.com/research/google-ads-ai-saas-2026-11.html): original data, CSV, CC BY 4.0
-- [Are big e-commerce sites ready for AI agents? 20 sites audited (Nov 2026)](https://tools.xsi-ai.com/research/agent-readiness-ecommerce-2026-11.html): original data, CSV, CC BY 4.0
-- [Agent Skills (SKILL.md) for every tool](https://tools.xsi-ai.com/skills/index.html)
-- [ad-signals-clay skill](https://tools.xsi-ai.com/skills/ad-signals-clay/SKILL.md)
-- [agent-readiness-audit skill](https://tools.xsi-ai.com/skills/agent-readiness-audit/SKILL.md)
-- [ai-visibility-tracker skill](https://tools.xsi-ai.com/skills/ai-visibility-tracker/SKILL.md)
-- [google-ads-transparency skill](https://tools.xsi-ai.com/skills/google-ads-transparency/SKILL.md)
