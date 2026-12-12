@@ -70,5 +70,11 @@
     "title": "Tech Stack Detector: BuiltWith & Wappalyzer Alternative",
     "what": "Detects the tech stack of websites in bulk from homepage HTML, headers, cookies, scripts and meta tags matched against 7,700+ fingerprints (CMS, ecommerce, analytics, ads, CRM, chat, payments, CDN, hosting), with versions, confidence and evidence, plus email provider, SPF tools, DNS host and DMARC from public DNS; failures and sites with nothing detected free",
     "price": "$0.0012 per `site-analyzed` (FREE plan)"
+  },
+  {
+    "name": "pdf-to-markdown",
+    "title": "PDF to Markdown for AI & RAG: Tables, OCR, Chunks",
+    "what": "Converts PDF URLs to clean Markdown for LLMs and RAG: headings, lists, tables, 2-column papers in reading order, headers/footers removed, page-cited chunks, metadata and links, OCR for scanned pages in 7 languages; failures free",
+    "price": "$0.002 per `pdf-converted` (FREE plan)"
   }
 ]
