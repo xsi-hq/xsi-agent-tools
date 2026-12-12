@@ -88,5 +88,11 @@
     "title": "Agent Tool Schema Linter: Strict, MCP, Anthropic, Gemini",
     "what": "Lints MCP/OpenAI/Anthropic/Gemini tool schemas recursively: strict-mode readiness, descriptions, defaults, sensitive parameters, token footprint, per-provider verdicts and fixes, SARIF/JUnit/Markdown CI reports; static analysis only, error rows free",
     "price": "$0.02 per `tool-schema-report` (FREE plan)"
+  },
+  {
+    "name": "c2pa-ai-disclosure-validator",
+    "title": "C2PA & AI Disclosure Validator: Credentials, IPTC, Diff",
+    "what": "Checks whether AI-content provenance signals survive publication: C2PA/Content Credentials and manifest links, IPTC digitalSourceType, AI disclosure text, JSON-LD types and provenance metadata on public pages, plus an original-vs-published diff of signals lost/gained after CDN/social re-encoding; signal detection only, no cryptographic manifest validation, error rows free",
+    "price": "$0.02 per `disclosure-report` (FREE plan)"
   }
 ]
