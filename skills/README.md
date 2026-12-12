@@ -1,6 +1,6 @@
 # xsi Agent Skills
 
-Agent Skills for 5 of the public xsi Actors on the Apify Store (5 skills, updated 2026-12-12). xsi now publishes 20 public tools (see the [catalog](../README.md)); the other 15 are callable the same way via MCP (`https://mcp.apify.com?tools=xsi/<actor>`) and do not have a SKILL.md yet. Each `SKILL.md` says when to use the tool and when not to, shows a `call-actor` example for the [Apify MCP server](https://docs.apify.com/platform/integrations/mcp), lists the exact pay-per-event prices read from the public Apify API, and the tool's limits.
+Agent Skills for 6 of the public xsi Actors on the Apify Store (6 skills, updated 2026-12-12). xsi now publishes 20 public tools (see the [catalog](../README.md)); the other 14 are callable the same way via MCP (`https://mcp.apify.com?tools=xsi/<actor>`) and do not have a SKILL.md yet. Each `SKILL.md` says when to use the tool and when not to, shows a `call-actor` example for the [Apify MCP server](https://docs.apify.com/platform/integrations/mcp), lists the exact pay-per-event prices read from the public Apify API, and the tool's limits.
 
 ## Install
 
@@ -18,6 +18,8 @@ Agent Skills for 5 of the public xsi Actors on the Apify Store (5 skills, update
 | [google-ads-transparency](google-ads-transparency/SKILL.md) | [Google Ads Transparency Center API & Scraper](https://apify.com/xsi/google-ads-transparency) | Returns the Google ads a company runs, from the public Google Ads Transparency Center, as flat rows: headline, description, CTA, landing and YouTube URLs, first/last shown dates, days active, winning ads, new launches, optional EU DSA impressions per country, and a monitor mode for new or stopped ads | $0.001 per `ad` (FREE plan) |
 
 | [ats-jobs-api](ats-jobs-api/SKILL.md) | [Career Site Jobs API: Company Job Postings Feed](https://apify.com/xsi/ats-jobs-api) | Live job postings from company career sites on Greenhouse, Lever, Ashby and Workable in one schema: title, department, locations, remote flag, employment type, salary when published, posting date, job and apply links, Markdown description, only-new alerts | $0.0025 per `job` (FREE plan) |
+
+| [official-company-registries](official-company-registries/SKILL.md) | [Official Company Registries: France SIRENE + GLEIF LEI](https://apify.com/xsi/official-company-registries) | Official company records from France's SIRENE and GLEIF LEI in one row: legal name, registration number, status, registered office, activity code, LEI; no directors, no PSC, no emails | $0.0035 per `company` (FREE plan) |
 
 Pay per result. No xsi subscription; volume discount tiers require a paid Apify plan.
 
