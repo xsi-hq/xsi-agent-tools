@@ -1,6 +1,6 @@
 # xsi Agent Skills
 
-Agent Skills for 16 of the public xsi Actors on the Apify Store (16 skills, updated 2026-12-12). xsi now publishes 20 public tools (see the [catalog](../README.md)); the other 4 are callable the same way via MCP (`https://mcp.apify.com?tools=xsi/<actor>`) and do not have a SKILL.md yet. Each `SKILL.md` says when to use the tool and when not to, shows a `call-actor` example for the [Apify MCP server](https://docs.apify.com/platform/integrations/mcp), lists the exact pay-per-event prices read from the public Apify API, and the tool's limits.
+Agent Skills for 17 of the public xsi Actors on the Apify Store (17 skills, updated 2026-12-12). xsi now publishes 20 public tools (see the [catalog](../README.md)); the other 3 are callable the same way via MCP (`https://mcp.apify.com?tools=xsi/<actor>`) and do not have a SKILL.md yet. Each `SKILL.md` says when to use the tool and when not to, shows a `call-actor` example for the [Apify MCP server](https://docs.apify.com/platform/integrations/mcp), lists the exact pay-per-event prices read from the public Apify API, and the tool's limits.
 
 ## Install
 
@@ -40,6 +40,8 @@ Agent Skills for 16 of the public xsi Actors on the Apify Store (16 skills, upda
 | [agent-tool-schema-linter](agent-tool-schema-linter/SKILL.md) | [Agent Tool Schema Linter: Strict, MCP, Anthropic, Gemini](https://apify.com/xsi/agent-tool-schema-linter) | Lints MCP/OpenAI/Anthropic/Gemini tool schemas recursively: strict-mode readiness, descriptions, defaults, sensitive parameters, token footprint, per-provider verdicts and fixes, SARIF/JUnit/Markdown CI reports; static analysis only, error rows free | $0.02 per `tool-schema-report` (FREE plan) |
 
 | [c2pa-ai-disclosure-validator](c2pa-ai-disclosure-validator/SKILL.md) | [C2PA & AI Disclosure Validator: Credentials, IPTC, Diff](https://apify.com/xsi/c2pa-ai-disclosure-validator) | Checks whether AI-content provenance signals survive publication: C2PA/Content Credentials and manifest links, IPTC digitalSourceType, AI disclosure text, JSON-LD types and provenance metadata on public pages, plus an original-vs-published diff of signals lost/gained after CDN/social re-encoding; signal detection only, no cryptographic manifest validation, error rows free | $0.02 per `disclosure-report` (FREE plan) |
+
+| [mcp-remote-conformance-interop-qa](mcp-remote-conformance-interop-qa/SKILL.md) | [MCP Conformance & Interop QA: Auth, Staging vs Prod](https://apify.com/xsi/mcp-remote-conformance-interop-qa) | Pre-flight QA for public remote MCP servers: initialize handshake, tools/resources/prompts inventory, tool schema quality and risk annotations, OAuth discovery (RFC 9728), client interop matrix, staging-vs-prod diff and hashed proof; read-only, tools/call never invoked, failed handshakes free | $0.25 per `conformance-interop-report` + $0.002 per `tool-analyzed` (FREE plan) |
 
 Pay per result. No xsi subscription; volume discount tiers require a paid Apify plan.
 
