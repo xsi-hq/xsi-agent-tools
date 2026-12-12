@@ -1,6 +1,6 @@
 # xsi Agent Skills
 
-Agent Skills for 10 of the public xsi Actors on the Apify Store (10 skills, updated 2026-12-12). xsi now publishes 20 public tools (see the [catalog](../README.md)); the other 10 are callable the same way via MCP (`https://mcp.apify.com?tools=xsi/<actor>`) and do not have a SKILL.md yet. Each `SKILL.md` says when to use the tool and when not to, shows a `call-actor` example for the [Apify MCP server](https://docs.apify.com/platform/integrations/mcp), lists the exact pay-per-event prices read from the public Apify API, and the tool's limits.
+Agent Skills for 11 of the public xsi Actors on the Apify Store (11 skills, updated 2026-12-12). xsi now publishes 20 public tools (see the [catalog](../README.md)); the other 9 are callable the same way via MCP (`https://mcp.apify.com?tools=xsi/<actor>`) and do not have a SKILL.md yet. Each `SKILL.md` says when to use the tool and when not to, shows a `call-actor` example for the [Apify MCP server](https://docs.apify.com/platform/integrations/mcp), lists the exact pay-per-event prices read from the public Apify API, and the tool's limits.
 
 ## Install
 
@@ -28,6 +28,8 @@ Agent Skills for 10 of the public xsi Actors on the Apify Store (10 skills, upda
 | [openapi-spec-finder-diff](openapi-spec-finder-diff/SKILL.md) | [OpenAPI Spec Finder & Breaking-Change Diff + Agent Tools](https://apify.com/xsi/openapi-spec-finder-diff) | Finds a domain's public OpenAPI/Swagger spec and diffs it against the previous run, or compares two specs (base vs head) for breaking vs non-breaking changes, optionally emitting MCP/OpenAI/Anthropic tool definitions | $0.003 per `spec` (FREE plan) |
 
 | [federal-register-ecfr-for-agents](federal-register-ecfr-for-agents/SKILL.md) | [Federal Register and eCFR for AI Agents](https://apify.com/xsi/federal-register-ecfr-for-agents) | Official US Federal Register documents and in-force eCFR sections as JSON rows with clean Markdown: search documents by terms/agency/type/dates/CFR citation, fetch by number, public-inspection list, CFR part/section text, eCFR search, titles and structure; no API key, failures free | $0.0014 per `record-returned` (FREE plan) |
+
+| [domain-rdap-checker](domain-rdap-checker/SKILL.md) | [Domain Availability Checker: RDAP Lookup & Expiry](https://apify.com/xsi/domain-rdap-checker) | Domain availability and expiry from official registry RDAP (1,200+ TLDs): available or registered, registrar, created/expiry dates, days to expiry, status codes, nameservers, keyword x TLD generator, DNS fallback, up to 10,000 domains per run; no personal contacts, never marked available without a registry RDAP not-found answer | $0.0004 per `domain-checked` (FREE plan) |
 
 Pay per result. No xsi subscription; volume discount tiers require a paid Apify plan.
 
