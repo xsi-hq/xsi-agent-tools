@@ -46,5 +46,11 @@
     "title": "MCP Tool Change & Agent Skills Security Monitor",
     "what": "Watches public MCP servers for tool changes between runs (added/removed/rewritten tools, breaking schemas, permission escalations, tool-poisoning flags) and statically audits public Agent Skills (SKILL.md) for risky patterns, alerting when a skill changes; unchanged skills and failed sources free",
     "price": "$0.001 per `check` (FREE plan)"
+  },
+  {
+    "name": "openapi-spec-finder-diff",
+    "title": "OpenAPI Spec Finder & Breaking-Change Diff + Agent Tools",
+    "what": "Finds a domain's public OpenAPI/Swagger spec and diffs it against the previous run, or compares two specs (base vs head) for breaking vs non-breaking changes, optionally emitting MCP/OpenAI/Anthropic tool definitions",
+    "price": "$0.003 per `spec` (FREE plan)"
   }
 ]
