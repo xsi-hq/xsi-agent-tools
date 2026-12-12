@@ -1,6 +1,6 @@
 # xsi Agent Skills
 
-Agent Skills for the first 4 public xsi Actors on the Apify Store (4 skills, updated 2026-12-12). xsi now publishes 20 public tools (see the [catalog](../README.md)); the other 16 are callable the same way via MCP (`https://mcp.apify.com?tools=xsi/<actor>`) and do not have a SKILL.md yet. Each `SKILL.md` says when to use the tool and when not to, shows a `call-actor` example for the [Apify MCP server](https://docs.apify.com/platform/integrations/mcp), lists the exact pay-per-event prices read from the public Apify API, and the tool's limits.
+Agent Skills for 5 of the public xsi Actors on the Apify Store (5 skills, updated 2026-12-12). xsi now publishes 20 public tools (see the [catalog](../README.md)); the other 15 are callable the same way via MCP (`https://mcp.apify.com?tools=xsi/<actor>`) and do not have a SKILL.md yet. Each `SKILL.md` says when to use the tool and when not to, shows a `call-actor` example for the [Apify MCP server](https://docs.apify.com/platform/integrations/mcp), lists the exact pay-per-event prices read from the public Apify API, and the tool's limits.
 
 ## Install
 
@@ -17,7 +17,9 @@ Agent Skills for the first 4 public xsi Actors on the Apify Store (4 skills, upd
 | [ai-visibility-tracker](ai-visibility-tracker/SKILL.md) | [Know If ChatGPT Cites Your Brand This Week](https://apify.com/xsi/ai-visibility-tracker) | Measures brand mentions in AI answers: whether a brand is mentioned, ranked and cited when buyers' prompts are sent to ChatGPT, with share of voice against named competitors, citations, sentiment and run-to-run changes, through model APIs (the user's own keys, or the Apify OpenRouter gateway) | $0.008 per `prompt-check` (FREE plan) |
 | [google-ads-transparency](google-ads-transparency/SKILL.md) | [Google Ads Transparency Center API & Scraper](https://apify.com/xsi/google-ads-transparency) | Returns the Google ads a company runs, from the public Google Ads Transparency Center, as flat rows: headline, description, CTA, landing and YouTube URLs, first/last shown dates, days active, winning ads, new launches, optional EU DSA impressions per country, and a monitor mode for new or stopped ads | $0.001 per `ad` (FREE plan) |
 
+| [ats-jobs-api](ats-jobs-api/SKILL.md) | [Career Site Jobs API: Company Job Postings Feed](https://apify.com/xsi/ats-jobs-api) | Live job postings from company career sites on Greenhouse, Lever, Ashby and Workable in one schema: title, department, locations, remote flag, employment type, salary when published, posting date, job and apply links, Markdown description, only-new alerts | $0.0025 per `job` (FREE plan) |
+
 Pay per result. No xsi subscription; volume discount tiers require a paid Apify plan.
 
 
-Prices change: each skill states the date it was read. Website: https://tools.xsi-ai.com/skills/
+Prices change: each skill states the date it was read. Website: https://xsi-ai.com
