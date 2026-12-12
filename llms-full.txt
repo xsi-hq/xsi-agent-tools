@@ -1,6 +1,6 @@
 # XSI-Ai Agent Tools: full descriptions
 
-Updated 2026-12-01. All tools: Apify Actors by xsi. Call via MCP (`https://mcp.apify.com?tools=xsi/<name>`), the Apify API (`POST https://api.apify.com/v2/acts/xsi~<name>/run-sync-get-dataset-items`), Zapier, Make, n8n or LangChain. No start fee; errors are free. Pay per result. No xsi subscription; volume discount tiers require a paid Apify plan.
+Updated 2026-12-12. 20 public tools; detailed FAQs for the first 4, concise entries for the other 16 at the end. All tools: Apify Actors by xsi. Call via MCP (`https://mcp.apify.com?tools=xsi/<name>`), the Apify API (`POST https://api.apify.com/v2/acts/xsi~<name>/run-sync-get-dataset-items`), Zapier, Make, n8n or LangChain. No start fee; errors are free. Pay per result. No xsi subscription; volume discount tiers require a paid Apify plan.
 
 ## Google Ads Transparency Center API & Scraper
 
@@ -122,3 +122,148 @@ Keywords: ai readiness audit, gptbot robots.txt checker, llms.txt checker, ai se
 
 The full audit is the public Apify Actor xsi/agent-readiness-audit (20 checks, a 0–100 score, fixes). There is no xsi endpoint and no xsi key: you call Apify's official endpoints directly with your own Apify API token. xsi runs no proxy and no extra server.
 
+<!-- Added 2026-12-12: the other 16 public tools (descriptions/prices checked 2026-12-12) -->
+
+## Sitemap URL Extractor: All URLs, Lastmod & Status
+
+- Tool name: `xsi/sitemap-url-extractor`
+- Store page: https://apify.com/xsi/sitemap-url-extractor
+- MCP: `https://mcp.apify.com?tools=xsi/sitemap-url-extractor` (Apify MCP server, Apify token as Bearer)
+- Price: $0.20 / 1,000 URLs ($0.50 / 1,000 checked)
+
+What it does: Extracts every URL from a sitemap, with lastmod and optional status checks.
+
+## Tech Stack Detector
+
+- Tool name: `xsi/tech-stack-detector`
+- Store page: https://apify.com/xsi/tech-stack-detector
+- MCP: `https://mcp.apify.com?tools=xsi/tech-stack-detector` (Apify MCP server, Apify token as Bearer)
+- Price: $1.20 / 1,000 sites
+
+What it does: Detects the technologies behind a website.
+
+## PDF to Markdown for AI & RAG
+
+- Tool name: `xsi/pdf-to-markdown`
+- Store page: https://apify.com/xsi/pdf-to-markdown
+- MCP: `https://mcp.apify.com?tools=xsi/pdf-to-markdown` (Apify MCP server, Apify token as Bearer)
+- Price: $2 / 1,000 PDFs
+
+What it does: Converts PDFs to Markdown with tables, OCR and chunks.
+
+## Domain Availability Checker (RDAP)
+
+- Tool name: `xsi/domain-rdap-checker`
+- Store page: https://apify.com/xsi/domain-rdap-checker
+- MCP: `https://mcp.apify.com?tools=xsi/domain-rdap-checker` (Apify MCP server, Apify token as Bearer)
+- Price: $0.40 / 1,000 domains
+
+What it does: RDAP lookup, availability and expiry for domains.
+
+## Website Brand Kit
+
+- Tool name: `xsi/website-brand-kit`
+- Store page: https://apify.com/xsi/website-brand-kit
+- MCP: `https://mcp.apify.com?tools=xsi/website-brand-kit` (Apify MCP server, Apify token as Bearer)
+- Price: $1 / 1,000 sites
+
+What it does: Extracts logo, colors, fonts and social links from a site.
+
+## SaaS Pricing Page Extractor
+
+- Tool name: `xsi/saas-pricing-page-extractor`
+- Store page: https://apify.com/xsi/saas-pricing-page-extractor
+- MCP: `https://mcp.apify.com?tools=xsi/saas-pricing-page-extractor` (Apify MCP server, Apify token as Bearer)
+- Price: $5 / 1,000 pages
+
+What it does: Turns SaaS pricing pages into JSON: plans, prices and limits.
+
+## OpenAPI Spec Finder & Breaking-Change Diff
+
+- Tool name: `xsi/openapi-spec-finder-diff`
+- Store page: https://apify.com/xsi/openapi-spec-finder-diff
+- MCP: `https://mcp.apify.com?tools=xsi/openapi-spec-finder-diff` (Apify MCP server, Apify token as Bearer)
+- Price: $3 / 1,000 specs
+
+What it does: Finds OpenAPI specs and diffs endpoints and schemas for breaking changes.
+
+## Career Site Jobs API
+
+- Tool name: `xsi/ats-jobs-api`
+- Store page: https://apify.com/xsi/ats-jobs-api
+- MCP: `https://mcp.apify.com?tools=xsi/ats-jobs-api` (Apify MCP server, Apify token as Bearer)
+- Price: $2.50 / 1,000 jobs
+
+What it does: Greenhouse, Lever, Ashby and Workable postings in one schema.
+
+## Official Company Registries
+
+- Tool name: `xsi/official-company-registries`
+- Store page: https://apify.com/xsi/official-company-registries
+- MCP: `https://mcp.apify.com?tools=xsi/official-company-registries` (Apify MCP server, Apify token as Bearer)
+- Price: $3.50 / 1,000 companies
+
+What it does: Company records from France SIRENE and GLEIF LEI.
+
+## Federal Register and eCFR for AI Agents
+
+- Tool name: `xsi/federal-register-ecfr-for-agents`
+- Store page: https://apify.com/xsi/federal-register-ecfr-for-agents
+- MCP: `https://mcp.apify.com?tools=xsi/federal-register-ecfr-for-agents` (Apify MCP server, Apify token as Bearer)
+- Price: $1.40 / 1,000 records
+
+What it does: Official US Federal Register and eCFR records as JSON/Markdown.
+
+## MCP Tool Change & Agent Skills Security Monitor
+
+- Tool name: `xsi/mcp-tool-change-monitor`
+- Store page: https://apify.com/xsi/mcp-tool-change-monitor
+- MCP: `https://mcp.apify.com?tools=xsi/mcp-tool-change-monitor` (Apify MCP server, Apify token as Bearer)
+- Price: $1 / 1,000 checks
+
+What it does: Detects changes in MCP server tools/list and Agent Skills.
+
+## MCP Conformance & Interop QA
+
+- Tool name: `xsi/mcp-remote-conformance-interop-qa`
+- Store page: https://apify.com/xsi/mcp-remote-conformance-interop-qa
+- MCP: `https://mcp.apify.com?tools=xsi/mcp-remote-conformance-interop-qa` (Apify MCP server, Apify token as Bearer)
+- Price: $0.25 / report + $0.002 / tool
+
+What it does: Auth and staging-vs-prod conformance report for remote MCP servers.
+
+## Web Bot Auth Monitor
+
+- Tool name: `xsi/web-bot-auth-identity-monitor`
+- Store page: https://apify.com/xsi/web-bot-auth-identity-monitor
+- MCP: `https://mcp.apify.com?tools=xsi/web-bot-auth-identity-monitor` (Apify MCP server, Apify token as Bearer)
+- Price: $0.03 / domain
+
+What it does: JWKS, agent card and key-health checks for Web Bot Auth.
+
+## Agent Tool Schema Linter
+
+- Tool name: `xsi/agent-tool-schema-linter`
+- Store page: https://apify.com/xsi/agent-tool-schema-linter
+- MCP: `https://mcp.apify.com?tools=xsi/agent-tool-schema-linter` (Apify MCP server, Apify token as Bearer)
+- Price: $0.02 / report
+
+What it does: Lints agent tool schemas across strict, MCP, Anthropic and Gemini dialects.
+
+## C2PA & AI Disclosure Validator
+
+- Tool name: `xsi/c2pa-ai-disclosure-validator`
+- Store page: https://apify.com/xsi/c2pa-ai-disclosure-validator
+- MCP: `https://mcp.apify.com?tools=xsi/c2pa-ai-disclosure-validator` (Apify MCP server, Apify token as Bearer)
+- Price: $0.02 / report
+
+What it does: Validates Content Credentials, IPTC disclosure and diffs.
+
+## x402 Payment Verifier
+
+- Tool name: `xsi/x402-payment-requirements-verifier`
+- Store page: https://apify.com/xsi/x402-payment-requirements-verifier
+- MCP: `https://mcp.apify.com?tools=xsi/x402-payment-requirements-verifier` (Apify MCP server, Apify token as Bearer)
+- Price: $0.02 / report
+
+What it does: Verifies x402 payment requirements, expected vs observed.

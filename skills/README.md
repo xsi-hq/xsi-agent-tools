@@ -1,6 +1,6 @@
 # xsi Agent Skills
 
-One [Agent Skill](https://agentskills.io/specification) per public xsi Actor on the Apify Store (4 skills, updated 2026-12-01). Each `SKILL.md` says when to use the tool and when not to, shows a `call-actor` example for the [Apify MCP server](https://docs.apify.com/platform/integrations/mcp), lists the exact pay-per-event prices read from the public Apify API, and the tool's limits.
+Agent Skills for the first 4 public xsi Actors on the Apify Store (4 skills, updated 2026-12-12). xsi now publishes 20 public tools (see the [catalog](../README.md)); the other 16 are callable the same way via MCP (`https://mcp.apify.com?tools=xsi/<actor>`) and do not have a SKILL.md yet. Each `SKILL.md` says when to use the tool and when not to, shows a `call-actor` example for the [Apify MCP server](https://docs.apify.com/platform/integrations/mcp), lists the exact pay-per-event prices read from the public Apify API, and the tool's limits.
 
 ## Install
 
