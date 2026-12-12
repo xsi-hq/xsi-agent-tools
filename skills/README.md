@@ -1,6 +1,6 @@
 # xsi Agent Skills
 
-Agent Skills for 14 of the public xsi Actors on the Apify Store (14 skills, updated 2026-12-12). xsi now publishes 20 public tools (see the [catalog](../README.md)); the other 6 are callable the same way via MCP (`https://mcp.apify.com?tools=xsi/<actor>`) and do not have a SKILL.md yet. Each `SKILL.md` says when to use the tool and when not to, shows a `call-actor` example for the [Apify MCP server](https://docs.apify.com/platform/integrations/mcp), lists the exact pay-per-event prices read from the public Apify API, and the tool's limits.
+Agent Skills for 15 of the public xsi Actors on the Apify Store (15 skills, updated 2026-12-12). xsi now publishes 20 public tools (see the [catalog](../README.md)); the other 5 are callable the same way via MCP (`https://mcp.apify.com?tools=xsi/<actor>`) and do not have a SKILL.md yet. Each `SKILL.md` says when to use the tool and when not to, shows a `call-actor` example for the [Apify MCP server](https://docs.apify.com/platform/integrations/mcp), lists the exact pay-per-event prices read from the public Apify API, and the tool's limits.
 
 ## Install
 
@@ -36,6 +36,8 @@ Agent Skills for 14 of the public xsi Actors on the Apify Store (14 skills, upda
 | [pdf-to-markdown](pdf-to-markdown/SKILL.md) | [PDF to Markdown for AI & RAG: Tables, OCR, Chunks](https://apify.com/xsi/pdf-to-markdown) | Converts PDF URLs to clean Markdown for LLMs and RAG: headings, lists, tables, 2-column papers in reading order, headers/footers removed, page-cited chunks, metadata and links, OCR for scanned pages in 7 languages; failures free | $0.002 per `pdf-converted` (FREE plan) |
 
 | [website-brand-kit](website-brand-kit/SKILL.md) | [Website Brand Kit: Logo, Colors, Fonts & Socials](https://apify.com/xsi/website-brand-kit) | Extracts a company's brand kit from its public website: verified logo (SVG/PNG), favicon and app icons, og:image, primary/secondary/accent colours, heading and body fonts, company name, tagline and official social profile links; bulk up to 5,000 sites per run, failures and empty sites free | $0.001 per `brand-extracted` (FREE plan) |
+
+| [agent-tool-schema-linter](agent-tool-schema-linter/SKILL.md) | [Agent Tool Schema Linter: Strict, MCP, Anthropic, Gemini](https://apify.com/xsi/agent-tool-schema-linter) | Lints MCP/OpenAI/Anthropic/Gemini tool schemas recursively: strict-mode readiness, descriptions, defaults, sensitive parameters, token footprint, per-provider verdicts and fixes, SARIF/JUnit/Markdown CI reports; static analysis only, error rows free | $0.02 per `tool-schema-report` (FREE plan) |
 
 Pay per result. No xsi subscription; volume discount tiers require a paid Apify plan.
 
