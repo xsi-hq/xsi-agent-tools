@@ -9,7 +9,7 @@
     "name": "agent-readiness-audit",
     "title": "AI Agent & AI Search Readiness Audit: llms.txt, Schema",
     "what": "Audits whether AI assistants, AI search crawlers and AI shopping agents can read a website: 20 checks on AI crawler rules in robots.txt, bot walls, content without JavaScript, schema.org Product/Offer, llms.txt, sitemap, noindex/nosnippet, speed and MCP/OpenAPI discovery, with a 0-100 score and fixes",
-    "price": "$0.004 per `domain-audited` (FREE plan)"
+    "price": "$0.004 per `domain-audited`; scheduled $0.012 from 2026-12-21 (FREE plan, checked 2026-12-12)"
   },
   {
     "name": "ai-visibility-tracker",
@@ -27,25 +27,25 @@
     "name": "google-ads-transparency",
     "title": "Google Ads Transparency Center API & Scraper",
     "what": "Returns the Google ads a company runs, from the public Google Ads Transparency Center, as flat rows: headline, description, CTA, landing and YouTube URLs, first/last shown dates, days active, winning ads, new launches, optional EU DSA impressions per country, and a monitor mode for new or stopped ads",
-    "price": "$0.001 per `ad` (FREE plan)"
+    "price": "$0.001 per `ad`; scheduled $0.0015 from 2026-12-19 (FREE plan, checked 2026-12-12)"
   },
   {
     "name": "official-company-registries",
     "title": "Official Company Registries: France SIRENE + GLEIF LEI",
     "what": "Official company records from France's SIRENE and GLEIF LEI in one row: legal name, registration number, status, registered office, activity code, LEI; no directors, no PSC, no emails",
-    "price": "$0.0035 per `company` (FREE plan)"
+    "price": "$0.0035 per `company`; scheduled $0.005 from 2026-12-22 (FREE plan, checked 2026-12-12)"
   },
   {
     "name": "saas-pricing-page-extractor",
     "title": "SaaS Pricing Page Extractor: Plans, Prices & Limits to JSON",
     "what": "Turns a public SaaS pricing page (or domain) into one normalized JSON row: plans, prices, currency, billing period, monthly equivalent, per-seat unit, limits, free plan/trial and enterprise flags, with a confidence level; static HTML only, failures and low-confidence pages free",
-    "price": "$0.005 per `pricing-page` (FREE plan)"
+    "price": "$0.005 per `pricing-page`; scheduled $0.015 from 2026-12-22 (FREE plan, checked 2026-12-12)"
   },
   {
     "name": "mcp-tool-change-monitor",
     "title": "MCP Tool Change & Agent Skills Security Monitor",
     "what": "Watches public MCP servers for tool changes between runs (added/removed/rewritten tools, breaking schemas, permission escalations, tool-poisoning flags) and statically audits public Agent Skills (SKILL.md) for risky patterns, alerting when a skill changes; unchanged skills and failed sources free",
-    "price": "$0.001 per `check` (FREE plan)"
+    "price": "$0.001 per `check`; scheduled check $0.005 from 2026-12-22 (FREE plan, checked 2026-12-12)"
   },
   {
     "name": "openapi-spec-finder-diff",
