@@ -52,5 +52,11 @@
     "title": "OpenAPI Spec Finder & Breaking-Change Diff + Agent Tools",
     "what": "Finds a domain's public OpenAPI/Swagger spec and diffs it against the previous run, or compares two specs (base vs head) for breaking vs non-breaking changes, optionally emitting MCP/OpenAI/Anthropic tool definitions",
     "price": "$0.003 per `spec` (FREE plan)"
+  },
+  {
+    "name": "federal-register-ecfr-for-agents",
+    "title": "Federal Register and eCFR for AI Agents",
+    "what": "Official US Federal Register documents and in-force eCFR sections as JSON rows with clean Markdown: search documents by terms/agency/type/dates/CFR citation, fetch by number, public-inspection list, CFR part/section text, eCFR search, titles and structure; no API key, failures free",
+    "price": "$0.0014 per `record-returned` (FREE plan)"
   }
 ]

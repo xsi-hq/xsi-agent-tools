@@ -1,6 +1,6 @@
 # xsi Agent Skills
 
-Agent Skills for 9 of the public xsi Actors on the Apify Store (9 skills, updated 2026-12-12). xsi now publishes 20 public tools (see the [catalog](../README.md)); the other 11 are callable the same way via MCP (`https://mcp.apify.com?tools=xsi/<actor>`) and do not have a SKILL.md yet. Each `SKILL.md` says when to use the tool and when not to, shows a `call-actor` example for the [Apify MCP server](https://docs.apify.com/platform/integrations/mcp), lists the exact pay-per-event prices read from the public Apify API, and the tool's limits.
+Agent Skills for 10 of the public xsi Actors on the Apify Store (10 skills, updated 2026-12-12). xsi now publishes 20 public tools (see the [catalog](../README.md)); the other 10 are callable the same way via MCP (`https://mcp.apify.com?tools=xsi/<actor>`) and do not have a SKILL.md yet. Each `SKILL.md` says when to use the tool and when not to, shows a `call-actor` example for the [Apify MCP server](https://docs.apify.com/platform/integrations/mcp), lists the exact pay-per-event prices read from the public Apify API, and the tool's limits.
 
 ## Install
 
@@ -26,6 +26,8 @@ Agent Skills for 9 of the public xsi Actors on the Apify Store (9 skills, update
 | [mcp-tool-change-monitor](mcp-tool-change-monitor/SKILL.md) | [MCP Tool Change & Agent Skills Security Monitor](https://apify.com/xsi/mcp-tool-change-monitor) | Watches public MCP servers for tool changes between runs (added/removed/rewritten tools, breaking schemas, permission escalations, tool-poisoning flags) and statically audits public Agent Skills (SKILL.md) for risky patterns, alerting when a skill changes; unchanged skills and failed sources free | $0.001 per `check` (FREE plan) |
 
 | [openapi-spec-finder-diff](openapi-spec-finder-diff/SKILL.md) | [OpenAPI Spec Finder & Breaking-Change Diff + Agent Tools](https://apify.com/xsi/openapi-spec-finder-diff) | Finds a domain's public OpenAPI/Swagger spec and diffs it against the previous run, or compares two specs (base vs head) for breaking vs non-breaking changes, optionally emitting MCP/OpenAI/Anthropic tool definitions | $0.003 per `spec` (FREE plan) |
+
+| [federal-register-ecfr-for-agents](federal-register-ecfr-for-agents/SKILL.md) | [Federal Register and eCFR for AI Agents](https://apify.com/xsi/federal-register-ecfr-for-agents) | Official US Federal Register documents and in-force eCFR sections as JSON rows with clean Markdown: search documents by terms/agency/type/dates/CFR citation, fetch by number, public-inspection list, CFR part/section text, eCFR search, titles and structure; no API key, failures free | $0.0014 per `record-returned` (FREE plan) |
 
 Pay per result. No xsi subscription; volume discount tiers require a paid Apify plan.
 
