@@ -1,6 +1,6 @@
 # xsi Agent Skills
 
-Agent Skills for 18 of the public xsi Actors on the Apify Store (18 skills, updated 2026-12-12). xsi now publishes 20 public tools (see the [catalog](../README.md)); the other 2 are callable the same way via MCP (`https://mcp.apify.com?tools=xsi/<actor>`) and do not have a SKILL.md yet. Each `SKILL.md` says when to use the tool and when not to, shows a `call-actor` example for the [Apify MCP server](https://docs.apify.com/platform/integrations/mcp), lists the exact pay-per-event prices read from the public Apify API, and the tool's limits.
+Agent Skills for 19 of the public xsi Actors on the Apify Store (19 skills, updated 2026-12-12). xsi now publishes 20 public tools (see the [catalog](../README.md)); the other 1 is callable the same way via MCP (`https://mcp.apify.com?tools=xsi/<actor>`) and do not have a SKILL.md yet. Each `SKILL.md` says when to use the tool and when not to, shows a `call-actor` example for the [Apify MCP server](https://docs.apify.com/platform/integrations/mcp), lists the exact pay-per-event prices read from the public Apify API, and the tool's limits.
 
 ## Install
 
@@ -44,6 +44,8 @@ Agent Skills for 18 of the public xsi Actors on the Apify Store (18 skills, upda
 | [mcp-remote-conformance-interop-qa](mcp-remote-conformance-interop-qa/SKILL.md) | [MCP Conformance & Interop QA: Auth, Staging vs Prod](https://apify.com/xsi/mcp-remote-conformance-interop-qa) | Pre-flight QA for public remote MCP servers: initialize handshake, tools/resources/prompts inventory, tool schema quality and risk annotations, OAuth discovery (RFC 9728), client interop matrix, staging-vs-prod diff and hashed proof; read-only, tools/call never invoked, failed handshakes free | $0.25 per `conformance-interop-report` + $0.002 per `tool-analyzed` (FREE plan) |
 
 | [sitemap-url-extractor](sitemap-url-extractor/SKILL.md) | [Sitemap URL Extractor: All URLs, Lastmod & Status](https://apify.com/xsi/sitemap-url-extractor) | Extracts every URL of a website from its sitemaps: robots.txt discovery, nested indexes, .gz, text and RSS/Atom sitemaps, lastmod, hreflang alternates, image/news/video metadata, path and lastmod filters, optional live HTTP status check with redirect target and indexable flag; failed sites, duplicates and filtered URLs free | $0.0002 per `url` ($0.0005 checked, FREE plan) |
+
+| [web-bot-auth-identity-monitor](web-bot-auth-identity-monitor/SKILL.md) | [Web Bot Auth Monitor: JWKS, Agent Card, Key Health](https://apify.com/xsi/web-bot-auth-identity-monitor) | Monitors public Web Bot Auth identity signals: HTTP Message Signatures directory and JWKS discovery, signature agent card, key inventory and health, robots.txt Signature-Agent coherence, separated evidence and rotation change detection via proof_hash; public signals only, error rows free | $0.03 per `agent-domain-checked` (FREE plan) |
 
 Pay per result. No xsi subscription; volume discount tiers require a paid Apify plan.
 

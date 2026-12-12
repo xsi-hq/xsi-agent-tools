@@ -106,5 +106,11 @@
     "title": "Sitemap URL Extractor: All URLs, Lastmod & Status",
     "what": "Extracts every URL of a website from its sitemaps: robots.txt discovery, nested indexes, .gz, text and RSS/Atom sitemaps, lastmod, hreflang alternates, image/news/video metadata, path and lastmod filters, optional live HTTP status check with redirect target and indexable flag; failed sites, duplicates and filtered URLs free",
     "price": "$0.0002 per `url` ($0.0005 checked, FREE plan)"
+  },
+  {
+    "name": "web-bot-auth-identity-monitor",
+    "title": "Web Bot Auth Monitor: JWKS, Agent Card, Key Health",
+    "what": "Monitors public Web Bot Auth identity signals: HTTP Message Signatures directory and JWKS discovery, signature agent card, key inventory and health, robots.txt Signature-Agent coherence, separated evidence and rotation change detection via proof_hash; public signals only, error rows free",
+    "price": "$0.03 per `agent-domain-checked` (FREE plan)"
   }
 ]
