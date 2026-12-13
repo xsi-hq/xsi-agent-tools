@@ -15,7 +15,7 @@ This request is unsigned. It does not pay or return company data. On 13 December
 
 ## Validate the integration
 
-- Compare the returned legal entity and SIREN with the [official DANONE register entry](https://annuaire-entreprises.data.gouv.fr/entreprise/552032534). An active legal entity can have a [closed establishment](https://annuaire-entreprises.data.gouv.fr/etablissement/55203253400646); don't infer establishment status from company status.
+- Compare the returned legal entity and SIREN with the [official French company-search record for DANONE](https://recherche-entreprises.api.gouv.fr/search?q=552032534). An active legal entity can have a [closed establishment](https://annuaire-entreprises.data.gouv.fr/etablissement/55203253400646); don't infer establishment status from company status.
 - Treat a missing or ambiguous match as a review case, not an automatic rejection. The endpoint is not complete KYB or an official certificate.
 - Compare this with the free public register first. The API is for recurring machine lookups, not a reason to pay to check a single name by hand.
 - Refer to the [Worker OpenAPI](https://xsi-x402.xsi-ai.workers.dev/openapi.json) for the current endpoint schema. Only retry a payment when your x402 client can determine what happened to the original request. Do not copy wallet credentials into n8n workflow exports, logs, or this repository.
