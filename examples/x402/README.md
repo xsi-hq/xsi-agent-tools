@@ -72,4 +72,4 @@ hints in payloads, and stable routes/prices — poll `list_xsi_tools` or the
 402 amount to detect any change before paying. Errors and invalid input are
 never charged.
 
-Catalog: https://api.getxsi-ai.com/llms.txt · OpenAPI: https://api.getxsi-ai.com/openapi.json
+Catalog: https://api.getxsi-ai.com/llms.txt · OpenAPI (featured, light): https://api.getxsi-ai.com/openapi-featured.json
