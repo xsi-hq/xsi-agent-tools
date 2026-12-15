@@ -3,6 +3,8 @@
 Pay-per-use data tools for AI agents, RAG pipelines and growth teams, published by **xsi** on the [Apify Store](https://apify.com/xsi).
 Every tool uses public or official sources only (no logins, no CAPTCHA bypass), charges only for results (errors are free), has no start fee and works through the Apify API, **MCP**, Zapier, Make, n8n and LangChain.
 
+**x402 pay-per-call API (agents):** six tools settled in USDC on Base, no account or API key needed — copy-paste Python, LangChain and MCP discovery configs in [`examples/x402/`](examples/x402/README.md) (Google Ads Transparency 0.005, company verify + sanctions 0.004, Hacker News threaded comments 0.005, URL safety preflight 0.004, EU VAT 0.002, domain RDAP 0.002 USDC/call; prices verified live 2026-12-15).
+
 **4 tools.** Prices below are the base (FREE plan) price per result; higher Apify plans pay less. Pay per result. No xsi subscription; volume discount tiers require a paid Apify plan.
 
 ## Use them from any MCP client
