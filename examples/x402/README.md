@@ -1,7 +1,7 @@
 # XSI x402 tools — copy-paste integration
 
 Six pay-per-call data tools for AI agents, settled in USDC on Base via the
-[x402](https://www.x402.org) protocol. No account, no API key, no subscription:
+[x402](https://www.x402.org) protocol. No account or API key needed, pay per call only:
 POST a JSON payload, an unpaid call returns HTTP 402 with the exact amount,
 retry with your x402 payment headers. Invalid input is rejected free (400)
 before any charge. Prices below verified live on 2026-12-15.
