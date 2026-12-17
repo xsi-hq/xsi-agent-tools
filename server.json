@@ -1,17 +1,17 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.xsi-hq/xsi-agent-tools",
-  "title": "xsi Agent Tools: Clay ad signals, ChatGPT visibility, AI readiness",
-  "description": "Google Ads signals for Clay, ChatGPT brand mentions, agent-readiness audits (Apify, pay per result).",
-  "version": "1.2.0",
-  "websiteUrl": "https://tools.xsi-ai.com/",
+  "title": "XSI-AI x402 tools (822 routes = 67 products + 755 presets)",
+  "description": "x402 pay-per-call APIs for agents: ads, KYB, HN, URL safety, VAT, RDAP. USDC on Base.",
+  "version": "1.3.0",
+  "websiteUrl": "https://xsi-ai.com/",
   "repository": {
     "url": "https://github.com/xsi-hq/xsi-agent-tools",
     "source": "github"
   },
   "icons": [
     {
-      "src": "https://tools.xsi-ai.com/assets/brand/icon.svg",
+      "src": "https://xsi-ai.com/favicon.svg",
       "mimeType": "image/svg+xml",
       "sizes": [
         "any"
@@ -21,27 +21,25 @@
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://xsi-mcp.xsi-ai.workers.dev/agent-tools/mcp",
-      "headers": [
-        {
-          "name": "Authorization",
-          "description": "Optional for initialize and tools/list (free, static catalog, no Apify call). Required for tools/call: 'Bearer ' + your Apify API token (https://console.apify.com/settings/integrations). Pay per result. No xsi subscription; volume discount tiers require a paid Apify plan.",
-          "isRequired": false,
-          "isSecret": true
-        }
-      ]
-    },
-    {
-      "type": "streamable-http",
-      "url": "https://mcp.apify.com?tools=xsi/ad-signals-clay,xsi/ai-visibility-tracker,xsi/agent-readiness-audit",
-      "headers": [
-        {
-          "name": "Authorization",
-          "description": "Bearer token: the word 'Bearer', a space, then your Apify API token from https://console.apify.com/settings/integrations. Pay per result. No xsi subscription; volume discount tiers require a paid Apify plan.",
-          "isRequired": true,
-          "isSecret": true
-        }
-      ]
+      "url": "https://api.xsi-ai.com/mcp"
     }
-  ]
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "channel": "x402 only (USDC on Base); no account, no API key, no subscription",
+      "mcpRole": "Read-only free discovery (list_xsi_tools) and price estimation (estimate_xsi_cost). Execution is a POST to the product route; unpaid returns HTTP 402, invalid input is rejected free (400) before payment.",
+      "catalogue": "822 routes = 67 products + 755 preset configurations (presets are not distinct products)",
+      "discovery": "https://api.xsi-ai.com/.well-known/x402",
+      "openapi": "https://api.xsi-ai.com/openapi.json",
+      "llms": "https://api.xsi-ai.com/llms.txt",
+      "featuredPricesUsdcPerCallVerifiedLive2026-12-17": {
+        "google-ads-transparency": 0.005,
+        "company-verify-fr-eu": 0.004,
+        "hacker-news-for-agents": 0.005,
+        "url-safety-preflight": 0.004,
+        "eu-vat-verify": 0.002,
+        "domain-rdap": 0.002
+      }
+    }
+  }
 }
