@@ -52,8 +52,8 @@ def main():
         match = re.search(r"exact amount (\d+) micro-USDC", scripts)
         if match:
             quotes.append((item, match.group(1)))
-    if len(quotes) != 9:
-        print(f"FAIL expected 9 quote requests, found {len(quotes)}")
+    if len(quotes) != 13:
+        print(f"FAIL expected 13 quote requests, found {len(quotes)}")
         return 1
     passed = 0
     for item, expected_amount in quotes:
@@ -77,8 +77,8 @@ def main():
         print(f"{'PASS' if ok else 'FAIL'} {path} quote={status} "
               f"amount={accept.get('amount')} expected={expected_amount} "
               f"network={accept.get('network')} empty={{}}->{empty_status}")
-    print(f"{passed}/9 quotes exact (402 amount/asset/network + free 400 on {{}})")
-    return 0 if passed == 9 else 1
+    print(f"{passed}/13 quotes exact (402 amount/asset/network + free 400 on {{}})")
+    return 0 if passed == 13 else 1
 
 
 if __name__ == "__main__":
