@@ -67,8 +67,18 @@ dependency of this package). Each wraps `call_tool`, takes an injectable
 - CrewAI: [examples/crewai_tool.py](examples/crewai_tool.py) — `BaseTool` subclasses with a pydantic `args_schema`
 - AutoGen: [examples/autogen_tool.py](examples/autogen_tool.py) — `autogen_core.tools.FunctionTool` over typed functions
 
-All three expose company verify FR/EU by name (0.004 USDC, no SIREN needed;
-EU FSF + OFAC, UN unknown/not checked) and URL safety batch 25 (0.012 USDC).
+All three expose the same six tools via `make_tools(pay=...)` (or one
+`make_<tool>_tool(pay=...)` each; `pay` is injectable and never part of a
+tool schema): company verify FR/EU by name (0.004 USDC, no SIREN needed;
+EU FSF + OFAC, UN unknown/not checked), URL safety batch 25 (0.012 USDC),
+supplier payment preflight (0.05 USDC; format checks only, no bank or
+account-holder verification, decision is not a payment authorization),
+product feed validator (0.09 USDC; up to 5,000 buyer-supplied items, a
+ready score is not channel approval, prices are never auto-changed),
+token safety Base (0.02 USDC; contract facts only, not a trading signal,
+no safety guarantee) and e-invoice diagnostic beta (0.02 USDC; 59-rule
+subset, not official Peppol/KoSIT validation, malformed XML may be
+billable per `GET /v1/refunds`).
 
 Catalog: https://xsi-ai.com/llms.txt · MCP discovery (free): `https://api.xsi-ai.com/mcp` · JS client: `@xsi-ai/x402` in `packages/x402-client`
 

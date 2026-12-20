@@ -2,12 +2,26 @@
 
 Install the framework yourself, e.g. ``pip install langchain-core``, then:
 
-    from examples.langchain_tool import make_company_verify_tool
-    tool = make_company_verify_tool(pay=my_x402_pay_callback)
-    tool.invoke({"name": "DANONE"})
+    from examples.langchain_tool import make_tools
+    tools = make_tools(pay=my_x402_pay_callback)
+    tools[0].invoke({"name": "DANONE"})
 
-Without a ``pay`` callback the tool returns the free HTTP 402 quote
-(exact amount, network, payTo) instead of charging anything.
+Six tools: company verify FR/EU by name (0.004 USDC, no SIREN needed;
+EU FSF + OFAC, UN unknown/not checked), URL safety batch 25 (0.012),
+supplier payment preflight (0.05), product feed validator (0.09),
+token safety Base (0.02) and e-invoice diagnostic beta (0.02). Limits
+are in each tool description (from ``xsi_ai_x402.TOOLS``): supplier
+checks are format only, with no bank or account-holder verification,
+and the decision is not a payment authorization; a feed ready score
+is not channel approval; token facts are not a trading signal;
+e-invoice beta is not official Peppol/KoSIT validation and malformed
+XML may be billable per ``GET /v1/refunds``.
+
+Without a ``pay`` callback each tool returns the free HTTP 402 quote
+(exact amount, network, payTo) instead of charging anything. With one,
+``xsi_ai_x402.call_tool`` enforces the listed price as a cap before it
+ever calls ``pay``; ``pay`` is closed over, never part of a tool schema,
+and this example never holds keys and never signs.
 """
 
 from __future__ import annotations
@@ -36,7 +50,10 @@ def make_company_verify_tool(pay: Optional[Callable] = None):
     from pydantic import BaseModel, Field
 
     class CompanyVerifyInput(BaseModel):
-        name: str = Field(description="Company name, e.g. DANONE. No SIREN needed.")
+        name: str = Field(
+            min_length=1,
+            description="Company name, e.g. DANONE. No SIREN needed.",
+        )
 
     return StructuredTool.from_function(
         func=lambda name: _run("company_verify_fr_eu", {"name": name}, pay),
@@ -53,7 +70,11 @@ def make_url_safety_batch_tool(pay: Optional[Callable] = None):
     from pydantic import BaseModel, Field
 
     class UrlSafetyInput(BaseModel):
-        urls: list[str] = Field(description="1-25 public URLs to screen.")
+        urls: list[str] = Field(
+            min_length=1,
+            max_length=25,
+            description="1-25 public URLs to screen.",
+        )
 
     return StructuredTool.from_function(
         func=lambda urls: _run("url_safety_batch_25", {"urls": urls}, pay),
@@ -62,3 +83,152 @@ def make_url_safety_batch_tool(pay: Optional[Callable] = None):
         + " Price 0.012 USDC per call via x402 on Base.",
         args_schema=UrlSafetyInput,
     )
+
+
+def make_supplier_payment_preflight_tool(pay: Optional[Callable] = None):
+    """Supplier payment preflight (0.05 USDC/call) as a LangChain tool.
+
+    Format checks only: no bank or account-holder verification, and the
+    allow/review/block decision is not a payment authorization.
+    """
+    from langchain_core.tools import StructuredTool
+    from pydantic import BaseModel, Field
+
+    class SupplierPaymentPreflightInput(BaseModel):
+        supplier_id: str = Field(min_length=1, description="Your supplier id.")
+        invoice_number: str = Field(min_length=1, description="Invoice number.")
+        amount_cents: int = Field(gt=0, description="Invoice amount in cents.")
+        currency: str = Field(
+            min_length=3, max_length=3, description="ISO currency, e.g. EUR."
+        )
+        iban: str = Field(
+            min_length=1,
+            description="Supplier IBAN (format/mod-97 checked only; no bank "
+            "or account-holder verification).",
+        )
+
+    def supplier_payment_preflight(
+        supplier_id: str,
+        invoice_number: str,
+        amount_cents: int,
+        currency: str,
+        iban: str,
+    ) -> str:
+        return _run(
+            "supplier_payment_preflight",
+            {
+                "supplier_id": supplier_id,
+                "invoice_number": invoice_number,
+                "amount_cents": amount_cents,
+                "currency": currency,
+                "iban": iban,
+            },
+            pay,
+        )
+
+    return StructuredTool.from_function(
+        func=supplier_payment_preflight,
+        name="xsi_supplier_payment_preflight",
+        description=TOOLS["supplier_payment_preflight"].description
+        + " Price 0.05 USDC per call via x402 on Base.",
+        args_schema=SupplierPaymentPreflightInput,
+    )
+
+
+def make_product_feed_validator_tool(pay: Optional[Callable] = None):
+    """Product feed validator (0.09 USDC/call) as a LangChain tool.
+
+    Landing-page price/stock and channel approval are not checked; a
+    ready score is not channel approval, fixes are proposals and prices
+    are never auto-changed.
+    """
+    from langchain_core.tools import StructuredTool
+    from pydantic import BaseModel, Field
+
+    class ProductFeedValidatorInput(BaseModel):
+        items: list[dict[str, Any]] = Field(
+            min_length=1,
+            max_length=5000,
+            description="1-5,000 buyer-supplied feed items (2 MiB input, "
+            "detail capped). A ready score is not channel approval.",
+        )
+
+    def product_feed_validator(items: list[dict[str, Any]]) -> str:
+        if not 1 <= len(items) <= 5000:
+            raise ValueError("items must contain 1-5000 entries")
+        return _run("product_feed_validator", {"items": items}, pay)
+
+    return StructuredTool.from_function(
+        func=product_feed_validator,
+        name="xsi_product_feed_validator",
+        description=TOOLS["product_feed_validator"].description
+        + " Price 0.09 USDC per call via x402 on Base.",
+        args_schema=ProductFeedValidatorInput,
+    )
+
+
+def make_token_safety_base_tool(pay: Optional[Callable] = None):
+    """Token safety Base (0.02 USDC/call) as a LangChain tool.
+
+    Contract facts only: not a trading signal, no safety guarantee.
+    """
+    from langchain_core.tools import StructuredTool
+    from pydantic import BaseModel, Field
+
+    class TokenSafetyBaseInput(BaseModel):
+        address: str = Field(
+            pattern=r"^0x[0-9a-fA-F]{40}$",
+            description="Base token contract address. Facts only, "
+            "not a trading signal.",
+        )
+
+    return StructuredTool.from_function(
+        func=lambda address: _run("token_safety_base", {"address": address}, pay),
+        name="xsi_token_safety_base",
+        description=TOOLS["token_safety_base"].description
+        + " Price 0.02 USDC per call via x402 on Base.",
+        args_schema=TokenSafetyBaseInput,
+    )
+
+
+def make_einvoice_diagnostic_tool(pay: Optional[Callable] = None):
+    """E-invoice diagnostic beta (0.02 USDC/call) as a LangChain tool.
+
+    Beta 59-rule subset, not official Peppol/KoSIT validation; malformed
+    XML may be billable per GET /v1/refunds.
+    """
+    from langchain_core.tools import StructuredTool
+    from pydantic import BaseModel, Field
+
+    class EinvoiceDiagnosticInput(BaseModel):
+        xml: str = Field(
+            min_length=1,
+            description="One UBL XML document. Beta diagnostic, not official "
+            "Peppol/KoSIT validation; malformed XML may be billable.",
+        )
+        profile: str = Field(default="auto", description="Profile, default auto.")
+
+    def einvoice_diagnostic(xml: str, profile: str = "auto") -> str:
+        return _run(
+            "einvoice_diagnostic", {"xml": xml, "profile": profile}, pay
+        )
+
+    return StructuredTool.from_function(
+        func=einvoice_diagnostic,
+        name="xsi_einvoice_diagnostic",
+        description=TOOLS["einvoice_diagnostic"].description
+        + " Price 0.02 USDC per call via x402 on Base.",
+        args_schema=EinvoiceDiagnosticInput,
+    )
+
+
+def make_tools(pay: Optional[Callable] = None) -> list:
+    """All six XSI-AI tools, ready for a LangChain agent's tool list."""
+    return [
+        make_company_verify_tool(pay),
+        make_url_safety_batch_tool(pay),
+        make_supplier_payment_preflight_tool(pay),
+        make_product_feed_validator_tool(pay),
+        make_token_safety_base_tool(pay),
+        make_einvoice_diagnostic_tool(pay),
+    ]
