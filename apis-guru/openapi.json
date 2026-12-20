@@ -1,0 +1,2934 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "XSI-AI x402 Agent APIs",
+    "version": "0.24.106",
+    "contact": {
+      "name": "XSI-AI",
+      "email": "bilal@xsi-ai.com",
+      "url": "https://xsi-ai.com/agents"
+    },
+    "termsOfService": "https://xsi-ai.com/terms",
+    "x-logo": {
+      "url": "https://xsi-ai.com/icon-512.png"
+    },
+    "description": "Pay-per-call data APIs for AI agents, sold only via x402 (USDC on Base). Featured 5: company-verify-fr-eu $0.004/call, hacker-news-for-agents $0.005/call, url-safety-preflight $0.004/call for 1-5 URLs, eu-vat-verify $0.002/call for 1-5 VAT ids, domain-rdap $0.002/call for 1-5 domains. Invalid input is rejected free (400) before payment; x402 settlement happens only on a successful result; every featured result declares continuation/relatedCalls for the next call. Lightweight spec: the 5 featured tools only (full catalog at /openapi.json). How to pay: POST without PAYMENT-SIGNATURE to get the 402 requirements (amount, asset, network, payTo), then retry with PAYMENT-SIGNATURE. Credit packs are no longer sold; existing credit balances remain usable with their API key (balance at GET /v1/balance). 830 routes = 75 products + 755 export-QA preset routes served by 1 export-QA engine (76 distinct capabilities incl. the engine, which has no route of its own); presets are not distinct products; new variants frozen. Refund policy: One policy everywhere: a GET/HEAD or empty-body discovery probe returns the 402 payment requirements and is never charged; invalid input (including an empty JSON object {}) is rejected free (400) before payment, and a payment sent with invalid input is never settled; x402 payments are settled only on a successful result. If a settled result is demonstrably false due to our error, open a support ticket (https://xsi-ai.com/support) or email bilal@xsi-ai.com with the endpoint, input, call time and Base tx hash: a verified false-result claim is refunded in USDC to the paying address. New calls are sold only via x402 (USDC on Base). Legacy note (existing accounts only): prepaid balances are no longer sold and are not cash-refundable; if execution fails after a legacy debit the balance is restored automatically to the same key, and a payment-provider refund or dispute claws back the corresponding unused balance. Support: bilal@xsi-ai.com. APIs.guru submission spec (2026-12-20): the 5 featured tools plus 3 batch tools at $0.012-$0.015/call (url-safety-batch-25 $0.012, prompt-injection-scanner-batch-20 $0.015, export-qa-batch $0.015), each price verified against the live unsigned 402 quote. Only live purchasable routes are included. UN sanctions lists are unknown (not checked), never reported as no_match. Public paid API: anyone can call by following the x402 steps above (pay USDC on Base per call, no account needed for new calls); persistent long-lived service, useful beyond its owner for agent pre-flight trust checks.",
+    "x-providerName": "xsi-ai.com",
+    "x-serviceName": "api",
+    "x-preferred": true,
+    "x-apisguru-categories": [
+      "developer_tools",
+      "security",
+      "open_data"
+    ],
+    "x-origin": [
+      {
+        "format": "openapi",
+        "url": "https://raw.githubusercontent.com/xsi-hq/xsi-agent-tools/main/apis-guru/openapi.json",
+        "version": "0.24.106"
+      }
+    ]
+  },
+  "servers": [
+    {
+      "url": "https://api.xsi-ai.com"
+    }
+  ],
+  "paths": {
+    "/v1/company-verify-fr-eu": {
+      "post": {
+        "operationId": "company-verify-fr-eu",
+        "summary": "Counterparty KYB verification by company name — no SIREN needed. Use when an agent must verify a French/EU counterparty before onboarding, invoicing or paying it. Search by company name (exact legal name; no exact match returns candidates, never a guessed match), or by SIREN/SIRET or LEI. Returns SIRENE registry status, head-office SIRET and GLEIF LEI, plus EU FSF and OFAC sanctions screening with per-check evidence. $0.004/call. UN lists are unknown (not checked, rights not established), never reported as no_match; a match is a review signal. Checksum-invalid input is rejected free before payment. Synchronous: the result returns in the same HTTP response; replaying the same PAYMENT-SIGNATURE and body returns the stored result with x-idempotent-replay:true and X-XSI-Exec-Ms:0, with no second settlement or execution (different body = 409 idempotency_conflict; twin in flight = 409 with retry-after). X-XSI-Exec-Ms is pure Worker execution time (cache, upstream and sanctions screening included), excluding client RTT, input validation, ledger writes and facilitator verify/settle.",
+        "description": "Counterparty KYB verification by company name — no SIREN needed. Use when an agent must verify a French/EU counterparty before onboarding, invoicing or paying it. Search by company name (exact legal name; no exact match returns candidates, never a guessed match), or by SIREN/SIRET or LEI. Returns SIRENE registry status, head-office SIRET and GLEIF LEI, plus EU FSF and OFAC sanctions screening with per-check evidence. $0.004/call. UN lists are unknown (not checked, rights not established), never reported as no_match; a match is a review signal. Checksum-invalid input is rejected free before payment. Synchronous: the result returns in the same HTTP response; replaying the same PAYMENT-SIGNATURE and body returns the stored result with x-idempotent-replay:true and X-XSI-Exec-Ms:0, with no second settlement or execution (different body = 409 idempotency_conflict; twin in flight = 409 with retry-after). X-XSI-Exec-Ms is pure Worker execution time (cache, upstream and sanctions screening included), excluding client RTT, input validation, ledger writes and facilitator verify/settle.",
+        "tags": [
+          "company verification",
+          "kyb",
+          "counterparty verification",
+          "siren",
+          "sanctions"
+        ],
+        "x-kind": "native",
+        "x-product-type": "product",
+        "x-status": "live",
+        "x-purchasable": true,
+        "x-featured": true,
+        "x-priority": false,
+        "x-showcase": true,
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "security": [
+          {
+            "bearerCredits": []
+          },
+          {}
+        ],
+        "x-payment-info": {
+          "protocol": "x402",
+          "version": 2,
+          "priceUsd": 0.004,
+          "amount": "4000",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe6b3a8a917223549a4AD858a63318779ED41DfC8",
+          "scheme": "exact",
+          "alternativeAuth": "bearer-credits"
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "anyOf": [
+                  {
+                    "required": [
+                      "siren"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "lei"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "name"
+                    ]
+                  }
+                ],
+                "properties": {
+                  "siren": {
+                    "type": "string",
+                    "pattern": "^[0-9 ]{9}([0-9 ]{5})?$",
+                    "maxLength": 19,
+                    "description": "9-digit SIREN or 14-digit SIRET, Luhn checksum validated free before payment; spaces allowed"
+                  },
+                  "lei": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9 ]{20,24}$",
+                    "maxLength": 24,
+                    "description": "20-character LEI (ISO 17442), mod-97 check digits validated free before payment"
+                  },
+                  "name": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 200,
+                    "description": "Company name search — no SIREN needed. Exact legal name matches directly; no exact match returns candidates instead of a guessed match"
+                  },
+                  "fresh": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "true = bypass cache, live upstream re-check (cached=false); consultationNumber only from VIES with requesterVatNumber, never invented"
+                  }
+                }
+              },
+              "example": {
+                "siren": "552032534"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Paid result (PAYMENT-RESPONSE header carries settlement; credits calls return payment.creditsCharged/balanceCredits)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "found": {
+                      "type": "boolean"
+                    },
+                    "verdict": {
+                      "type": "string"
+                    },
+                    "siren": {
+                      "type": "string"
+                    },
+                    "siret": {
+                      "type": "string"
+                    },
+                    "lei": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string"
+                    },
+                    "statusLabel": {
+                      "type": "string"
+                    },
+                    "registrationStatus": {
+                      "type": "string"
+                    },
+                    "activityCode": {
+                      "type": "string"
+                    },
+                    "legalFormCode": {
+                      "type": "string"
+                    },
+                    "createdAt": {
+                      "type": "string"
+                    },
+                    "closedAt": {
+                      "type": [
+                        "string",
+                        "number",
+                        "boolean",
+                        "null"
+                      ]
+                    },
+                    "establishmentsOpen": {
+                      "type": "integer"
+                    },
+                    "headOffice": {
+                      "type": "object",
+                      "properties": {
+                        "siret": {
+                          "type": "string"
+                        },
+                        "address": {
+                          "type": "string"
+                        },
+                        "postcode": {
+                          "type": "string"
+                        },
+                        "city": {
+                          "type": "string"
+                        },
+                        "status": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "checks": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "status": {
+                            "type": "string"
+                          },
+                          "detail": {
+                            "type": "string"
+                          },
+                          "source": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "sanctions": {
+                      "type": "object",
+                      "properties": {
+                        "status": {
+                          "type": "string"
+                        },
+                        "reason": {
+                          "type": "string"
+                        },
+                        "screenedName": {
+                          "type": "string"
+                        },
+                        "checkedLists": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "notCheckedLists": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "lists": {
+                          "type": "object",
+                          "properties": {
+                            "eu_fsf": {
+                              "type": "object",
+                              "properties": {
+                                "status": {
+                                  "type": "string"
+                                },
+                                "freshness": {
+                                  "type": "string"
+                                },
+                                "matches": {
+                                  "type": "array",
+                                  "items": {}
+                                }
+                              }
+                            },
+                            "un": {
+                              "type": "object",
+                              "properties": {
+                                "status": {
+                                  "type": "string"
+                                },
+                                "reason": {
+                                  "type": "string"
+                                },
+                                "source": {
+                                  "type": "string"
+                                },
+                                "entities": {
+                                  "type": [
+                                    "string",
+                                    "number",
+                                    "boolean",
+                                    "null"
+                                  ]
+                                },
+                                "namesScreened": {
+                                  "type": [
+                                    "string",
+                                    "number",
+                                    "boolean",
+                                    "null"
+                                  ]
+                                },
+                                "freshness": {
+                                  "type": [
+                                    "string",
+                                    "number",
+                                    "boolean",
+                                    "null"
+                                  ]
+                                },
+                                "matches": {
+                                  "type": "array",
+                                  "items": {}
+                                },
+                                "note": {
+                                  "type": "string"
+                                }
+                              }
+                            },
+                            "ofac_sdn": {
+                              "type": "object",
+                              "properties": {
+                                "status": {
+                                  "type": "string"
+                                },
+                                "freshness": {
+                                  "type": "string"
+                                },
+                                "matches": {
+                                  "type": "array",
+                                  "items": {}
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "fr_national": {
+                          "type": "object",
+                          "properties": {
+                            "status": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "note": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "candidates": {
+                      "type": "array",
+                      "items": {}
+                    },
+                    "checkedAt": {
+                      "type": "string"
+                    },
+                    "sourceUpdatedAt": {
+                      "type": [
+                        "string",
+                        "number",
+                        "boolean",
+                        "null"
+                      ]
+                    },
+                    "source": {
+                      "type": "string"
+                    },
+                    "continuation": {
+                      "type": "object",
+                      "properties": {
+                        "suggestedNextCallAt": {
+                          "type": "string"
+                        },
+                        "nextInput": {
+                          "type": "object",
+                          "properties": {
+                            "siren": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "priceUsdc": {
+                          "type": "number"
+                        },
+                        "reason": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "relatedCalls": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "route": {
+                            "type": "string"
+                          },
+                          "priceUsdc": {
+                            "type": "number"
+                          },
+                          "reason": {
+                            "type": "string"
+                          },
+                          "example": {
+                            "type": "object",
+                            "properties": {
+                              "countryCode": {
+                                "type": "string"
+                              },
+                              "vatNumber": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "leiStatus": {
+                      "type": "string"
+                    },
+                    "category": {
+                      "type": "string"
+                    },
+                    "establishmentsTotal": {
+                      "type": "integer"
+                    }
+                  }
+                },
+                "example": {
+                  "found": true,
+                  "verdict": "verified_active",
+                  "siren": "552032534",
+                  "siret": "55203253400703",
+                  "lei": "969500KMUQ2B6CBAF162",
+                  "name": "DANONE",
+                  "status": "A",
+                  "statusLabel": "active",
+                  "registrationStatus": "ISSUED",
+                  "activityCode": "70.10Z",
+                  "legalFormCode": "5599",
+                  "createdAt": "1955-01-01",
+                  "closedAt": null,
+                  "establishmentsOpen": 3,
+                  "headOffice": {
+                    "siret": "55203253400703",
+                    "address": "59-61 RUE LA FAYETTE 75009 PARIS",
+                    "postcode": "75009",
+                    "city": "PARIS",
+                    "status": "A"
+                  },
+                  "checks": [
+                    {
+                      "id": "registry_record_found",
+                      "status": "pass",
+                      "detail": "Exact SIREN match in the official registry",
+                      "source": "recherche-entreprises.api.gouv.fr"
+                    },
+                    {
+                      "id": "activity_status",
+                      "status": "pass",
+                      "detail": "etat_administratif=A (active)",
+                      "source": "recherche-entreprises.api.gouv.fr"
+                    }
+                  ],
+                  "sanctions": {
+                    "status": "unknown",
+                    "reason": "not_checked_rights",
+                    "screenedName": "DANONE",
+                    "checkedLists": [
+                      "eu_fsf",
+                      "ofac_sdn"
+                    ],
+                    "notCheckedLists": [
+                      "un"
+                    ],
+                    "lists": {
+                      "eu_fsf": {
+                        "status": "no_match",
+                        "freshness": "fileGenerationDate=10/12/2026",
+                        "matches": []
+                      },
+                      "un": {
+                        "status": "unknown",
+                        "reason": "not_checked_rights",
+                        "source": "UN Security Council consolidated list (entities only)",
+                        "entities": null,
+                        "namesScreened": null,
+                        "freshness": null,
+                        "matches": [],
+                        "note": "UN sanctions not checked: redistribution/commercial-use rights not established; unknown is not a clearance and must never be read as no_match."
+                      },
+                      "ofac_sdn": {
+                        "status": "no_match",
+                        "freshness": "publishedDate=2026-12-09",
+                        "matches": []
+                      }
+                    },
+                    "fr_national": {
+                      "status": "unknown"
+                    },
+                    "note": "Entity-name screening vs EU FSF + OFAC only. UN sanctions: unknown (not checked, rights not established), never no_match. A match requires manual review and is not a determination; no match on checked lists is not a clearance. French national-only freezes: unknown."
+                  },
+                  "candidates": [],
+                  "checkedAt": "2026-12-14T00:00:00.000Z",
+                  "sourceUpdatedAt": null,
+                  "source": "recherche-entreprises.api.gouv.fr",
+                  "continuation": {
+                    "nextInput": {
+                      "siren": "552032534"
+                    },
+                    "priceUsdc": 0.004,
+                    "reason": "re-verify this counterparty in 30 days or on a registry/sanctions change; resubmit nextInput as-is"
+                  },
+                  "relatedCalls": [
+                    {
+                      "route": "/v1/eu-vat-verify",
+                      "priceUsdc": 0.002,
+                      "reason": "check the counterparty EU VAT number next",
+                      "example": {
+                        "countryCode": "FR",
+                        "vatNumber": "27552032534"
+                      }
+                    },
+                    {
+                      "route": "/v1/domain-rdap",
+                      "priceUsdc": 0.002,
+                      "reason": "check who controls the counterparty domain and when it expires",
+                      "example": {
+                        "domains": [
+                          "example.com"
+                        ]
+                      }
+                    }
+                  ],
+                  "leiStatus": "found",
+                  "category": "GE",
+                  "establishmentsTotal": 19
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/InvalidInput"
+          },
+          "401": {
+            "$ref": "#/components/responses/InvalidKey"
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "502": {
+            "$ref": "#/components/responses/ExecutionFailure"
+          }
+        }
+      }
+    },
+    "/v1/eu-vat-verify": {
+      "post": {
+        "operationId": "eu-vat-verify",
+        "summary": "Use when invoicing or KYB-checking EU B2B customers and you need official VIES validity, not a checksum guess. Returns valid/invalid for 1-5 VAT numbers, trader name/address where disclosed, nameMatch against your expected name, and consultationNumber when you send requesterVatNumber (your own EU VAT id with country prefix, e.g. FR27552032534; consultationNumber is null without it, never invented). $0.002/call. Settles only when every number resolves; a VIES outage item is not settled and can be retried free. Synchronous: the result returns in the same HTTP response; replaying the same PAYMENT-SIGNATURE and body returns the stored result with x-idempotent-replay:true and X-XSI-Exec-Ms:0, with no second settlement or execution (different body = 409 idempotency_conflict; twin in flight = 409 with retry-after). X-XSI-Exec-Ms is pure Worker execution time (cache, upstream and sanctions screening included), excluding client RTT, input validation, ledger writes and facilitator verify/settle.",
+        "description": "Use when invoicing or KYB-checking EU B2B customers and you need official VIES validity, not a checksum guess. Returns valid/invalid for 1-5 VAT numbers, trader name/address where disclosed, nameMatch against your expected name, and consultationNumber when you send requesterVatNumber (your own EU VAT id with country prefix, e.g. FR27552032534; consultationNumber is null without it, never invented). $0.002/call. Settles only when every number resolves; a VIES outage item is not settled and can be retried free. Synchronous: the result returns in the same HTTP response; replaying the same PAYMENT-SIGNATURE and body returns the stored result with x-idempotent-replay:true and X-XSI-Exec-Ms:0, with no second settlement or execution (different body = 409 idempotency_conflict; twin in flight = 409 with retry-after). X-XSI-Exec-Ms is pure Worker execution time (cache, upstream and sanctions screening included), excluding client RTT, input validation, ledger writes and facilitator verify/settle.",
+        "tags": [
+          "eu vat verify",
+          "eu vat",
+          "vat validation",
+          "vies",
+          "kyb"
+        ],
+        "x-kind": "native",
+        "x-product-type": "product",
+        "x-status": "live",
+        "x-purchasable": true,
+        "x-featured": true,
+        "x-priority": false,
+        "x-showcase": true,
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "security": [
+          {
+            "bearerCredits": []
+          },
+          {}
+        ],
+        "x-payment-info": {
+          "protocol": "x402",
+          "version": 2,
+          "priceUsd": 0.002,
+          "amount": "2000",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe6b3a8a917223549a4AD858a63318779ED41DfC8",
+          "scheme": "exact",
+          "alternativeAuth": "bearer-credits"
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "anyOf": [
+                  {
+                    "required": [
+                      "countryCode",
+                      "vatNumber"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vat"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "items"
+                    ]
+                  }
+                ],
+                "properties": {
+                  "countryCode": {
+                    "type": "string",
+                    "description": "EU member-state code (EL for Greece, XI for Northern Ireland)"
+                  },
+                  "vatNumber": {
+                    "type": "string",
+                    "description": "VAT number without country prefix"
+                  },
+                  "vat": {
+                    "type": "string",
+                    "description": "Alternative: full VAT id, e.g. FR27552032534"
+                  },
+                  "expectedName": {
+                    "type": "string",
+                    "description": "Optional expected trader name; response adds nameMatch"
+                  },
+                  "requesterVatNumber": {
+                    "type": "string",
+                    "description": "Optional: your own EU VAT id with country prefix (e.g. FR27552032534, spaces/dots/dashes ignored). When sent, VIES returns consultationNumber as proof of consultation; without it consultationNumber is null, never invented. Invalid format is rejected free before payment."
+                  },
+                  "items": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 5,
+                    "description": "Batch alternative: 1 to 5 unique {countryCode, vatNumber, expectedName?} objects, same $0.002/call; response {count, succeeded, partial:false, results}; any VIES outage item = not settled, retry free",
+                    "items": {
+                      "type": "object"
+                    }
+                  },
+                  "fresh": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "true = bypass cache, live upstream re-check (cached=false); consultationNumber only from VIES with requesterVatNumber, never invented"
+                  }
+                }
+              },
+              "example": {
+                "countryCode": "FR",
+                "vatNumber": "27552032534"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Paid result (PAYMENT-RESPONSE header carries settlement; credits calls return payment.creditsCharged/balanceCredits)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "valid": {
+                          "type": "boolean"
+                        },
+                        "countryCode": {
+                          "type": "string"
+                        },
+                        "vatNumber": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "description": "Trader name, null where the member state does not disclose it"
+                        },
+                        "address": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "description": "Trader address, null where the member state does not disclose it"
+                        },
+                        "requestDate": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "description": "VIES requestDate as returned upstream, null if absent"
+                        },
+                        "checksum": {
+                          "type": "string",
+                          "enum": [
+                            "valid",
+                            "not_checked"
+                          ]
+                        },
+                        "consultationNumber": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "description": "VIES consultation number, only with requesterVatNumber; null otherwise, never invented"
+                        },
+                        "nameMatch": {
+                          "type": [
+                            "boolean",
+                            "null"
+                          ]
+                        },
+                        "source": {
+                          "type": "string"
+                        },
+                        "note": {
+                          "type": "string"
+                        },
+                        "cached": {
+                          "type": "boolean"
+                        },
+                        "checked_at_utc": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "description": "ISO UTC time the VIES check was performed (cache write time when cached)"
+                        },
+                        "freshness_sec": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "description": "Age of this result in seconds at response time"
+                        },
+                        "cache_ttl_sec": {
+                          "type": "integer",
+                          "description": "Result cache TTL seconds (<=86400)"
+                        },
+                        "continuation": {
+                          "type": "object",
+                          "additionalProperties": true
+                        },
+                        "relatedCalls": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "additionalProperties": true
+                          }
+                        },
+                        "payment": {
+                          "type": "object",
+                          "additionalProperties": true
+                        },
+                        "trial": {
+                          "type": "object",
+                          "additionalProperties": true
+                        }
+                      },
+                      "required": [
+                        "valid",
+                        "countryCode",
+                        "vatNumber",
+                        "name",
+                        "address",
+                        "requestDate",
+                        "checksum",
+                        "consultationNumber",
+                        "nameMatch",
+                        "source",
+                        "note"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "count": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 5
+                        },
+                        "succeeded": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 5
+                        },
+                        "partial": {
+                          "type": "boolean",
+                          "const": false
+                        },
+                        "results": {
+                          "type": "array",
+                          "minItems": 1,
+                          "maxItems": 5,
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "valid": {
+                                "type": "boolean"
+                              },
+                              "countryCode": {
+                                "type": "string"
+                              },
+                              "vatNumber": {
+                                "type": "string"
+                              },
+                              "name": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "description": "Trader name, null where the member state does not disclose it"
+                              },
+                              "address": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "description": "Trader address, null where the member state does not disclose it"
+                              },
+                              "requestDate": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "description": "VIES requestDate as returned upstream, null if absent"
+                              },
+                              "checksum": {
+                                "type": "string",
+                                "enum": [
+                                  "valid",
+                                  "not_checked"
+                                ]
+                              },
+                              "consultationNumber": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "description": "VIES consultation number, only with requesterVatNumber; null otherwise, never invented"
+                              },
+                              "nameMatch": {
+                                "type": [
+                                  "boolean",
+                                  "null"
+                                ]
+                              },
+                              "source": {
+                                "type": "string"
+                              },
+                              "note": {
+                                "type": "string"
+                              },
+                              "cached": {
+                                "type": "boolean"
+                              },
+                              "checked_at_utc": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "description": "ISO UTC time the VIES check was performed (cache write time when cached)"
+                              },
+                              "freshness_sec": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "description": "Age of this result in seconds at response time"
+                              },
+                              "cache_ttl_sec": {
+                                "type": "integer",
+                                "description": "Result cache TTL seconds (<=86400)"
+                              }
+                            },
+                            "required": [
+                              "valid",
+                              "countryCode",
+                              "vatNumber",
+                              "name",
+                              "address",
+                              "requestDate",
+                              "checksum",
+                              "consultationNumber",
+                              "nameMatch",
+                              "source",
+                              "note"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "source": {
+                          "type": "string"
+                        },
+                        "note": {
+                          "type": "string"
+                        },
+                        "continuation": {
+                          "type": "object",
+                          "additionalProperties": true
+                        },
+                        "relatedCalls": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "additionalProperties": true
+                          }
+                        },
+                        "payment": {
+                          "type": "object",
+                          "additionalProperties": true
+                        },
+                        "trial": {
+                          "type": "object",
+                          "additionalProperties": true
+                        }
+                      },
+                      "required": [
+                        "count",
+                        "succeeded",
+                        "partial",
+                        "results",
+                        "source",
+                        "note"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                },
+                "example": {
+                  "valid": true,
+                  "countryCode": "FR",
+                  "vatNumber": "27552032534",
+                  "name": "DANONE",
+                  "address": ".\n59 RUE LA FAYETTE\n75009 PARIS",
+                  "requestDate": "2026-12-18T20:59:54.941Z",
+                  "checksum": "valid",
+                  "consultationNumber": null,
+                  "nameMatch": null,
+                  "source": "EU VIES (European Commission)",
+                  "note": "single shape; address/requestDate snapshot 2026-12-18; batch items form also accepted (1-5) and returns {count, succeeded, partial, results}",
+                  "continuation": {
+                    "nextInput": {
+                      "countryCode": "FR",
+                      "vatNumber": "27552032534"
+                    },
+                    "priceUsdc": 0.002,
+                    "reason": "re-check before the next invoice or in 30 days; resubmit nextInput as-is (1-5 numbers per call, same price)"
+                  },
+                  "relatedCalls": [
+                    {
+                      "route": "/v1/company-verify-fr-eu",
+                      "priceUsdc": 0.004,
+                      "reason": "verify the counterparty registry record and sanctions screening next",
+                      "example": {
+                        "siren": "552032534"
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/InvalidInput"
+          },
+          "401": {
+            "$ref": "#/components/responses/InvalidKey"
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "502": {
+            "$ref": "#/components/responses/ExecutionFailure"
+          }
+        }
+      }
+    },
+    "/v1/domain-rdap": {
+      "post": {
+        "operationId": "domain-rdap",
+        "summary": "Use when checking who controls a domain or when it expires before trusting, linking or paying it. Returns registrar, IANA id, registration/expiry dates, age, days to expiry, status, transfer lock, nameservers, DNSSEC and abuse email for 1-5 domains from direct registry RDAP. $0.002/call. Malformed input is free; a batch with at least one resolved domain delivers explicit found:null unknowns for unsupported-TLD domains (e.g. .be/.eu, no RDAP service) with a public DNS signal, never a guessed not-registered; a single unresolved domain or an all-unresolved batch is not settled.",
+        "description": "Use when checking who controls a domain or when it expires before trusting, linking or paying it. Returns registrar, IANA id, registration/expiry dates, age, days to expiry, status, transfer lock, nameservers, DNSSEC and abuse email for 1-5 domains from direct registry RDAP. $0.002/call. Malformed input is free; a batch with at least one resolved domain delivers explicit found:null unknowns for unsupported-TLD domains (e.g. .be/.eu, no RDAP service) with a public DNS signal, never a guessed not-registered; a single unresolved domain or an all-unresolved batch is not settled.",
+        "tags": [
+          "domain rdap",
+          "rdap",
+          "whois",
+          "domain lookup",
+          "domain expiry",
+          "registrar"
+        ],
+        "x-kind": "native",
+        "x-product-type": "product",
+        "x-status": "live",
+        "x-purchasable": true,
+        "x-featured": true,
+        "x-priority": false,
+        "x-showcase": true,
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "security": [
+          {
+            "bearerCredits": []
+          },
+          {}
+        ],
+        "x-payment-info": {
+          "protocol": "x402",
+          "version": 2,
+          "priceUsd": 0.002,
+          "amount": "2000",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe6b3a8a917223549a4AD858a63318779ED41DfC8",
+          "scheme": "exact",
+          "alternativeAuth": "bearer-credits"
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "anyOf": [
+                  {
+                    "required": [
+                      "domains"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "domain"
+                    ]
+                  }
+                ],
+                "properties": {
+                  "domain": {
+                    "type": "string",
+                    "description": "Bare domain name, e.g. example.com (single-domain compat)"
+                  },
+                  "domains": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 5,
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "1 to 5 unique bare domain names; bundle response {count, succeeded, partial:false, results}; settles only when every domain resolves (found true/false): any unavailable or unsupported-TLD domain = not settled, retry free without it; never a guessed not-registered"
+                  }
+                }
+              },
+              "example": {
+                "domains": [
+                  "example.com",
+                  "cloudflare.com",
+                  "example.fr"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Paid result (PAYMENT-RESPONSE header carries settlement; credits calls return payment.creditsCharged/balanceCredits)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "count": {
+                      "type": "integer"
+                    },
+                    "succeeded": {
+                      "type": "integer"
+                    },
+                    "partial": {
+                      "type": "boolean"
+                    },
+                    "results": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "found": {
+                            "type": "boolean"
+                          },
+                          "domain": {
+                            "type": "string"
+                          },
+                          "registrar": {
+                            "type": "string"
+                          },
+                          "registrarIanaId": {
+                            "type": "string"
+                          },
+                          "ageDays": {
+                            "type": "integer"
+                          },
+                          "daysToExpiry": {
+                            "type": "integer"
+                          },
+                          "expiryRisk": {
+                            "type": "string"
+                          },
+                          "transferLocked": {
+                            "type": "boolean"
+                          },
+                          "status": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "source": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "note": {
+                      "type": "string"
+                    },
+                    "continuation": {
+                      "type": "object",
+                      "properties": {
+                        "suggestedNextCallAt": {
+                          "type": "string"
+                        },
+                        "nextInput": {
+                          "type": "object",
+                          "properties": {
+                            "domains": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        },
+                        "priceUsdc": {
+                          "type": "number"
+                        },
+                        "reason": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "relatedCalls": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "route": {
+                            "type": "string"
+                          },
+                          "priceUsdc": {
+                            "type": "number"
+                          },
+                          "reason": {
+                            "type": "string"
+                          },
+                          "example": {
+                            "type": "object",
+                            "properties": {
+                              "urls": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "count": 3,
+                  "succeeded": 3,
+                  "partial": false,
+                  "results": [
+                    {
+                      "found": true,
+                      "domain": "example.com",
+                      "registrar": "RESERVED-Internet Assigned Numbers Authority",
+                      "registrarIanaId": "376",
+                      "ageDays": 11449,
+                      "daysToExpiry": 238,
+                      "expiryRisk": "ok",
+                      "transferLocked": true,
+                      "status": [
+                        "client transfer prohibited"
+                      ],
+                      "source": "rdap.verisign.com"
+                    }
+                  ],
+                  "note": "real free-trial shape 2026-12-17, trimmed snapshot (ageDays/daysToExpiry move daily)",
+                  "continuation": {
+                    "nextInput": {
+                      "domains": [
+                        "example.com",
+                        "cloudflare.com",
+                        "example.fr"
+                      ]
+                    },
+                    "priceUsdc": 0.002,
+                    "reason": "re-check registration/expiry in 30 days or before renewal/transfer; resubmit nextInput as-is (1-5 domains per call, same price)"
+                  },
+                  "relatedCalls": [
+                    {
+                      "route": "/v1/url-safety-preflight",
+                      "priceUsdc": 0.004,
+                      "reason": "screen these domains for phishing/blocklist signals before trusting or paying them",
+                      "example": {
+                        "urls": [
+                          "https://example.com"
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/InvalidInput"
+          },
+          "401": {
+            "$ref": "#/components/responses/InvalidKey"
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "502": {
+            "$ref": "#/components/responses/ExecutionFailure"
+          }
+        }
+      }
+    },
+    "/v1/url-safety-preflight": {
+      "post": {
+        "operationId": "url-safety-preflight",
+        "summary": "Use when an agent must decide whether to open, click or pay 1-5 links. Returns a block/warn/clear verdict per URL from Phishing.Database (MIT) and MetaMask eth-phishing-detect listings as of lists.loadedAt, redirect chain, RDAP domain age, punycode/homograph and brand-lookalike flags. $0.004/call. Listed/not listed by the source, not an XSI-AI determination that a site is fraudulent or safe; private or malformed URLs are rejected free.",
+        "description": "Use when an agent must decide whether to open, click or pay 1-5 links. Returns a block/warn/clear verdict per URL from Phishing.Database (MIT) and MetaMask eth-phishing-detect listings as of lists.loadedAt, redirect chain, RDAP domain age, punycode/homograph and brand-lookalike flags. $0.004/call. Listed/not listed by the source, not an XSI-AI determination that a site is fraudulent or safe; private or malformed URLs are rejected free.",
+        "tags": [
+          "url safety",
+          "phishing check",
+          "malicious url",
+          "link check",
+          "security"
+        ],
+        "x-kind": "native",
+        "x-product-type": "product",
+        "x-status": "live",
+        "x-purchasable": true,
+        "x-featured": true,
+        "x-priority": false,
+        "x-showcase": true,
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "security": [
+          {
+            "bearerCredits": []
+          },
+          {}
+        ],
+        "x-payment-info": {
+          "protocol": "x402",
+          "version": 2,
+          "priceUsd": 0.004,
+          "amount": "4000",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe6b3a8a917223549a4AD858a63318779ED41DfC8",
+          "scheme": "exact",
+          "alternativeAuth": "bearer-credits"
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "urls"
+                ],
+                "properties": {
+                  "urls": {
+                    "type": "array",
+                    "maxItems": 5,
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "1-5 public http(s) URLs to screen before opening or paying"
+                  }
+                }
+              },
+              "example": {
+                "urls": [
+                  "http://github.com"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Paid result (PAYMENT-RESPONSE header carries settlement; credits calls return payment.creditsCharged/balanceCredits)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "product": {
+                      "type": "string",
+                      "const": "url-safety-preflight"
+                    },
+                    "checkedAt": {
+                      "type": "string"
+                    },
+                    "summary": {
+                      "type": "object",
+                      "properties": {
+                        "total": {
+                          "type": "integer"
+                        },
+                        "block": {
+                          "type": "integer"
+                        },
+                        "warn": {
+                          "type": "integer"
+                        },
+                        "clear": {
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "total",
+                        "block",
+                        "warn",
+                        "clear"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "results": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "url": {
+                            "type": "string"
+                          },
+                          "finalUrl": {
+                            "type": "string"
+                          },
+                          "verdict": {
+                            "type": "string",
+                            "enum": [
+                              "block",
+                              "warn",
+                              "clear"
+                            ]
+                          },
+                          "signals": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "enum": [
+                                "fetch_failed",
+                                "redirect_to_unsafe_host",
+                                "blocklisted_host",
+                                "punycode_host",
+                                "non_ascii_host",
+                                "brand_lookalike",
+                                "final_not_https",
+                                "long_redirect_chain",
+                                "domain_under_30_days",
+                                "domain_age_unknown"
+                              ]
+                            }
+                          },
+                          "listedIn": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "list": {
+                                  "type": "string",
+                                  "enum": [
+                                    "phishing_database",
+                                    "metamask_eth_phishing_detect"
+                                  ]
+                                },
+                                "matchedOn": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "list",
+                                "matchedOn"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "redirects": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "url": {
+                                  "type": "string"
+                                },
+                                "status": {
+                                  "type": [
+                                    "integer",
+                                    "null"
+                                  ]
+                                },
+                                "error": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "url",
+                                "status"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "domainAgeDays": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ]
+                          },
+                          "domainAgeNote": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Set when the TLD publishes no public RDAP registration date (.be/.eu): domain_age_unknown is then informational only and does not by itself degrade the verdict; age remains unverified, not a safety guarantee"
+                          },
+                          "registrar": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "lookalikeOf": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "url",
+                          "finalUrl",
+                          "verdict",
+                          "signals",
+                          "listedIn"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "lists": {
+                      "type": "object",
+                      "properties": {
+                        "phishingDatabaseDomains": {
+                          "type": "integer"
+                        },
+                        "metamaskDomains": {
+                          "type": "integer"
+                        },
+                        "loadedAt": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "phishingDatabaseDomains",
+                        "metamaskDomains",
+                        "loadedAt"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "attribution": {
+                      "type": "string",
+                      "description": "Exact source attribution: Phishing.Database MIT (copyright holders named) and MetaMask eth-phishing-detect DBAD v1.2; verdict = listed/not listed by the source as of lists.loadedAt, not a determination by XSI-AI; raw lists are not returned"
+                    },
+                    "note": {
+                      "type": "string",
+                      "description": "Not listed is not a safety guarantee; listed is not an XSI-AI determination that a site is fraudulent"
+                    },
+                    "continuation": {
+                      "type": "object",
+                      "additionalProperties": true
+                    },
+                    "relatedCalls": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": true
+                      }
+                    },
+                    "payment": {
+                      "type": "object",
+                      "additionalProperties": true
+                    },
+                    "trial": {
+                      "type": "object",
+                      "additionalProperties": true
+                    }
+                  },
+                  "required": [
+                    "product",
+                    "checkedAt",
+                    "summary",
+                    "results",
+                    "lists",
+                    "attribution",
+                    "note"
+                  ],
+                  "additionalProperties": false
+                },
+                "example": {
+                  "product": "url-safety-preflight",
+                  "checkedAt": "2026-12-19T10:02:14.655Z",
+                  "summary": {
+                    "total": 2,
+                    "block": 0,
+                    "warn": 1,
+                    "clear": 1
+                  },
+                  "results": [
+                    {
+                      "url": "http://github.com",
+                      "finalUrl": "https://github.com/",
+                      "verdict": "clear",
+                      "signals": [],
+                      "listedIn": [],
+                      "redirects": [
+                        {
+                          "url": "http://github.com",
+                          "status": 301
+                        },
+                        {
+                          "url": "https://github.com/",
+                          "status": 200
+                        }
+                      ],
+                      "domainAgeDays": 7010,
+                      "registrar": "MarkMonitor Inc.",
+                      "lookalikeOf": null
+                    },
+                    {
+                      "url": "https://xn--pypal-4ve.com/login",
+                      "finalUrl": "https://xn--pypal-4ve.com/login",
+                      "verdict": "warn",
+                      "signals": [
+                        "punycode_host",
+                        "brand_lookalike"
+                      ],
+                      "listedIn": [],
+                      "domainAgeDays": 8002,
+                      "lookalikeOf": "paypal"
+                    }
+                  ],
+                  "lists": {
+                    "phishingDatabaseDomains": 393352,
+                    "metamaskDomains": 198096,
+                    "loadedAt": "2026-12-19T10:02:14.161Z"
+                  },
+                  "attribution": "Sources: Phishing.Database (https://github.com/Phishing-Database/Phishing.Database), MIT License, Copyright (c) 2018-2025 Mitchell Krog, Nissar Chababy and Phishing.Database Contributors — full MIT permission notice in product docs (/llms.txt). MetaMask eth-phishing-detect (https://github.com/MetaMask/eth-phishing-detect), Don't Be A Dick Public License v1.2. Verdict = listed/not listed by the source as of the list date returned (lists.loadedAt); not a determination by XSI-AI.",
+                  "note": "Not listed is not a safety guarantee and listed is not an XSI-AI determination that a site is fraudulent; the sources cover known phishing hosts only, as of lists.loadedAt. Raw source lists are not returned; listedIn only names the source and the submitted host it matched.",
+                  "continuation": {
+                    "nextInput": {
+                      "urls": [
+                        "http://github.com"
+                      ]
+                    },
+                    "priceUsdc": 0.004,
+                    "reason": "re-screen before opening/paying again, or screen the next 1-5 URLs at the same price"
+                  },
+                  "relatedCalls": [
+                    {
+                      "route": "/v1/domain-rdap",
+                      "priceUsdc": 0.002,
+                      "reason": "check registration, registrar and expiry of the final domains",
+                      "example": {
+                        "domains": [
+                          "github.com"
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/InvalidInput"
+          },
+          "401": {
+            "$ref": "#/components/responses/InvalidKey"
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "502": {
+            "$ref": "#/components/responses/ExecutionFailure"
+          }
+        }
+      }
+    },
+    "/v1/actors/hacker-news-for-agents": {
+      "post": {
+        "operationId": "actor-hacker-news-for-agents",
+        "summary": "Use when an agent needs Hacker News headlines plus the discussion, not titles alone. Returns top/new/best/ask/show/job stories or keyword search, up to 5 stories with up to 50 threaded comments each, points, comment counts and URLs in Markdown with a continuation cursor. $0.005/call, no account or API key. Sample-size digest, not a bulk feed; invalid input is rejected free.",
+        "description": "Use when an agent needs Hacker News headlines plus the discussion, not titles alone. Returns top/new/best/ask/show/job stories or keyword search, up to 5 stories with up to 50 threaded comments each, points, comment counts and URLs in Markdown with a continuation cursor. $0.005/call, no account or API key. Sample-size digest, not a bulk feed; invalid input is rejected free.",
+        "tags": [
+          "hacker news",
+          "hacker news stories",
+          "hacker news search",
+          "comments",
+          "top stories"
+        ],
+        "x-kind": "actor",
+        "x-product-type": "product",
+        "x-status": "live",
+        "x-purchasable": true,
+        "x-featured": true,
+        "x-priority": false,
+        "x-showcase": true,
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "security": [
+          {
+            "bearerCredits": []
+          },
+          {}
+        ],
+        "x-payment-info": {
+          "protocol": "x402",
+          "version": 2,
+          "priceUsd": 0.005,
+          "amount": "5000",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe6b3a8a917223549a4AD858a63318779ED41DfC8",
+          "scheme": "exact",
+          "alternativeAuth": "bearer-credits"
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "input"
+                ],
+                "properties": {
+                  "input": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "description": "Hacker News search/top-stories query; source=search requires query, source=items requires itemIds; invalid input rejected free before payment",
+                    "properties": {
+                      "source": {
+                        "type": "string",
+                        "enum": [
+                          "top",
+                          "new",
+                          "best",
+                          "ask",
+                          "show",
+                          "job",
+                          "search",
+                          "items"
+                        ],
+                        "description": "Live HN list, keyword search, or specific items; default top"
+                      },
+                      "query": {
+                        "type": "string",
+                        "minLength": 2,
+                        "maxLength": 120,
+                        "description": "Search words, required when source=search"
+                      },
+                      "searchType": {
+                        "type": "string",
+                        "enum": [
+                          "story",
+                          "ask_hn",
+                          "show_hn",
+                          "job",
+                          "poll",
+                          "comment"
+                        ],
+                        "description": "Kind of item to search (source=search)"
+                      },
+                      "sortBy": {
+                        "type": "string",
+                        "enum": [
+                          "relevance",
+                          "date"
+                        ],
+                        "description": "Search sort (source=search)"
+                      },
+                      "itemIds": {
+                        "type": "array",
+                        "minItems": 1,
+                        "maxItems": 3,
+                        "items": {
+                          "type": "string",
+                          "description": "HN item ID or news.ycombinator.com item URL"
+                        },
+                        "description": "Required when source=items, 1 to 3 unique"
+                      },
+                      "maxItems": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 5,
+                        "description": "Stories to return, 1 to 5, default 5"
+                      },
+                      "includeComments": {
+                        "type": "boolean",
+                        "description": "Attach threaded comments, default true"
+                      },
+                      "maxCommentsPerStory": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 50,
+                        "description": "Comments kept per story, 0 to 50, default 20"
+                      },
+                      "maxCommentDepth": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 10,
+                        "description": "Max reply depth, 1 to 10"
+                      },
+                      "minPoints": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100000,
+                        "description": "Skip stories below this points count"
+                      },
+                      "minComments": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100000,
+                        "description": "Skip stories below this comments count"
+                      },
+                      "since": {
+                        "type": "string",
+                        "format": "date-time",
+                        "description": "ISO 8601 cursor: only stories created after this instant (max 7 days old); invalid, future or older rejected free before payment"
+                      }
+                    }
+                  }
+                }
+              },
+              "example": {
+                "input": {
+                  "source": "top",
+                  "maxItems": 5,
+                  "includeComments": true,
+                  "maxCommentsPerStory": 20
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Paid result (PAYMENT-RESPONSE header carries settlement; credits calls return payment.creditsCharged/balanceCredits)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "actor": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string"
+                    },
+                    "itemsCount": {
+                      "type": "integer"
+                    },
+                    "itemsFetched": {
+                      "type": "integer"
+                    },
+                    "truncated": {
+                      "type": "boolean"
+                    },
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "title": {
+                            "type": "string"
+                          },
+                          "url": {
+                            "type": "string"
+                          },
+                          "hnUrl": {
+                            "type": "string"
+                          },
+                          "points": {
+                            "type": "integer"
+                          },
+                          "commentsCount": {
+                            "type": "integer"
+                          },
+                          "comments": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string"
+                                },
+                                "parentId": {
+                                  "type": "string"
+                                },
+                                "depth": {
+                                  "type": "integer"
+                                },
+                                "author": {
+                                  "type": "string"
+                                },
+                                "text": {
+                                  "type": "string"
+                                }
+                              }
+                            }
+                          },
+                          "commentsReturned": {
+                            "type": "integer"
+                          },
+                          "commentsTruncated": {
+                            "type": "boolean"
+                          },
+                          "markdown": {
+                            "type": "string"
+                          },
+                          "approxTokens": {
+                            "type": "integer"
+                          },
+                          "truncated": {
+                            "type": "boolean"
+                          }
+                        }
+                      }
+                    },
+                    "continuation": {
+                      "type": "object",
+                      "properties": {
+                        "nextSince": {
+                          "type": "string"
+                        },
+                        "suggestedNextCallAt": {
+                          "type": "string"
+                        },
+                        "nextInput": {
+                          "type": "object",
+                          "properties": {
+                            "input": {
+                              "type": "object",
+                              "properties": {
+                                "source": {
+                                  "type": "string"
+                                },
+                                "maxItems": {
+                                  "type": "integer"
+                                },
+                                "includeComments": {
+                                  "type": "boolean"
+                                },
+                                "maxCommentsPerStory": {
+                                  "type": "integer"
+                                },
+                                "since": {
+                                  "type": "string"
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "priceUsdc": {
+                          "type": "number"
+                        },
+                        "reason": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "relatedCalls": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "route": {
+                            "type": "string"
+                          },
+                          "priceUsdc": {
+                            "type": "number"
+                          },
+                          "reason": {
+                            "type": "string"
+                          },
+                          "example": {
+                            "type": "object",
+                            "properties": {
+                              "urls": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "actor": "hacker-news-for-agents",
+                  "status": "SUCCEEDED",
+                  "itemsCount": 1,
+                  "itemsFetched": 1,
+                  "truncated": false,
+                  "items": [
+                    {
+                      "id": "8863",
+                      "title": "My YC app: Dropbox - Throw away your USB drive",
+                      "url": "http://www.getdropbox.com/u/2/screencast.html",
+                      "hnUrl": "https://news.ycombinator.com/item?id=8863",
+                      "points": 104,
+                      "commentsCount": 71,
+                      "comments": [
+                        {
+                          "id": "8865",
+                          "parentId": "8863",
+                          "depth": 1,
+                          "author": "dhouston",
+                          "text": "oh, and a mac port is coming :)"
+                        }
+                      ],
+                      "commentsReturned": 1,
+                      "commentsTruncated": true,
+                      "markdown": "# My YC app: Dropbox - Throw away your USB drive\n\n104 points - 71 comments\n\n- dhouston: oh, and a mac port is coming :)",
+                      "approxTokens": 48,
+                      "truncated": false
+                    }
+                  ],
+                  "continuation": {
+                    "nextInput": {
+                      "input": {
+                        "source": "top",
+                        "maxItems": 5,
+                        "includeComments": true,
+                        "maxCommentsPerStory": 20
+                      }
+                    },
+                    "priceUsdc": 0.005,
+                    "reason": "new stories matching your query since the cursor; resubmit nextInput as-is"
+                  },
+                  "relatedCalls": [
+                    {
+                      "route": "/v1/url-safety-preflight",
+                      "priceUsdc": 0.004,
+                      "reason": "screen the returned story links before opening them",
+                      "example": {
+                        "urls": [
+                          "https://example.com"
+                        ]
+                      }
+                    },
+                    {
+                      "route": "/v1/actors/website-to-llm-markdown",
+                      "priceUsdc": 0.003,
+                      "reason": "read a returned story article as Markdown",
+                      "example": {
+                        "input": {
+                          "startUrls": [
+                            "https://example.com"
+                          ],
+                          "crawlMode": "single",
+                          "maxPages": 1,
+                          "maxDepth": 0
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/InvalidInput"
+          },
+          "401": {
+            "$ref": "#/components/responses/InvalidKey"
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "502": {
+            "$ref": "#/components/responses/ExecutionFailure"
+          }
+        }
+      }
+    },
+    "/v1/url-safety-batch-25": {
+      "post": {
+        "operationId": "url-safety-batch-25",
+        "summary": "Use when an agent must screen a list of up to 25 links before opening or paying them, in one settlement instead of 25 calls. Returns block/warn/clear per URL with listedIn attribution, redirect chain, domain age, brand-lookalike and…",
+        "description": "Use when an agent must screen a list of up to 25 links before opening or paying them, in one settlement instead of 25 calls. Returns block/warn/clear per URL with listedIn attribution, redirect chain, domain age, brand-lookalike and…",
+        "tags": [
+          "url safety",
+          "phishing check",
+          "batch",
+          "blocklist"
+        ],
+        "x-kind": "native",
+        "x-product-type": "product",
+        "x-status": "live",
+        "x-purchasable": true,
+        "x-featured": false,
+        "x-priority": true,
+        "x-showcase": false,
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "security": [
+          {
+            "bearerCredits": []
+          },
+          {}
+        ],
+        "x-payment-info": {
+          "protocol": "x402",
+          "version": 2,
+          "priceUsd": 0.012,
+          "amount": "12000",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe6b3a8a917223549a4AD858a63318779ED41DfC8",
+          "scheme": "exact",
+          "alternativeAuth": "bearer-credits"
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "urls"
+                ],
+                "properties": {
+                  "urls": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 25,
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "example": {
+                "urls": [
+                  "https://example.com"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Paid result (PAYMENT-RESPONSE header carries settlement; credits calls return payment.creditsCharged/balanceCredits)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Output813"
+                },
+                "example": {
+                  "product": "url-safety-batch-25",
+                  "checkedAt": "2026-12-19T10:02:14.655Z",
+                  "summary": {
+                    "total": 1,
+                    "block": 0,
+                    "warn": 0,
+                    "clear": 1
+                  },
+                  "results": [
+                    {
+                      "url": "https://example.com",
+                      "finalUrl": "https://example.com/",
+                      "verdict": "clear",
+                      "signals": [],
+                      "listedIn": [],
+                      "redirects": [
+                        {
+                          "url": "https://example.com",
+                          "status": 200
+                        }
+                      ],
+                      "domainAgeDays": 11447,
+                      "registrar": "RESERVED-Internet Assigned Numbers Authority",
+                      "lookalikeOf": null
+                    }
+                  ],
+                  "lists": {
+                    "phishingDatabaseDomains": 393352,
+                    "metamaskDomains": 198096,
+                    "loadedAt": "2026-12-19T10:02:14.161Z"
+                  },
+                  "attribution": "Sources: Phishing.Database (https://github.com/Phishing-Database/Phishing.Database), MIT License, Copyright (c) 2018-2025 Mitchell Krog, Nissar Chababy and Phishing.Database Contributors — full MIT permission notice in product docs (/llms.txt). MetaMask eth-phishing-detect (https://github.com/MetaMask/eth-phishing-detect), Don't Be A Dick Public License v1.2. Verdict = listed/not listed by the source as of the list date returned (lists.loadedAt); not a determination by XSI-AI.",
+                  "note": "Not listed is not a safety guarantee and listed is not an XSI-AI determination that a site is fraudulent; the sources cover known phishing hosts only, as of lists.loadedAt. Raw source lists are not returned; listedIn only names the source and the submitted host it matched."
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/InvalidInput"
+          },
+          "401": {
+            "$ref": "#/components/responses/InvalidKey"
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "502": {
+            "$ref": "#/components/responses/ExecutionFailure"
+          }
+        }
+      }
+    },
+    "/v1/actors/prompt-injection-scanner-batch-20": {
+      "post": {
+        "operationId": "actor-prompt-injection-scanner-batch-20",
+        "summary": "Prompt-injection scanner batch, $0.015/call, one settlement: scan 1-20 public HTTPS URLs with the same native engine as the single-URL scanner ($0.004/URL unchanged), passages with offsets, unicodeAudit, redacted exfiltration-link…",
+        "description": "Prompt-injection scanner batch, $0.015/call, one settlement: scan 1-20 public HTTPS URLs with the same native engine as the single-URL scanner ($0.004/URL unchanged), passages with offsets, unicodeAudit, redacted exfiltration-link…",
+        "tags": [
+          "prompt-injection",
+          "llm-security",
+          "batch",
+          "hidden-instructions",
+          "unicode"
+        ],
+        "x-kind": "native",
+        "x-product-type": "product",
+        "x-status": "live",
+        "x-purchasable": true,
+        "x-featured": false,
+        "x-priority": false,
+        "x-showcase": false,
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "security": [
+          {
+            "bearerCredits": []
+          },
+          {}
+        ],
+        "x-payment-info": {
+          "protocol": "x402",
+          "version": 2,
+          "priceUsd": 0.015,
+          "amount": "15000",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe6b3a8a917223549a4AD858a63318779ED41DfC8",
+          "scheme": "exact",
+          "alternativeAuth": "bearer-credits"
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "anyOf": [
+                  {
+                    "required": [
+                      "input"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "urls"
+                    ]
+                  }
+                ],
+                "properties": {
+                  "input": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "urls"
+                    ],
+                    "description": "Canonical wrapper; the same fields without the input wrapper are also accepted",
+                    "properties": {
+                      "urls": {
+                        "type": "array",
+                        "minItems": 1,
+                        "maxItems": 20,
+                        "uniqueItems": true,
+                        "items": {
+                          "type": "string",
+                          "maxLength": 2048
+                        },
+                        "description": "1-20 unique public HTTPS URLs, no credentials, standard port; anything else rejected free"
+                      },
+                      "includeCleanedText": {
+                        "type": "boolean",
+                        "description": "Opt-in cleaned quarantine text per URL (max 4000 chars each); not a safety guarantee"
+                      },
+                      "includeSanitizedText": {
+                        "type": "boolean",
+                        "description": "Alias of includeCleanedText"
+                      }
+                    }
+                  },
+                  "urls": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 20,
+                    "items": {
+                      "type": "string",
+                      "maxLength": 2048
+                    }
+                  },
+                  "includeCleanedText": {
+                    "type": "boolean"
+                  },
+                  "includeSanitizedText": {
+                    "type": "boolean"
+                  }
+                }
+              },
+              "example": {
+                "input": {
+                  "urls": [
+                    "https://example.com/"
+                  ],
+                  "includeCleanedText": true
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Paid result (PAYMENT-RESPONSE header carries settlement; credits calls return payment.creditsCharged/balanceCredits)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Output816"
+                },
+                "example": {
+                  "actor": "prompt-injection-scanner-batch-20",
+                  "status": "SUCCEEDED",
+                  "execution": "native-worker",
+                  "count": 1,
+                  "succeeded": 1,
+                  "partial": false,
+                  "items": [
+                    {
+                      "url": "https://example.com/",
+                      "verdict": "clean",
+                      "riskScore": 0,
+                      "findingCount": 0,
+                      "findings": [],
+                      "passages": [],
+                      "unicodeAudit": {
+                        "totalInvisible": 0
+                      },
+                      "links": {
+                        "checked": 1,
+                        "exfiltrationFindings": 0
+                      },
+                      "cleanedText": null,
+                      "charged": true
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/InvalidInput"
+          },
+          "401": {
+            "$ref": "#/components/responses/InvalidKey"
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "502": {
+            "$ref": "#/components/responses/ExecutionFailure"
+          }
+        }
+      }
+    },
+    "/v1/export-qa-batch": {
+      "post": {
+        "operationId": "export-qa-batch",
+        "summary": "Export-QA batch, $0.015/call, one settlement: run 1-10 export-QA preset jobs (preset ids tool-*, same engine and verdicts as the individual preset routes) on up to 100 user-supplied records total in one call, instead of up to 10 separate…",
+        "description": "Export-QA batch, $0.015/call, one settlement: run 1-10 export-QA preset jobs (preset ids tool-*, same engine and verdicts as the individual preset routes) on up to 100 user-supplied records total in one call, instead of up to 10 separate…",
+        "tags": [
+          "export-qa",
+          "batch",
+          "records-qa",
+          "data-quality"
+        ],
+        "x-kind": "native",
+        "x-product-type": "product",
+        "x-status": "live",
+        "x-purchasable": true,
+        "x-featured": false,
+        "x-priority": true,
+        "x-showcase": false,
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "security": [
+          {
+            "bearerCredits": []
+          },
+          {}
+        ],
+        "x-payment-info": {
+          "protocol": "x402",
+          "version": 2,
+          "priceUsd": 0.015,
+          "amount": "15000",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe6b3a8a917223549a4AD858a63318779ED41DfC8",
+          "scheme": "exact",
+          "alternativeAuth": "bearer-credits"
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "jobs"
+                ],
+                "properties": {
+                  "jobs": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 10,
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "preset",
+                        "records"
+                      ],
+                      "properties": {
+                        "preset": {
+                          "type": "string",
+                          "pattern": "^tool-[a-z0-9-]+$",
+                          "description": "Existing export-QA preset id (tool-* from the catalog); unknown or duplicate presets rejected free"
+                        },
+                        "records": {
+                          "type": "array",
+                          "minItems": 1,
+                          "maxItems": 100,
+                          "items": {
+                            "type": "object"
+                          },
+                          "description": "User-supplied records for this preset; 100 records max across all jobs"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "example": {
+                "jobs": [
+                  {
+                    "preset": "tool-crm-deal-pipeline-export-qa",
+                    "records": [
+                      {
+                        "dealId": "ex-001",
+                        "stage": "example",
+                        "ownerRef": "ex-001",
+                        "amount": 10,
+                        "probability": 10,
+                        "expectedCloseAt": "2026-12-01",
+                        "createdAt": "2026-12-01"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Paid result (PAYMENT-RESPONSE header carries settlement; credits calls return payment.creditsCharged/balanceCredits)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Output815"
+                },
+                "example": {
+                  "product": "export-qa-batch",
+                  "partial": false,
+                  "summary": {
+                    "jobs": 1,
+                    "records": 1,
+                    "verdicts": {
+                      "READY": 1
+                    },
+                    "qualityScoreMin": 100,
+                    "qualityScoreAvg": 100
+                  },
+                  "jobs": [
+                    {
+                      "preset": "tool-crm-deal-pipeline-export-qa",
+                      "verdict": "READY",
+                      "qualityScore": 100,
+                      "completenessPercent": 100,
+                      "records": 1,
+                      "result": {
+                        "tool": "crm-deal-pipeline-export-qa",
+                        "verdict": "READY",
+                        "qualityScore": 100
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/InvalidInput"
+          },
+          "401": {
+            "$ref": "#/components/responses/InvalidKey"
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "502": {
+            "$ref": "#/components/responses/ExecutionFailure"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Output813": {
+        "type": "object",
+        "properties": {
+          "product": {
+            "type": "string",
+            "const": "url-safety-batch-25"
+          },
+          "checkedAt": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "object",
+            "properties": {
+              "total": {
+                "type": "integer"
+              },
+              "block": {
+                "type": "integer"
+              },
+              "warn": {
+                "type": "integer"
+              },
+              "clear": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "total",
+              "block",
+              "warn",
+              "clear"
+            ],
+            "additionalProperties": false
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string"
+                },
+                "finalUrl": {
+                  "type": "string"
+                },
+                "verdict": {
+                  "type": "string",
+                  "enum": [
+                    "block",
+                    "warn",
+                    "clear"
+                  ]
+                },
+                "signals": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "fetch_failed",
+                      "redirect_to_unsafe_host",
+                      "blocklisted_host",
+                      "punycode_host",
+                      "non_ascii_host",
+                      "brand_lookalike",
+                      "final_not_https",
+                      "long_redirect_chain",
+                      "domain_under_30_days",
+                      "domain_age_unknown"
+                    ]
+                  }
+                },
+                "listedIn": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "list": {
+                        "type": "string",
+                        "enum": [
+                          "phishing_database",
+                          "metamask_eth_phishing_detect"
+                        ]
+                      },
+                      "matchedOn": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "list",
+                      "matchedOn"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "redirects": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "type": "string"
+                      },
+                      "status": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "error": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "status"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "domainAgeDays": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "domainAgeNote": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Set when the TLD publishes no public RDAP registration date (.be/.eu): domain_age_unknown is then informational only and does not by itself degrade the verdict; age remains unverified, not a safety guarantee"
+                },
+                "registrar": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "lookalikeOf": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "url",
+                "finalUrl",
+                "verdict",
+                "signals",
+                "listedIn"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "lists": {
+            "type": "object",
+            "properties": {
+              "phishingDatabaseDomains": {
+                "type": "integer"
+              },
+              "metamaskDomains": {
+                "type": "integer"
+              },
+              "loadedAt": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "phishingDatabaseDomains",
+              "metamaskDomains",
+              "loadedAt"
+            ],
+            "additionalProperties": false
+          },
+          "attribution": {
+            "type": "string",
+            "description": "Exact source attribution: Phishing.Database MIT (copyright holders named) and MetaMask eth-phishing-detect DBAD v1.2; verdict = listed/not listed by the source as of lists.loadedAt, not a determination by XSI-AI; raw lists are not returned"
+          },
+          "note": {
+            "type": "string",
+            "description": "Not listed is not a safety guarantee; listed is not an XSI-AI determination that a site is fraudulent"
+          },
+          "continuation": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "relatedCalls": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "payment": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "trial": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "product",
+          "checkedAt",
+          "summary",
+          "results",
+          "lists",
+          "attribution",
+          "note"
+        ],
+        "additionalProperties": false
+      },
+      "Output816": {
+        "type": "object",
+        "properties": {
+          "actor": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "execution": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer"
+          },
+          "succeeded": {
+            "type": "integer"
+          },
+          "partial": {
+            "type": "boolean"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string"
+                },
+                "verdict": {
+                  "type": "string"
+                },
+                "riskScore": {
+                  "type": "integer"
+                },
+                "findingCount": {
+                  "type": "integer"
+                },
+                "findings": {
+                  "type": "array",
+                  "items": {}
+                },
+                "passages": {
+                  "type": "array",
+                  "items": {}
+                },
+                "unicodeAudit": {
+                  "type": "object",
+                  "properties": {
+                    "totalInvisible": {
+                      "type": "integer"
+                    }
+                  }
+                },
+                "links": {
+                  "type": "object",
+                  "properties": {
+                    "checked": {
+                      "type": "integer"
+                    },
+                    "exfiltrationFindings": {
+                      "type": "integer"
+                    }
+                  }
+                },
+                "cleanedText": {
+                  "type": [
+                    "string",
+                    "number",
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "charged": {
+                  "type": "boolean"
+                }
+              }
+            }
+          }
+        }
+      },
+      "Output815": {
+        "type": "object",
+        "properties": {
+          "product": {
+            "type": "string"
+          },
+          "partial": {
+            "type": "boolean"
+          },
+          "summary": {
+            "type": "object",
+            "properties": {
+              "jobs": {
+                "type": "integer"
+              },
+              "records": {
+                "type": "integer"
+              },
+              "verdicts": {
+                "type": "object",
+                "properties": {
+                  "READY": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "qualityScoreMin": {
+                "type": "integer"
+              },
+              "qualityScoreAvg": {
+                "type": "integer"
+              }
+            }
+          },
+          "jobs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "preset": {
+                  "type": "string"
+                },
+                "verdict": {
+                  "type": "string"
+                },
+                "qualityScore": {
+                  "type": "integer"
+                },
+                "completenessPercent": {
+                  "type": "integer"
+                },
+                "records": {
+                  "type": "integer"
+                },
+                "result": {
+                  "type": "object",
+                  "properties": {
+                    "tool": {
+                      "type": "string"
+                    },
+                    "verdict": {
+                      "type": "string"
+                    },
+                    "qualityScore": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "responses": {
+      "InvalidInput": {
+        "description": "Invalid input (not settled / credits not charged); rejected free before payment"
+      },
+      "ExecutionFailure": {
+        "description": "Execution or facilitator failure (not settled unless stated)"
+      },
+      "PaymentRequired": {
+        "description": "Payment required (x402 v2, PAYMENT-REQUIRED header) or insufficient credits balance"
+      },
+      "InvalidKey": {
+        "description": "Invalid existing-balance API key (Bearer xsi_ key)"
+      },
+      "Conflict": {
+        "description": "Idempotency conflict / payment in progress"
+      }
+    },
+    "parameters": {
+      "IdempotencyKey": {
+        "name": "Idempotency-Key",
+        "in": "header",
+        "required": false,
+        "schema": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "description": "x402 calls: same key (16-128 chars, keep secret; only its hash is stored) + same route/body replays the settled result for 24h without a second settlement. Existing-balance credits calls also replay for 24h without a second debit. Send one per logical call."
+      }
+    },
+    "securitySchemes": {
+      "bearerCredits": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "xsi_<random>",
+        "description": "Existing-balance API key (credit packs are no longer sold; new calls are paid via x402). Keys were issued after Stripe checkout via a one-time claim page."
+      }
+    }
+  },
+  "externalDocs": {
+    "description": "XSI-AI agent documentation",
+    "url": "https://xsi-ai.com/agents"
+  }
+}
