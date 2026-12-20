@@ -1,5 +1,5 @@
 // ElizaOS plugin for XSI-AI x402 APIs (pay per call, USDC on Base).
-// Install: npm install @elizaos/core@2.0.5 @x402/fetch@2.34.0 @x402/core@2.34.0 @x402/evm@2.34.0 viem@2.58.14 zod@4.6.7
+// Requires Node.js >= 24 (@elizaos/core@2.0.5 engines). Install: npm install @elizaos/core@2.0.5 @x402/fetch@2.34.0 @x402/core@2.34.0 @x402/evm@2.34.0 viem@2.58.14 zod@4.6.7
 // Server-side only: the payment wallet key must never reach a browser bundle
 // and is never part of the agent-facing action parameters.
 // Per-call cap $0.02, aggregate budget XSI_MAX_TOTAL_USD (default $1).
@@ -18,7 +18,15 @@ import { z } from "zod";
 import { XSI_TOOLS, callTool } from "./xsi-core.mjs";
 
 export interface XsiElizaOptions {
-  /** Payment-wrapped fetch injected by the host app (outside action parameters). */
+  /**
+   * Payment-wrapped fetch injected by the host app (outside action parameters).
+   * The $0.02 per-call cap is only enforced on the env-wallet path; an injected
+   * fetch must carry its own spend controls (e.g. setSpendControls
+   * maxAmountPerPayment "$0.02"). The core still asserts the exact quoted
+   * amount/asset/payTo before paying and enforces the aggregate budget, but
+   * the paid call re-quotes server-side (quote-to-payment TOCTOU): the 402 of
+   * the paid request is what your fetch actually signs.
+   */
   payFetch?: typeof fetch;
 }
 
@@ -54,10 +62,13 @@ const Urls20Schema = z.object({
 const ExportQaSchema = z.object({
   jobs: z.array(z.object({
     preset: z.string().min(1),
-    records: z.array(z.record(z.string(), z.unknown())).min(1),
+    records: z.array(z.record(z.string(), z.unknown())).min(1).max(100),
   })).min(1).max(10),
   idempotencyKey: idem,
-});
+}).refine(
+  (v) => v.jobs.reduce((n, j) => n + j.records.length, 0) <= 100,
+  "100 records total max across jobs (rejected locally, not paid)",
+);
 
 const idemParam = {
   name: "idempotencyKey",
@@ -85,13 +96,14 @@ function makeAction(
   description: string,
   parameters: Action["parameters"],
   schema: z.ZodType,
+  similes: string[],
   toCall: (input: never) => { toolDef: unknown; body: unknown; idempotencyKey?: string },
   payFetch: typeof fetch | undefined,
 ): Action {
   return {
     name,
     description,
-    similes: [],
+    similes,
     parameters,
     egress: ["api.xsi-ai.com"],
     validate: async () => true,
@@ -126,6 +138,7 @@ export function createXsiElizaPlugin(options: XsiElizaOptions = {}): Plugin {
         idemParam,
       ],
       CompanySchema,
+      ["VERIFY_COMPANY", "COMPANY_CHECK", "SUPPLIER_VERIFY", "SANCTIONS_SCREEN"],
       (input: { name?: string; siren?: string; lei?: string; idempotencyKey?: string }) => {
         const { idempotencyKey, ...body } = input;
         return { toolDef: XSI_TOOLS.companyVerifyByName, body, idempotencyKey };
@@ -136,10 +149,11 @@ export function createXsiElizaPlugin(options: XsiElizaOptions = {}): Plugin {
       "XSI_URL_SAFETY_BATCH_25",
       XSI_TOOLS.urlSafetyBatch25.description,
       [
-        { name: "urls", description: "1-25 HTTPS URLs to preflight in one settlement", required: true, schema: { type: "array", items: { type: "string", pattern: "^https://" } } },
+        { name: "urls", description: "1-25 HTTPS URLs to preflight in one settlement", required: true, schema: { type: "array", minItems: 1, maxItems: 25, items: { type: "string", pattern: "^https://" } } },
         idemParam,
       ],
       Urls25Schema,
+      ["URL_SAFETY", "CHECK_URLS", "URL_PREFLIGHT"],
       (input: { urls: string[]; idempotencyKey?: string }) => ({
         toolDef: XSI_TOOLS.urlSafetyBatch25, body: { urls: input.urls }, idempotencyKey: input.idempotencyKey,
       }),
@@ -149,11 +163,12 @@ export function createXsiElizaPlugin(options: XsiElizaOptions = {}): Plugin {
       "XSI_PROMPT_INJECTION_BATCH_20",
       XSI_TOOLS.promptInjectionBatch20.description,
       [
-        { name: "urls", description: "1-20 public HTTPS URLs to scan before ingesting", required: true, schema: { type: "array", items: { type: "string", pattern: "^https://" } } },
+        { name: "urls", description: "1-20 public HTTPS URLs to scan before ingesting", required: true, schema: { type: "array", minItems: 1, maxItems: 20, items: { type: "string", pattern: "^https://" } } },
         { name: "includeCleanedText", description: "Cleaned page text is untrusted content; opt in deliberately (default false)", required: false, schema: { type: "boolean", default: false } },
         idemParam,
       ],
       Urls20Schema,
+      ["PROMPT_INJECTION_SCAN", "SCAN_URLS_FOR_INJECTION"],
       (input: { urls: string[]; includeCleanedText: boolean; idempotencyKey?: string }) => ({
         toolDef: XSI_TOOLS.promptInjectionBatch20,
         body: { input: { urls: input.urls, includeCleanedText: input.includeCleanedText } },
@@ -171,11 +186,13 @@ export function createXsiElizaPlugin(options: XsiElizaOptions = {}): Plugin {
           required: true,
           schema: {
             type: "array",
+            minItems: 1,
+            maxItems: 10,
             items: {
               type: "object",
               properties: {
                 preset: { type: "string", minLength: 1 },
-                records: { type: "array", items: { type: "object", additionalProperties: true } },
+                records: { type: "array", minItems: 1, maxItems: 100, items: { type: "object", additionalProperties: true } },
               },
               required: ["preset", "records"],
             },
@@ -184,6 +201,7 @@ export function createXsiElizaPlugin(options: XsiElizaOptions = {}): Plugin {
         idemParam,
       ],
       ExportQaSchema,
+      ["EXPORT_QA", "QA_EXPORT_RECORDS"],
       (input: { jobs: unknown[]; idempotencyKey?: string }) => ({
         toolDef: XSI_TOOLS.exportQaBatch, body: { jobs: input.jobs }, idempotencyKey: input.idempotencyKey,
       }),

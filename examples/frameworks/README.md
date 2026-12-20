@@ -25,7 +25,8 @@ Tier 1 facade: https://api.xsi-ai.com/llms.txt — full catalog
   (`npm install ai@7.1.15 @x402/fetch@2.34.0 @x402/core@2.34.0 @x402/evm@2.34.0 viem@2.58.14 zod@3.25.76`)
 - `mastra-xsi.ts` — Mastra `createTool` set
   (`npm install @mastra/core@1.91.0 @x402/fetch@2.34.0 @x402/core@2.34.0 @x402/evm@2.34.0 viem@2.58.14 zod@3.25.76`)
-- `elizaos-xsi.ts` — ElizaOS plugin (`xsiElizaPlugin`, 4 actions;
+- `elizaos-xsi.ts` — ElizaOS plugin (requires Node.js >= 24, per
+  `@elizaos/core@2.0.5` engines; `xsiElizaPlugin`, 4 actions;
   `createXsiElizaPlugin({ payFetch })` to inject your own payment fetch)
   (`npm install @elizaos/core@2.0.5 @x402/fetch@2.34.0 @x402/core@2.34.0 @x402/evm@2.34.0 viem@2.58.14 zod@4.6.7`)
 - `openai-agents-xsi.ts` — OpenAI Agents SDK `tool()` set
@@ -44,6 +45,25 @@ process), and an `Idempotency-Key` returned on every call (reuse it with
 the same body within 24h to re-read a settled result, no second charge).
 The facilitator submits the settlement, so the wallet needs USDC but no
 ETH for gas. All four tools are exposed by every adapter.
+
+Notes before you wire this into a real agent:
+
+- **zod major versions differ per adapter**: AgentKit / Vercel AI SDK /
+  Mastra pin `zod@3.25.76`, ElizaOS / OpenAI Agents pin `zod@4.6.7`. One
+  project cannot install all five adapters against a single zod; pick the
+  adapters for your framework, or isolate them in separate packages.
+- **Budget is per process**: `XSI_MAX_TOTAL_USD` (default $1) counts spend
+  in memory, resets on restart, and is not shared across processes or
+  replicas. It is charged before the paid call, so failures and idempotent
+  replays also count (conservative). For a hard fleet-wide cap, enforce it
+  in your own payment fetch / wallet policy.
+- **Injected `payFetch` must carry its own per-call cap**: the $0.02 cap is
+  set by these examples only on the env-wallet path. If you inject a fetch,
+  give it equivalent spend controls (e.g. `setSpendControls`
+  `maxAmountPerPayment: "$0.02"`). The shared core asserts the exact quoted
+  amount, Base USDC asset and payTo before paying, but the paid request
+  re-quotes server-side (quote-to-payment TOCTOU): the 402 your fetch
+  answers is the one it signs, so its own cap is the last line of defence.
 
 ## Verify before you pay (free)
 

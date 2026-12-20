@@ -21,7 +21,15 @@ import { z } from "zod";
 import { XSI_TOOLS, callTool } from "./xsi-core.mjs";
 
 export interface XsiOpenAiOptions {
-  /** Payment-wrapped fetch injected by the host app (outside the tool schema). */
+  /**
+   * Payment-wrapped fetch injected by the host app (outside the tool schema).
+   * The $0.02 per-call cap is only enforced on the env-wallet path; an injected
+   * fetch must carry its own spend controls (e.g. setSpendControls
+   * maxAmountPerPayment "$0.02"). The core still asserts the exact quoted
+   * amount/asset/payTo before paying and enforces the aggregate budget, but
+   * the paid call re-quotes server-side (quote-to-payment TOCTOU): the 402 of
+   * the paid request is what your fetch actually signs.
+   */
   payFetch?: typeof fetch;
 }
 
@@ -46,8 +54,8 @@ const idem = z.string().uuid().nullable()
 
 const CompanySchema = z.object({
   name: z.string().min(1).nullable().describe("Company name, e.g. DANONE (no SIREN needed)"),
-  siren: z.string().regex(/^\d{9}$/).nullable(),
-  lei: z.string().length(20).nullable(),
+  siren: z.string().regex(/^\d{9}$/).nullable().describe("9-digit French SIREN, or null"),
+  lei: z.string().length(20).nullable().describe("20-character LEI, or null"),
   idempotencyKey: idem,
 });
 const Urls25Schema = z.object({ urls: z.array(httpsUrl).min(1).max(25), idempotencyKey: idem });
@@ -59,10 +67,13 @@ const Urls20Schema = z.object({
 const ExportQaSchema = z.object({
   jobs: z.array(z.object({
     preset: z.string().min(1),
-    records: z.array(z.record(z.string(), z.unknown())).min(1),
+    records: z.array(z.record(z.string(), z.unknown())).min(1).max(100),
   })).min(1).max(10),
   idempotencyKey: idem,
-});
+}).refine(
+  (v) => v.jobs.reduce((n, j) => n + j.records.length, 0) <= 100,
+  "100 records total max across jobs (rejected locally, not paid)",
+);
 
 type PayFetch = typeof fetch;
 async function runTool(
@@ -83,7 +94,7 @@ export function xsiOpenAiTools(options: XsiOpenAiOptions = {}) {
       name: "xsi_company_verify",
       description: XSI_TOOLS.companyVerifyByName.description,
       parameters: CompanySchema,
-      timeoutMs: 90_000,
+      timeoutMs: 120_000, // core quote 30s + paid 60s + margin
       execute: async ({ name, siren, lei, idempotencyKey }) => {
         if (!name && !siren && !lei) return { ok: false, error: "Provide name, siren or lei (not paid)" };
         const body = { ...(name ? { name } : {}), ...(siren ? { siren } : {}), ...(lei ? { lei } : {}) };
@@ -94,7 +105,7 @@ export function xsiOpenAiTools(options: XsiOpenAiOptions = {}) {
       name: "xsi_url_safety_batch_25",
       description: XSI_TOOLS.urlSafetyBatch25.description,
       parameters: Urls25Schema,
-      timeoutMs: 90_000,
+      timeoutMs: 120_000, // core quote 30s + paid 60s + margin
       execute: async ({ urls, idempotencyKey }) =>
         runTool(XSI_TOOLS.urlSafetyBatch25, { urls }, payFetch, idempotencyKey),
     }),
@@ -102,7 +113,7 @@ export function xsiOpenAiTools(options: XsiOpenAiOptions = {}) {
       name: "xsi_prompt_injection_batch_20",
       description: XSI_TOOLS.promptInjectionBatch20.description,
       parameters: Urls20Schema,
-      timeoutMs: 90_000,
+      timeoutMs: 120_000, // core quote 30s + paid 60s + margin
       execute: async ({ urls, includeCleanedText, idempotencyKey }) =>
         runTool(XSI_TOOLS.promptInjectionBatch20, { input: { urls, includeCleanedText } }, payFetch, idempotencyKey),
     }),
@@ -122,7 +133,7 @@ export function xsiOpenAiTools(options: XsiOpenAiOptions = {}) {
               type: "object",
               properties: {
                 preset: { type: "string", minLength: 1 },
-                records: { type: "array", minItems: 1, items: { type: "object", additionalProperties: true } },
+                records: { type: "array", minItems: 1, maxItems: 100, items: { type: "object", additionalProperties: true } },
               },
               required: ["preset", "records"],
             },
@@ -132,7 +143,7 @@ export function xsiOpenAiTools(options: XsiOpenAiOptions = {}) {
         required: ["jobs"],
         additionalProperties: true,
       },
-      timeoutMs: 90_000,
+      timeoutMs: 120_000, // core quote 30s + paid 60s + margin
       execute: async (input: unknown) => {
         const parsed = ExportQaSchema.safeParse(
           input && typeof input === "object" && !("idempotencyKey" in input)
