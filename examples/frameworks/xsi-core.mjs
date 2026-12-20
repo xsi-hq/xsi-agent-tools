@@ -1,5 +1,5 @@
-// Shared core for XSI-AI x402 tools — used by the AgentKit, Vercel AI SDK
-// and Mastra adapters in this folder. No account needed: each call
+// Shared core for XSI-AI x402 tools — used by the framework adapters in
+// this folder (AgentKit, Vercel AI SDK and Mastra expose all 8 tools). No account needed: each call
 // is paid per use in USDC on Base (eip155:8453) through x402.
 // Safety: callTool re-quotes for free and refuses to pay unless amount,
 // network, asset and payTo match exactly; a per-process budget caps total
@@ -42,6 +42,48 @@ export const XSI_TOOLS = {
         records: [{ dealId: "ex-001", stage: "example", ownerRef: "ex-001", amount: 10, probability: 10, expectedCloseAt: "2026-12-01", createdAt: "2026-12-01" }],
       }],
     },
+  },
+  supplierPaymentPreflight: {
+    path: "/v1/supplier-payment-preflight",
+    priceUsd: 0.05,
+    description:
+      "Preflight one buyer-supplied supplier invoice before paying it: IBAN format/length/mod-97, optional RF checksum, duplicate fingerprint vs buyer-supplied history (max 500, not stored), amount anomaly, due-date age; decision allow/review/block with reasons. Format checks only: no bank or account-holder verification, and the decision is not a payment authorization. Costs $0.05 per call.",
+    example: {
+      supplier_id: "acme-sas",
+      invoice_number: "INV-2026-001",
+      amount_cents: 125000,
+      currency: "EUR",
+      iban: "FR1420041010050500013M02606",
+    },
+  },
+  productFeedValidator: {
+    path: "/v1/product-feed-validator",
+    priceUsd: 0.09,
+    description:
+      "Validate 1-5,000 buyer-supplied product-feed items in one call (2 MiB input, detail capped): duplicate/missing ids, price, currency, availability/condition, HTTPS links, GTIN checksum. Landing-page price/stock and channel approval are not checked; a ready score is not channel approval, fixes are proposals and prices are never auto-changed. Costs $0.09 per call.",
+    example: {
+      items: [{
+        id: "sku-001", title: "Example product", price: 49.99, currency: "EUR",
+        availability: "in_stock", condition: "new",
+        link: "https://example.com/products/sku-001",
+        image_link: "https://example.com/images/sku-001.jpg",
+        gtin: "4006381333931", brand: "ExampleBrand", shipping: "5.99 EUR", returns: "30 days",
+      }],
+    },
+  },
+  tokenSafetyBase: {
+    path: "/v1/token-safety-base",
+    priceUsd: 0.02,
+    description:
+      "Base token contract facts for one address. Facts only: not a trading signal and no safety guarantee. Costs $0.02 per call.",
+    example: { address: "0x0000000000000000000000000000000000000001" },
+  },
+  einvoiceDiagnostic: {
+    path: "/v1/einvoice-diagnostic",
+    priceUsd: 0.02,
+    description:
+      "Beta e-invoice diagnostic (59-rule subset) for one UBL XML document. Not official Peppol/KoSIT validation; malformed XML may be billable per GET /v1/refunds. Costs $0.02 per call.",
+    example: { xml: "<?xml version=\"1.0\" encoding=\"UTF-8\"?><Invoice xmlns=\"urn:oasis:names:specification:ubl:schema:xsd:Invoice-2\" xmlns:cac=\"urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2\" xmlns:cbc=\"urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2\"><cbc:ID>INV-2026-001</cbc:ID><cbc:IssueDate>2026-12-01</cbc:IssueDate><cbc:InvoiceTypeCode>380</cbc:InvoiceTypeCode><cbc:DocumentCurrencyCode>EUR</cbc:DocumentCurrencyCode><cac:AccountingSupplierParty><cac:Party><cac:PartyName><cbc:Name>Supplier SAS</cbc:Name></cac:PartyName></cac:Party></cac:AccountingSupplierParty><cac:AccountingCustomerParty><cac:Party><cac:PartyName><cbc:Name>Customer BV</cbc:Name></cac:PartyName></cac:Party></cac:AccountingCustomerParty><cac:TaxTotal><cbc:TaxAmount currencyID=\"EUR\">21.00</cbc:TaxAmount></cac:TaxTotal><cac:LegalMonetaryTotal><cbc:LineExtensionAmount currencyID=\"EUR\">100.00</cbc:LineExtensionAmount><cbc:TaxExclusiveAmount currencyID=\"EUR\">100.00</cbc:TaxExclusiveAmount><cbc:TaxInclusiveAmount currencyID=\"EUR\">121.00</cbc:TaxInclusiveAmount><cbc:PayableAmount currencyID=\"EUR\">121.00</cbc:PayableAmount></cac:LegalMonetaryTotal><cac:InvoiceLine><cbc:ID>1</cbc:ID><cbc:InvoicedQuantity unitCode=\"C62\">1</cbc:InvoicedQuantity><cbc:LineExtensionAmount currencyID=\"EUR\">100.00</cbc:LineExtensionAmount><cac:Item><cbc:Name>Service</cbc:Name></cac:Item><cac:Price><cbc:PriceAmount currencyID=\"EUR\">100.00</cbc:PriceAmount></cac:Price></cac:InvoiceLine></Invoice>", profile: "auto" },
   },
 };
 
@@ -90,7 +132,7 @@ export function assertBudget(priceUsd) {
  *   import { x402Client } from "@x402/core/client";
  *   import { ExactEvmScheme } from "@x402/evm/exact/client";
  *   const client = new x402Client();
- *   client.setSpendControls({ maxAmountPerPayment: "$0.02" });
+ *   client.setSpendControls({ maxAmountPerPayment: `$${tool.priceUsd}` }); // per-tool cap = exact listed price
  *   client.register("eip155:8453", new ExactEvmScheme(signer));
  *   const payFetch = wrapFetchWithPayment(fetch, client);
  * @param {string} [idempotencyKey]
