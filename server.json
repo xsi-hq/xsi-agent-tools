@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.xsi-hq/xsi-agent-tools",
   "title": "XSI-AI x402 tools (830 routes = 75 products + 755 presets)",
-  "description": "x402 pay-per-call APIs for agents: company verify by name (no SIREN needed), URL safety, VAT, RDAP, HN. USDC on Base.",
+  "description": "x402 APIs for agents: company verify by name, URL safety, VAT, RDAP, HN. USDC on Base.",
   "version": "1.4.0",
   "websiteUrl": "https://xsi-ai.com/",
   "repository": {
