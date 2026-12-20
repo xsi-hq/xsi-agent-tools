@@ -1,90 +1,23 @@
 # XSI-Ai Agent Tools: full descriptions
 
-Updated 2026-12-01. All tools: Apify Actors by xsi. Call via MCP (`https://mcp.apify.com?tools=xsi/<name>`), the Apify API (`POST https://api.apify.com/v2/acts/xsi~<name>/run-sync-get-dataset-items`), Zapier, Make, n8n or LangChain. No start fee; errors are free. Pay per result. No xsi subscription; volume discount tiers require a paid Apify plan.
+Updated 2026-12-20. New calls are sold via x402 pay-per-call APIs (USDC on Base, no account or API key): 830 routes = 75 distinct products + 755 preset configurations. Discovery: https://xsi-ai.com/llms.txt · OpenAPI https://api.xsi-ai.com/openapi-priority.json · MCP https://api.xsi-ai.com/mcp · Ed25519 verify https://api.xsi-ai.com/v1/verify-proof. Invalid input is rejected free (HTTP 400); an unpaid valid POST returns HTTP 402 with the exact amount — always re-read that amount before authorizing.
 
-## Google Ads Transparency Center API & Scraper
+## Paused, not sold (HTTP 503 — do not send payment)
 
-- Tool name: `xsi/google-ads-transparency`
-- Store page: https://apify.com/xsi/google-ads-transparency
-- MCP: `https://mcp.apify.com?tools=xsi/google-ads-transparency` (Apify MCP server, Apify token as Bearer)
-- Price: $1 / 1,000 ads (ad copy included)
+- Google Ads Transparency and ad-signals: paused for source-rights review. No Apify listing, price or call instructions are published for them here.
+- AI visibility and the other 4 BYOK routes: paused pending remediation. No Apify listing, price or call instructions are published for them here.
 
-What it does: Lists any advertiser's Google ads (Search, YouTube, Shopping, Maps, Play) from Google's official Ads Transparency Center as clean JSON: ad copy, formats, first/last seen dates, landing pages, and in the EU the official impression ranges.
+## Featured x402 (live)
 
-Who it's for: Marketers, agencies, e-commerce teams, ad-intelligence tools and AI agents that need competitor ad data via API or MCP.
+- [Company Verify FR/EU + Sanctions](https://api.xsi-ai.com/v1/company-verify-fr-eu): verify a French/EU counterparty by company name — no SIREN needed (EU FSF + OFAC; UN unknown, not checked). 0.004 USDC/call. Example: {"name":"DANONE"}
+- [Hacker News for Agents](https://api.xsi-ai.com/v1/actors/hacker-news-for-agents): 0.005 USDC/call.
+- [URL Safety Preflight](https://api.xsi-ai.com/v1/url-safety-preflight): 0.004 USDC/call.
+- [EU VAT Verify](https://api.xsi-ai.com/v1/eu-vat-verify): 0.002 USDC/call.
+- [Domain RDAP](https://api.xsi-ai.com/v1/domain-rdap): 0.002 USDC/call.
 
-Q: How do I see all the Google ads a competitor is running?
-A: Enter the competitor's domain, name or advertiser ID (AR…). The Actor returns one row per ad from the Ads Transparency Center, with copy, format, dates and landing page.
+## Live listing kept for reference
 
-Q: Is there an API for the Google Ads Transparency Center?
-A: Google has no official public API for it. This Actor reads the public Transparency Center pages and returns JSON through the Apify API or the Apify MCP server (`https://mcp.apify.com?tools=xsi/google-ads-transparency`).
-
-Q: How do I get Google ad impressions by country?
-A: For EU and EEA countries Google publishes impression ranges per country and per platform under the Digital Services Act. Request ad details and the ranges appear in the row. They are not published for the US or the UK.
-
-Q: How do I get alerted when a competitor launches new Google ads?
-A: Schedule the Actor with the new-ads mode. You pay only for ads first seen since the last check.
-
-Q: How much does it cost to scrape Google Ads Transparency?
-A: $1 per 1,000 ads, ad copy included, with no start fee. Empty results and failures are not charged.
-
-Alternatives (public Apify Store data, 26 Nov 2026): scrapesage/google-ads-transparency-scraper $2 / 1,000 ads (+$2/1K for ad text); silva95gustavo/google-ads-scraper $1.90 / 1,000 ads; solidcode/ads-transparency-scraper $1.50 / 1,000 rows
-
-Keywords: google ads transparency api, competitor google ads, google ads library, ad spy tool, ads transparency center scraper, google ads mcp, DSA ad repository
-
-## Check If a Domain Is Running Google Ads (Clay)
-
-- Tool name: `xsi/ad-signals-clay`
-- Store page: https://apify.com/xsi/ad-signals-clay
-- MCP: `https://mcp.apify.com?tools=xsi/ad-signals-clay`
-- Price: $3 / 1,000 domains (one row per domain)
-
-What it does: Checks whether a company runs Google Ads and returns one flat row per domain: running yes/no, ad count range, formats, active, long-running and new ads, first/last seen, verified advertiser name, from Google's public Ads Transparency Center.
-
-Who it's for: Sales and RevOps teams enriching lead lists in Clay, Google Sheets or a CRM, and agencies qualifying prospects by ad activity.
-
-Q: How do I check if a company is running Google Ads?
-A: Send the company's website domain. You get `is_running_ads`, the number of ads Google reports, formats and dates in one row.
-
-Q: How do I add Google Ads signals to Clay?
-A: Call this Actor from Clay's Apify integration (or HTTP API column) with the domain column. Each domain returns one flat row that maps straight to Clay columns.
-
-Q: Can I see if a prospect's ad spend is going up or down?
-A: `ad_momentum` compares new ads in the last 30 days with the 30 days before, with `momentum_basis` telling you how reliable the comparison is.
-
-Q: How much does a Google Ads check per domain cost?
-A: $3 per 1,000 domains with no start fee. A domain with no ads is still a result; failures are free.
-
-Alternatives (public Apify Store data, 26 Nov 2026): Per-ad Ads Transparency scrapers (e.g. scrapesage) $2 / 1,000 ads, so a domain with 50 ads costs about $0.10; lexis-solutions/google-ads-scraper $1.48 / 1,000 ads
-
-Keywords: does a company run google ads, google ads checker, clay enrichment, technographic signals, ad intelligence for sales, lead qualification
-
-## Know If ChatGPT Cites Your Brand This Week
-
-- Tool name: `xsi/ai-visibility-tracker`
-- Store page: https://apify.com/xsi/ai-visibility-tracker
-- MCP: `https://mcp.apify.com?tools=xsi/ai-visibility-tracker`
-- Price: $0.008 per prompt check (BYOK)
-
-What it does: Measures brand mentions in AI answers: sends your buyers' questions to ChatGPT through its API, then reports whether your brand is mentioned, its position, cited sources, competitors named instead and tone, plus share of voice.
-
-Who it's for: Marketing, SEO/GEO and brand teams and agencies measuring visibility in AI answers. Model access with your own API keys (BYOK) or through the Apify OpenRouter gateway (model usage billed separately).
-
-Q: How do I know if AI answers recommend my brand?
-A: List your brand, competitors and the prompts buyers ask. Each prompt is sent to each engine and the row says if and where your brand appears and which sources were cited.
-
-Q: Which AI engines does it cover?
-A: The engines and access modes are listed in the input schema on the Apify Store page. Engines selected in one job run together and the summary row gives share of voice and mention rate per engine. API answers are not identical to the consumer apps.
-
-Q: What is GEO / AEO and how do I measure it?
-A: Generative-engine optimisation means being cited and recommended in AI answers. This Actor measures it with mention rate (with a 95% confidence interval), average position and citation share over repeated samples.
-
-Q: How much does AI visibility tracking cost?
-A: $0.008 per prompt check plus model usage, billed separately. Checks with invalid keys or engine errors are free.
-
-Alternatives (public Apify Store data, 26 Nov 2026): hyperbach/ai-search-answers $0.026–$0.13 per API answer; zaiq/ai-answer-tracker $0.06 per answer analysed
-
-Keywords: ai visibility tracker, brand mentions in AI answers, generative engine optimization, GEO, AEO, llm rank tracking, share of voice in AI
+The section below keeps only the live agent-readiness Apify listing for reference; new x402 calls are sold via the discovery files above.
 
 ## AI Agent & AI Search Readiness Audit: llms.txt, Schema
 

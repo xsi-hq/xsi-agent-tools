@@ -1,79 +1,21 @@
 ---
 name: google-ads-transparency
-description: "Returns the Google ads a company runs, from the public Google Ads Transparency Center, as flat rows: headline, description, CTA, landing and YouTube URLs, first/last shown dates, days active, winning ads, new launches, optional EU DSA impressions per country, and a monitor mode for new or stopped ads. Use for competitor ad research, ad-copy analysis or alerts when a competitor launches Google ads."
+description: "PAUSED, not sold. Google Ads Transparency is paused for source-rights review and returns HTTP 503 on the x402 API. Do not call it, do not send payment, and do not route users to any Apify listing for it."
 license: MIT
-compatibility: Needs the Apify MCP server (https://mcp.apify.com) or the Apify API, and an Apify account (runs are paid per event).
+compatibility: Not callable. Paused/not sold (HTTP 503) as of 2026-12-20.
 metadata:
   publisher: xsi
-  actor: xsi/google-ads-transparency
-  store-url: https://apify.com/xsi/google-ads-transparency
-  pricing-checked: "2026-11-30 09:45 Europe/Brussels"
+  status: paused-not-sold
 ---
 
-# Google Ads Transparency Center API & Scraper
+# Google Ads Transparency — paused, not sold
 
-Apify Actor `xsi/google-ads-transparency` by xsi. Store page: https://apify.com/xsi/google-ads-transparency
+This tool is paused for source-rights review. It is not sold: the x402 route returns HTTP 503, and no Apify listing, price or call instructions are published for it here.
 
-[$1 per 1,000 ads, ad copy included, errors free] Google Ads Transparency Center scraper & API: give a website, get its Google ads as flat rows: headline, CTA, YouTube URL, days active, winning ads, new launches, promo codes, stopped-ad alerts, EU impressions. Usable via the Apify API, the Apify MCP server (mcp.apify.com), Clay and n8n.
+Do not send payment for it. For live x402 tools, use the discovery files instead:
 
-## When to use it
+- https://xsi-ai.com/llms.txt
+- https://api.xsi-ai.com/openapi-priority.json
+- MCP discovery: https://api.xsi-ai.com/mcp
 
-- Competitor research: 'show me the Google ads nike.com is running in the US', winning (long-running) ads, new launches.
-- Monitoring a competitor's new or stopped ads on a schedule (`mode: "monitor"`).
-- EU ad reach: impressions per country and targeting criteria (`includeDetails: true`, billed as `ad-detail`).
-
-## When not to use it
-
-- You only need a yes/no 'is this company advertising' per domain for a lead list: `ad-signals-clay` returns one cheaper row per domain.
-- You need ad spend, clicks or your own account data: the Transparency Center doesn't publish them (Google Ads API covers only your own accounts).
-
-## How to call it over MCP
-
-Pin the Actor on Apify's MCP server with `https://mcp.apify.com?tools=xsi/google-ads-transparency`. Per the [Apify MCP documentation](https://docs.apify.com/mcp), the `tools` parameter replaces the default selection, so `call-actor` is not loaded. The Actor is exposed as the tool `xsi--google-ads-transparency`. When that Actor tool is loaded, the server also adds `get-actor-run`, `get-dataset-items`, `get-key-value-store-record` and `abort-actor-run`. Authenticate with `Authorization: Bearer <your Apify token>`. It is not part of the three-tool xsi-agent-tools bundle.
-
-Call `xsi--google-ads-transparency` with the Actor's input (fields from the input schema, default build, read 2026-11-30; none are required):
-
-```json
-{
-  "domain": "nike.com",
-  "regions": [
-    "US"
-  ],
-  "maxAdsPerQuery": 20,
-  "includeAdText": true
-}
-```
-
-The Actor tool starts a run and returns the dataset ID, not the rows. Read them with `get-dataset-items`.
-
-A different configuration is the default server `https://mcp.apify.com` (no `tools` parameter), which does load `call-actor`. Do not use `call-actor` against the pinned `?tools=xsi/google-ads-transparency` URL.
-
-Plain HTTP alternative: `POST https://api.apify.com/v2/acts/xsi~google-ads-transparency/run-sync-get-dataset-items` with the same input as JSON and `Authorization: Bearer <APIFY_TOKEN>`.
-
-## Price (pay per event)
-
-Read from the public Apify API (`https://api.apify.com/v2/acts/xsi~google-ads-transparency`, `pricingInfos`) on 2026-11-30 09:45 Europe/Brussels. Pricing model `PAY_PER_EVENT`, in effect since 2026-11-26. Prices are per event, in USD, by Apify plan (FREE, BRONZE, SILVER, GOLD, PLATINUM, DIAMOND). There is no start event. Minimum value for `maxTotalChargeUsd`: $0.01.
-
-| Event | Title | Price per event | What is charged / free |
-|---|---|---|---|
-| `ad` | Ad | FREE $0.001 / BRONZE $0.0009 / SILVER $0.0008 / GOLD $0.0007 / PLATINUM $0.0007 / DIAMOND $0.0007 | One ad returned as a flat row, ad copy included: headline, description, CTA, visible/landing URL, YouTube URL, first/last shown dates, daysActive, isWinningAd. Volume discounts on Apify BRONZE/SILVER/GOLD plans. |
-| `ad-detail` | Ad with EU DSA details | FREE $0.0015 / BRONZE $0.0013 / SILVER $0.0012 / GOLD $0.001 / PLATINUM $0.001 / DIAMOND $0.001 | One ad with EU DSA details (replaces 'ad'): all variants, topic, countries, EU impressions per country/platform, audience-selection criteria, ad copy included. |
-| `ad-text` | OCR ad copy (image-only text ads) | $0.001 on every plan | Headline/description read with OCR from a text ad that Google keeps only as an image (textFromImage: true). Only charged when OCR finds readable text; copy read from Google's preview is included in the ad price. |
-| `media-file` | Media file saved | $0.002 on every plan | One ad image, Shopping product image or YouTube thumbnail saved to the run's storage with a public link. Only charged for files actually saved; the same file is never billed twice in a run. |
-| `advertiser` | Advertiser | $0.002 on every plan | One advertiser record (ID, legal name, country, ad count ranges). |
-| `new-ad-alert` | New ad alert | $0.005 on every plan | One newly detected ad in monitor mode, with EU DSA details and ad copy. The first (baseline) run sends no alerts. |
-| `monitor-check` | Monitored target checked | $0.001 on every plan | One advertiser/website checked for new ads in one country (monitor mode), including the baseline run. A check that fails is not billed. |
-
-On the FREE plan, 1,000 `ad` events cost $1. Pay per result. No xsi subscription; volume discount tiers require a paid Apify plan. Prices can change with Apify's notice period: check the Store page or `fetch-actor-details` before a large run.
-
-## Limits
-
-- Google publishes no official API for the Transparency Center; data comes from its public pages. Ad copy is fetched within a time budget, so headline coverage varies (the README's measured runs of 26 Nov 2026 show 1 to 15 headlines per 25 ads).
-- Run time depends on how fast Google serves ad previews: the README measured 23-61 s for nike.com and 114-213 s for 5 websites on 26 Nov 2026. If the run is not finished when the tool returns, poll it with `get-actor-run`.
-- Video and image ads have no text headline in Google's preview.
-- Empty results, duplicates and failed runs are free.
-
-## Facts about this tool
-
-- Public on the Apify Store; users in the last 30 days: 1 (API, 2026-11-30). It is a new tool without reviews yet.
-- Source of every fact in this file: the Actor's Store page and README, and the public Apify API. Report errors at https://github.com/xsi-hq/xsi-agent-tools/issues
+Invalid input on live routes is rejected free (HTTP 400); an unpaid valid POST returns HTTP 402 with the exact amount — always re-read that amount before authorizing.
