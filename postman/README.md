@@ -4,7 +4,7 @@ Importable Postman collection (schema v2.1) for the XSI-AI featured and batch
 APIs: [`xsi-ai-x402.postman_collection.json`](xsi-ai-x402.postman_collection.json).
 
 XSI-AI sells pay-per-call APIs for AI agents **only via x402 (USDC on Base,
-`eip155:8453`)**. There is no account, no subscription, no API key and **no
+`eip155:8453`)**. There is no account, no API key and **no
 secret header** — do not add one.
 
 ## Import and run (free, nothing is charged)
