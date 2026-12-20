@@ -1,25 +1,25 @@
 # XSI x402 tools — copy-paste integration
 
-Six pay-per-call data tools for AI agents, settled in USDC on Base via the
+Featured 5 + URL safety batch 25: six pay-per-call data tools for AI agents, settled in USDC on Base via the
 [x402](https://www.x402.org) protocol. No account or API key needed, pay per call only:
 POST a JSON payload, an unpaid call returns HTTP 402 with the exact amount,
 retry with your x402 payment headers. Invalid input is rejected free (400)
-before any charge. Prices below verified live on 2026-12-15.
+before any charge. Prices below verified live on 2026-12-20 (unpaid POST = HTTP 402 exact amount). Paused, not sold (HTTP 503, do not send payment): Google Ads Transparency, ad-signals and the 5 BYOK routes.
 
 | Tool | Route | Price (USDC/call) | Example payload |
 |---|---|---|---|
-| Google Ads Transparency (competitor ads, up to 10, up to 3 regions) | `POST https://api.getxsi-ai.com/v1/actors/google-ads-transparency` | 0.005 | `{"input":{"domain":"nike.com","regions":["US"],"maxAdsPerQuery":10}}` |
-| Company verify FR/EU + EU/UN/OFAC sanctions screening | `POST https://api.getxsi-ai.com/v1/company-verify-fr-eu` | 0.004 | `{"siren":"552032534"}` |
-| Hacker News search/top with threaded comments (Markdown) | `POST https://api.getxsi-ai.com/v1/actors/hacker-news-for-agents` | 0.005 | `{"input":{"source":"search","query":"x402","maxItems":5}}` |
-| URL safety / phishing preflight (1–5 URLs) | `POST https://api.getxsi-ai.com/v1/url-safety-preflight` | 0.004 | `{"urls":["http://github.com"]}` |
-| EU VAT (VIES) check, 1–5 numbers per call | `POST https://api.getxsi-ai.com/v1/eu-vat-verify` | 0.002 | `{"countryCode":"FR","vatNumber":"27552032534"}` |
-| Domain RDAP lookup, 1–5 domains (registrar, expiry, DNSSEC) | `POST https://api.getxsi-ai.com/v1/domain-rdap` | 0.002 | `{"domain":"example.com"}` |
+| Company verify FR/EU by name — no SIREN needed (EU FSF + OFAC; UN unknown, not checked) | `POST https://api.xsi-ai.com/v1/company-verify-fr-eu` | 0.004 | `{"name":"DANONE"}` |
+| Hacker News search/top with threaded comments (Markdown) | `POST https://api.xsi-ai.com/v1/actors/hacker-news-for-agents` | 0.005 | `{"input":{"source":"search","query":"x402","maxItems":5}}` |
+| URL safety / phishing preflight (1–5 URLs) | `POST https://api.xsi-ai.com/v1/url-safety-preflight` | 0.004 | `{"urls":["http://github.com"]}` |
+| URL safety batch 25 (1–25 URLs, one settlement) | `POST https://api.xsi-ai.com/v1/url-safety-batch-25` | 0.012 | `{"urls":["http://github.com"]}` |
+| EU VAT (VIES) check, 1–5 numbers per call | `POST https://api.xsi-ai.com/v1/eu-vat-verify` | 0.002 | `{"countryCode":"FR","vatNumber":"27552032534"}` |
+| Domain RDAP lookup, 1–5 domains (registrar, expiry, DNSSEC) | `POST https://api.xsi-ai.com/v1/domain-rdap` | 0.002 | `{"domains":["example.com"]}` |
 
 ## Try it unpaid (free, shows the exact 402)
 
 ```bash
-curl -i -X POST https://api.getxsi-ai.com/v1/domain-rdap \
-  -H 'Content-Type: application/json' -d '{"domain":"example.com"}'
+curl -i -X POST https://api.xsi-ai.com/v1/domain-rdap \
+  -H 'Content-Type: application/json' -d '{"domains":["example.com"]}'
 # HTTP 402, accepts[0].amount = "2000" (0.002 USDC on Base)
 ```
 
@@ -32,7 +32,7 @@ payments: inject a `pay` callable from your x402 client stack (it receives the
 ```python
 from xsi_tools import call_tool, TOOLS
 
-status, body = call_tool("domain_rdap", {"domain": "example.com"})
+status, body = call_tool("domain_rdap", {"domains": ["example.com"]})
 # status == 402 unpaid; pass pay=... to settle and retry automatically
 ```
 
@@ -48,20 +48,20 @@ tools = langchain_tools(pay=my_x402_pay_callable)  # or pay=None to surface 402s
 
 ## MCP discovery (read-only, free)
 
-Remote MCP server `https://api.getxsi-ai.com/mcp` (streamable HTTP) exposes
+Remote MCP server `https://api.xsi-ai.com/mcp` (streamable HTTP) exposes
 `list_xsi_tools` and `estimate_xsi_cost` for discovery and price estimation.
 Execution stays a POST x402 call on the product route above.
 
 Cursor (`~/.cursor/mcp.json`):
 
 ```json
-{"mcpServers": {"xsi-x402": {"url": "https://api.getxsi-ai.com/mcp"}}}
+{"mcpServers": {"xsi-x402": {"url": "https://api.xsi-ai.com/mcp"}}}
 ```
 
 VS Code (`.vscode/mcp.json`):
 
 ```json
-{"servers": {"xsi-x402": {"type": "http", "url": "https://api.getxsi-ai.com/mcp"}}}
+{"servers": {"xsi-x402": {"type": "http", "url": "https://api.xsi-ai.com/mcp"}}}
 ```
 
 ## Repeat calls
@@ -72,4 +72,4 @@ hints in payloads, and stable routes/prices — poll `list_xsi_tools` or the
 402 amount to detect any change before paying. Errors and invalid input are
 never charged.
 
-Catalog: https://api.getxsi-ai.com/llms.txt · OpenAPI (featured, light): https://api.getxsi-ai.com/openapi-featured.json
+Catalog: https://xsi-ai.com/llms.txt · OpenAPI priority (14 tools): https://api.xsi-ai.com/openapi-priority.json · Signed Ed25519 proof, verify free: `POST https://api.xsi-ai.com/v1/verify-proof` (JWKS https://api.xsi-ai.com/.well-known/jwks.json). Send an `Idempotency-Key` on the paid call; same key + same body within 24h replays the settled result without a second charge.

@@ -1,6 +1,6 @@
 """LangChain adapter for XSI x402 tools.
 
-Tested 2026-12-15 with langchain-core 1.9.5: 6 tools created, one unpaid
+Tested 2026-12-15, catalogue aligned 2026-12-20 with langchain-core 1.9.5: 6 tools created, one unpaid
 call returned the live HTTP 402 payload (amount 2000 = 0.002 USDC), 0 spend.
 Inject `pay` from your x402 client stack to settle and retry automatically;
 without it, the 402 payload is returned to your agent as-is.
