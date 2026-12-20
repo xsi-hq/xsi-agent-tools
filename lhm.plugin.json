@@ -1,0 +1,72 @@
+{
+  "author": "xsi-hq",
+  "authorUrl": "https://github.com/xsi-hq",
+  "cloudEndpoint": "https://api.xsi-ai.com/mcp",
+  "description": "XSI-AI x402 tools (830 routes = 75 products + 755 presets): company verify by name no SIREN, URL safety, EU VAT, RDAP, Hacker News. USDC on Base, no account or API key.",
+  "homepage": "https://xsi-ai.com/",
+  "identifier": "bilal10b-xsi-agent-tools",
+  "name": "XSI-AI x402 tools",
+  "prompts": [],
+  "resources": [],
+  "tools": [
+    {
+      "name": "list_xsi_tools",
+      "title": "XSI priority + featured x402 tools",
+      "description": "List the 9 priority (Tier 1 non-featured) and 5 featured XSI pay-per-call tools with x402 prices (USDC on Base), product routes and examples. Optional group: all (default), featured, priority. Read-only; no runs or payments are performed.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "group": {
+            "type": "string",
+            "enum": [
+              "all",
+              "featured",
+              "priority"
+            ],
+            "default": "all",
+            "description": "Which tool group to list"
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "estimate_xsi_cost",
+      "title": "Estimate XSI x402 cost",
+      "description": "Estimate the x402 pay-per-call cost in USD for successful calls to a catalog tool. No payment or execution.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "description": "Featured or priority product ID; any purchasable catalog ID accepted; paused products return an error and no price; legacy Actor slugs also accepted"
+          },
+          "volume": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000000,
+            "description": "Number of successful calls"
+          }
+        },
+        "required": [
+          "tool",
+          "volume"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    }
+  ],
+  "version": "1.4.0"
+}
