@@ -1,0 +1,8 @@
+# Smithery remote listing manifest — XSI-AI x402 Agent Tools
+# Read-only MCP discovery; execution is pay-per-call via x402 (USDC on Base).
+startCommand:
+  type: url
+  url: https://api.xsi-ai.com/mcp
+  configSchema:
+    type: object
+    properties: {}
