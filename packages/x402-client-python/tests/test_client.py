@@ -154,3 +154,102 @@ class CatalogTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+# --- Exact-quote / budget hardening (offline stubs, no payment signed) ---
+import copy as _copy
+
+from xsi_ai_x402 import Budget, BudgetExceededError, QuoteMismatchError  # noqa: E402
+
+
+def _body402(amount, **over):
+    body = _copy.deepcopy(BODY_402)
+    body["accepts"][0]["amount"] = str(amount)
+    body["accepts"][0].update(over)
+    return body
+
+
+HIGHER = [
+    ("supplier_payment_preflight", 50000),
+    ("product_feed_validator", 90000),
+    ("token_safety_base", 20000),
+    ("einvoice_diagnostic", 20000),
+]
+
+
+class ExactQuoteTest(unittest.TestCase):
+    def test_higher_ticket_exact_quotes_pay_once(self):
+        for name, amount in HIGHER:
+            transport = fake_transport([(402, _body402(amount)), (200, {"ok": True})])
+            seen = []
+            result = call_tool(
+                name,
+                dict(TOOLS[name].example),
+                pay=lambda q, raw: seen.append(q.amount) or {"PAYMENT-SIGNATURE": "t"},
+                transport=transport,
+                idempotency_key="key-" + name,
+            )
+            self.assertEqual(result.status, 200, name)
+            self.assertEqual(seen, [str(amount)], name)
+            self.assertEqual(result.idempotency_key, "key-" + name)
+            keys = [c[1]["Idempotency-Key"] for c in transport.calls]
+            self.assertEqual(keys, ["key-" + name] * 2)
+
+    def test_mismatches_refuse_before_pay(self):
+        cases = [
+            ("amount", _body402(49999)),
+            ("amount", _body402(50001)),
+            ("asset", _body402(50000, asset="0x0000000000000000000000000000000000000000")),
+            ("payTo", _body402(50000, payTo="0x0000000000000000000000000000000000000000")),
+            ("network", _body402(50000, network="eip155:1")),
+            ("scheme", _body402(50000, scheme="upto")),
+        ]
+        for field, body in cases:
+            transport = fake_transport([(402, body)])
+            called = []
+            with self.assertRaises((QuoteMismatchError, PriceCapError)) as ctx:
+                call_tool(
+                    "supplier_payment_preflight",
+                    dict(TOOLS["supplier_payment_preflight"].example),
+                    pay=lambda q, raw: called.append(q) or {},
+                    transport=transport,
+                )
+            self.assertEqual(called, [], field)
+            self.assertEqual(len(transport.calls), 1, field)
+
+    def test_budget_aggregate_blocks_second_call(self):
+        budget = Budget(0.09)
+        t1 = fake_transport([(402, _body402(90000)), (200, {"ok": True})])
+        r1 = call_tool(
+            "product_feed_validator",
+            dict(TOOLS["product_feed_validator"].example),
+            pay=lambda q, raw: {"PAYMENT-SIGNATURE": "t"},
+            budget=budget,
+            transport=t1,
+        )
+        self.assertEqual(r1.status, 200)
+        self.assertEqual(budget.spent_usdc, 0.09)
+        t2 = fake_transport([(402, _body402(20000))])
+        called = []
+        with self.assertRaises(BudgetExceededError):
+            call_tool(
+                "token_safety_base",
+                dict(TOOLS["token_safety_base"].example),
+                pay=lambda q, raw: called.append(q) or {},
+                budget=budget,
+                transport=t2,
+            )
+        self.assertEqual(called, [])
+
+    def test_unpaid_quote_charges_no_budget(self):
+        budget = Budget(0.01)
+        transport = fake_transport([(402, _body402(50000))])
+        result = call_tool(
+            "supplier_payment_preflight",
+            dict(TOOLS["supplier_payment_preflight"].example),
+            budget=budget,
+            transport=transport,
+        )
+        self.assertEqual(result.status, 402)
+        self.assertEqual(budget.spent_atomic, 0)
+        self.assertTrue(result.idempotency_key)
