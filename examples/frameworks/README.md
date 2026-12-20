@@ -13,7 +13,7 @@ before any payment. Re-read the live 402 amount before paying.
 | company-verify by name | $0.004 | Verify a French/EU company by name (no SIREN needed) or SIREN/LEI + EU FSF/OFAC sanctions screen. UN list = unknown/not checked. |
 | url-safety-batch-25 | $0.012 | URL safety preflight, 1-25 URLs, one settlement |
 | prompt-injection-batch-20 | $0.015 | Scan 1-20 public HTTPS URLs for prompt injection before ingesting |
-| export-qa-batch | $0.015 | QA up to 100 export records, 1-10 preset jobs, one call |
+| export-qa-batch | $0.015 | QA up to 100 export records total, 1-10 preset jobs, one call; more than 100 records total is rejected locally before any quote or payment |
 | supplier-payment-preflight | $0.05 | Preflight one buyer-supplied supplier invoice: IBAN format/length/mod-97, optional RF checksum, duplicate fingerprint vs buyer-supplied history (max 500, not stored), amount anomaly, due-date age; allow/review/block. Format checks only: no bank or account-holder verification, and the decision is not a payment authorization |
 | product-feed-validator | $0.09 | Validate 1-5,000 buyer-supplied product-feed items (2 MiB input, detail capped): duplicate/missing ids, price, currency, availability/condition, HTTPS links, GTIN checksum. Landing-page price/stock and channel approval are not checked; a ready score is not channel approval, fixes are proposals and prices are never auto-changed |
 | token-safety-base | $0.02 | Base token contract facts for one address. Facts only: not a trading signal, no safety guarantee |
@@ -50,6 +50,9 @@ little USDC, server-side only. Safety rails in `xsi-core.mjs`: free quote
 asserted before paying (exact amount, Base USDC asset, exact payTo),
 per-tool cap equal to the exact listed price (one cached payment fetch
 per price, so the $0.09 cap never over-authorizes a $0.004 call),
+export-QA local cap (100 records total max across 1-10 jobs, enforced
+in the AgentKit/Vercel/Mastra zod schemas and again in the shared core
+before the free quote, so oversize batches are never quoted or paid),
 aggregate budget `XSI_MAX_TOTAL_USD` (default $1 per process, reset on
 restart, not shared across processes), and an `Idempotency-Key` returned
 on every call (reuse it with the same body within 24h to re-read a

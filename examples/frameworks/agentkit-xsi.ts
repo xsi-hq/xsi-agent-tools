@@ -63,9 +63,15 @@ const Urls20Schema = z.object({
   idempotencyKey: idem,
 });
 const ExportQaSchema = z.object({
-  jobs: z.array(z.object({ preset: z.string().min(1), records: z.array(z.record(z.string(), z.unknown())).min(1) })).min(1).max(10),
+  jobs: z.array(z.object({
+    preset: z.string().min(1),
+    records: z.array(z.record(z.string(), z.unknown())).min(1).max(100),
+  })).min(1).max(10),
   idempotencyKey: idem,
-});
+}).refine(
+  (v) => v.jobs.reduce((n, j) => n + j.records.length, 0) <= 100,
+  "100 records total max across jobs (rejected locally, not paid)",
+);
 
 const SupplierSchema = z.object({
   supplier_id: z.string().min(1).max(128).describe("Your supplier id"),

@@ -35,7 +35,8 @@ export const XSI_TOOLS = {
   exportQaBatch: {
     path: "/v1/export-qa-batch",
     priceUsd: 0.015,
-    description: "QA up to 100 export records across 1-10 preset jobs in one call. Costs $0.015 per call.",
+    description:
+      "QA up to 100 export records total across 1-10 preset jobs in one call (local cap: more than 100 records total is rejected before any quote or payment). Costs $0.015 per call.",
     example: {
       jobs: [{
         preset: "tool-crm-deal-pipeline-export-qa",
@@ -86,6 +87,30 @@ export const XSI_TOOLS = {
     example: { xml: "<?xml version=\"1.0\" encoding=\"UTF-8\"?><Invoice xmlns=\"urn:oasis:names:specification:ubl:schema:xsd:Invoice-2\" xmlns:cac=\"urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2\" xmlns:cbc=\"urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2\"><cbc:ID>INV-2026-001</cbc:ID><cbc:IssueDate>2026-12-01</cbc:IssueDate><cbc:InvoiceTypeCode>380</cbc:InvoiceTypeCode><cbc:DocumentCurrencyCode>EUR</cbc:DocumentCurrencyCode><cac:AccountingSupplierParty><cac:Party><cac:PartyName><cbc:Name>Supplier SAS</cbc:Name></cac:PartyName></cac:Party></cac:AccountingSupplierParty><cac:AccountingCustomerParty><cac:Party><cac:PartyName><cbc:Name>Customer BV</cbc:Name></cac:PartyName></cac:Party></cac:AccountingCustomerParty><cac:TaxTotal><cbc:TaxAmount currencyID=\"EUR\">21.00</cbc:TaxAmount></cac:TaxTotal><cac:LegalMonetaryTotal><cbc:LineExtensionAmount currencyID=\"EUR\">100.00</cbc:LineExtensionAmount><cbc:TaxExclusiveAmount currencyID=\"EUR\">100.00</cbc:TaxExclusiveAmount><cbc:TaxInclusiveAmount currencyID=\"EUR\">121.00</cbc:TaxInclusiveAmount><cbc:PayableAmount currencyID=\"EUR\">121.00</cbc:PayableAmount></cac:LegalMonetaryTotal><cac:InvoiceLine><cbc:ID>1</cbc:ID><cbc:InvoicedQuantity unitCode=\"C62\">1</cbc:InvoicedQuantity><cbc:LineExtensionAmount currencyID=\"EUR\">100.00</cbc:LineExtensionAmount><cac:Item><cbc:Name>Service</cbc:Name></cac:Item><cac:Price><cbc:PriceAmount currencyID=\"EUR\">100.00</cbc:PriceAmount></cac:Price></cac:InvoiceLine></Invoice>", profile: "auto" },
   },
 };
+
+/**
+ * Local export-QA cap, enforced in the shared core so every adapter
+ * (and direct core callers) rejects oversize batches before the free
+ * quote and before any payment: 1-10 jobs, 1-100 records per job,
+ * 100 records total max across jobs. Throws; nothing is quoted or paid.
+ */
+export function assertExportQaCap(body) {
+  const jobs = body?.jobs;
+  if (!Array.isArray(jobs) || jobs.length < 1 || jobs.length > 10) {
+    throw new Error("export-qa-batch: jobs must be an array of 1-10 jobs (rejected locally, not paid)");
+  }
+  let total = 0;
+  for (const job of jobs) {
+    if (typeof job?.preset !== "string" || job.preset.length < 1 || !Array.isArray(job.records) || job.records.length < 1 || job.records.length > 100) {
+      throw new Error("export-qa-batch: each job needs a preset and 1-100 records (rejected locally, not paid)");
+    }
+    total += job.records.length;
+  }
+  if (total > 100) {
+    throw new Error(`export-qa-batch: ${total} records exceeds the 100 records total max across jobs (rejected locally, not paid)`);
+  }
+  return total;
+}
 
 const timeoutSignal = (ms = 30_000) => AbortSignal.timeout(ms);
 
@@ -141,6 +166,7 @@ export function assertBudget(priceUsd) {
  */
 export async function callTool(tool, body, payFetch, idempotencyKey = randomUUID()) {
   if (typeof payFetch !== "function") throw new Error("callTool needs a payment-wrapped fetch (see header)");
+  if (tool.path === "/v1/export-qa-batch") assertExportQaCap(body);
   const quote = await quoteTool(tool, body);
   const expected = String(Math.round(tool.priceUsd * 1_000_000));
   if (quote.status === 400) return { status: 400, error: "invalid input (free, not paid)", body: quote.body, idempotencyKey };
