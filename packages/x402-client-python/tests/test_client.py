@@ -1,3 +1,4 @@
+import http.client
 import json
 import sys
 import unittest
@@ -69,6 +70,23 @@ class QuoteTest(unittest.TestCase):
         result = quote("company_verify_fr_eu", {}, transport=transport)
         self.assertEqual(result.status, 400)
         self.assertIsNone(result.quote)
+
+    def test_quote_retries_disconnect_and_empty_402(self):
+        calls = []
+
+        def flaky(url, headers, body):
+            calls.append(dict(headers))
+            if len(calls) == 1:
+                raise http.client.RemoteDisconnected("closed")
+            if len(calls) == 2:
+                return 402, b""
+            return 402, json.dumps(BODY_402).encode()
+
+        result = quote("hacker_news", {"input": {}}, transport=flaky)
+        self.assertEqual(result.status, 402)
+        self.assertEqual(result.quote.amount, "4000")
+        keys = [call["Idempotency-Key"] for call in calls]
+        self.assertEqual(len(set(keys)), 1)
 
     def test_unknown_tool(self):
         with self.assertRaises(ValueError):

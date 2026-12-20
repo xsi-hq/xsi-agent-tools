@@ -10,7 +10,7 @@ readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.9"
 authors = [{ name = "XSI-AI" }]
-keywords = ["x402", "usdc", "base", "ai-agents", "kyb", "company-verification", "mcp", "pay-per-call"]
+keywords = ["x402", "usdc", "base", "ai-agents", "company-verification", "mcp", "pay-per-call"]
 classifiers = [
   "Development Status :: 4 - Beta",
   "Intended Audience :: Developers",

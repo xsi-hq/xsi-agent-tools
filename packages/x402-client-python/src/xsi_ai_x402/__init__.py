@@ -22,6 +22,7 @@ from __future__ import annotations
 import http.client
 import json
 import re
+import time
 import urllib.error
 import urllib.request
 import uuid
@@ -283,23 +284,38 @@ def quote(
     """
     tool = _tool(name)
     key = idempotency_key or str(uuid.uuid4())
-    status, body = _post(
-        tool,
-        payload,
-        base_url=base_url,
-        idempotency_key=key,
-        transport=transport or _urllib_transport,
-    )
-    return CallResult(
-        status=status,
-        body=body,
-        quote=(
+    # Bounded retry of the unpaid quote only (never a paid call): some
+    # proxies/WAFs intermittently drop the connection or truncate the
+    # large 402 body before the accepts entry (verified live 2026-12-20
+    # on hacker_news). Same Idempotency-Key on every attempt.
+    last_error: Optional[Exception] = None
+    for attempt in range(4):
+        try:
+            status, body = _post(
+                tool,
+                payload,
+                base_url=base_url,
+                idempotency_key=key,
+                transport=transport or _urllib_transport,
+            )
+        except (http.client.RemoteDisconnected, ConnectionResetError, TimeoutError) as error:
+            last_error = error
+            if attempt < 3:
+                time.sleep(0.25 * (attempt + 1))
+                continue
+            raise
+        parsed = (
             (parse_quote(body) or (_parse_quote_text(body) if isinstance(body, str) else None))
             if status == 402
             else None
-        ),
-        idempotency_key=key,
-    )
+        )
+        if status == 402 and parsed is None and attempt < 3:
+            time.sleep(0.25 * (attempt + 1))
+            continue
+        return CallResult(
+            status=status, body=body, quote=parsed, idempotency_key=key
+        )
+    raise AssertionError("unreachable") from last_error
 
 
 def call_tool(
