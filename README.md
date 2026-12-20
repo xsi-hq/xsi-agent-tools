@@ -41,6 +41,8 @@ HTTP 402 amount before authorizing; invalid input is rejected free (400).
 - [Prompt-injection batch 20](examples/prompt-injection-batch-20.mjs) — 0.015 USDC/call, cap $0.02
 - [Supplier payment preflight](examples/supplier-payment-preflight.mjs) — 0.05 USDC/call, cap $0.06
 - [Product feed validator](examples/product-feed-validator.mjs) — 0.09 USDC/call, cap $0.10
+- [Token safety (Base)](examples/token-safety-base.mjs) — 0.02 USDC/call, cap $0.03; contract facts only, not a trading signal, no safety guarantee
+- [E-invoice diagnostic (beta)](examples/einvoice-diagnostic.mjs) — 0.02 USDC/call, cap $0.03; 59-rule subset, not official Peppol/KoSIT validation, malformed XML may be billable (GET /v1/refunds)
 
 Python / JavaScript cores and a LangChain adapter: [`examples/x402/`](examples/x402/README.md).
 Agent-framework tools (Coinbase AgentKit, Vercel AI SDK, Mastra, ElizaOS, OpenAI Agents SDK): [`examples/frameworks/`](examples/frameworks/README.md).
