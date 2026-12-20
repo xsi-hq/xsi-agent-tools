@@ -39,6 +39,8 @@ HTTP 402 amount before authorizing; invalid input is rejected free (400).
 - [URL safety batch 25](examples/url-safety-batch-25.mjs) — 0.012 USDC/call, cap $0.02
 - [Export-QA batch](examples/export-qa-batch.mjs) — 0.015 USDC/call, cap $0.02
 - [Prompt-injection batch 20](examples/prompt-injection-batch-20.mjs) — 0.015 USDC/call, cap $0.02
+- [Supplier payment preflight](examples/supplier-payment-preflight.mjs) — 0.05 USDC/call, cap $0.06
+- [Product feed validator](examples/product-feed-validator.mjs) — 0.09 USDC/call, cap $0.10
 
 Python / JavaScript cores and a LangChain adapter: [`examples/x402/`](examples/x402/README.md).
 
