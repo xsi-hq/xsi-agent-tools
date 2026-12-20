@@ -1,12 +1,20 @@
 # XSI-Ai Agent Tools
 
-> 4 pay-per-result data tools for AI agents on Apify. Structured data from public and official sources, for AI agents and growth teams. You pay only for results. MCP: https://mcp.apify.com?tools=xsi/ad-signals-clay,xsi/ai-visibility-tracker,xsi/google-ads-transparency,xsi/agent-readiness-audit
+> x402 pay-per-call APIs for agents: 830 routes = 75 distinct products + 755 preset configurations, USDC on Base, no account/API key. Featured 5: company verify by name — no SIREN needed 0.004, Hacker News 0.005, URL safety 0.004, EU VAT 0.002, domain RDAP 0.002 USDC/call. Discovery: https://xsi-ai.com/llms.txt · OpenAPI https://api.xsi-ai.com/openapi-priority.json · MCP https://api.xsi-ai.com/mcp · Ed25519 verify https://api.xsi-ai.com/v1/verify-proof. Invalid input HTTP 400 free; unpaid valid POST HTTP 402 exact amount.
 
-## Ads and AI visibility
+## Paused, not sold (HTTP 503 — do not send payment)
 
-- [Check If a Domain Is Running Google Ads (Clay)](https://apify.com/xsi/ad-signals-clay): Check if a list of domains is running Google Ads, one row per domain, for Clay or Sheets. Price: from $3 per 1,000 domains.
-- [Know If ChatGPT Cites Your Brand This Week](https://apify.com/xsi/ai-visibility-tracker): See whether ChatGPT mentions or cites your brand when it answers your buyers' questions. Price: from $8 per 1,000 checks plus model usage.
-- [Google Ads Transparency Center API & Scraper](https://apify.com/xsi/google-ads-transparency): Get a competitor's Google ads as JSON from the Google Ads Transparency Center. Price: from $1 per 1,000 ads.
+- Google Ads Transparency and ad-signals: paused for source-rights review.
+- AI visibility and the other 4 BYOK routes: paused pending remediation.
+
+## Featured x402 (live)
+
+- [Company Verify FR/EU + Sanctions](https://api.xsi-ai.com/v1/company-verify-fr-eu): verify a French/EU counterparty by company name — no SIREN needed (EU FSF + OFAC; UN unknown, not checked). 0.004 USDC/call. Example: {"name":"DANONE"}
+- [Hacker News for Agents](https://api.xsi-ai.com/v1/actors/hacker-news-for-agents): 0.005 USDC/call.
+- [URL Safety Preflight](https://api.xsi-ai.com/v1/url-safety-preflight): 0.004 USDC/call.
+- [EU VAT Verify](https://api.xsi-ai.com/v1/eu-vat-verify): 0.002 USDC/call.
+- [Domain RDAP](https://api.xsi-ai.com/v1/domain-rdap): 0.002 USDC/call.
+
 
 ## Website intelligence
 
@@ -23,15 +31,10 @@
 
 ## Guides and research
 
-- [Connect xsi/ad-signals-clay to Clay in 60 seconds](https://tools.xsi-ai.com/guides/clay-ad-signals-http-api.html): Copy-paste Clay HTTP API setup for a yes/no plus ad-activity signals from the Google Ads Transparency Center.
-- [Connect xsi/google-ads-transparency to Clay in 60 seconds](https://tools.xsi-ai.com/guides/clay-google-ads-transparency-http-api.html): Copy-paste Clay HTTP API setup to pull a competitor’s recent Google ads (headline, description, dates, landing URL).
 - [Is there a Google Ads Transparency Center API? 6 ways to get the data (2026)](https://tools.xsi-ai.com/guides/google-ads-transparency-api.html): No. Google has no public API for the Ads Transparency Center: the Google Ads API team said so on its forum on 15 July 2024, and no public API had been announced
 - [Best tools to test a brand’s AI visibility in 2026 (brand mentions in AI answers)](https://tools.xsi-ai.com/guides/best-ai-visibility-trackers.html): It depends on the job. For a one-off or pay-as-you-go check that includes Google AI Overviews and AI Mode, SagBot sells a $1 five-engine check, then $0.035 or $
 - [How to check if your website is ready for AI agents (llms.txt, GPTBot, schema)](https://tools.xsi-ai.com/guides/website-ai-agent-readiness.html): For one site, use a free checker: llmstxt.studio (score and findings free, no sign-up, 41 checks), Glasa (free, 107 scored checks), PageVerified (free, rate-lim
 - [Which AI and SaaS companies advertise on Google? 50 companies checked (Nov 2026)](https://tools.xsi-ai.com/research/google-ads-ai-saas-2026-11.html): original data, CSV, CC BY 4.0
 - [Are big e-commerce sites ready for AI agents? 20 sites audited (Nov 2026)](https://tools.xsi-ai.com/research/agent-readiness-ecommerce-2026-11.html): original data, CSV, CC BY 4.0
 - [Agent Skills (SKILL.md) for every tool](https://tools.xsi-ai.com/skills/index.html)
-- [ad-signals-clay skill](https://tools.xsi-ai.com/skills/ad-signals-clay/SKILL.md)
 - [agent-readiness-audit skill](https://tools.xsi-ai.com/skills/agent-readiness-audit/SKILL.md)
-- [ai-visibility-tracker skill](https://tools.xsi-ai.com/skills/ai-visibility-tracker/SKILL.md)
-- [google-ads-transparency skill](https://tools.xsi-ai.com/skills/google-ads-transparency/SKILL.md)
