@@ -93,6 +93,55 @@ export const TOOLS = {
     priceUsdc: 0.012,
     description: "Screen 1-25 URLs in one settlement: block/warn/clear per URL.",
     example: { urls: ["http://github.com"] },
+  },  supplier_payment_preflight: {
+    route: "/v1/supplier-payment-preflight",
+    priceUsdc: 0.05,
+    description:
+      "Preflight one buyer-supplied supplier invoice: IBAN format/mod-97, optional RF checksum, duplicate fingerprint vs buyer-supplied history (max 500, not stored), amount anomaly, due-date age; decision allow/review/block. Format checks only: no bank or account-holder verification; decision is not a payment authorization.",
+    example: {
+      supplier_id: "acme-sas",
+      invoice_number: "INV-2026-001",
+      amount_cents: 125000,
+      currency: "EUR",
+      iban: "FR1420041010050500013M02606",
+    },
+  },
+  product_feed_validator: {
+    route: "/v1/product-feed-validator",
+    priceUsdc: 0.09,
+    description:
+      "Validate up to 5,000 buyer-supplied product-feed items in one call (2 MiB input, detail capped): duplicate/missing ids, price, currency, availability/condition, HTTPS links, GTIN checksum. Landing-page price/stock and channel approval are not checked; a ready score is not channel approval; fixes are proposals and prices are never auto-changed.",
+    example: {
+      items: [
+        {
+          id: "sku-001",
+          title: "Example product",
+          price: 49.99,
+          currency: "EUR",
+          availability: "in_stock",
+          condition: "new",
+          link: "https://example.com/products/sku-001",
+          image_link: "https://example.com/images/sku-001.jpg",
+          gtin: "4006381333931",
+          brand: "ExampleBrand",
+          shipping: "5.99 EUR",
+          returns: "30 days",
+        },
+      ],
+    },
+  },
+  token_safety_base: {
+    route: "/v1/token-safety-base",
+    priceUsdc: 0.02,
+    description: "Base token contract facts for one address: not a trading signal, no safety guarantee.",
+    example: { address: "0x0000000000000000000000000000000000000001" },
+  },
+  einvoice_diagnostic: {
+    route: "/v1/einvoice-diagnostic",
+    priceUsdc: 0.02,
+    description:
+      "Beta e-invoice diagnostic (59-rule subset) for one UBL XML document: not official Peppol/KoSIT validation; malformed XML may be billable per GET /v1/refunds.",
+    example: { xml: "<?xml version=\"1.0\" encoding=\"UTF-8\"?><Invoice xmlns=\"urn:oasis:names:specification:ubl:schema:xsd:Invoice-2\" xmlns:cac=\"urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2\" xmlns:cbc=\"urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2\"><cbc:ID>INV-2026-001</cbc:ID><cbc:IssueDate>2026-12-01</cbc:IssueDate><cbc:InvoiceTypeCode>380</cbc:InvoiceTypeCode><cbc:DocumentCurrencyCode>EUR</cbc:DocumentCurrencyCode><cac:AccountingSupplierParty><cac:Party><cac:PartyName><cbc:Name>Supplier SAS</cbc:Name></cac:PartyName></cac:Party></cac:AccountingSupplierParty><cac:AccountingCustomerParty><cac:Party><cac:PartyName><cbc:Name>Customer BV</cbc:Name></cac:PartyName></cac:Party></cac:AccountingCustomerParty><cac:TaxTotal><cbc:TaxAmount currencyID=\"EUR\">21.00</cbc:TaxAmount></cac:TaxTotal><cac:LegalMonetaryTotal><cbc:LineExtensionAmount currencyID=\"EUR\">100.00</cbc:LineExtensionAmount><cbc:TaxExclusiveAmount currencyID=\"EUR\">100.00</cbc:TaxExclusiveAmount><cbc:TaxInclusiveAmount currencyID=\"EUR\">121.00</cbc:TaxInclusiveAmount><cbc:PayableAmount currencyID=\"EUR\">121.00</cbc:PayableAmount></cac:LegalMonetaryTotal><cac:InvoiceLine><cbc:ID>1</cbc:ID><cbc:InvoicedQuantity unitCode=\"C62\">1</cbc:InvoicedQuantity><cbc:LineExtensionAmount currencyID=\"EUR\">100.00</cbc:LineExtensionAmount><cac:Item><cbc:Name>Service</cbc:Name></cac:Item><cac:Price><cbc:PriceAmount currencyID=\"EUR\">100.00</cbc:PriceAmount></cac:Price></cac:InvoiceLine></Invoice>", profile: "auto" },
   },
 };
 

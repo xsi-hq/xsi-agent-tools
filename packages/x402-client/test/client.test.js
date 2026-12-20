@@ -23,7 +23,7 @@ function fakeFetch(responses, calls) {
   };
 }
 
-test("TOOLS lists featured 5 + 3 batches at exact prices, paused routes absent", () => {
+test("TOOLS lists 5 + 3 batches + 4 higher-ticket at exact prices, paused routes absent", () => {
   const prices = Object.fromEntries(Object.entries(TOOLS).map(([k, v]) => [k, v.priceUsdc]));
   assert.deepEqual(prices, {
     company_verify_fr_eu: 0.004,
@@ -34,6 +34,10 @@ test("TOOLS lists featured 5 + 3 batches at exact prices, paused routes absent",
     export_qa_batch: 0.015,
     prompt_injection_batch_20: 0.015,
     url_safety_batch_25: 0.012,
+    supplier_payment_preflight: 0.05,
+    product_feed_validator: 0.09,
+    token_safety_base: 0.02,
+    einvoice_diagnostic: 0.02,
   });
   for (const tool of Object.values(TOOLS)) {
     assert.ok(!/google-ads|byok|kyb/i.test(tool.route), tool.route);
