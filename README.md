@@ -43,6 +43,7 @@ HTTP 402 amount before authorizing; invalid input is rejected free (400).
 - [Product feed validator](examples/product-feed-validator.mjs) — 0.09 USDC/call, cap $0.10
 
 Python / JavaScript cores and a LangChain adapter: [`examples/x402/`](examples/x402/README.md).
+Agent-framework tools (Coinbase AgentKit, Vercel AI SDK, Mastra): [`examples/frameworks/`](examples/frameworks/README.md).
 
 ## Tools
 
