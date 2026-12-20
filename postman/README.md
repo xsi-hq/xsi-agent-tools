@@ -1,7 +1,7 @@
 # XSI-AI x402 APIs — Postman collection
 
-Importable Postman collection (schema v2.1) for the XSI-AI featured and batch
-APIs: [`xsi-ai-x402.postman_collection.json`](xsi-ai-x402.postman_collection.json).
+Importable Postman collection (schema v2.1) for the XSI-AI featured,
+higher-ticket and batch APIs: [`xsi-ai-x402.postman_collection.json`](xsi-ai-x402.postman_collection.json).
 
 XSI-AI sells pay-per-call APIs for AI agents **only via x402 (USDC on Base,
 `eip155:8453`)**. There is no account, no API key and **no
@@ -20,7 +20,9 @@ valid body returns a free **HTTP 402 quote** — exact `amount` (micro-USDC),
 tests assert the 402 status, the exact amount, the USDC asset
 (`0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`) and the Base network
 (`eip155:8453`, scheme `exact`). Invalid input, including `{}`, is rejected
-free with **HTTP 400** before payment; a failed execution is not settled.
+free with **HTTP 400** before payment (exception: malformed e-invoice XML
+may be billable as a rejected diagnostic per `GET /v1/refunds`; invalid
+envelope/oversize is free); a failed execution is not settled.
 
 ## Routes and exact prices
 
@@ -35,10 +37,22 @@ Start with company verification **by company name — no SIREN needed**
 | `POST /v1/url-safety-preflight` (1–5 URLs) | $0.004 | `{"urls":["http://github.com"]}` |
 | `POST /v1/eu-vat-verify` (1–5 ids) | $0.002 | `{"countryCode":"FR","vatNumber":"27552032534"}` |
 | `POST /v1/domain-rdap` (1–5 domains) | $0.002 | `{"domains":["example.com","cloudflare.com","example.fr"]}` |
+| `POST /v1/supplier-payment-preflight` | $0.05 | `{"supplier_id":"acme-sas","invoice_number":"INV-2026-001","amount_cents":125000,"currency":"EUR","iban":"FR1420041010050500013M02606"}` |
+| `POST /v1/product-feed-validator` (up to 5000 items) | $0.09 | `{"items":[{"id":"sku-001","title":"Example product","price":49.99,"currency":"EUR","availability":"in_stock","condition":"new","link":"https://example.com/products/sku-001","image_link":"https://example.com/images/sku-001.jpg","gtin":"4006381333931","brand":"ExampleBrand","shipping":"5.99 EUR","returns":"30 days"}]}` |
+| `POST /v1/token-safety-base` | $0.02 | `{"address":"0x0000000000000000000000000000000000000001"}` |
+| `POST /v1/einvoice-diagnostic` (beta) | $0.02 | `{"xml":"<complete UBL Invoice example in the collection>"}` |
 | `POST /v1/export-qa-batch` (1–10 jobs, 100 records max) | $0.015 | `{"jobs":[{"preset":"tool-crm-deal-pipeline-export-qa","records":[{...}]}]}` |
 | `POST /v1/actors/prompt-injection-scanner-batch-20` (1–20 URLs) | $0.015 | `{"input":{"urls":["https://example.com/"],"includeCleanedText":true}}` |
 | `POST /v1/url-safety-batch-25` (1–25 URLs) | $0.012 | `{"urls":["https://example.com"]}` |
 | `POST /v1/agent-readiness-batch-10` (1–10 URLs) | $0.008 | `{"urls":["https://example.com/"]}` |
+
+Higher-ticket bounds: supplier-payment-preflight is format checks only (no
+bank or account-holder verification; the allow/review/block decision is not a
+payment authorization). product-feed-validator checks buyer-supplied items
+only; a `ready` verdict is not channel approval. token-safety-base returns
+contract facts only, not a trading signal or safety guarantee.
+einvoice-diagnostic is a beta diagnostic (59-rule subset), not official
+Peppol/KoSIT validation; malformed XML may be billable per `GET /v1/refunds`.
 
 Batch routes are one settlement for the whole batch. Full catalog (830 routes
 = 75 products + 755 export-QA presets): <https://api.xsi-ai.com/llms.txt>.
@@ -78,7 +92,7 @@ Before signing, always re-read the live 402 requirements (amount, asset,
 network, `payTo`) and cap the amount your client will accept — the prices
 above are the current quotes, the live 402 is the contract. Settlement happens
 only on a successful result; invalid input is rejected free (400) and is never
-settled.
+settled (malformed e-invoice XML exception above).
 
 ## Verify the signed proof (free)
 
@@ -99,7 +113,7 @@ Both checks are in the collection's "Free checks" folder.
 python3 postman/verify-quotes.py
 ```
 
-This reads the collection, sends each of the 9 quote requests unsigned, and
+This reads the collection, sends each of the 13 quote requests unsigned, and
 asserts HTTP 402 with the exact amount, USDC asset and Base network, plus
 HTTP 400 for an empty `{}` body on each route. It signs nothing and spends
 nothing.
