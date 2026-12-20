@@ -72,6 +72,6 @@ Website: https://xsi-ai.com/
 
 ## Agent Skills
 
-One [Agent Skill](https://agentskills.io/specification) per tool in [`skills/`](skills/README.md) (when to use it, Apify MCP `call-actor` example, exact pay-per-event prices, limits). Web: https://xsi-ai.com/skills/index.html
+Agent Skills in [`skills/`](skills/README.md): the live agent-readiness skill (when to use it, Apify MCP `call-actor` example, exact pay-per-event price, limits) plus paused stubs for Google Ads Transparency, ad-signals and AI visibility (not sold, HTTP 503 — no Apify listing, price or call instructions). Web: https://xsi-ai.com/skills/index.html
 
 _XSI-AI: x402 pay-per-call APIs for agents — https://xsi-ai.com/llms.txt_

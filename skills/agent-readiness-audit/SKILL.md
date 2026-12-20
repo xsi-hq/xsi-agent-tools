@@ -23,7 +23,7 @@ Audits whether AI assistants, AI search crawlers and AI shopping agents can read
 
 ## When not to use it
 
-- You want to know whether AI answers actually mention or cite a brand: use the `ai-visibility-tracker` skill (the score measures technical access, not citations).
+- You want to know whether AI answers actually mention or cite a brand: that is not what this score measures (technical access, not citations), and the AI visibility tool is paused/not sold (HTTP 503) — do not send payment for it.
 - You need Core Web Vitals or a JavaScript-rendered audit: this tool reads raw HTML of one page per URL.
 
 ## How to call it through the Apify MCP server
@@ -67,7 +67,7 @@ On the FREE plan, 1,000 `domain-audited` events cost $4. Pay per result. No xsi 
 
 ## Limits
 
-- **A checklist of technical signals, not a ranking.** A high score means agents *can* reach and parse the page; it does not prove that AI assistants or Google cite you, and it promises no traffic. To measure actual mentions in AI answers, see our [AI Search Visibility Tracker](https://apify.com/xsi/ai-visibility-tracker).
+- **A checklist of technical signals, not a ranking.** A high score means agents *can* reach and parse the page; it does not prove that AI assistants or Google cite you, and it promises no traffic. Measuring actual mentions in AI answers is a different job, and that tool is paused/not sold (HTTP 503).
 - **Bot walls**: we compare an identified automated agent with a browser, both from Apify's cloud (data-center) IPs, like most AI agents. We do **not** send requests pretending to be GPTBot or other AI crawlers: it would be impersonation, and CDNs that verify crawlers by IP would block the fake anyway, giving false results. So a firewall rule that blocks only one named AI crawler (while letting other automated clients in) is not visible from outside; robots.txt rules for each crawler are reported.
 - **robots.txt is a request, not enforcement**; whether a crawler obeys it is up to its operator. Google-Extended and Applebot-Extended are control tokens, not separate crawlers.
 - **One page per URL**, raw HTML only (up to 3 MB read), no JavaScript executed: that is precisely what non-rendering agents see. Site-level files come from the final origin after redirects.
