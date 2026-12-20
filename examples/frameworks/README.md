@@ -25,6 +25,13 @@ Tier 1 facade: https://api.xsi-ai.com/llms.txt — full catalog
   (`npm install ai@7.1.15 @x402/fetch@2.34.0 @x402/core@2.34.0 @x402/evm@2.34.0 viem@2.58.14 zod@3.25.76`)
 - `mastra-xsi.ts` — Mastra `createTool` set
   (`npm install @mastra/core@1.91.0 @x402/fetch@2.34.0 @x402/core@2.34.0 @x402/evm@2.34.0 viem@2.58.14 zod@3.25.76`)
+- `elizaos-xsi.ts` — ElizaOS plugin (`xsiElizaPlugin`, 4 actions;
+  `createXsiElizaPlugin({ payFetch })` to inject your own payment fetch)
+  (`npm install @elizaos/core@2.0.5 @x402/fetch@2.34.0 @x402/core@2.34.0 @x402/evm@2.34.0 viem@2.58.14 zod@4.6.7`)
+- `openai-agents-xsi.ts` — OpenAI Agents SDK `tool()` set
+  (`xsiOpenAiTools()`, or `xsiOpenAiTools({ payFetch })` to inject your own
+  payment fetch)
+  (`npm install @openai/agents@0.24.0 @x402/fetch@2.34.0 @x402/core@2.34.0 @x402/evm@2.34.0 viem@2.58.14 zod@4.6.7`)
 - `xsi-core.mjs` — shared core: tool definitions, free `quoteTool()`,
   paid `callTool()` with `Idempotency-Key` (same key + same body within
   24h re-reads a settled result, no second charge)
