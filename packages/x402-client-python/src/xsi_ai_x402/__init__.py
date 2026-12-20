@@ -1,0 +1,358 @@
+"""Zero-dependency Python client for XSI-AI pay-per-call tools.
+
+Settled in USDC on Base via the x402 protocol. Flow: POST a JSON payload
+unpaid -> HTTP 402 with the exact amount (free quote; invalid input is
+HTTP 400 before any charge) -> your injected ``pay`` callback signs with
+your own x402 stack and returns payment headers -> one retry with the same
+Idempotency-Key (same key + same body within 24h replays the settled
+result without a second charge). This package never holds keys and never
+signs payments itself.
+
+Prices verified live 2026-12-20 (unpaid POST = HTTP 402 exact amount).
+Always re-read the live 402 before authorizing: ``call_tool`` enforces a
+price cap (default: the listed price) and refuses to call ``pay`` when the
+quoted amount exceeds it.
+
+Paused, not sold (HTTP 503, do not send payment): Google Ads Transparency,
+ad-signals and the 5 BYOK routes -- absent from TOOLS. KYB is not offered.
+"""
+
+from __future__ import annotations
+
+import http.client
+import json
+import re
+import urllib.error
+import urllib.request
+import uuid
+from dataclasses import dataclass
+from typing import Any, Callable, Mapping, Optional
+
+__all__ = [
+    "BASE",
+    "TOOLS",
+    "ToolInfo",
+    "Quote",
+    "CallResult",
+    "PriceCapError",
+    "parse_quote",
+    "quote",
+    "call_tool",
+    "create_client",
+    "__version__",
+]
+
+__version__ = "0.1.0"
+
+BASE = "https://api.xsi-ai.com"
+
+
+@dataclass(frozen=True)
+class ToolInfo:
+    route: str
+    price_usdc: float
+    description: str
+    example: Mapping[str, Any]
+
+
+TOOLS: dict[str, ToolInfo] = {
+    "company_verify_fr_eu": ToolInfo(
+        route="/v1/company-verify-fr-eu",
+        price_usdc=0.004,
+        description=(
+            "Verify a French/EU company by name - no SIREN needed "
+            "(SIRENE/GLEIF + EU FSF and OFAC screening; UN unknown, not checked)."
+        ),
+        example={"name": "DANONE"},
+    ),
+    "hacker_news": ToolInfo(
+        route="/v1/actors/hacker-news-for-agents",
+        price_usdc=0.005,
+        description="Hacker News search/top stories with threaded comments as Markdown.",
+        example={"input": {"source": "search", "query": "x402", "maxItems": 5}},
+    ),
+    "url_safety_preflight": ToolInfo(
+        route="/v1/url-safety-preflight",
+        price_usdc=0.004,
+        description="Phishing/safety preflight for 1-5 public URLs before opening them.",
+        example={"urls": ["http://github.com"]},
+    ),
+    "eu_vat_verify": ToolInfo(
+        route="/v1/eu-vat-verify",
+        price_usdc=0.002,
+        description="EU VAT VIES check, 1-5 VAT numbers per call.",
+        example={"countryCode": "FR", "vatNumber": "27552032534"},
+    ),
+    "domain_rdap": ToolInfo(
+        route="/v1/domain-rdap",
+        price_usdc=0.002,
+        description="RDAP lookup for 1-5 domains: registrar, expiry, age, DNSSEC.",
+        example={"domains": ["example.com"]},
+    ),
+    "export_qa_batch": ToolInfo(
+        route="/v1/export-qa-batch",
+        price_usdc=0.015,
+        description="QA up to 100 export records across 1-10 preset jobs in one settlement.",
+        example={
+            "jobs": [
+                {
+                    "preset": "tool-crm-deal-pipeline-export-qa",
+                    "records": [
+                        {
+                            "dealId": "ex-001",
+                            "stage": "example",
+                            "ownerRef": "ex-001",
+                            "amount": 10,
+                            "probability": 10,
+                            "expectedCloseAt": "2026-12-01",
+                            "createdAt": "2026-12-01",
+                        }
+                    ],
+                }
+            ]
+        },
+    ),
+    "prompt_injection_batch_20": ToolInfo(
+        route="/v1/actors/prompt-injection-scanner-batch-20",
+        price_usdc=0.015,
+        description="Scan 1-20 public HTTPS URLs for prompt injection before ingesting them.",
+        example={"input": {"urls": ["https://example.com/"], "includeCleanedText": True}},
+    ),
+    "url_safety_batch_25": ToolInfo(
+        route="/v1/url-safety-batch-25",
+        price_usdc=0.012,
+        description="Screen 1-25 URLs in one settlement: block/warn/clear per URL.",
+        example={"urls": ["http://github.com"]},
+    ),
+}
+
+
+@dataclass(frozen=True)
+class Quote:
+    amount: str  # atomic amount string from the 402 (USDC has 6 decimals)
+    amount_usdc: float
+    network: Optional[str]
+    asset: Optional[str]
+    pay_to: Optional[str]
+    scheme: Optional[str]
+    raw: Mapping[str, Any]
+
+
+@dataclass(frozen=True)
+class CallResult:
+    status: int
+    body: Any
+    quote: Optional[Quote]
+    idempotency_key: str
+
+
+class PriceCapError(Exception):
+    """Live 402 amount exceeds the caller's price cap. ``pay`` is not called."""
+
+    def __init__(self, tool: str, quote_: Quote, max_price_usdc: float) -> None:
+        super().__init__(
+            f"price cap exceeded for {tool}: quoted {quote_.amount_usdc} USDC "
+            f"> cap {max_price_usdc} USDC; payment not attempted"
+        )
+        self.tool = tool
+        self.quote = quote_
+        self.max_price_usdc = max_price_usdc
+
+
+# transport(url, headers, body_bytes) -> (status, response_bytes)
+Transport = Callable[[str, Mapping[str, str], bytes], "tuple[int, bytes]"]
+PayCallback = Callable[[Quote, Any], Mapping[str, str]]
+
+
+def parse_quote(body: Any) -> Optional[Quote]:
+    """Parse an x402 HTTP 402 body into a Quote, or None if unusable."""
+    if not isinstance(body, Mapping):
+        return None
+    accepts = body.get("accepts")
+    if not isinstance(accepts, list) or not accepts:
+        return None
+    first = accepts[0]
+    if not isinstance(first, Mapping):
+        return None
+    amount = first.get("amount", first.get("maxAmountRequired"))
+    if amount is None or not re.fullmatch(r"\d+", str(amount)):
+        return None
+    return Quote(
+        amount=str(amount),
+        amount_usdc=int(amount) / 1_000_000,
+        network=first.get("network"),
+        asset=first.get("asset"),
+        pay_to=first.get("payTo"),
+        scheme=first.get("scheme"),
+        raw=first,
+    )
+
+
+def _parse_quote_text(text: str) -> Optional[Quote]:
+    """Fallback for a truncated 402 body (large discovery extensions can
+    exceed some proxies' buffers): the accepts entry sits at the head of
+    the JSON, so extract its fields directly."""
+    accepts_at = text.find('"accepts"')
+    if accepts_at < 0:
+        return None
+    segment = text[accepts_at : accepts_at + 1200]
+
+    def field(name: str) -> Optional[str]:
+        match = re.search(rf'"{name}"\s*:\s*"([^"]+)"', segment)
+        return match.group(1) if match else None
+
+    amount = field("amount") or field("maxAmountRequired")
+    if amount is None or not re.fullmatch(r"\d+", amount):
+        return None
+    return Quote(
+        amount=amount,
+        amount_usdc=int(amount) / 1_000_000,
+        network=field("network"),
+        asset=field("asset"),
+        pay_to=field("payTo"),
+        scheme=field("scheme"),
+        raw={"amount": amount, "truncated_body": True},
+    )
+
+
+def _urllib_transport(url: str, headers: Mapping[str, str], body: bytes) -> tuple[int, bytes]:
+    request = urllib.request.Request(url, data=body, headers=dict(headers), method="POST")
+    try:
+        with urllib.request.urlopen(request, timeout=60) as response:
+            try:
+                return response.status, response.read()
+            except http.client.IncompleteRead as partial:
+                return response.status, partial.partial
+    except urllib.error.HTTPError as error:
+        try:
+            return error.code, error.read()
+        except http.client.IncompleteRead as partial:
+            # Some proxies close the connection early on large 402 bodies;
+            # the partial JSON still carries the accepts entry up front.
+            return error.code, partial.partial
+
+
+def _tool(name: str) -> ToolInfo:
+    try:
+        return TOOLS[name]
+    except KeyError:
+        raise ValueError(
+            f"unknown tool {name}; known: {', '.join(sorted(TOOLS))}"
+        ) from None
+
+
+def _post(
+    tool: ToolInfo,
+    payload: Mapping[str, Any],
+    *,
+    base_url: str,
+    idempotency_key: str,
+    transport: Transport,
+    extra_headers: Optional[Mapping[str, str]] = None,
+) -> tuple[int, Any]:
+    headers = {
+        "Content-Type": "application/json",
+        "Accept": "application/json",
+        # Explicit UA: the default Python-urllib UA is rejected by the
+        # api.xsi-ai.com WAF (verified live 2026-12-20).
+        "User-Agent": f"xsi-ai-x402/{__version__} (+https://xsi-ai.com)",
+        "Idempotency-Key": idempotency_key,
+        **(extra_headers or {}),
+    }
+    status, raw = transport(
+        base_url + tool.route, headers, json.dumps(payload).encode("utf-8")
+    )
+    text = raw.decode("utf-8", errors="replace")
+    try:
+        return status, json.loads(text)
+    except json.JSONDecodeError:
+        return status, text
+
+
+def quote(
+    name: str,
+    payload: Mapping[str, Any],
+    *,
+    base_url: str = BASE,
+    idempotency_key: Optional[str] = None,
+    transport: Optional[Transport] = None,
+) -> CallResult:
+    """Free quote: POST unpaid and parse the exact 402. Never pays.
+
+    Invalid input returns status 400 with quote None, before any charge.
+    """
+    tool = _tool(name)
+    key = idempotency_key or str(uuid.uuid4())
+    status, body = _post(
+        tool,
+        payload,
+        base_url=base_url,
+        idempotency_key=key,
+        transport=transport or _urllib_transport,
+    )
+    return CallResult(
+        status=status,
+        body=body,
+        quote=(
+            (parse_quote(body) or (_parse_quote_text(body) if isinstance(body, str) else None))
+            if status == 402
+            else None
+        ),
+        idempotency_key=key,
+    )
+
+
+def call_tool(
+    name: str,
+    payload: Mapping[str, Any],
+    *,
+    pay: Optional[PayCallback] = None,
+    max_price_usdc: Optional[float] = None,
+    base_url: str = BASE,
+    idempotency_key: Optional[str] = None,
+    transport: Optional[Transport] = None,
+) -> CallResult:
+    """Quote, enforce the price cap, then (only with ``pay``) settle and
+    retry once with the same Idempotency-Key. Without ``pay``, returns the
+    unpaid 402 result."""
+    tool = _tool(name)
+    key = idempotency_key or str(uuid.uuid4())
+    first = quote(
+        name, payload, base_url=base_url, idempotency_key=key, transport=transport
+    )
+    if first.status != 402 or pay is None:
+        return first
+    if first.quote is None:
+        raise ValueError(
+            f"402 without a parseable accepts entry for {name}; payment not attempted"
+        )
+    cap = tool.price_usdc if max_price_usdc is None else max_price_usdc
+    if first.quote.amount_usdc > cap:
+        raise PriceCapError(name, first.quote, cap)
+    payment_headers = pay(first.quote, first.body)
+    status, body = _post(
+        tool,
+        payload,
+        base_url=base_url,
+        idempotency_key=key,
+        transport=transport or _urllib_transport,
+        extra_headers=payment_headers,
+    )
+    return CallResult(status=status, body=body, quote=first.quote, idempotency_key=key)
+
+
+class _Client:
+    def __init__(self, defaults: dict[str, Any]) -> None:
+        self._defaults = defaults
+        self.tools = TOOLS
+
+    def quote(self, name: str, payload: Mapping[str, Any], **options: Any) -> CallResult:
+        return quote(name, payload, **{**self._defaults, **options})
+
+    def call_tool(self, name: str, payload: Mapping[str, Any], **options: Any) -> CallResult:
+        return call_tool(name, payload, **{**self._defaults, **options})
+
+
+def create_client(**defaults: Any) -> _Client:
+    """Bind shared defaults (pay callback, transport, cap, base URL) once."""
+    return _Client(defaults)
