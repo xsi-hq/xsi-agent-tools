@@ -52,7 +52,7 @@ Google Ads Transparency, ad-signals and AI visibility (BYOK) are paused/not sold
 ## Principles
 
 - Public or official data only; robots.txt and site terms respected; no personal-data harvesting.
-- x402 pay-per-call in USDC on Base; no account, no API key, no subscription for new calls.
+- x402 pay-per-call in USDC on Base; no account, no API key for new calls.
 - Invalid input is rejected free (HTTP 400) before payment; always re-read the live HTTP 402 amount before authorizing.
 
 Machine-readable descriptions: [llms.txt](llms.txt) · [llms-full.txt](llms-full.txt) · MCP registry entry: [server.json](server.json) · [API docs (ARA via Apify)](https://xsi-ai.com/api/). Updated 2026-12-20.
