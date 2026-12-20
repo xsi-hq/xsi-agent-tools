@@ -250,7 +250,11 @@ def make_einvoice_diagnostic_tool(
         profile: Annotated[str, "Profile, default auto."] = "auto",
     ) -> str:
         return _run(
-            "einvoice_diagnostic", {"xml": xml, "profile": profile}, pay
+            "einvoice_diagnostic",
+            {"xml": xml, "profile": profile},
+            pay,
+            budget,
+            idempotency_key,
         )
 
     return FunctionTool(
