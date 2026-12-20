@@ -28,6 +28,20 @@ curl -i -X POST https://api.xsi-ai.com/v1/company-verify-fr-eu \
   -d '{"name":"DANONE"}'
 ```
 
+## Run a paid call (copy-paste, spend-capped)
+
+Runnable Node examples using `@x402/fetch` (install line in each file). Each
+sets a per-payment spend cap and an `Idempotency-Key` (same key + same body
+within 24h re-reads the settled result, no second charge). Re-read the live
+HTTP 402 amount before authorizing; invalid input is rejected free (400).
+
+- [Verify a company by name — no SIREN needed](examples/company-verify-by-name.mjs) — 0.004 USDC/call, cap $0.01
+- [URL safety batch 25](examples/url-safety-batch-25.mjs) — 0.012 USDC/call, cap $0.02
+- [Export-QA batch](examples/export-qa-batch.mjs) — 0.015 USDC/call, cap $0.02
+- [Prompt-injection batch 20](examples/prompt-injection-batch-20.mjs) — 0.015 USDC/call, cap $0.02
+
+Python / JavaScript cores and a LangChain adapter: [`examples/x402/`](examples/x402/README.md).
+
 ## Tools
 
 Free MCP discovery tools (execution is a paid x402 POST to the product route; unpaid valid POST = HTTP 402 exact amount, invalid input = HTTP 400 free):
