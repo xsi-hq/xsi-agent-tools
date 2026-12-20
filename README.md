@@ -28,6 +28,23 @@ curl -i -X POST https://api.xsi-ai.com/v1/company-verify-fr-eu \
   -d '{"name":"DANONE"}'
 ```
 
+## Tools
+
+Free MCP discovery tools (execution is a paid x402 POST to the product route; unpaid valid POST = HTTP 402 exact amount, invalid input = HTTP 400 free):
+
+- `list_xsi_tools` — list/search the 830-route catalogue (75 products + 755 presets), featured 5 first.
+- `estimate_xsi_cost` — estimate the exact USDC cost before paying.
+
+Featured paid x402 tools (USDC on Base, no account/API key):
+
+- `company-verify-fr-eu` — verify a French/EU company by name, no SIREN needed (EU FSF + OFAC sanctions, UN unknown not checked) — 0.004/call. Example: `{"name":"DANONE"}`
+- `hacker-news-for-agents` — Hacker News for agents — 0.005/call.
+- `url-safety-preflight` — URL safety preflight — 0.004/call.
+- `eu-vat-verify` — EU VAT verification — 0.002/call.
+- `domain-rdap` — domain RDAP lookup — 0.002/call.
+
+Discovery: https://xsi-ai.com/llms.txt · https://api.xsi-ai.com/openapi-priority.json · MCP https://api.xsi-ai.com/mcp
+
 ## Live listing kept for reference
 
 Google Ads Transparency, ad-signals and AI visibility (BYOK) are paused/not sold (503) and intentionally omitted from this table.
