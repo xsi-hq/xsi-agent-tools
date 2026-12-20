@@ -36,6 +36,20 @@ status, body = call_tool("domain_rdap", {"domains": ["example.com"]})
 # status == 402 unpaid; pass pay=... to settle and retry automatically
 ```
 
+## JavaScript / TypeScript (no dependencies, Node 18+)
+
+[`xsi-tools.mjs`](xsi-tools.mjs) — same six tools, global `fetch`, inject a
+`pay` callback from your x402 client stack or handle the 402 yourself:
+
+```js
+import { callTool, TOOLS } from "./xsi-tools.mjs";
+const { status, body } = await callTool("company_verify_fr_eu", { name: "DANONE" });
+// status == 402 unpaid (amount "4000" = 0.004 USDC); pass { pay } to settle + retry
+```
+
+Offline tests: `node --test examples/x402/test_xsi_tools.mjs` (3/3).
+Verified live unpaid 2026-12-20: 6/6 exact 402 amounts, invalid input 400 free.
+
 ## LangChain
 
 [`adapters.py`](adapters.py) — tested 2026-12-15 with `langchain-core` 1.9.5
