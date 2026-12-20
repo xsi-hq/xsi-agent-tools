@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "xsi-ai-x402"
+version = "0.1.0"
+description = "Zero-dependency Python client for XSI-AI pay-per-call agent tools (x402, USDC on Base). Free 402 quote, price cap, injectable payment callback."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+authors = [{ name = "XSI-AI" }]
+keywords = ["x402", "usdc", "base", "ai-agents", "company-verification", "mcp", "pay-per-call"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://xsi-ai.com"
+Documentation = "https://xsi-ai.com/llms.txt"
+Repository = "https://github.com/xsi-hq/xsi-agent-tools"
+
+[tool.setuptools.packages.find]
+where = ["src"]
