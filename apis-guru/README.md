@@ -1,0 +1,68 @@
+# XSI-AI — APIs.guru submission packet
+
+Ready-to-submit OpenAPI definition for the APIs.guru OpenAPI Directory
+(`APIs-guru/openapi-directory`), prepared 2026-12-20.
+
+## Spec
+
+- File: [`openapi.json`](./openapi.json)
+- Raw URL (after merge to `main`):
+  `https://raw.githubusercontent.com/xsi-hq/xsi-agent-tools/main/apis-guru/openapi.json`
+- Live source specs: `https://api.xsi-ai.com/openapi-featured.json`
+  (featured 5) and `https://api.xsi-ai.com/openapi.json` (full catalog).
+- `info.x-providerName`: `xsi-ai.com`
+- `info.x-serviceName`: `api`
+- `info.x-preferred`: `true`
+- `info.x-apisguru-categories`: `developer_tools`, `security`, `open_data`
+- Contact: `bilal@xsi-ai.com` — Logo: `https://xsi-ai.com/icon-512.png` —
+  Terms: `https://xsi-ai.com/terms`
+
+## Acceptance criteria (official CONTRIBUTING.md / README.md)
+
+- **Public** — anyone can call: POST without payment returns the x402
+  requirements (amount, asset, network `eip155:8453`, payTo); retry with
+  `PAYMENT-SIGNATURE` (USDC on Base, pay per call, no account needed for
+  new calls). Invalid input (including `{}`) is rejected free with `400`
+  before payment; settlement happens only on a successful result.
+- **Persistent** — long-lived production service at `https://api.xsi-ai.com`,
+  not an event/hackathon API.
+- **Useful** — agent pre-flight trust checks (company/VAT/domain/URL
+  verification, prompt-injection and export-QA batches, Hacker News for
+  agents), useful beyond the owner.
+- Machine-readable OpenAPI 3.1 definition; not already in the collection
+  (checked `https://api.apis.guru/v2/list.json` and open upstream issues
+  for `xsi-ai.com` / `XSI-AI` on 2026-12-20: absent, no duplicate).
+
+## Included operations (8, all live and purchasable)
+
+| Path | Price (USD/call) | Unsigned quote amount (USDC base units) |
+|---|---|---|
+| `POST /v1/company-verify-fr-eu` | 0.004 | 4000 |
+| `POST /v1/eu-vat-verify` | 0.002 | 2000 |
+| `POST /v1/domain-rdap` | 0.002 | 2000 |
+| `POST /v1/url-safety-preflight` | 0.004 | 4000 |
+| `POST /v1/actors/hacker-news-for-agents` | 0.005 | 5000 |
+| `POST /v1/url-safety-batch-25` | 0.012 | 12000 |
+| `POST /v1/actors/prompt-injection-scanner-batch-20` | 0.015 | 15000 |
+| `POST /v1/export-qa-batch` | 0.015 | 15000 |
+
+Only live purchasable routes are included. UN sanctions lists are
+**unknown** (not checked), never reported as `no_match`.
+
+## Validation (2026-12-20, free unsigned probes only, no payment)
+
+For each of the 8 paths: POST with the spec example body returned `402`
+with the exact amount above on `eip155:8453`, and POST `{}` returned
+`400`. 16/16 checks passed. JSON parses; all `$ref`s resolve;
+`operationId`s are unique.
+
+## How to submit (official process)
+
+Per `APIs-guru/openapi-directory` `CONTRIBUTING.md`, the process to
+request an API be added is the web form at <https://apis.guru/add-api/>
+(direct PRs editing `openapi.yaml`/`swagger.yaml` upstream are closed,
+as definitions are auto-updated from their original source). Submit the
+raw URL above, provider `xsi-ai.com`, service `api`, categories
+`developer_tools` / `security` / `open_data`, logo
+`https://xsi-ai.com/icon-512.png`. Do not submit twice; check
+`https://api.apis.guru/v2/list.json` and open upstream issues first.
