@@ -55,7 +55,16 @@ result = call_tool(
 
 Every call sends an `Idempotency-Key` (auto-generated UUID, or pass your own); the paid retry reuses the same key, and the same key + same body within 24h replays the settled result without a second charge. Signed Ed25519 proof on responses, verify free: `POST https://api.xsi-ai.com/v1/verify-proof` (JWKS https://api.xsi-ai.com/.well-known/jwks.json).
 
-LangChain / CrewAI / AutoGen: see `examples/langchain_tool.py` — wraps `call_tool` as a framework tool without adding a dependency to this package.
+Framework examples (optional; install the framework yourself — none is a
+dependency of this package). Each wraps `call_tool`, takes an injectable
+`pay` callback, and without one returns the free HTTP 402 quote:
+
+- LangChain: [examples/langchain_tool.py](examples/langchain_tool.py)
+- CrewAI: [examples/crewai_tool.py](examples/crewai_tool.py) — `BaseTool` subclasses with a pydantic `args_schema`
+- AutoGen: [examples/autogen_tool.py](examples/autogen_tool.py) — `autogen_core.tools.FunctionTool` over typed functions
+
+All three expose company verify FR/EU by name (0.004 USDC, no SIREN needed;
+EU FSF + OFAC, UN unknown/not checked) and URL safety batch 25 (0.012 USDC).
 
 Catalog: https://xsi-ai.com/llms.txt · MCP discovery (free): `https://api.xsi-ai.com/mcp` · JS client: `@xsi-ai/x402` in `packages/x402-client`
 
