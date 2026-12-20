@@ -1,9 +1,9 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.xsi-hq/xsi-agent-tools",
-  "title": "XSI-AI x402 tools (822 routes = 67 products + 755 presets)",
-  "description": "x402 pay-per-call APIs for agents: ads, KYB, HN, URL safety, VAT, RDAP. USDC on Base.",
-  "version": "1.3.0",
+  "title": "XSI-AI x402 tools (830 routes = 75 products + 755 presets)",
+  "description": "x402 pay-per-call APIs for agents: company verify by name (no SIREN needed), URL safety, VAT, RDAP, HN. USDC on Base.",
+  "version": "1.4.0",
   "websiteUrl": "https://xsi-ai.com/",
   "repository": {
     "url": "https://github.com/xsi-hq/xsi-agent-tools",
@@ -28,18 +28,18 @@
     "io.modelcontextprotocol.registry/publisher-provided": {
       "channel": "x402 only (USDC on Base); no account, no API key, no subscription",
       "mcpRole": "Read-only free discovery (list_xsi_tools) and price estimation (estimate_xsi_cost). Execution is a POST to the product route; unpaid returns HTTP 402, invalid input is rejected free (400) before payment.",
-      "catalogue": "822 routes = 67 products + 755 preset configurations (presets are not distinct products)",
+      "catalogue": "830 routes = 75 products + 755 preset configurations (presets are not distinct products)",
       "discovery": "https://api.xsi-ai.com/.well-known/x402",
-      "openapi": "https://api.xsi-ai.com/openapi.json",
-      "llms": "https://api.xsi-ai.com/llms.txt",
-      "featuredPricesUsdcPerCallVerifiedLive2026-12-17": {
-        "google-ads-transparency": 0.005,
+      "openapi": "https://api.xsi-ai.com/openapi-priority.json",
+      "llms": "https://xsi-ai.com/llms.txt",
+      "featuredPricesUsdcPerCallVerifiedLive2026-12-20": {
         "company-verify-fr-eu": 0.004,
         "hacker-news-for-agents": 0.005,
         "url-safety-preflight": 0.004,
         "eu-vat-verify": 0.002,
         "domain-rdap": 0.002
-      }
+      },
+      "pausedNotSold": "google-ads-transparency, ad-signals-clay + 5 BYOK routes (503)"
     }
   }
 }
