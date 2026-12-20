@@ -3,7 +3,7 @@
 Pay-per-use data tools for AI agents, RAG pipelines and growth teams, published by **xsi** on the [Apify Store](https://apify.com/xsi).
 Every tool uses public or official sources only (no logins, no CAPTCHA bypass), charges only for results (errors are free), has no start fee and works through the Apify API, **MCP**, Zapier, Make, n8n and LangChain.
 
-**x402 pay-per-call API (agents):** six tools settled in USDC on Base, no account or API key needed — copy-paste Python, LangChain and MCP discovery configs in [`examples/x402/`](examples/x402/README.md) (Google Ads Transparency 0.005, company verify + sanctions 0.004, Hacker News threaded comments 0.005, URL safety preflight 0.004, EU VAT 0.002, domain RDAP 0.002 USDC/call; prices verified live 2026-12-15).
+**x402 pay-per-call API (agents):** 830 routes = 75 distinct products + 755 preset configurations, settled in USDC on Base, no account or API key needed. Featured 5: company verify by name — no SIREN needed (EU FSF + OFAC, UN unknown not checked) 0.004, Hacker News 0.005, URL safety 0.004, EU VAT 0.002, domain RDAP 0.002 USDC/call. Tier 1 discovery: https://xsi-ai.com/llms.txt · https://api.xsi-ai.com/openapi-priority.json · MCP https://api.xsi-ai.com/mcp · signed Ed25519 proof, verify free at https://api.xsi-ai.com/v1/verify-proof (JWKS https://api.xsi-ai.com/.well-known/jwks.json). Invalid input = HTTP 400 free; unpaid valid POST = HTTP 402 exact amount. Google Ads Transparency and ad-signals are paused/not sold (503); 5 BYOK routes paused. Prices re-verified live 2026-12-20.
 
 **4 tools.** Prices below are the base (FREE plan) price per result; higher Apify plans pay less. Pay per result. No xsi subscription; volume discount tiers require a paid Apify plan.
 
@@ -65,7 +65,7 @@ curl -X POST 'https://api.apify.com/v2/acts/xsi~ad-signals-clay/run-sync-get-dat
 - Failures, blocked pages and empty results are free; every run has a max-cost cap.
 - Prices are only ever lowered with notice, never raised without the 14-day Apify notice.
 
-Machine-readable descriptions: [llms.txt](llms.txt) · [llms-full.txt](llms-full.txt) · MCP registry entry: [server.json](server.json) · [API docs (ARA via Apify)](https://xsi-ai.com/api/). Updated 2026-12-01.
+Machine-readable descriptions: [llms.txt](llms.txt) · [llms-full.txt](llms-full.txt) · MCP registry entry: [server.json](server.json) · [API docs (ARA via Apify)](https://xsi-ai.com/api/). Updated 2026-12-20.
 
 License of this repository: MIT. The tools themselves run on Apify under the Apify terms.
 
