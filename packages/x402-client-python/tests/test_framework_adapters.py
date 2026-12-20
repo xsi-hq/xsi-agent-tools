@@ -143,5 +143,113 @@ class AdapterWiringTest(unittest.TestCase):
         self._check_run(mod)
 
 
+
+    # Regression (independent audit 20/12/2026): every one of the six
+    # tools in each adapter must forward the SAME shared Budget object
+    # (and a supplied idempotency key) to call_tool -- invoking only
+    # _run("supplier...") missed AutoGen einvoice dropping both.
+    _ARGS = [
+        ("DANONE",),
+        (["http://github.com"],),
+        ("acme-sas", "INV-2026-001", 125000, "EUR",
+         "FR1420041010050500013M02606"),
+        ([{"id": "sku-001"}],),
+        ("0x" + "0" * 39 + "1",),
+        ("<Invoice/>",),
+    ]
+    _NAMES = [
+        "company_verify_fr_eu",
+        "url_safety_batch_25",
+        "supplier_payment_preflight",
+        "product_feed_validator",
+        "token_safety_base",
+        "einvoice_diagnostic",
+    ]
+    _CAPS = [0.004, 0.012, 0.05, 0.09, 0.02, 0.02]
+
+    def _capture(self, mod):
+        seen = []
+
+        def fake_call_tool(name, payload, **kw):
+            seen.append((name, kw))
+            return _Result()
+
+        mod.call_tool = fake_call_tool
+        return seen
+
+    def _assert_all_forward(self, seen):
+        self.assertEqual([name for name, _ in seen], self._NAMES)
+        budgets = {id(kw["budget"]) for _, kw in seen}
+        self.assertEqual(len(budgets), 1)
+        self.assertIsNotNone(seen[0][1]["budget"])
+        self.assertEqual(
+            [kw["max_price_usdc"] for _, kw in seen], self._CAPS
+        )
+        for _, kw in seen:
+            self.assertLessEqual(kw["max_price_usdc"], 0.10)
+
+    def test_autogen_all_six_forward_shared_budget(self):
+        pkg, tools_mod = _stub_autogen()
+        mod = _load(
+            "autogen_tool", {"autogen_core": pkg, "autogen_core.tools": tools_mod}
+        )
+        tools = mod.make_tools(pay=lambda q, r: {}, budget_usdc=0.20)
+        seen = self._capture(mod)
+        for tool, args in zip(tools, self._ARGS):
+            tool.func(*args)
+        self._assert_all_forward(seen)
+        # Supplied key + budget on the single-tool factory (einvoice).
+        from xsi_ai_x402 import Budget
+
+        budget = Budget(0.20)
+        tool = mod.make_einvoice_diagnostic_tool(
+            pay=lambda q, r: {}, budget=budget, idempotency_key="k-einv"
+        )
+        seen.clear()
+        tool.func("<Invoice/>")
+        self.assertIs(seen[0][1]["budget"], budget)
+        self.assertEqual(seen[0][1]["idempotency_key"], "k-einv")
+
+    def test_crewai_all_six_forward_shared_budget(self):
+        crewai, crewai_tools = _stub_crewai()
+        mod = _load(
+            "crewai_tool",
+            {"pydantic": _stub_pydantic(), "crewai": crewai, "crewai.tools": crewai_tools},
+        )
+        tools = mod.make_tools(pay=lambda q, r: {}, budget_usdc=0.20)
+        seen = self._capture(mod)
+        for tool, args in zip(tools, self._ARGS):
+            tool._run(*args)
+        self._assert_all_forward(seen)
+
+    def test_langchain_all_six_forward_shared_budget(self):
+        pkg = types.ModuleType("langchain_core")
+        tools_mod = types.ModuleType("langchain_core.tools")
+
+        class StructuredTool:
+            def __init__(self, func, name):
+                self.func, self.name = func, name
+
+            @classmethod
+            def from_function(cls, func, name, description, args_schema):
+                return cls(func, name)
+
+        tools_mod.StructuredTool = StructuredTool
+        pkg.tools = tools_mod
+        mod = _load(
+            "langchain_tool",
+            {
+                "langchain_core": pkg,
+                "langchain_core.tools": tools_mod,
+                "pydantic": _stub_pydantic(),
+            },
+        )
+        tools = mod.make_tools(pay=lambda q, r: {}, budget_usdc=0.20)
+        self.assertEqual(len(tools), 6)
+        seen = self._capture(mod)
+        for tool, args in zip(tools, self._ARGS):
+            tool.func(*args)
+        self._assert_all_forward(seen)
+
 if __name__ == "__main__":
     unittest.main()
