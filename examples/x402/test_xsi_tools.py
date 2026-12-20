@@ -19,8 +19,9 @@ class TestCore(unittest.TestCase):
     def test_catalog_exact(self):
         self.assertEqual(len(TOOLS), 6)
         self.assertEqual(TOOLS["domain_rdap"]["price_usdc"], 0.002)
-        self.assertEqual(TOOLS["google_ads_transparency"]["route"],
-                         "/v1/actors/google-ads-transparency")
+        self.assertNotIn("google_ads_transparency", TOOLS)
+        self.assertEqual(TOOLS["company_verify_fr_eu"]["example"], {"name": "DANONE"})
+        self.assertEqual(TOOLS["url_safety_batch_25"]["price_usdc"], 0.012)
 
     def test_402_then_pay_retry(self):
         calls = []
