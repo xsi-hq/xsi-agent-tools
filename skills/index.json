@@ -1,8 +1,20 @@
 [
  {
+  "name": "supplier-payment-preflight",
+  "price": "$0.05 per call",
+  "title": "Supplier Payment Preflight (x402)",
+  "what": "Preflight 1 supplier invoice payment: IBAN format/mod-97 checksum (masked in output), optional RF reference checksum, duplicate fingerprint vs buyer-supplied history (max 500), amount anomaly, due-date age; allow/review/block with named reasons. Format checks only: no bank or account-holder verification"
+ },
+ {
+  "name": "product-feed-validator",
+  "price": "$0.09 per call",
+  "title": "Product Feed Validator (x402)",
+  "what": "Validate up to 5,000 buyer-supplied feed items in one settlement: duplicate/missing ids, price/sale_price, currency, availability/condition, HTTPS links, GTIN checksum, brand+MPN, variants, shipping/returns; ready/block verdict, score, per-item errors, safe proposed fixes. Landing-page agreement and channel approval are not checked"
+ },
+ {
   "name": "agent-readiness-audit",
+  "price": "$0.004 per `domain-audited` (FREE plan)",
   "title": "AI Agent & AI Search Readiness Audit: llms.txt, Schema",
-  "what": "Audits whether AI assistants, AI search crawlers and AI shopping agents can read a website: 20 checks on AI crawler rules in robots.txt, bot walls, content without JavaScript, schema.org Product/Offer, llms.txt, sitemap, noindex/nosnippet, speed and MCP/OpenAPI discovery, with a 0-100 score and fixes",
-  "price": "$0.004 per `domain-audited` (FREE plan)"
+  "what": "Audits whether AI assistants, AI search crawlers and AI shopping agents can read a website: 20 checks on AI crawler rules in robots.txt, bot walls, content without JavaScript, schema.org Product/Offer, llms.txt, sitemap, noindex/nosnippet, speed and MCP/OpenAPI discovery, with a 0-100 score and fixes"
  }
 ]

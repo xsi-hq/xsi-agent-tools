@@ -12,6 +12,15 @@
 - With the open-source `skills` CLI (github.com/vercel-labs/skills, which discovers `skills/<name>/SKILL.md`): `npx skills add xsi-hq/xsi-agent-tools --skill <name>`.
 - Any Agent Skills client: use the folder as is (`SKILL.md` with `name` and `description` frontmatter).
 
+## Live x402 skills
+
+Prices read live on 2026-12-20; always re-read the HTTP 402 amount before paying. These two routes are live but not featured and not Tier 1.
+
+| Skill | Endpoint | What it does | Price |
+|---|---|---|---|
+| [supplier-payment-preflight](supplier-payment-preflight/SKILL.md) | `POST https://api.xsi-ai.com/v1/supplier-payment-preflight` | Preflight 1 supplier invoice payment: IBAN format/mod-97 checksum (masked in output), optional RF reference checksum, duplicate fingerprint vs buyer-supplied history (max 500), amount anomaly, due-date age; allow/review/block with named reasons. Format checks only: no bank or account-holder verification, decision is not a payment authorization | $0.05 per call |
+| [product-feed-validator](product-feed-validator/SKILL.md) | `POST https://api.xsi-ai.com/v1/product-feed-validator` | Validate up to 5,000 buyer-supplied feed items (body max 2 MiB) in one settlement: duplicate/missing ids, price/sale_price, currency, availability/condition, HTTPS links, GTIN checksum, brand+MPN, variants, shipping/returns; ready/block verdict, score, per-item errors (max 500 detailed), safe proposed fixes. Landing-page agreement and channel approval are not checked; ready is not channel approval | $0.09 per call |
+
 ## Live skill kept for reference
 
 | Skill | Actor | What it does | Base price |
