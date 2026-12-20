@@ -9,9 +9,12 @@ result without a second charge). This package never holds keys and never
 signs payments itself.
 
 Prices verified live 2026-12-20 (unpaid POST = HTTP 402 exact amount).
-Always re-read the live 402 before authorizing: ``call_tool`` enforces a
-price cap (default: the listed price) and refuses to call ``pay`` when the
-quoted amount exceeds it.
+Always re-read the live 402 before authorizing: before ``pay`` is ever
+called, ``call_tool`` asserts the free quote exactly -- listed atomic
+amount, scheme ``exact``, network ``eip155:8453`` (Base), the Base USDC
+asset and the XSI-AI ``payTo`` below -- plus the price cap (default: the
+listed price), and refuses to pay on any mismatch. An optional shared
+``Budget`` caps aggregate spend per process.
 
 Paused, not sold (HTTP 503, do not send payment): Google Ads Transparency,
 ad-signals and the 5 BYOK routes -- absent from TOOLS. KYB is not offered.
@@ -22,6 +25,7 @@ from __future__ import annotations
 import http.client
 import json
 import re
+import threading
 import time
 import urllib.error
 import urllib.request
@@ -36,6 +40,13 @@ __all__ = [
     "Quote",
     "CallResult",
     "PriceCapError",
+    "QuoteMismatchError",
+    "BudgetExceededError",
+    "Budget",
+    "EXPECTED_NETWORK",
+    "EXPECTED_ASSET",
+    "EXPECTED_PAY_TO",
+    "assert_quote_exact",
     "parse_quote",
     "quote",
     "call_tool",
@@ -46,6 +57,14 @@ __all__ = [
 __version__ = "0.1.0"
 
 BASE = "https://api.xsi-ai.com"
+
+# Exact quote expectations, verified live 2026-12-20 on the free 402 of
+# every listed tool (supplier 50000, feed 90000, token/einvoice 20000
+# atomic). ``call_tool`` refuses to call ``pay`` on any deviation; pass
+# explicit ``expected_*`` overrides only for a different deployment.
+EXPECTED_NETWORK = "eip155:8453"  # Base
+EXPECTED_ASSET = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"  # USDC on Base
+EXPECTED_PAY_TO = "0xe6b3a8a917223549a4AD858a63318779ED41DfC8"
 
 
 @dataclass(frozen=True)
@@ -212,6 +231,90 @@ class PriceCapError(Exception):
         self.max_price_usdc = max_price_usdc
 
 
+class QuoteMismatchError(Exception):
+    """Live 402 does not exactly match amount/asset/payTo/network/scheme.
+
+    ``pay`` is not called.
+    """
+
+    def __init__(self, tool: str, field: str, expected: Any, got: Any) -> None:
+        super().__init__(
+            f"quote mismatch for {tool}: {field} expected {expected!r}, "
+            f"got {got!r}; payment not attempted"
+        )
+        self.tool = tool
+        self.field = field
+        self.expected = expected
+        self.got = got
+
+
+class BudgetExceededError(Exception):
+    """Shared aggregate budget would be exceeded. ``pay`` is not called."""
+
+
+class Budget:
+    """Aggregate per-process spend cap, shared across tools/calls.
+
+    Amounts are tracked in atomic USDC (6 decimals) to avoid float drift.
+    The exact quoted amount is reserved before ``pay`` runs and is not
+    refunded if the paid retry then fails or replays: conservative by
+    design. State is in-memory only -- it resets on restart and is not
+    shared across processes, so it bounds one agent process, not a wallet.
+    """
+
+    def __init__(self, total_usdc: float) -> None:
+        if total_usdc < 0:
+            raise ValueError("budget total_usdc must be >= 0")
+        self.total_atomic = round(total_usdc * 1_000_000)
+        self.spent_atomic = 0
+        self._lock = threading.Lock()
+
+    @property
+    def spent_usdc(self) -> float:
+        return self.spent_atomic / 1_000_000
+
+    @property
+    def remaining_usdc(self) -> float:
+        return (self.total_atomic - self.spent_atomic) / 1_000_000
+
+    def reserve(self, amount_atomic: int) -> None:
+        with self._lock:
+            if self.spent_atomic + amount_atomic > self.total_atomic:
+                raise BudgetExceededError(
+                    f"aggregate budget exceeded: spent {self.spent_usdc} + "
+                    f"{amount_atomic / 1_000_000} USDC > budget "
+                    f"{self.total_atomic / 1_000_000} USDC; payment not attempted"
+                )
+            self.spent_atomic += amount_atomic
+
+
+def assert_quote_exact(
+    name: str,
+    quote_: Quote,
+    *,
+    expected_network: str = EXPECTED_NETWORK,
+    expected_asset: str = EXPECTED_ASSET,
+    expected_pay_to: str = EXPECTED_PAY_TO,
+) -> None:
+    """Assert a free 402 quote exactly before any payment is authorized."""
+    tool = _tool(name)
+    expected_amount = str(round(tool.price_usdc * 1_000_000))
+    checks = [
+        ("amount", expected_amount, quote_.amount),
+        ("scheme", "exact", quote_.scheme),
+        ("network", expected_network, quote_.network),
+    ]
+    for field, expected, got in checks:
+        if got != expected:
+            raise QuoteMismatchError(name, field, expected, got)
+    for field, expected, got in [
+        ("asset", expected_asset, quote_.asset),
+        ("payTo", expected_pay_to, quote_.pay_to),
+    ]:
+        if not isinstance(got, str) or got.lower() != expected.lower():
+            raise QuoteMismatchError(name, field, expected, got)
+
+
 # transport(url, headers, body_bytes) -> (status, response_bytes)
 Transport = Callable[[str, Mapping[str, str], bytes], "tuple[int, bytes]"]
 PayCallback = Callable[[Quote, Any], Mapping[str, str]]
@@ -376,13 +479,19 @@ def call_tool(
     *,
     pay: Optional[PayCallback] = None,
     max_price_usdc: Optional[float] = None,
+    budget: Optional[Budget] = None,
+    expected_network: str = EXPECTED_NETWORK,
+    expected_asset: str = EXPECTED_ASSET,
+    expected_pay_to: str = EXPECTED_PAY_TO,
     base_url: str = BASE,
     idempotency_key: Optional[str] = None,
     transport: Optional[Transport] = None,
 ) -> CallResult:
-    """Quote, enforce the price cap, then (only with ``pay``) settle and
-    retry once with the same Idempotency-Key. Without ``pay``, returns the
-    unpaid 402 result."""
+    """Quote, assert it exactly (amount/scheme/network/asset/payTo),
+    enforce the price cap and optional aggregate ``budget``, then (only
+    with ``pay``) settle and retry once with the same Idempotency-Key,
+    which is returned on the result. Without ``pay``, returns the unpaid
+    402 result and charges no budget."""
     tool = _tool(name)
     key = idempotency_key or str(uuid.uuid4())
     first = quote(
@@ -397,6 +506,15 @@ def call_tool(
     cap = tool.price_usdc if max_price_usdc is None else max_price_usdc
     if first.quote.amount_usdc > cap:
         raise PriceCapError(name, first.quote, cap)
+    assert_quote_exact(
+        name,
+        first.quote,
+        expected_network=expected_network,
+        expected_asset=expected_asset,
+        expected_pay_to=expected_pay_to,
+    )
+    if budget is not None:
+        budget.reserve(int(first.quote.amount))
     payment_headers = pay(first.quote, first.body)
     status, body = _post(
         tool,

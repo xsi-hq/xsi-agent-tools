@@ -2,7 +2,7 @@
 
 Zero-dependency Python client for XSI-AI pay-per-call data tools for AI agents, settled in USDC on Base via the [x402](https://www.x402.org) protocol. No account or API key: POST a JSON payload, an unpaid call returns HTTP 402 with the exact amount (free quote; invalid input is HTTP 400 before any charge), then retry with payment headers from your own x402 stack. This package never holds keys and never signs payments — you inject a `pay` callback.
 
-Prices verified live on 2026-12-20 (unpaid POST = HTTP 402 exact amount). Always re-read the live 402 before authorizing; `call_tool` enforces a price cap (default: the listed price) and refuses to call `pay` above it.
+Prices verified live on 2026-12-20 (unpaid POST = HTTP 402 exact amount). Always re-read the live 402 before authorizing; before `pay` runs, `call_tool` asserts the free quote exactly (listed atomic amount, scheme `exact`, Base network `eip155:8453`, Base USDC asset, XSI-AI `payTo`), enforces the price cap (default: the listed price) and an optional shared aggregate `Budget`, and refuses to call `pay` on any mismatch.
 
 | Tool | Route | Price (USDC/call) | Example payload |
 |---|---|---|---|
@@ -49,15 +49,19 @@ def pay(quote, raw_402):
     # quote.pay_to / quote.network, return payment headers for one retry.
     return {"PAYMENT-SIGNATURE": sign_exact_evm(quote, raw_402)}
 
+from xsi_ai_x402 import Budget
+
 result = call_tool(
     "domain_rdap",
     {"domains": ["example.com"]},
     pay=pay,
     max_price_usdc=0.002,  # cap; defaults to the listed price
+    budget=Budget(0.20),  # optional aggregate cap, shared across calls
 )
+# result.idempotency_key is returned for replay/audit.
 ```
 
-Every call sends an `Idempotency-Key` (auto-generated UUID, or pass your own); the paid retry reuses the same key, and the same key + same body within 24h replays the settled result without a second charge. Signed Ed25519 proof on responses, verify free: `POST https://api.xsi-ai.com/v1/verify-proof` (JWKS https://api.xsi-ai.com/.well-known/jwks.json).
+Every call sends an `Idempotency-Key` (auto-generated UUID, or pass your own) and returns it on the result; the paid retry reuses the same key, and the same key + same body within 24h replays the settled result without a second charge. `Budget` is per-process: it resets on restart, is not shared across processes, and is charged before payment without refund on failure/replay. Signed Ed25519 proof on responses, verify free: `POST https://api.xsi-ai.com/v1/verify-proof` (JWKS https://api.xsi-ai.com/.well-known/jwks.json).
 
 Framework examples (optional; install the framework yourself — none is a
 dependency of this package). Each wraps `call_tool`, takes an injectable
@@ -67,9 +71,10 @@ dependency of this package). Each wraps `call_tool`, takes an injectable
 - CrewAI: [examples/crewai_tool.py](examples/crewai_tool.py) — `BaseTool` subclasses with a pydantic `args_schema`
 - AutoGen: [examples/autogen_tool.py](examples/autogen_tool.py) — `autogen_core.tools.FunctionTool` over typed functions
 
-All three expose the same six tools via `make_tools(pay=...)` (or one
-`make_<tool>_tool(pay=...)` each; `pay` is injectable and never part of a
-tool schema): company verify FR/EU by name (0.004 USDC, no SIREN needed;
+All three expose the same six tools via `make_tools(pay=..., budget_usdc=...)` (or one
+`make_<tool>_tool(pay=..., budget=..., idempotency_key=...)` each; `pay`,
+budget and key are injectable and never part of a tool schema; per-call cap
+is the listed price, max 0.09 USDC; results return `idempotency_key`): company verify FR/EU by name (0.004 USDC, no SIREN needed;
 EU FSF + OFAC, UN unknown/not checked), URL safety batch 25 (0.012 USDC),
 supplier payment preflight (0.05 USDC; format checks only, no bank or
 account-holder verification, decision is not a payment authorization),

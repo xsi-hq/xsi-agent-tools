@@ -21,8 +21,13 @@ XML may be billable per ``GET /v1/refunds``.
 
 Without a ``pay`` callback each tool returns the free HTTP 402 quote
 (exact amount, network, payTo) instead of charging anything. With one,
-``xsi_ai_x402.call_tool`` enforces the listed price as a cap before it
-ever calls ``pay``; this example never holds keys and never signs.
+``xsi_ai_x402.call_tool`` asserts the free 402 exactly (listed atomic
+amount, scheme, Base network, USDC asset, payTo), enforces the listed
+price as a per-call cap (max 0.09 USDC) and an optional shared aggregate
+``Budget`` (``make_tools(pay=..., budget_usdc=...)``; per-process, resets
+on restart, charged before payment and not refunded on failure/replay)
+before it ever calls ``pay``. Every result returns its
+``idempotency_key``; this example never holds keys and never signs.
 """
 
 from __future__ import annotations
@@ -42,16 +47,36 @@ except ImportError:  # Older layouts exposed the same class via crewai_tools.
             "crewai_tool.py needs CrewAI: pip install crewai"
         ) from exc
 
-from xsi_ai_x402 import TOOLS, call_tool
+from xsi_ai_x402 import TOOLS, Budget, call_tool
 
 
-def _run(name: str, payload: Mapping[str, Any], pay: Optional[Callable]) -> str:
-    result = call_tool(name, payload, pay=pay)
+def _run(
+    name: str,
+    payload: Mapping[str, Any],
+    pay: Optional[Callable],
+    budget: Optional[Budget] = None,
+    idempotency_key: Optional[str] = None,
+) -> str:
+    # Per-call cap is the listed price (max 0.09 USDC here, under 0.10);
+    # call_tool additionally asserts the free 402 exactly (atomic amount,
+    # scheme, Base network, USDC asset, payTo) before ``pay`` can run.
+    result = call_tool(
+        name,
+        payload,
+        pay=pay,
+        max_price_usdc=min(TOOLS[name].price_usdc, 0.10),
+        budget=budget,
+        idempotency_key=idempotency_key,
+    )
     return json.dumps(
         {
             "status": result.status,
+            "idempotency_key": result.idempotency_key,
             "quote_amount_atomic": result.quote.amount if result.quote else None,
             "quote_amount_usdc": result.quote.amount_usdc if result.quote else None,
+            "quote_network": result.quote.network if result.quote else None,
+            "quote_asset": result.quote.asset if result.quote else None,
+            "quote_pay_to": result.quote.pay_to if result.quote else None,
             "body": result.body,
         }
     )
@@ -118,12 +143,27 @@ class EinvoiceDiagnosticInput(BaseModel):
 
 
 class _XsiTool(BaseTool):
-    # Kept out of the tool schema: the agent must never supply a signer.
+    # Kept out of the tool schema: the agent must never supply a signer,
+    # a budget, or an idempotency key.
     _pay: Optional[Callable] = PrivateAttr(default=None)
+    _budget: Optional[Budget] = PrivateAttr(default=None)
+    _idempotency_key: Optional[str] = PrivateAttr(default=None)
 
-    def __init__(self, pay: Optional[Callable] = None, **kwargs: Any) -> None:
+    def __init__(
+        self,
+        pay: Optional[Callable] = None,
+        budget: Optional[Budget] = None,
+        idempotency_key: Optional[str] = None,
+        **kwargs: Any,
+    ) -> None:
         super().__init__(**kwargs)
         self._pay = pay
+        self._budget = budget
+        # Reuse a supplied key only to replay the exact same body.
+        self._idempotency_key = idempotency_key
+
+    def _call(self, name: str, payload: Mapping[str, Any]) -> str:
+        return _run(name, payload, self._pay, self._budget, self._idempotency_key)
 
 
 class XsiCompanyVerifyTool(_XsiTool):
@@ -137,7 +177,7 @@ class XsiCompanyVerifyTool(_XsiTool):
     args_schema: Type[BaseModel] = CompanyVerifyInput
 
     def _run(self, name: str) -> str:
-        return _run("company_verify_fr_eu", {"name": name}, self._pay)
+        return self._call("company_verify_fr_eu", {"name": name})
 
 
 class XsiUrlSafetyBatchTool(_XsiTool):
@@ -151,7 +191,7 @@ class XsiUrlSafetyBatchTool(_XsiTool):
     args_schema: Type[BaseModel] = UrlSafetyBatchInput
 
     def _run(self, urls: list[str]) -> str:
-        return _run("url_safety_batch_25", {"urls": urls}, self._pay)
+        return self._call("url_safety_batch_25", {"urls": urls})
 
 
 class XsiSupplierPaymentPreflightTool(_XsiTool):
@@ -176,7 +216,7 @@ class XsiSupplierPaymentPreflightTool(_XsiTool):
         currency: str,
         iban: str,
     ) -> str:
-        return _run(
+        return self._call(
             "supplier_payment_preflight",
             {
                 "supplier_id": supplier_id,
@@ -185,7 +225,6 @@ class XsiSupplierPaymentPreflightTool(_XsiTool):
                 "currency": currency,
                 "iban": iban,
             },
-            self._pay,
         )
 
 
@@ -207,7 +246,7 @@ class XsiProductFeedValidatorTool(_XsiTool):
     def _run(self, items: list[dict[str, Any]]) -> str:
         if not 1 <= len(items) <= 5000:
             raise ValueError("items must contain 1-5000 entries")
-        return _run("product_feed_validator", {"items": items}, self._pay)
+        return self._call("product_feed_validator", {"items": items})
 
 
 class XsiTokenSafetyBaseTool(_XsiTool):
@@ -224,7 +263,7 @@ class XsiTokenSafetyBaseTool(_XsiTool):
     args_schema: Type[BaseModel] = TokenSafetyBaseInput
 
     def _run(self, address: str) -> str:
-        return _run("token_safety_base", {"address": address}, self._pay)
+        return self._call("token_safety_base", {"address": address})
 
 
 class XsiEinvoiceDiagnosticTool(_XsiTool):
@@ -242,52 +281,73 @@ class XsiEinvoiceDiagnosticTool(_XsiTool):
     args_schema: Type[BaseModel] = EinvoiceDiagnosticInput
 
     def _run(self, xml: str, profile: str = "auto") -> str:
-        return _run(
-            "einvoice_diagnostic", {"xml": xml, "profile": profile}, self._pay
+        return self._call(
+            "einvoice_diagnostic", {"xml": xml, "profile": profile}
         )
 
 
-def make_company_verify_tool(pay: Optional[Callable] = None) -> XsiCompanyVerifyTool:
-    return XsiCompanyVerifyTool(pay=pay)
+def make_company_verify_tool(
+    pay: Optional[Callable] = None,
+    budget: Optional[Budget] = None,
+    idempotency_key: Optional[str] = None,
+) -> XsiCompanyVerifyTool:
+    return XsiCompanyVerifyTool(pay=pay, budget=budget, idempotency_key=idempotency_key)
 
 
 def make_url_safety_batch_tool(
     pay: Optional[Callable] = None,
+    budget: Optional[Budget] = None,
+    idempotency_key: Optional[str] = None,
 ) -> XsiUrlSafetyBatchTool:
-    return XsiUrlSafetyBatchTool(pay=pay)
+    return XsiUrlSafetyBatchTool(pay=pay, budget=budget, idempotency_key=idempotency_key)
 
 
 def make_supplier_payment_preflight_tool(
     pay: Optional[Callable] = None,
+    budget: Optional[Budget] = None,
+    idempotency_key: Optional[str] = None,
 ) -> XsiSupplierPaymentPreflightTool:
-    return XsiSupplierPaymentPreflightTool(pay=pay)
+    return XsiSupplierPaymentPreflightTool(pay=pay, budget=budget, idempotency_key=idempotency_key)
 
 
 def make_product_feed_validator_tool(
     pay: Optional[Callable] = None,
+    budget: Optional[Budget] = None,
+    idempotency_key: Optional[str] = None,
 ) -> XsiProductFeedValidatorTool:
-    return XsiProductFeedValidatorTool(pay=pay)
+    return XsiProductFeedValidatorTool(pay=pay, budget=budget, idempotency_key=idempotency_key)
 
 
 def make_token_safety_base_tool(
     pay: Optional[Callable] = None,
+    budget: Optional[Budget] = None,
+    idempotency_key: Optional[str] = None,
 ) -> XsiTokenSafetyBaseTool:
-    return XsiTokenSafetyBaseTool(pay=pay)
+    return XsiTokenSafetyBaseTool(pay=pay, budget=budget, idempotency_key=idempotency_key)
 
 
 def make_einvoice_diagnostic_tool(
     pay: Optional[Callable] = None,
+    budget: Optional[Budget] = None,
+    idempotency_key: Optional[str] = None,
 ) -> XsiEinvoiceDiagnosticTool:
-    return XsiEinvoiceDiagnosticTool(pay=pay)
+    return XsiEinvoiceDiagnosticTool(pay=pay, budget=budget, idempotency_key=idempotency_key)
 
 
-def make_tools(pay: Optional[Callable] = None) -> list[BaseTool]:
-    """All six XSI-AI tools, ready for a CrewAI Agent's ``tools=`` list."""
+def make_tools(
+    pay: Optional[Callable] = None, budget_usdc: Optional[float] = None
+) -> list[BaseTool]:
+    """All six XSI-AI tools, ready for a CrewAI Agent's ``tools=`` list.
+
+    ``budget_usdc`` creates one aggregate Budget shared by all six tools
+    for this process (see ``xsi_ai_x402.Budget`` limits).
+    """
+    budget = Budget(budget_usdc) if budget_usdc is not None else None
     return [
-        make_company_verify_tool(pay),
-        make_url_safety_batch_tool(pay),
-        make_supplier_payment_preflight_tool(pay),
-        make_product_feed_validator_tool(pay),
-        make_token_safety_base_tool(pay),
-        make_einvoice_diagnostic_tool(pay),
+        make_company_verify_tool(pay, budget),
+        make_url_safety_batch_tool(pay, budget),
+        make_supplier_payment_preflight_tool(pay, budget),
+        make_product_feed_validator_tool(pay, budget),
+        make_token_safety_base_tool(pay, budget),
+        make_einvoice_diagnostic_tool(pay, budget),
     ]

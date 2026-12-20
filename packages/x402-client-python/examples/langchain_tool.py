@@ -19,8 +19,13 @@ XML may be billable per ``GET /v1/refunds``.
 
 Without a ``pay`` callback each tool returns the free HTTP 402 quote
 (exact amount, network, payTo) instead of charging anything. With one,
-``xsi_ai_x402.call_tool`` enforces the listed price as a cap before it
-ever calls ``pay``; ``pay`` is closed over, never part of a tool schema,
+``xsi_ai_x402.call_tool`` asserts the free 402 exactly (listed atomic
+amount, scheme, Base network, USDC asset, payTo), enforces the listed
+price as a per-call cap (max 0.09 USDC) and an optional shared aggregate
+``Budget`` (``make_tools(pay=..., budget_usdc=...)``; per-process, resets
+on restart, charged before payment and not refunded on failure/replay)
+before it ever calls ``pay``. Every result returns its
+``idempotency_key``; ``pay`` is closed over, never part of a tool schema,
 and this example never holds keys and never signs.
 """
 
@@ -29,22 +34,46 @@ from __future__ import annotations
 import json
 from typing import Any, Callable, Mapping, Optional
 
-from xsi_ai_x402 import TOOLS, call_tool
+from xsi_ai_x402 import TOOLS, Budget, call_tool
 
 
-def _run(name: str, payload: Mapping[str, Any], pay: Optional[Callable]) -> str:
-    result = call_tool(name, payload, pay=pay)
+def _run(
+    name: str,
+    payload: Mapping[str, Any],
+    pay: Optional[Callable],
+    budget: Optional[Budget] = None,
+    idempotency_key: Optional[str] = None,
+) -> str:
+    # Per-call cap is the listed price (max 0.09 USDC here, under 0.10);
+    # call_tool additionally asserts the free 402 exactly (atomic amount,
+    # scheme, Base network, USDC asset, payTo) before ``pay`` can run.
+    result = call_tool(
+        name,
+        payload,
+        pay=pay,
+        max_price_usdc=min(TOOLS[name].price_usdc, 0.10),
+        budget=budget,
+        idempotency_key=idempotency_key,
+    )
     return json.dumps(
         {
             "status": result.status,
+            "idempotency_key": result.idempotency_key,
             "quote_amount_atomic": result.quote.amount if result.quote else None,
             "quote_amount_usdc": result.quote.amount_usdc if result.quote else None,
+            "quote_network": result.quote.network if result.quote else None,
+            "quote_asset": result.quote.asset if result.quote else None,
+            "quote_pay_to": result.quote.pay_to if result.quote else None,
             "body": result.body,
         }
     )
 
 
-def make_company_verify_tool(pay: Optional[Callable] = None):
+def make_company_verify_tool(
+    pay: Optional[Callable] = None,
+    budget: Optional[Budget] = None,
+    idempotency_key: Optional[str] = None,
+):
     """Company verify by name (0.004 USDC/call) as a LangChain tool."""
     from langchain_core.tools import StructuredTool
     from pydantic import BaseModel, Field
@@ -56,7 +85,7 @@ def make_company_verify_tool(pay: Optional[Callable] = None):
         )
 
     return StructuredTool.from_function(
-        func=lambda name: _run("company_verify_fr_eu", {"name": name}, pay),
+        func=lambda name: _run("company_verify_fr_eu", {"name": name}, pay, budget, idempotency_key),
         name="xsi_company_verify_fr_eu",
         description=TOOLS["company_verify_fr_eu"].description
         + " Price 0.004 USDC per call via x402 on Base.",
@@ -64,7 +93,11 @@ def make_company_verify_tool(pay: Optional[Callable] = None):
     )
 
 
-def make_url_safety_batch_tool(pay: Optional[Callable] = None):
+def make_url_safety_batch_tool(
+    pay: Optional[Callable] = None,
+    budget: Optional[Budget] = None,
+    idempotency_key: Optional[str] = None,
+):
     """URL safety batch 25 (0.012 USDC/call) as a LangChain tool."""
     from langchain_core.tools import StructuredTool
     from pydantic import BaseModel, Field
@@ -77,7 +110,7 @@ def make_url_safety_batch_tool(pay: Optional[Callable] = None):
         )
 
     return StructuredTool.from_function(
-        func=lambda urls: _run("url_safety_batch_25", {"urls": urls}, pay),
+        func=lambda urls: _run("url_safety_batch_25", {"urls": urls}, pay, budget, idempotency_key),
         name="xsi_url_safety_batch_25",
         description=TOOLS["url_safety_batch_25"].description
         + " Price 0.012 USDC per call via x402 on Base.",
@@ -85,7 +118,11 @@ def make_url_safety_batch_tool(pay: Optional[Callable] = None):
     )
 
 
-def make_supplier_payment_preflight_tool(pay: Optional[Callable] = None):
+def make_supplier_payment_preflight_tool(
+    pay: Optional[Callable] = None,
+    budget: Optional[Budget] = None,
+    idempotency_key: Optional[str] = None,
+):
     """Supplier payment preflight (0.05 USDC/call) as a LangChain tool.
 
     Format checks only: no bank or account-holder verification, and the
@@ -124,6 +161,8 @@ def make_supplier_payment_preflight_tool(pay: Optional[Callable] = None):
                 "iban": iban,
             },
             pay,
+            budget,
+            idempotency_key,
         )
 
     return StructuredTool.from_function(
@@ -135,7 +174,11 @@ def make_supplier_payment_preflight_tool(pay: Optional[Callable] = None):
     )
 
 
-def make_product_feed_validator_tool(pay: Optional[Callable] = None):
+def make_product_feed_validator_tool(
+    pay: Optional[Callable] = None,
+    budget: Optional[Budget] = None,
+    idempotency_key: Optional[str] = None,
+):
     """Product feed validator (0.09 USDC/call) as a LangChain tool.
 
     Landing-page price/stock and channel approval are not checked; a
@@ -156,7 +199,7 @@ def make_product_feed_validator_tool(pay: Optional[Callable] = None):
     def product_feed_validator(items: list[dict[str, Any]]) -> str:
         if not 1 <= len(items) <= 5000:
             raise ValueError("items must contain 1-5000 entries")
-        return _run("product_feed_validator", {"items": items}, pay)
+        return _run("product_feed_validator", {"items": items}, pay, budget, idempotency_key)
 
     return StructuredTool.from_function(
         func=product_feed_validator,
@@ -167,7 +210,11 @@ def make_product_feed_validator_tool(pay: Optional[Callable] = None):
     )
 
 
-def make_token_safety_base_tool(pay: Optional[Callable] = None):
+def make_token_safety_base_tool(
+    pay: Optional[Callable] = None,
+    budget: Optional[Budget] = None,
+    idempotency_key: Optional[str] = None,
+):
     """Token safety Base (0.02 USDC/call) as a LangChain tool.
 
     Contract facts only: not a trading signal, no safety guarantee.
@@ -183,7 +230,7 @@ def make_token_safety_base_tool(pay: Optional[Callable] = None):
         )
 
     return StructuredTool.from_function(
-        func=lambda address: _run("token_safety_base", {"address": address}, pay),
+        func=lambda address: _run("token_safety_base", {"address": address}, pay, budget, idempotency_key),
         name="xsi_token_safety_base",
         description=TOOLS["token_safety_base"].description
         + " Price 0.02 USDC per call via x402 on Base.",
@@ -191,7 +238,11 @@ def make_token_safety_base_tool(pay: Optional[Callable] = None):
     )
 
 
-def make_einvoice_diagnostic_tool(pay: Optional[Callable] = None):
+def make_einvoice_diagnostic_tool(
+    pay: Optional[Callable] = None,
+    budget: Optional[Budget] = None,
+    idempotency_key: Optional[str] = None,
+):
     """E-invoice diagnostic beta (0.02 USDC/call) as a LangChain tool.
 
     Beta 59-rule subset, not official Peppol/KoSIT validation; malformed
@@ -210,7 +261,11 @@ def make_einvoice_diagnostic_tool(pay: Optional[Callable] = None):
 
     def einvoice_diagnostic(xml: str, profile: str = "auto") -> str:
         return _run(
-            "einvoice_diagnostic", {"xml": xml, "profile": profile}, pay
+            "einvoice_diagnostic",
+            {"xml": xml, "profile": profile},
+            pay,
+            budget,
+            idempotency_key,
         )
 
     return StructuredTool.from_function(
@@ -222,13 +277,20 @@ def make_einvoice_diagnostic_tool(pay: Optional[Callable] = None):
     )
 
 
-def make_tools(pay: Optional[Callable] = None) -> list:
-    """All six XSI-AI tools, ready for a LangChain agent's tool list."""
+def make_tools(
+    pay: Optional[Callable] = None, budget_usdc: Optional[float] = None
+) -> list:
+    """All six XSI-AI tools, ready for a LangChain agent's tool list.
+
+    ``budget_usdc`` creates one aggregate Budget shared by all six tools
+    for this process (see ``xsi_ai_x402.Budget`` limits).
+    """
+    budget = Budget(budget_usdc) if budget_usdc is not None else None
     return [
-        make_company_verify_tool(pay),
-        make_url_safety_batch_tool(pay),
-        make_supplier_payment_preflight_tool(pay),
-        make_product_feed_validator_tool(pay),
-        make_token_safety_base_tool(pay),
-        make_einvoice_diagnostic_tool(pay),
+        make_company_verify_tool(pay, budget),
+        make_url_safety_batch_tool(pay, budget),
+        make_supplier_payment_preflight_tool(pay, budget),
+        make_product_feed_validator_tool(pay, budget),
+        make_token_safety_base_tool(pay, budget),
+        make_einvoice_diagnostic_tool(pay, budget),
     ]
