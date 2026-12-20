@@ -1,0 +1,167 @@
+{
+  "version": 1,
+  "x402Version": 2,
+  "name": "XSI-AI x402 API",
+  "description": "Pay-per-call pre-flight checks for AI agents, USDC on Base via x402: FR/EU company verification by name (no SIREN needed, UN sanctions unknown/not checked) $0.004, export-QA batch $0.015, prompt-injection scanner batch-20 $0.015, URL safety batch-25 $0.012, EU VAT (VIES) verify $0.002, domain RDAP $0.002. Invalid input is rejected free (400) before payment; an unpaid valid POST returns HTTP 402 with the exact amount. Support: bilal@xsi-ai.com. Full catalog: https://api.xsi-ai.com/llms.txt",
+  "facilitator": "https://api.cdp.coinbase.com/platform/v2/x402",
+  "baseUrl": "https://api.xsi-ai.com",
+  "base_url": "https://api.xsi-ai.com",
+  "network": "eip155:8453",
+  "payTo": "0xe6b3a8a917223549a4AD858a63318779ED41DfC8",
+  "payments": {
+    "x402": {
+      "network": "eip155:8453",
+      "payTo": "0xe6b3a8a917223549a4AD858a63318779ED41DfC8",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "facilitator": "https://api.cdp.coinbase.com/platform/v2/x402"
+    }
+  },
+  "endpoints": [
+    {
+      "name": "company-verify-fr-eu",
+      "method": "POST",
+      "path": "/v1/company-verify-fr-eu",
+      "url": "https://api.xsi-ai.com/v1/company-verify-fr-eu",
+      "description": "Verify a French/EU company by company name (no SIREN needed), or by SIREN/SIRET or LEI. Example {\"name\":\"DANONE\"}. Returns SIRENE registry status, head-office SIRET and GLEIF LEI, plus EU FSF and OFAC sanctions screening with per-check evidence. UN sanctions lists are unknown/not checked, never reported as no_match. $0.004/call in USDC on Base via x402. Invalid input is rejected free (400) before payment.",
+      "price": "0.004",
+      "priceUsdc": "0.004",
+      "currency": "USDC",
+      "paid": true,
+      "body": "{\"name\": \"DANONE\"}"
+    },
+    {
+      "name": "export-qa-batch",
+      "method": "POST",
+      "path": "/v1/export-qa-batch",
+      "url": "https://api.xsi-ai.com/v1/export-qa-batch",
+      "description": "Export-QA batch: run 1-10 export-QA preset jobs (preset ids tool-*) on up to 100 user-supplied records total in one call and one settlement. $0.015/call in USDC on Base via x402. Invalid input is rejected free (400) before payment.",
+      "price": "0.015",
+      "priceUsdc": "0.015",
+      "currency": "USDC",
+      "paid": true,
+      "body": "{\"jobs\": [{\"preset\": \"tool-crm-deal-pipeline-export-qa\", \"records\": [{\"dealId\": \"ex-001\", \"stage\": \"example\", \"ownerRef\": \"ex-001\", \"amount\": 10, \"probability\": 10, \"expectedCloseAt\": \"2026-12-01\", \"createdAt\": \"2026-12-01\"}]}]}"
+    },
+    {
+      "name": "prompt-injection-scanner-batch-20",
+      "method": "POST",
+      "path": "/v1/actors/prompt-injection-scanner-batch-20",
+      "url": "https://api.xsi-ai.com/v1/actors/prompt-injection-scanner-batch-20",
+      "description": "Prompt-injection scanner batch: scan 1-20 public HTTPS URLs in one call and one settlement, passages with offsets, unicode audit, redacted exfiltration-link findings, opt-in cleaned quarantine text capped at 4000 chars per URL (not a safety guarantee). Example {\"input\":{\"urls\":[\"https://example.com/\"]}}. $0.015/call in USDC on Base via x402. Invalid input is rejected free (400) before payment.",
+      "price": "0.015",
+      "priceUsdc": "0.015",
+      "currency": "USDC",
+      "paid": true,
+      "body": "{\"input\": {\"urls\": [\"https://example.com/\"], \"includeCleanedText\": true}}"
+    },
+    {
+      "name": "url-safety-batch-25",
+      "method": "POST",
+      "path": "/v1/url-safety-batch-25",
+      "url": "https://api.xsi-ai.com/v1/url-safety-batch-25",
+      "description": "URL safety batch: screen 1-25 public URLs in one call and one settlement. Returns block/warn/clear per URL with listedIn attribution, redirect chain, domain age, brand-lookalike flags and summary counts. Listed/not listed by the source lists, not a determination that a site is fraudulent or safe. Example {\"urls\":[\"https://example.com\"]}. $0.012/call in USDC on Base via x402. Invalid or duplicate URLs are rejected free (400) before payment.",
+      "price": "0.012",
+      "priceUsdc": "0.012",
+      "currency": "USDC",
+      "paid": true,
+      "body": "{\"urls\": [\"https://example.com\"]}"
+    },
+    {
+      "name": "eu-vat-verify",
+      "method": "POST",
+      "path": "/v1/eu-vat-verify",
+      "url": "https://api.xsi-ai.com/v1/eu-vat-verify",
+      "description": "EU VAT validation via VIES for 1-5 VAT numbers: valid/invalid, trader name/address where disclosed, nameMatch against an expected name, consultationNumber when requesterVatNumber is sent (null without it). Example {\"countryCode\":\"FR\",\"vatNumber\":\"27552032534\"}. $0.002/call in USDC on Base via x402. Invalid input is rejected free (400) before payment.",
+      "price": "0.002",
+      "priceUsdc": "0.002",
+      "currency": "USDC",
+      "paid": true,
+      "body": "{\"countryCode\": \"FR\", \"vatNumber\": \"27552032534\"}"
+    },
+    {
+      "name": "domain-rdap",
+      "method": "POST",
+      "path": "/v1/domain-rdap",
+      "url": "https://api.xsi-ai.com/v1/domain-rdap",
+      "description": "Domain RDAP lookup for 1-5 domains: registrar, IANA id, registration/expiry dates, age, days to expiry, status, transfer lock, nameservers, DNSSEC and abuse email from direct registry RDAP. Unsupported-TLD domains return explicit found:null unknowns, never a guessed not-registered. Example {\"domains\":[\"example.com\"]}. $0.002/call in USDC on Base via x402. Malformed input is rejected free (400) before payment.",
+      "price": "0.002",
+      "priceUsdc": "0.002",
+      "currency": "USDC",
+      "paid": true,
+      "body": "{\"domains\": [\"example.com\"]}"
+    }
+  ],
+  "tools": [
+    {
+      "name": "company-verify-fr-eu",
+      "method": "POST",
+      "path": "/v1/company-verify-fr-eu",
+      "url": "https://api.xsi-ai.com/v1/company-verify-fr-eu",
+      "description": "Verify a French/EU company by company name (no SIREN needed), or by SIREN/SIRET or LEI. Example {\"name\":\"DANONE\"}. Returns SIRENE registry status, head-office SIRET and GLEIF LEI, plus EU FSF and OFAC sanctions screening with per-check evidence. UN sanctions lists are unknown/not checked, never reported as no_match. $0.004/call in USDC on Base via x402. Invalid input is rejected free (400) before payment.",
+      "price": "0.004",
+      "priceUsdc": "0.004",
+      "currency": "USDC",
+      "paid": true,
+      "body": "{\"name\": \"DANONE\"}"
+    },
+    {
+      "name": "export-qa-batch",
+      "method": "POST",
+      "path": "/v1/export-qa-batch",
+      "url": "https://api.xsi-ai.com/v1/export-qa-batch",
+      "description": "Export-QA batch: run 1-10 export-QA preset jobs (preset ids tool-*) on up to 100 user-supplied records total in one call and one settlement. $0.015/call in USDC on Base via x402. Invalid input is rejected free (400) before payment.",
+      "price": "0.015",
+      "priceUsdc": "0.015",
+      "currency": "USDC",
+      "paid": true,
+      "body": "{\"jobs\": [{\"preset\": \"tool-crm-deal-pipeline-export-qa\", \"records\": [{\"dealId\": \"ex-001\", \"stage\": \"example\", \"ownerRef\": \"ex-001\", \"amount\": 10, \"probability\": 10, \"expectedCloseAt\": \"2026-12-01\", \"createdAt\": \"2026-12-01\"}]}]}"
+    },
+    {
+      "name": "prompt-injection-scanner-batch-20",
+      "method": "POST",
+      "path": "/v1/actors/prompt-injection-scanner-batch-20",
+      "url": "https://api.xsi-ai.com/v1/actors/prompt-injection-scanner-batch-20",
+      "description": "Prompt-injection scanner batch: scan 1-20 public HTTPS URLs in one call and one settlement, passages with offsets, unicode audit, redacted exfiltration-link findings, opt-in cleaned quarantine text capped at 4000 chars per URL (not a safety guarantee). Example {\"input\":{\"urls\":[\"https://example.com/\"]}}. $0.015/call in USDC on Base via x402. Invalid input is rejected free (400) before payment.",
+      "price": "0.015",
+      "priceUsdc": "0.015",
+      "currency": "USDC",
+      "paid": true,
+      "body": "{\"input\": {\"urls\": [\"https://example.com/\"], \"includeCleanedText\": true}}"
+    },
+    {
+      "name": "url-safety-batch-25",
+      "method": "POST",
+      "path": "/v1/url-safety-batch-25",
+      "url": "https://api.xsi-ai.com/v1/url-safety-batch-25",
+      "description": "URL safety batch: screen 1-25 public URLs in one call and one settlement. Returns block/warn/clear per URL with listedIn attribution, redirect chain, domain age, brand-lookalike flags and summary counts. Listed/not listed by the source lists, not a determination that a site is fraudulent or safe. Example {\"urls\":[\"https://example.com\"]}. $0.012/call in USDC on Base via x402. Invalid or duplicate URLs are rejected free (400) before payment.",
+      "price": "0.012",
+      "priceUsdc": "0.012",
+      "currency": "USDC",
+      "paid": true,
+      "body": "{\"urls\": [\"https://example.com\"]}"
+    },
+    {
+      "name": "eu-vat-verify",
+      "method": "POST",
+      "path": "/v1/eu-vat-verify",
+      "url": "https://api.xsi-ai.com/v1/eu-vat-verify",
+      "description": "EU VAT validation via VIES for 1-5 VAT numbers: valid/invalid, trader name/address where disclosed, nameMatch against an expected name, consultationNumber when requesterVatNumber is sent (null without it). Example {\"countryCode\":\"FR\",\"vatNumber\":\"27552032534\"}. $0.002/call in USDC on Base via x402. Invalid input is rejected free (400) before payment.",
+      "price": "0.002",
+      "priceUsdc": "0.002",
+      "currency": "USDC",
+      "paid": true,
+      "body": "{\"countryCode\": \"FR\", \"vatNumber\": \"27552032534\"}"
+    },
+    {
+      "name": "domain-rdap",
+      "method": "POST",
+      "path": "/v1/domain-rdap",
+      "url": "https://api.xsi-ai.com/v1/domain-rdap",
+      "description": "Domain RDAP lookup for 1-5 domains: registrar, IANA id, registration/expiry dates, age, days to expiry, status, transfer lock, nameservers, DNSSEC and abuse email from direct registry RDAP. Unsupported-TLD domains return explicit found:null unknowns, never a guessed not-registered. Example {\"domains\":[\"example.com\"]}. $0.002/call in USDC on Base via x402. Malformed input is rejected free (400) before payment.",
+      "price": "0.002",
+      "priceUsdc": "0.002",
+      "currency": "USDC",
+      "paid": true,
+      "body": "{\"domains\": [\"example.com\"]}"
+    }
+  ]
+}
