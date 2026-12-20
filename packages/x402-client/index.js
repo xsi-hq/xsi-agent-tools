@@ -1,0 +1,254 @@
+// @xsi-ai/x402 — zero-dependency client for XSI-AI pay-per-call tools (x402, USDC on Base).
+//
+// Flow: POST a JSON payload unpaid -> HTTP 402 with the exact amount (free
+// quote, invalid input is HTTP 400 before any charge) -> your injected `pay`
+// callback signs with your own x402 stack and returns payment headers ->
+// one retry with the same Idempotency-Key (same key + same body within 24h
+// replays the settled result without a second charge). This package never
+// holds keys and never signs payments itself.
+//
+// Prices below verified live 2026-12-20 (unpaid POST = HTTP 402 exact
+// amount). Always re-read the live 402 before authorizing: `callTool`
+// enforces a price cap (default: the listed price) and refuses to call
+// `pay` when the quoted amount exceeds it.
+//
+// Paused, not sold (HTTP 503, do not send payment): Google Ads Transparency,
+// ad-signals and the 5 BYOK routes — absent from TOOLS. KYB is not offered.
+
+/** API base URL. */
+export const BASE = "https://api.xsi-ai.com";
+
+/**
+ * @typedef {Object} ToolInfo
+ * @property {string} route POST route on BASE.
+ * @property {number} priceUsdc Listed price per call, USDC (exact 402 amount / 1e6).
+ * @property {string} description What the tool returns.
+ * @property {Record<string, unknown>} example Example payload (valid unpaid = 402).
+ */
+
+/** @type {Record<string, ToolInfo>} */
+export const TOOLS = {
+  company_verify_fr_eu: {
+    route: "/v1/company-verify-fr-eu",
+    priceUsdc: 0.004,
+    description:
+      "Verify a French/EU company by name - no SIREN needed (SIRENE/GLEIF + EU FSF and OFAC screening; UN unknown, not checked).",
+    example: { name: "DANONE" },
+  },
+  hacker_news: {
+    route: "/v1/actors/hacker-news-for-agents",
+    priceUsdc: 0.005,
+    description: "Hacker News search/top stories with threaded comments as Markdown.",
+    example: { input: { source: "search", query: "x402", maxItems: 5 } },
+  },
+  url_safety_preflight: {
+    route: "/v1/url-safety-preflight",
+    priceUsdc: 0.004,
+    description: "Phishing/safety preflight for 1-5 public URLs before opening them.",
+    example: { urls: ["http://github.com"] },
+  },
+  eu_vat_verify: {
+    route: "/v1/eu-vat-verify",
+    priceUsdc: 0.002,
+    description: "EU VAT VIES check, 1-5 VAT numbers per call.",
+    example: { countryCode: "FR", vatNumber: "27552032534" },
+  },
+  domain_rdap: {
+    route: "/v1/domain-rdap",
+    priceUsdc: 0.002,
+    description: "RDAP lookup for 1-5 domains: registrar, expiry, age, DNSSEC.",
+    example: { domains: ["example.com"] },
+  },
+  export_qa_batch: {
+    route: "/v1/export-qa-batch",
+    priceUsdc: 0.015,
+    description: "QA up to 100 export records across 1-10 preset jobs in one settlement.",
+    example: {
+      jobs: [
+        {
+          preset: "tool-crm-deal-pipeline-export-qa",
+          records: [
+            {
+              dealId: "ex-001",
+              stage: "example",
+              ownerRef: "ex-001",
+              amount: 10,
+              probability: 10,
+              expectedCloseAt: "2026-12-01",
+              createdAt: "2026-12-01",
+            },
+          ],
+        },
+      ],
+    },
+  },
+  prompt_injection_batch_20: {
+    route: "/v1/actors/prompt-injection-scanner-batch-20",
+    priceUsdc: 0.015,
+    description: "Scan 1-20 public HTTPS URLs for prompt injection before ingesting them.",
+    example: { input: { urls: ["https://example.com/"], includeCleanedText: true } },
+  },
+  url_safety_batch_25: {
+    route: "/v1/url-safety-batch-25",
+    priceUsdc: 0.012,
+    description: "Screen 1-25 URLs in one settlement: block/warn/clear per URL.",
+    example: { urls: ["http://github.com"] },
+  },
+};
+
+/**
+ * @typedef {Object} Quote
+ * @property {string} amount Atomic amount string from the 402 (USDC has 6 decimals).
+ * @property {number} amountUsdc amount / 1e6.
+ * @property {string|null} network CAIP-2 network, e.g. "eip155:8453" (Base).
+ * @property {string|null} asset Token contract address.
+ * @property {string|null} payTo Recipient address.
+ * @property {string|null} scheme Payment scheme, e.g. "exact".
+ * @property {Record<string, unknown>} raw The raw accepts[0] entry.
+ */
+
+/**
+ * Parse an x402 HTTP 402 body into a Quote. Returns null when the body
+ * carries no usable accepts entry.
+ * @param {unknown} body Parsed JSON body of a 402 response.
+ * @returns {Quote|null}
+ */
+export function parseQuote(body) {
+  if (!body || typeof body !== "object") return null;
+  const accepts = /** @type {{accepts?: unknown}} */ (body).accepts;
+  if (!Array.isArray(accepts) || accepts.length === 0) return null;
+  const first = accepts[0];
+  if (!first || typeof first !== "object") return null;
+  const amount = first.amount ?? first.maxAmountRequired;
+  if (amount === undefined || amount === null || !/^\d+$/.test(String(amount))) return null;
+  return {
+    amount: String(amount),
+    amountUsdc: Number(amount) / 1e6,
+    network: first.network ?? null,
+    asset: first.asset ?? null,
+    payTo: first.payTo ?? null,
+    scheme: first.scheme ?? null,
+    raw: first,
+  };
+}
+
+/** Thrown when the live 402 amount exceeds the caller's price cap. `pay` is not called. */
+export class PriceCapError extends Error {
+  /**
+   * @param {string} tool Tool name.
+   * @param {Quote} quote Parsed live quote.
+   * @param {number} maxPriceUsdc Cap that was exceeded, USDC.
+   */
+  constructor(tool, quote, maxPriceUsdc) {
+    super(
+      `price cap exceeded for ${tool}: quoted ${quote.amountUsdc} USDC > cap ${maxPriceUsdc} USDC; payment not attempted`,
+    );
+    this.name = "PriceCapError";
+    this.tool = tool;
+    this.quote = quote;
+    this.maxPriceUsdc = maxPriceUsdc;
+  }
+}
+
+/**
+ * @typedef {Object} CallOptions
+ * @property {((quote: Quote, body: unknown) => Promise<Record<string, string>>)|null} [pay]
+ *   Injectable payment callback: receives the parsed quote and raw 402 body,
+ *   returns payment headers for one retry. Omit to surface the 402 unpaid.
+ * @property {typeof fetch} [fetchImpl] Injectable fetch (tests); defaults to global fetch.
+ * @property {string|null} [idempotencyKey] Defaults to a fresh random UUID.
+ * @property {number} [maxPriceUsdc] Price cap; defaults to the tool's listed price.
+ * @property {string} [baseUrl] Defaults to BASE.
+ */
+
+/**
+ * @typedef {Object} CallResult
+ * @property {number} status HTTP status of the final response.
+ * @property {unknown} body Parsed JSON body (or raw text).
+ * @property {Quote|null} quote Parsed 402 quote, when one was received.
+ * @property {string} idempotencyKey Key sent on every attempt of this call.
+ */
+
+function newIdempotencyKey() {
+  if (globalThis.crypto?.randomUUID) return globalThis.crypto.randomUUID();
+  return `xsi-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+}
+
+/**
+ * Free quote: POST unpaid and parse the exact 402. Never pays.
+ * Invalid input returns status 400 with quote null, before any charge.
+ * @param {string} name Tool name (key of TOOLS).
+ * @param {Record<string, unknown>} payload JSON payload.
+ * @param {CallOptions} [options]
+ * @returns {Promise<CallResult>}
+ */
+export async function quote(name, payload, options = {}) {
+  const tool = TOOLS[name];
+  if (!tool) throw new Error(`unknown tool ${name}; known: ${Object.keys(TOOLS).sort().join(", ")}`);
+  const fetchImpl = options.fetchImpl ?? fetch;
+  const idempotencyKey = options.idempotencyKey ?? newIdempotencyKey();
+  const res = await fetchImpl((options.baseUrl ?? BASE) + tool.route, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "Idempotency-Key": idempotencyKey },
+    body: JSON.stringify(payload),
+  });
+  const text = await res.text();
+  let body;
+  try {
+    body = JSON.parse(text);
+  } catch {
+    body = text;
+  }
+  return { status: res.status, body, quote: res.status === 402 ? parseQuote(body) : null, idempotencyKey };
+}
+
+/**
+ * Quote, enforce the price cap, then (only with `pay`) settle and retry once
+ * with the same Idempotency-Key. Without `pay`, returns the unpaid 402 result.
+ * @param {string} name Tool name (key of TOOLS).
+ * @param {Record<string, unknown>} payload JSON payload.
+ * @param {CallOptions} [options]
+ * @returns {Promise<CallResult>}
+ */
+export async function callTool(name, payload, options = {}) {
+  const tool = TOOLS[name];
+  if (!tool) throw new Error(`unknown tool ${name}; known: ${Object.keys(TOOLS).sort().join(", ")}`);
+  const idempotencyKey = options.idempotencyKey ?? newIdempotencyKey();
+  const first = await quote(name, payload, { ...options, idempotencyKey });
+  if (first.status !== 402 || !options.pay) return first;
+  if (!first.quote) throw new Error(`402 without a parseable accepts entry for ${name}; payment not attempted`);
+  const cap = options.maxPriceUsdc ?? tool.priceUsdc;
+  if (first.quote.amountUsdc > cap) throw new PriceCapError(name, first.quote, cap);
+  const paymentHeaders = await options.pay(first.quote, first.body);
+  const fetchImpl = options.fetchImpl ?? fetch;
+  const res = await fetchImpl((options.baseUrl ?? BASE) + tool.route, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Idempotency-Key": idempotencyKey,
+      ...paymentHeaders,
+    },
+    body: JSON.stringify(payload),
+  });
+  const text = await res.text();
+  let body;
+  try {
+    body = JSON.parse(text);
+  } catch {
+    body = text;
+  }
+  return { status: res.status, body, quote: first.quote, idempotencyKey };
+}
+
+/**
+ * Bind shared defaults (pay callback, fetch, cap, base URL) once.
+ * @param {CallOptions} [defaults]
+ * @returns {{quote: typeof quote, callTool: typeof callTool, tools: typeof TOOLS}}
+ */
+export function createClient(defaults = {}) {
+  return {
+    tools: TOOLS,
+    quote: (name, payload, options = {}) => quote(name, payload, { ...defaults, ...options }),
+    callTool: (name, payload, options = {}) => callTool(name, payload, { ...defaults, ...options }),
+  };
+}
