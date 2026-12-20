@@ -1,5 +1,5 @@
 // Shared core for XSI-AI x402 tools — used by the AgentKit, Vercel AI SDK
-// and Mastra adapters in this folder. No account, no subscription: each call
+// and Mastra adapters in this folder. No account needed: each call
 // is paid per use in USDC on Base (eip155:8453) through x402.
 // Safety: callTool re-quotes for free and refuses to pay unless amount,
 // network, asset and payTo match exactly; a per-process budget caps total

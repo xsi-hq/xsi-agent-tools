@@ -2,7 +2,7 @@
 
 Drop-in tools for agent frameworks. Payment uses a dedicated low-balance
 Base wallet you control (server-side only, never a browser bundle).
-No account, no API key, no subscription: the agent pays per call in
+No account and no API key: the agent pays per call in
 USDC on Base (eip155:8453) through [x402](https://x402.org), capped at
 $0.02 per call in these examples. Invalid input returns HTTP 400 free,
 before any payment. Re-read the live 402 amount before paying.
