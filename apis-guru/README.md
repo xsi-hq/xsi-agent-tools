@@ -28,12 +28,13 @@ Ready-to-submit OpenAPI definition for the APIs.guru OpenAPI Directory
   not an event/hackathon API.
 - **Useful** — agent pre-flight trust checks (company/VAT/domain/URL
   verification, prompt-injection and export-QA batches, Hacker News for
-  agents), useful beyond the owner.
+  agents, supplier payment preflight, product feed validation, Base token
+  safety facts, e-invoice diagnostic beta), useful beyond the owner.
 - Machine-readable OpenAPI 3.1 definition; not already in the collection
   (checked `https://api.apis.guru/v2/list.json` and open upstream issues
   for `xsi-ai.com` / `XSI-AI` on 2026-12-20: absent, no duplicate).
 
-## Included operations (8, all live and purchasable)
+## Included operations (12, all live and purchasable)
 
 | Path | Price (USD/call) | Unsigned quote amount (USDC base units) |
 |---|---|---|
@@ -45,15 +46,26 @@ Ready-to-submit OpenAPI definition for the APIs.guru OpenAPI Directory
 | `POST /v1/url-safety-batch-25` | 0.012 | 12000 |
 | `POST /v1/actors/prompt-injection-scanner-batch-20` | 0.015 | 15000 |
 | `POST /v1/export-qa-batch` | 0.015 | 15000 |
+| `POST /v1/supplier-payment-preflight` | 0.05 | 50000 |
+| `POST /v1/product-feed-validator` | 0.09 | 90000 |
+| `POST /v1/token-safety-base` | 0.02 | 20000 |
+| `POST /v1/einvoice-diagnostic` | 0.02 | 20000 |
 
 Only live purchasable routes are included. UN sanctions lists are
 **unknown** (not checked), never reported as `no_match`.
 
-## Validation (2026-12-20, free unsigned probes only, no payment)
+## Validation (2026-12-20 and 2026-12-21, free unsigned probes only, no payment)
 
-For each of the 8 paths: POST with the spec example body returned `402`
-with the exact amount above on `eip155:8453`, and POST `{}` returned
-`400`. 16/16 checks passed. JSON parses; all `$ref`s resolve;
+For each of the 8 original paths: POST with the spec example body returned
+`402` with the exact amount above on `eip155:8453`, and POST `{}` returned
+`400`. 16/16 checks passed (2026-12-20). The 4 higher-ticket paths added
+2026-12-21 were re-probed the same way: example bodies returned `402` with
+amounts 50000/90000/20000/20000 and POST `{}` returned `400` — 8/8 passed.
+Limits stay explicit: supplier-payment-preflight is format checks only (no
+bank or account-holder verification), product-feed-validator `ready` is not
+channel approval, token-safety-base is facts only (not a trading signal or
+safety guarantee), einvoice-diagnostic is a beta 59-rule subset (not
+official Peppol/KoSIT validation). JSON parses; all `$ref`s resolve;
 `operationId`s are unique.
 
 ## How to submit (official process)
@@ -64,5 +76,13 @@ request an API be added is the web form at <https://apis.guru/add-api/>
 as definitions are auto-updated from their original source). Submit the
 raw URL above, provider `xsi-ai.com`, service `api`, categories
 `developer_tools` / `security` / `open_data`, logo
-`https://xsi-ai.com/icon-512.png`. Do not submit twice; check
+`https://xsi-ai.com/icon-512.png`. Do not submit twice; the submission already exists as
+`APIs-guru/openapi-directory` issue #5464 — after a spec update merges to
+`main`, comment on that issue instead of resubmitting (definitions are
+re-fetched from the raw source URL). Check
 `https://api.apis.guru/v2/list.json` and open upstream issues first.
+
+Note (2026-12-21): operation descriptions for the 4 higher-ticket paths carry
+an explicit limits sentence in this submission spec; the live full OpenAPI
+summaries are truncated, so this spec is intentionally more explicit than
+live until the live summaries are aligned post-freeze.

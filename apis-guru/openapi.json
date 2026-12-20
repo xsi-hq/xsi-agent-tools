@@ -12,7 +12,7 @@
     "x-logo": {
       "url": "https://xsi-ai.com/icon-512.png"
     },
-    "description": "Pay-per-call data APIs for AI agents, sold only via x402 (USDC on Base). Featured 5: company-verify-fr-eu $0.004/call, hacker-news-for-agents $0.005/call, url-safety-preflight $0.004/call for 1-5 URLs, eu-vat-verify $0.002/call for 1-5 VAT ids, domain-rdap $0.002/call for 1-5 domains. Invalid input is rejected free (400) before payment; x402 settlement happens only on a successful result; every featured result declares continuation/relatedCalls for the next call. Lightweight spec: the 5 featured tools only (full catalog at /openapi.json). How to pay: POST without PAYMENT-SIGNATURE to get the 402 requirements (amount, asset, network, payTo), then retry with PAYMENT-SIGNATURE. Credit packs are no longer sold; existing credit balances remain usable with their API key (balance at GET /v1/balance). 830 routes = 75 products + 755 export-QA preset routes served by 1 export-QA engine (76 distinct capabilities incl. the engine, which has no route of its own); presets are not distinct products; new variants frozen. Refund policy: One policy everywhere: a GET/HEAD or empty-body discovery probe returns the 402 payment requirements and is never charged; invalid input (including an empty JSON object {}) is rejected free (400) before payment, and a payment sent with invalid input is never settled; x402 payments are settled only on a successful result. If a settled result is demonstrably false due to our error, open a support ticket (https://xsi-ai.com/support) or email bilal@xsi-ai.com with the endpoint, input, call time and Base tx hash: a verified false-result claim is refunded in USDC to the paying address. New calls are sold only via x402 (USDC on Base). Legacy note (existing accounts only): prepaid balances are no longer sold and are not cash-refundable; if execution fails after a legacy debit the balance is restored automatically to the same key, and a payment-provider refund or dispute claws back the corresponding unused balance. Support: bilal@xsi-ai.com. APIs.guru submission spec (2026-12-20): the 5 featured tools plus 3 batch tools at $0.012-$0.015/call (url-safety-batch-25 $0.012, prompt-injection-scanner-batch-20 $0.015, export-qa-batch $0.015), each price verified against the live unsigned 402 quote. Only live purchasable routes are included. UN sanctions lists are unknown (not checked), never reported as no_match. Public paid API: anyone can call by following the x402 steps above (pay USDC on Base per call, no account needed for new calls); persistent long-lived service, useful beyond its owner for agent pre-flight trust checks.",
+    "description": "Pay-per-call data APIs for AI agents, sold only via x402 (USDC on Base). Featured 5: company-verify-fr-eu $0.004/call, hacker-news-for-agents $0.005/call, url-safety-preflight $0.004/call for 1-5 URLs, eu-vat-verify $0.002/call for 1-5 VAT ids, domain-rdap $0.002/call for 1-5 domains. Invalid input is rejected free (400) before payment; x402 settlement happens only on a successful result; every featured result declares continuation/relatedCalls for the next call. Lightweight spec: 12 selected tools (full catalog at /openapi.json). How to pay: POST without PAYMENT-SIGNATURE to get the 402 requirements (amount, asset, network, payTo), then retry with PAYMENT-SIGNATURE. Credit packs are no longer sold; existing credit balances remain usable with their API key (balance at GET /v1/balance). 830 routes = 75 products + 755 export-QA preset routes served by 1 export-QA engine (76 distinct capabilities incl. the engine, which has no route of its own); presets are not distinct products; new variants frozen. Refund policy: One policy everywhere: a GET/HEAD or empty-body discovery probe returns the 402 payment requirements and is never charged; invalid input (including an empty JSON object {}) is rejected free (400) before payment, and a payment sent with invalid input is never settled; x402 payments are settled only on a successful result. If a settled result is demonstrably false due to our error, open a support ticket (https://xsi-ai.com/support) or email bilal@xsi-ai.com with the endpoint, input, call time and Base tx hash: a verified false-result claim is refunded in USDC to the paying address. New calls are sold only via x402 (USDC on Base). Legacy note (existing accounts only): prepaid balances are no longer sold and are not cash-refundable; if execution fails after a legacy debit the balance is restored automatically to the same key, and a payment-provider refund or dispute claws back the corresponding unused balance. Support: bilal@xsi-ai.com. APIs.guru submission spec (updated 2026-12-21): the 5 featured tools, 3 batch tools at $0.012-$0.015/call (url-safety-batch-25 $0.012, prompt-injection-scanner-batch-20 $0.015, export-qa-batch $0.015) and 4 higher-ticket tools (supplier-payment-preflight $0.05/call format checks only, no bank or account-holder verification; product-feed-validator $0.09/call for up to 5000 buyer-supplied items, ready is not channel approval; token-safety-base $0.02/call facts only, not a trading signal or safety guarantee; einvoice-diagnostic $0.02/call beta 59-rule subset, not official Peppol/KoSIT validation), each price verified against the live unsigned 402 quote. Only live purchasable routes are included. UN sanctions lists are unknown (not checked), never reported as no_match. Public paid API: anyone can call by following the x402 steps above (pay USDC on Base per call, no account needed for new calls); persistent long-lived service, useful beyond its owner for agent pre-flight trust checks.",
     "x-providerName": "xsi-ai.com",
     "x-serviceName": "api",
     "x-preferred": true,
@@ -2516,6 +2516,834 @@
           }
         }
       }
+    },
+    "/v1/supplier-payment-preflight": {
+      "post": {
+        "operationId": "supplier-payment-preflight",
+        "summary": "Supplier payment preflight, $0.05/call for 1 invoice payment: IBAN format/length/mod-97 checksum (18 countries, IBAN masked in output, never echoed in full), optional RF creditor reference checksum, duplicate-invoice fingerprint against…",
+        "description": "Supplier payment preflight, $0.05/call for 1 invoice payment: IBAN format/length/mod-97 checksum (18 countries, IBAN masked in output, never echoed in full), optional RF creditor reference checksum, duplicate-invoice fingerprint against… Limits: format checks only; no bank or account-holder verification; decision is not a payment authorization.",
+        "tags": [
+          "supplier-payment",
+          "iban",
+          "invoice-duplicate",
+          "preflight",
+          "accounts-payable"
+        ],
+        "x-kind": "native",
+        "x-product-type": "product",
+        "x-status": "live",
+        "x-purchasable": true,
+        "x-featured": false,
+        "x-priority": false,
+        "x-showcase": false,
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "security": [
+          {
+            "bearerCredits": []
+          },
+          {}
+        ],
+        "x-payment-info": {
+          "protocol": "x402",
+          "version": 2,
+          "priceUsd": 0.05,
+          "amount": "50000",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe6b3a8a917223549a4AD858a63318779ED41DfC8",
+          "scheme": "exact",
+          "alternativeAuth": "bearer-credits"
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "supplier_id",
+                  "invoice_number",
+                  "amount_cents",
+                  "currency",
+                  "iban"
+                ],
+                "properties": {
+                  "supplier_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  },
+                  "invoice_number": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  },
+                  "amount_cents": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "description": "Invoice amount in minor units (cents), positive safe integer; floats rejected free"
+                  },
+                  "currency": {
+                    "type": "string",
+                    "enum": [
+                      "EUR",
+                      "USD",
+                      "GBP",
+                      "CHF",
+                      "SEK",
+                      "NOK",
+                      "DKK",
+                      "PLN",
+                      "CZK"
+                    ]
+                  },
+                  "iban": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 40,
+                    "description": "Beneficiary IBAN; masked in output, never echoed in full, not stored"
+                  },
+                  "rf_reference": {
+                    "type": "string",
+                    "maxLength": 32
+                  },
+                  "due_date": {
+                    "type": "string",
+                    "maxLength": 10,
+                    "description": "ISO date YYYY-MM-DD"
+                  },
+                  "history": {
+                    "type": "array",
+                    "maxItems": 500,
+                    "description": "Buyer-supplied prior invoices for duplicate/anomaly checks; not stored",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "fingerprint": {
+                          "type": "string",
+                          "maxLength": 64
+                        },
+                        "invoice_number": {
+                          "type": "string",
+                          "maxLength": 128
+                        },
+                        "amount_cents": {
+                          "type": "integer",
+                          "minimum": 1
+                        },
+                        "currency": {
+                          "type": "string",
+                          "maxLength": 3
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "example": {
+                "supplier_id": "acme-sas",
+                "invoice_number": "INV-2026-001",
+                "amount_cents": 125000,
+                "currency": "EUR",
+                "iban": "FR1420041010050500013M02606"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Paid result (PAYMENT-RESPONSE header carries settlement; credits calls return payment.creditsCharged/balanceCredits)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Output820"
+                },
+                "example": {
+                  "product": "supplier-payment-preflight",
+                  "decision": "allow",
+                  "block_reasons": [],
+                  "review_reasons": [],
+                  "iban": {
+                    "iban_masked": "FR14…2606",
+                    "country": "FR",
+                    "valid": true,
+                    "reasons": []
+                  },
+                  "rf_reference": null,
+                  "invoice_fingerprint": "63f8e627cab854533c3f1f64d4ece849073e6adaa65d3e7e792e84e8b5bfe3c1",
+                  "duplicate_in_supplied_history": false,
+                  "amount_anomaly": null,
+                  "overdue_days": null,
+                  "limits": "Format checks only; no bank/account-holder verification; history is buyer-supplied and may be incomplete.",
+                  "continuation": {
+                    "nextInput": {
+                      "supplier_id": "acme-sas",
+                      "invoice_number": "INV-2026-002",
+                      "amount_cents": 125000,
+                      "currency": "EUR",
+                      "iban": "FR1420041010050500013M02606"
+                    },
+                    "priceUsdc": 0.05,
+                    "reason": "preflight the next supplier invoice before paying it, same price"
+                  },
+                  "relatedCalls": [
+                    {
+                      "route": "/v1/company-verify-fr-eu",
+                      "priceUsdc": 0.004,
+                      "reason": "verify the supplier company (registry + LEI + sanctions) before first payment",
+                      "example": {
+                        "siren": "552032534"
+                      }
+                    },
+                    {
+                      "route": "/v1/einvoice-diagnostic",
+                      "priceUsdc": 0.02,
+                      "reason": "pre-check the supplier e-invoice XML (59-rule subset) before payment",
+                      "example": {
+                        "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><Invoice xmlns=\"urn:oasis:names:specification:ubl:schema:xsd:Invoice-2\" xmlns:cac=\"urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2\" xmlns:cbc=\"urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2\"><cbc:ID>INV-2026-001</cbc:ID><cbc:IssueDate>2026-12-01</cbc:IssueDate><cbc:InvoiceTypeCode>380</cbc:InvoiceTypeCode><cbc:DocumentCurrencyCode>EUR</cbc:DocumentCurrencyCode><cac:AccountingSupplierParty><cac:Party><cac:PartyName><cbc:Name>Supplier SAS</cbc:Name></cac:PartyName></cac:Party></cac:AccountingSupplierParty><cac:AccountingCustomerParty><cac:Party><cac:PartyName><cbc:Name>Customer BV</cbc:Name></cac:PartyName></cac:Party></cac:AccountingCustomerParty><cac:TaxTotal><cbc:TaxAmount currencyID=\"EUR\">21.00</cbc:TaxAmount></cac:TaxTotal><cac:LegalMonetaryTotal><cbc:LineExtensionAmount currencyID=\"EUR\">100.00</cbc:LineExtensionAmount><cbc:TaxExclusiveAmount currencyID=\"EUR\">100.00</cbc:TaxExclusiveAmount><cbc:TaxInclusiveAmount currencyID=\"EUR\">121.00</cbc:TaxInclusiveAmount><cbc:PayableAmount currencyID=\"EUR\">121.00</cbc:PayableAmount></cac:LegalMonetaryTotal><cac:InvoiceLine><cbc:ID>1</cbc:ID><cbc:InvoicedQuantity unitCode=\"C62\">1</cbc:InvoicedQuantity><cbc:LineExtensionAmount currencyID=\"EUR\">100.00</cbc:LineExtensionAmount><cac:Item><cbc:Name>Service</cbc:Name></cac:Item><cac:Price><cbc:PriceAmount currencyID=\"EUR\">100.00</cbc:PriceAmount></cac:Price></cac:InvoiceLine></Invoice>",
+                        "profile": "auto"
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/InvalidInput"
+          },
+          "401": {
+            "$ref": "#/components/responses/InvalidKey"
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "502": {
+            "$ref": "#/components/responses/ExecutionFailure"
+          }
+        }
+      }
+    },
+    "/v1/product-feed-validator": {
+      "post": {
+        "operationId": "product-feed-validator",
+        "summary": "Product feed validator, $0.09/call for up to 5000 buyer-supplied feed items (JSON body max 2 MiB) in one settlement: duplicate/missing ids, title, price/sale_price, currency, availability/condition enums, HTTPS link/image_link, GTIN…",
+        "description": "Product feed validator, $0.09/call for up to 5000 buyer-supplied feed items (JSON body max 2 MiB) in one settlement: duplicate/missing ids, title, price/sale_price, currency, availability/condition enums, HTTPS link/image_link, GTIN… Limits: landing pages are not fetched; verdict ready is not channel approval; prices are never auto-changed.",
+        "tags": [
+          "product-feed",
+          "merchant-feed",
+          "catalog-qa",
+          "ecommerce",
+          "preflight"
+        ],
+        "x-kind": "native",
+        "x-product-type": "product",
+        "x-status": "live",
+        "x-purchasable": true,
+        "x-featured": false,
+        "x-priority": false,
+        "x-showcase": false,
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "security": [
+          {
+            "bearerCredits": []
+          },
+          {}
+        ],
+        "x-payment-info": {
+          "protocol": "x402",
+          "version": 2,
+          "priceUsd": 0.09,
+          "amount": "90000",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe6b3a8a917223549a4AD858a63318779ED41DfC8",
+          "scheme": "exact",
+          "alternativeAuth": "bearer-credits"
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "items"
+                ],
+                "properties": {
+                  "items": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 5000,
+                    "description": "Buyer-supplied feed items; not stored. Detailed results capped at 500 items with issues, counts cover all items.",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "maxLength": 128
+                        },
+                        "title": {
+                          "type": "string",
+                          "maxLength": 2000
+                        },
+                        "price": {
+                          "type": "number",
+                          "exclusiveMinimum": 0
+                        },
+                        "sale_price": {
+                          "type": "number",
+                          "exclusiveMinimum": 0
+                        },
+                        "currency": {
+                          "type": "string",
+                          "maxLength": 3
+                        },
+                        "availability": {
+                          "type": "string",
+                          "maxLength": 32,
+                          "description": "in_stock, out_of_stock, preorder or backorder (case/space/hyphen variants normalized as a proposed fix)"
+                        },
+                        "condition": {
+                          "type": "string",
+                          "maxLength": 32
+                        },
+                        "link": {
+                          "type": "string",
+                          "maxLength": 2048
+                        },
+                        "image_link": {
+                          "type": "string",
+                          "maxLength": 2048
+                        },
+                        "gtin": {
+                          "type": "string",
+                          "maxLength": 32
+                        },
+                        "brand": {
+                          "type": "string",
+                          "maxLength": 128
+                        },
+                        "mpn": {
+                          "type": "string",
+                          "maxLength": 128
+                        },
+                        "item_group_id": {
+                          "type": "string",
+                          "maxLength": 128
+                        },
+                        "color": {
+                          "type": "string",
+                          "maxLength": 64
+                        },
+                        "size": {
+                          "type": "string",
+                          "maxLength": 64
+                        },
+                        "shipping": {
+                          "type": [
+                            "string",
+                            "number",
+                            "object"
+                          ]
+                        },
+                        "returns": {
+                          "type": [
+                            "string",
+                            "number",
+                            "object"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "example": {
+                "items": [
+                  {
+                    "id": "sku-001",
+                    "title": "Example product",
+                    "price": 49.99,
+                    "currency": "EUR",
+                    "availability": "in_stock",
+                    "condition": "new",
+                    "link": "https://example.com/products/sku-001",
+                    "image_link": "https://example.com/images/sku-001.jpg",
+                    "gtin": "4006381333931",
+                    "brand": "ExampleBrand",
+                    "shipping": "5.99 EUR",
+                    "returns": "30 days"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Paid result (PAYMENT-RESPONSE header carries settlement; credits calls return payment.creditsCharged/balanceCredits)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Output821"
+                },
+                "example": {
+                  "product": "product-feed-validator",
+                  "verdict": "ready",
+                  "items": 1,
+                  "blocked_items": 0,
+                  "ready_items": 1,
+                  "score": 100,
+                  "issue_counts": {},
+                  "results": [],
+                  "results_returned": 0,
+                  "results_truncated": false,
+                  "limits": "Buyer-supplied feed only; landing-page price/stock agreement and channel approval are not checked. Fixes are proposals, prices are never auto-changed.",
+                  "continuation": {
+                    "priceUsdc": 0.09,
+                    "reason": "validate the next feed version before submission, same price; resubmit with the updated items"
+                  },
+                  "relatedCalls": [
+                    {
+                      "route": "/v1/url-safety-preflight",
+                      "priceUsdc": 0.004,
+                      "reason": "screen product landing URLs for phishing/blocklist signals before publishing the feed",
+                      "example": {
+                        "urls": [
+                          "https://example.com/"
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/InvalidInput"
+          },
+          "401": {
+            "$ref": "#/components/responses/InvalidKey"
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "502": {
+            "$ref": "#/components/responses/ExecutionFailure"
+          }
+        }
+      }
+    },
+    "/v1/token-safety-base": {
+      "post": {
+        "operationId": "token-safety-base",
+        "summary": "Use when an agent needs verifiable Base token contract facts before interacting with one token address. Returns pinned-block bytecode and implementation hashes, ERC-20 metadata and core-interface selector presence, owner plus owner token…",
+        "description": "Use when an agent needs verifiable Base token contract facts before interacting with one token address. Returns pinned-block bytecode and implementation hashes, ERC-20 metadata and core-interface selector presence, owner plus owner token… Limits: facts only; not a trading signal and not a safety guarantee; honeypot, liquidity and holders are not measured.",
+        "tags": [
+          "base",
+          "token-safety",
+          "erc20",
+          "proxy",
+          "rug-pull"
+        ],
+        "x-kind": "native",
+        "x-product-type": "product",
+        "x-status": "live",
+        "x-purchasable": true,
+        "x-featured": false,
+        "x-priority": true,
+        "x-showcase": false,
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "security": [
+          {
+            "bearerCredits": []
+          },
+          {}
+        ],
+        "x-payment-info": {
+          "protocol": "x402",
+          "version": 2,
+          "priceUsd": 0.02,
+          "amount": "20000",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe6b3a8a917223549a4AD858a63318779ED41DfC8",
+          "scheme": "exact",
+          "alternativeAuth": "bearer-credits"
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "address"
+                ],
+                "properties": {
+                  "address": {
+                    "type": "string",
+                    "pattern": "^0x[0-9a-fA-F]{40}$",
+                    "description": "Base (chainId 8453) token contract address"
+                  }
+                }
+              },
+              "example": {
+                "address": "0x0000000000000000000000000000000000000001"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Paid result (PAYMENT-RESPONSE header carries settlement; credits calls return payment.creditsCharged/balanceCredits)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Output817"
+                },
+                "example": {
+                  "product": "token-safety-base",
+                  "chain": "base",
+                  "chainId": 8453,
+                  "address": "0x0000000000000000000000000000000000000001",
+                  "blockNumber": 72553779,
+                  "blockTag": "0x4531533",
+                  "isContract": true,
+                  "bytecodeBytes": 1234,
+                  "bytecodeHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                  "name": "Example Token",
+                  "symbol": "EXM",
+                  "decimals": 18,
+                  "totalSupply": "1000000000000000000000000",
+                  "owner": "0x0000000000000000000000000000000000000000",
+                  "proxy": {
+                    "implementation": "0x0000000000000000000000000000000000000000",
+                    "admin": "0x0000000000000000000000000000000000000000",
+                    "beacon": "0x0000000000000000000000000000000000000000"
+                  },
+                  "privilegedSelectors": {
+                    "mint": false,
+                    "pause": false,
+                    "blacklist": false,
+                    "setFee": false,
+                    "upgradeTo": false,
+                    "upgradeToAndCall": false,
+                    "renounceOwnership": false
+                  },
+                  "level": "NO_FLAG_OBSERVED",
+                  "flags": [
+                    {
+                      "code": "OWNER_RENOUNCED_OR_ZERO",
+                      "severity": "info",
+                      "evidence": "owner()=0x0...0"
+                    }
+                  ],
+                  "unknowns": [
+                    "proxy patterns other than EIP-1967 are not detected; zero EIP-1967 slots do not prove a contract is not upgradeable",
+                    "sellability/honeypot not simulated in v1",
+                    "holder concentration not measured in v1",
+                    "liquidity/LP lock not measured in v1",
+                    "source verification not checked in v1"
+                  ],
+                  "completenessPct": 100,
+                  "disclaimer": "Security facts only at pinned block. Not financial advice, not a trading signal, not a safety guarantee. Absence of a flag is not proof of safety.",
+                  "sources": [
+                    {
+                      "type": "base_json_rpc",
+                      "host": "base.drpc.org",
+                      "methods": [
+                        "eth_blockNumber",
+                        "eth_getCode",
+                        "eth_call",
+                        "eth_getStorageAt"
+                      ]
+                    }
+                  ],
+                  "evidenceHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                  "checkedAt": "2026-12-19T18:40:00.000Z",
+                  "continuation": {
+                    "nextInput": {
+                      "address": "0x0000000000000000000000000000000000000001"
+                    },
+                    "priceUsdc": 0.02,
+                    "reason": "resubmit nextInput as-is to re-check the same token at a fresh pinned block, or swap in the next Base token address"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/InvalidInput"
+          },
+          "401": {
+            "$ref": "#/components/responses/InvalidKey"
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "502": {
+            "$ref": "#/components/responses/ExecutionFailure"
+          }
+        }
+      }
+    },
+    "/v1/einvoice-diagnostic": {
+      "post": {
+        "operationId": "einvoice-diagnostic",
+        "summary": "Use when an agent must pre-check one UBL/CII e-invoice XML before sending or booking it. Returns findings with rule, severity, XPath and correction plus an ordered repair_plan (errors first) and recheck guidance from a documented 59-rule…",
+        "description": "Use when an agent must pre-check one UBL/CII e-invoice XML before sending or booking it. Returns findings with rule, severity, XPath and correction plus an ordered repair_plan (errors first) and recheck guidance from a documented 59-rule… Limits: beta 59-rule subset; not official Peppol/KoSIT or full EN 16931/XRechnung/Factur-X validation; malformed XML returns a charged rejected diagnostic, invalid envelope or oversize is rejected free.",
+        "tags": [
+          "einvoice",
+          "ubl",
+          "cii",
+          "en16931",
+          "xrechnung",
+          "pre-check"
+        ],
+        "x-kind": "native",
+        "x-product-type": "product",
+        "x-status": "live",
+        "x-purchasable": true,
+        "x-featured": false,
+        "x-priority": true,
+        "x-showcase": false,
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "security": [
+          {
+            "bearerCredits": []
+          },
+          {}
+        ],
+        "x-payment-info": {
+          "protocol": "x402",
+          "version": 2,
+          "priceUsd": 0.02,
+          "amount": "20000",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe6b3a8a917223549a4AD858a63318779ED41DfC8",
+          "scheme": "exact",
+          "alternativeAuth": "bearer-credits"
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "xml"
+                ],
+                "properties": {
+                  "xml": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 524288,
+                    "description": "One UBL 2.1 Invoice/CreditNote or CII CrossIndustryInvoice XML document as a JSON string, max 512 KiB UTF-8, JSON body max 1 MiB, no DOCTYPE/DTD. Processed in memory; the XML body is not stored, logged or echoed (the diagnostic result may be retained for payment replay). Malformed/DOCTYPE/non-invoice XML returns verdict rejected and IS charged; a bad envelope or oversize XML is rejected free before payment."
+                  },
+                  "profile": {
+                    "type": "string",
+                    "enum": [
+                      "auto",
+                      "en16931",
+                      "xrechnung"
+                    ],
+                    "default": "auto",
+                    "description": "auto applies the BR-DE subset only when the specification identifier mentions xrechnung"
+                  }
+                }
+              },
+              "example": {
+                "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><Invoice xmlns=\"urn:oasis:names:specification:ubl:schema:xsd:Invoice-2\" xmlns:cac=\"urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2\" xmlns:cbc=\"urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2\"><cbc:ID>INV-2026-001</cbc:ID><cbc:IssueDate>2026-12-01</cbc:IssueDate><cbc:InvoiceTypeCode>380</cbc:InvoiceTypeCode><cbc:DocumentCurrencyCode>EUR</cbc:DocumentCurrencyCode><cac:AccountingSupplierParty><cac:Party><cac:PartyName><cbc:Name>Supplier SAS</cbc:Name></cac:PartyName></cac:Party></cac:AccountingSupplierParty><cac:AccountingCustomerParty><cac:Party><cac:PartyName><cbc:Name>Customer BV</cbc:Name></cac:PartyName></cac:Party></cac:AccountingCustomerParty><cac:TaxTotal><cbc:TaxAmount currencyID=\"EUR\">21.00</cbc:TaxAmount></cac:TaxTotal><cac:LegalMonetaryTotal><cbc:LineExtensionAmount currencyID=\"EUR\">100.00</cbc:LineExtensionAmount><cbc:TaxExclusiveAmount currencyID=\"EUR\">100.00</cbc:TaxExclusiveAmount><cbc:TaxInclusiveAmount currencyID=\"EUR\">121.00</cbc:TaxInclusiveAmount><cbc:PayableAmount currencyID=\"EUR\">121.00</cbc:PayableAmount></cac:LegalMonetaryTotal><cac:InvoiceLine><cbc:ID>1</cbc:ID><cbc:InvoicedQuantity unitCode=\"C62\">1</cbc:InvoicedQuantity><cbc:LineExtensionAmount currencyID=\"EUR\">100.00</cbc:LineExtensionAmount><cac:Item><cbc:Name>Service</cbc:Name></cac:Item><cac:Price><cbc:PriceAmount currencyID=\"EUR\">100.00</cbc:PriceAmount></cac:Price></cac:InvoiceLine></Invoice>",
+                "profile": "auto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Paid result (PAYMENT-RESPONSE header carries settlement; credits calls return payment.creditsCharged/balanceCredits)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Output819"
+                },
+                "example": {
+                  "product": "einvoice-diagnostic",
+                  "tool": "xsi-einvoice-diagnostic",
+                  "version": "0.2.0",
+                  "scope": "pre-check subset only; not full EN 16931/XRechnung/Peppol/Factur-X validation",
+                  "retention": "XML body not stored, logged or echoed; diagnostic result may be retained for payment replay/idempotency",
+                  "rules_evaluated": [
+                    "BR-01",
+                    "BR-02",
+                    "BR-03",
+                    "BR-04",
+                    "BR-05",
+                    "BR-06",
+                    "BR-07",
+                    "BR-08",
+                    "BR-09",
+                    "BR-10",
+                    "BR-11",
+                    "BR-12",
+                    "BR-13",
+                    "BR-14",
+                    "BR-15",
+                    "BR-16",
+                    "BR-18",
+                    "BR-19",
+                    "BR-20",
+                    "BR-21",
+                    "BR-22",
+                    "BR-23",
+                    "BR-24",
+                    "BR-25",
+                    "BR-26",
+                    "BR-27",
+                    "BR-29",
+                    "BR-45",
+                    "BR-46",
+                    "BR-47",
+                    "BR-48",
+                    "BR-49",
+                    "BR-50",
+                    "BR-56",
+                    "BR-61",
+                    "BR-CO-10",
+                    "BR-CO-11",
+                    "BR-CO-12",
+                    "BR-CO-13",
+                    "BR-CO-14",
+                    "BR-CO-15",
+                    "BR-CO-16",
+                    "BR-CO-18",
+                    "BR-DE-1",
+                    "BR-DE-2",
+                    "BR-DE-3",
+                    "BR-DE-4",
+                    "BR-DE-5",
+                    "BR-DE-6",
+                    "BR-DE-7",
+                    "BR-DE-8",
+                    "BR-DE-9",
+                    "BR-DE-15",
+                    "BR-DE-21",
+                    "XSI-FMT-01",
+                    "XSI-FMT-02",
+                    "XSI-FMT-03",
+                    "XSI-FMT-04",
+                    "XSI-XML-01"
+                  ],
+                  "rules_not_evaluated": [
+                    "All other EN 16931 BR/BR-CO/BR-CL rules incl. VAT-category families",
+                    "XRechnung BR-DE rules other than 1-9, 15 and 21",
+                    "Peppol BIS Billing rules",
+                    "Factur-X/ZUGFeRD PDF container",
+                    "XSD validity, signatures, Leitweg-ID correctness"
+                  ],
+                  "syntax": "UBL",
+                  "profile_applied": "en16931",
+                  "document": {
+                    "number": "INV-1",
+                    "issue_date": null,
+                    "type_code": null,
+                    "currency": null,
+                    "specification_id": null,
+                    "line_count": 0
+                  },
+                  "verdict": "issues_found",
+                  "findings_truncated": false,
+                  "summary": {
+                    "errors": 16,
+                    "warnings": 1,
+                    "rules_evaluated_count": 59
+                  },
+                  "findings": [
+                    {
+                      "rule": "BR-01",
+                      "severity": "error",
+                      "xpath": "/Invoice/cbc:CustomizationID",
+                      "message": "Missing specification identifier (BT-24).",
+                      "correction": "Add the specification identifier, e.g. urn:cen.eu:en16931:2017."
+                    }
+                  ],
+                  "findingsNote": "Example shows 1 of the 17 findings for the example input; a real result lists every finding (max 200, findings_truncated flags any cut).",
+                  "billing": {
+                    "charged": true,
+                    "amountUsdc": 0.02,
+                    "basis": "diagnostic_delivered",
+                    "rejectedXmlCharged": true,
+                    "note": "Malformed/DOCTYPE/non-invoice XML within the size limit returns verdict rejected and is charged as a delivered diagnostic; invalid envelope/oversize is rejected free before payment."
+                  },
+                  "next_step": "For a legally relied-upon verdict, run the official validator for your profile (e.g. KoSIT for XRechnung) - this pre-check covers only the listed subset.",
+                  "continuation": {
+                    "priceUsdc": 0.02,
+                    "reason": "resubmit your corrected {xml, profile} yourself; the XML is never echoed in continuation, so there is no replayable nextInput"
+                  },
+                  "relatedCalls": [
+                    {
+                      "route": "/v1/company-verify-fr-eu",
+                      "priceUsdc": 0.004,
+                      "reason": "verify the counterparty company before issuing the invoice",
+                      "example": {
+                        "siren": "552032534"
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/InvalidInput"
+          },
+          "401": {
+            "$ref": "#/components/responses/InvalidKey"
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "502": {
+            "$ref": "#/components/responses/ExecutionFailure"
+          }
+        }
+      }
     }
   },
   "components": {
@@ -2887,6 +3715,489 @@
             }
           }
         }
+      },
+      "Output819": {
+        "type": "object",
+        "properties": {
+          "product": {
+            "type": "string",
+            "const": "einvoice-diagnostic"
+          },
+          "tool": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string"
+          },
+          "retention": {
+            "type": "string"
+          },
+          "rules_evaluated": {
+            "type": "array",
+            "minItems": 59,
+            "maxItems": 59,
+            "items": {
+              "type": "string"
+            }
+          },
+          "rules_not_evaluated": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "syntax": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "UBL",
+              "CII",
+              null
+            ]
+          },
+          "profile_applied": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "document": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "verdict": {
+            "type": "string",
+            "enum": [
+              "no_issues_in_evaluated_subset",
+              "issues_found",
+              "rejected"
+            ],
+            "description": "rejected (malformed/DOCTYPE/non-invoice XML) is a delivered, charged diagnostic; never a compliance verdict"
+          },
+          "summary": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "findings_truncated": {
+            "type": "boolean"
+          },
+          "findings": {
+            "type": "array",
+            "maxItems": 200,
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "findingsNote": {
+            "type": "string"
+          },
+          "billing": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "next_step": {
+            "type": "string"
+          },
+          "continuation": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "relatedCalls": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "payment": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "trial": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "product",
+          "tool",
+          "scope",
+          "retention",
+          "rules_evaluated",
+          "rules_not_evaluated",
+          "verdict",
+          "summary",
+          "findings",
+          "billing"
+        ],
+        "additionalProperties": false
+      },
+      "Output821": {
+        "type": "object",
+        "properties": {
+          "product": {
+            "type": "string"
+          },
+          "verdict": {
+            "type": "string"
+          },
+          "items": {
+            "type": "integer"
+          },
+          "blocked_items": {
+            "type": "integer"
+          },
+          "ready_items": {
+            "type": "integer"
+          },
+          "score": {
+            "type": "integer"
+          },
+          "issue_counts": {
+            "type": "object",
+            "properties": {}
+          },
+          "results": {
+            "type": "array",
+            "items": {}
+          },
+          "results_returned": {
+            "type": "integer"
+          },
+          "results_truncated": {
+            "type": "boolean"
+          },
+          "limits": {
+            "type": "string"
+          },
+          "continuation": {
+            "type": "object",
+            "properties": {
+              "priceUsdc": {
+                "type": "number"
+              },
+              "reason": {
+                "type": "string"
+              }
+            }
+          },
+          "relatedCalls": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "route": {
+                  "type": "string"
+                },
+                "priceUsdc": {
+                  "type": "number"
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "example": {
+                  "type": "object",
+                  "properties": {
+                    "urls": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "Output820": {
+        "type": "object",
+        "properties": {
+          "product": {
+            "type": "string"
+          },
+          "decision": {
+            "type": "string"
+          },
+          "block_reasons": {
+            "type": "array",
+            "items": {}
+          },
+          "review_reasons": {
+            "type": "array",
+            "items": {}
+          },
+          "iban": {
+            "type": "object",
+            "properties": {
+              "iban_masked": {
+                "type": "string"
+              },
+              "country": {
+                "type": "string"
+              },
+              "valid": {
+                "type": "boolean"
+              },
+              "reasons": {
+                "type": "array",
+                "items": {}
+              }
+            }
+          },
+          "rf_reference": {
+            "type": [
+              "string",
+              "number",
+              "boolean",
+              "null"
+            ]
+          },
+          "invoice_fingerprint": {
+            "type": "string"
+          },
+          "duplicate_in_supplied_history": {
+            "type": "boolean"
+          },
+          "amount_anomaly": {
+            "type": [
+              "string",
+              "number",
+              "boolean",
+              "null"
+            ]
+          },
+          "overdue_days": {
+            "type": [
+              "string",
+              "number",
+              "boolean",
+              "null"
+            ]
+          },
+          "limits": {
+            "type": "string"
+          },
+          "continuation": {
+            "type": "object",
+            "properties": {
+              "nextInput": {
+                "type": "object",
+                "properties": {
+                  "supplier_id": {
+                    "type": "string"
+                  },
+                  "invoice_number": {
+                    "type": "string"
+                  },
+                  "amount_cents": {
+                    "type": "integer"
+                  },
+                  "currency": {
+                    "type": "string"
+                  },
+                  "iban": {
+                    "type": "string"
+                  }
+                }
+              },
+              "priceUsdc": {
+                "type": "number"
+              },
+              "reason": {
+                "type": "string"
+              }
+            }
+          },
+          "relatedCalls": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "route": {
+                  "type": "string"
+                },
+                "priceUsdc": {
+                  "type": "number"
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "example": {
+                  "type": "object",
+                  "properties": {
+                    "siren": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "Output817": {
+        "type": "object",
+        "properties": {
+          "product": {
+            "type": "string",
+            "const": "token-safety-base"
+          },
+          "chain": {
+            "type": "string"
+          },
+          "chainId": {
+            "type": "integer"
+          },
+          "address": {
+            "type": "string"
+          },
+          "blockNumber": {
+            "type": "integer"
+          },
+          "blockTag": {
+            "type": "string"
+          },
+          "isContract": {
+            "type": "boolean"
+          },
+          "bytecodeBytes": {
+            "type": "integer"
+          },
+          "bytecodeHash": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "symbol": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "decimals": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "totalSupply": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "owner": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "proxy": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "privilegedSelectors": {
+            "type": "object",
+            "additionalProperties": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            }
+          },
+          "level": {
+            "type": "string",
+            "enum": [
+              "NO_FLAG_OBSERVED",
+              "CAUTION_FLAGS",
+              "HIGH_RISK_FLAGS",
+              "INSUFFICIENT_DATA"
+            ],
+            "description": "Facts level only; never SAFE/BUY/SELL"
+          },
+          "flags": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "unknowns": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Explicit unknowns incl. non-EIP-1967 proxies, honeypot, holders, liquidity, source verification"
+          },
+          "completenessPct": {
+            "type": "integer"
+          },
+          "disclaimer": {
+            "type": "string"
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "evidenceHash": {
+            "type": "string"
+          },
+          "checkedAt": {
+            "type": "string"
+          },
+          "continuation": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "relatedCalls": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "payment": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "trial": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "product",
+          "chain",
+          "chainId",
+          "address",
+          "blockNumber",
+          "isContract",
+          "level",
+          "flags",
+          "unknowns",
+          "completenessPct",
+          "disclaimer",
+          "evidenceHash"
+        ],
+        "additionalProperties": false
       }
     },
     "responses": {
