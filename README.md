@@ -1,10 +1,28 @@
-# XSI-Ai Agent Tools
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/github/banner-dark.svg">
+  <img alt="XSI-AI — x402 trust infrastructure for AI agents. Quote first, pay only on success." src="assets/github/banner-light.svg" width="100%">
+</picture>
+
+# XSI-AI Agent Tools
+
+## Start in 60 seconds
+
+```bash
+# Discover (free)
+curl https://api.xsi-ai.com/.well-known/x402
+curl https://api.xsi-ai.com/llms.txt
+
+# Quote (free, exact HTTP 402)
+curl -i -X POST https://api.xsi-ai.com/v1/company-verify-fr-eu \
+  -H 'content-type: application/json' -d '{"name":"DANONE"}'
+# Pay the exact quoted amount via x402; receive result + signed Ed25519 proof.
+```
 
 Pay-per-call x402 APIs for AI agents, RAG pipelines and growth teams. Where external data is used, public or official sources only (no logins, no CAPTCHA bypass); buyer-supplied tools process only the input you send. Structurally invalid input is rejected free before payment, except malformed/DOCTYPE/non-invoice e-invoice XML in a valid envelope, which returns a charged rejected diagnostic (invalid envelope/oversize is free).
 
 **x402 pay-per-call API (agents):** 832 routes = 77 distinct products + 755 preset configurations, settled in USDC on Base, no account or API key needed. Featured 5: company verify by name — no SIREN needed (EU FSF + OFAC + UK Sanctions List entity names, UN unknown not checked) 0.006, Hacker News 0.006, URL safety 0.006, EU VAT 0.006, domain RDAP 0.006 USDC/call. Tier 1 discovery: https://xsi-ai.com/llms.txt · OpenAPI index https://api.xsi-ai.com/openapi.json (45,174 bytes at live verification on 2026-12-21) with per-group specs, all HTTP 200 on 2026-12-21: https://api.xsi-ai.com/openapi.json?group=compliance (13 products) · https://api.xsi-ai.com/openapi.json?group=security (11) · https://api.xsi-ai.com/openapi.json?group=agents (20) · https://api.xsi-ai.com/openapi.json?group=content (14) · https://api.xsi-ai.com/openapi.json?group=enrichment (19) · https://api.xsi-ai.com/openapi.json?group=presets (755 presets) · https://api.xsi-ai.com/openapi.json?group=featured (5) · https://api.xsi-ai.com/openapi.json?group=priority (16) · https://api.xsi-ai.com/openapi.json?group=all (full 832-route spec; prefer per-group specs). Priority shortcut: https://api.xsi-ai.com/openapi-priority.json · MCP https://api.xsi-ai.com/mcp (8 read-only tools: `list_xsi_tools` (`group=all` returns all 77 products, total 77, page/cursor pagination), 5 family tools (compliance 13, security 11, agents 20, content 14, enrichment 19 = 77 products), a presets tool (755 preset configurations) and `estimate_xsi_cost`; no MCP tool executes a product or takes payment) · signed Ed25519 proof, verify free at https://api.xsi-ai.com/v1/verify-proof (JWKS https://api.xsi-ai.com/.well-known/jwks.json). Structurally invalid input = HTTP 400 free (except malformed/DOCTYPE/non-invoice e-invoice XML in a valid envelope: charged rejected diagnostic; invalid envelope/oversize free); unpaid valid POST = HTTP 402 exact amount. Google Ads Transparency and ad-signals are paused/not sold (503); 5 BYOK routes paused. Prices re-verified live 2026-12-21.
 
-**Paused, not sold:** Google Ads Transparency, ad-signals and the 5 BYOK routes (including AI visibility) return HTTP 503 on the x402 API — do not send payment for them. The sections below keep only the live agent-readiness Apify listing for reference; new calls are sold via x402 above.
+**Paused, not sold:** Google Ads Transparency, ad-signals and the 5 BYOK routes (including AI visibility) return HTTP 503 on the x402 API — do not send payment for them. New calls are sold only via x402 above.
 
 Coding agents: this repository ships a root [`AGENTS.md`](AGENTS.md)
 (the open Markdown format many coding agents read when opening a
@@ -242,22 +260,11 @@ Higher-ticket tools (live, not featured; re-read the live HTTP 402 amount before
 
 Discovery: https://xsi-ai.com/llms.txt · OpenAPI index https://api.xsi-ai.com/openapi.json (45,174 bytes at live verification on 2026-12-21) with per-group specs, all HTTP 200 on 2026-12-21: https://api.xsi-ai.com/openapi.json?group=compliance (13 products) · https://api.xsi-ai.com/openapi.json?group=security (11) · https://api.xsi-ai.com/openapi.json?group=agents (20) · https://api.xsi-ai.com/openapi.json?group=content (14) · https://api.xsi-ai.com/openapi.json?group=enrichment (19) · https://api.xsi-ai.com/openapi.json?group=presets (755 presets) · https://api.xsi-ai.com/openapi.json?group=featured (5) · https://api.xsi-ai.com/openapi.json?group=priority (16) · https://api.xsi-ai.com/openapi.json?group=all (full 832-route spec; prefer per-group specs). Priority shortcut: https://api.xsi-ai.com/openapi-priority.json · MCP https://api.xsi-ai.com/mcp (8 read-only tools, see Tools above)
 
-## Live listing kept for reference
-
-Google Ads Transparency, ad-signals and AI visibility (BYOK) are paused/not sold (503) and intentionally omitted from this table.
-
-| Tool | What it does | Price |
-|---|---|---|
-| [AI Agent & AI Search Readiness Audit: llms.txt, Schema](https://apify.com/xsi/agent-readiness-audit) | Scores how well AI assistants, AI search crawlers and AI shopping agents can read a website (0–100): AI crawler rules in robots.txt, bot walls, JavaScript-only content, schema.org, llms.txt, sitemap, OpenGraph, MCP/OpenAPI discovery, with fixes sorted by impact. | $4 / 1,000 sites |
-
-
 ## Questions people ask
 
 **Are Google Ads Transparency / ad-signals available?** No — paused for source-rights review, not sold (HTTP 503). Do not send payment.
 
 **Is AI visibility available?** No — BYOK routes are paused/not sold (HTTP 503) pending remediation.
-
-**How do I check if GPTBot and other AI crawlers can crawl my site?** Enter the URL. The audit reads robots.txt rules for the main AI crawlers and fetches the page as an agent and as a browser to detect bot walls. → [AI Agent & AI Search Readiness Audit: llms.txt, Schema](https://apify.com/xsi/agent-readiness-audit)
 
 
 
@@ -269,20 +276,9 @@ Google Ads Transparency, ad-signals and AI visibility (BYOK) are paused/not sold
 - x402 pay-per-call in USDC on Base; no account, no API key for new calls.
 - Structurally invalid input is rejected free (HTTP 400) before payment, except malformed/DOCTYPE/non-invoice e-invoice XML in a valid envelope, which returns a charged rejected diagnostic (invalid envelope/oversize is free); always re-read the live HTTP 402 amount before authorizing.
 
-Machine-readable descriptions: [llms.txt](llms.txt) · [llms-full.txt](llms-full.txt) · [A2A agent card example](examples/a2a/agent-card.json) · MCP registry entry: [server.json](server.json) · [API docs (ARA via Apify)](https://xsi-ai.com/api/). Updated 2026-12-21.
+Machine-readable descriptions: [llms.txt](llms.txt) · [llms-full.txt](llms-full.txt) · [A2A agent card example](examples/a2a/agent-card.json) · MCP registry entry: [server.json](server.json). Updated 2026-12-21.
 
 License of this repository: MIT.
-
-## Guides and research
-
-Website: https://xsi-ai.com/
-
-- [Is there a Google Ads Transparency Center API? 6 ways to get the data (2026)](https://xsi-ai.com/guides/google-ads-transparency-api.html)
-- [Best tools to test a brand’s AI visibility in 2026 (brand mentions in AI answers)](https://xsi-ai.com/guides/best-ai-visibility-trackers.html)
-- [How to check if your website is ready for AI agents (llms.txt, GPTBot, schema)](https://xsi-ai.com/guides/website-ai-agent-readiness.html)
-- [Calling the AI Agent Readiness Audit through Apify (REST and MCP)](https://xsi-ai.com/api/)
-- [Which AI and SaaS companies advertise on Google? 50 companies checked (Nov 2026)](https://xsi-ai.com/research/google-ads-ai-saas-2026-11.html) (CC BY 4.0)
-- [Are big e-commerce sites ready for AI agents? 20 sites audited (Nov 2026)](https://xsi-ai.com/research/agent-readiness-ecommerce-2026-11.html) (CC BY 4.0)
 
 ## Agent Skills
 
