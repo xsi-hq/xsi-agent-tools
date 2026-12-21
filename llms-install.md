@@ -30,7 +30,7 @@ Expected: the priority + featured XSI pay-per-call tools with x402 prices in
 USDC on Base, product routes and examples. The MCP server itself performs no
 runs and no payments; it only lists tools and estimates cost.
 
-Catalogue: 831 routes = 76 distinct products + 755 preset configurations
+Catalogue: 832 routes = 77 distinct products + 755 preset configurations
 (presets are not distinct products). Discovery: https://xsi-ai.com/llms.txt
 and https://api.xsi-ai.com/openapi-priority.json
 
@@ -46,6 +46,9 @@ diagnostic (invalid envelope/oversize is free, HTTP 400).
 
 Higher-ticket routes (prices re-read from the live HTTP 402 before paying):
 
+- `POST /v1/invoice-to-pay-dossier-eu` — $0.09/call (402 amount 90000), PRIORITY #1.
+  Invoice-to-pay dossier (EU), one settlement: advisory allow/review/block before paying 1 buyer-supplied UBL/CII e-invoice XML (max 512 KiB) - deterministic extraction (supplier, VAT/SIREN, masked IBAN, totals) + 59-rule beta e-invoice diagnostic + company/sanctions (EU FSF + OFAC; UN unknown, not checked) + VIES + XML-to-payment cross-checks (expectedIban mismatch = block, IBAN-country mismatch = review). Not KYB, not onboarding, not a payment authorization, not an official EN 16931/Peppol validator. Malformed/DOCTYPE/non-invoice XML and invalid envelope rejected free (400) before payment; any attempted section failure/partial is not settled, retry free.
+  Price check 2026-12-21: comparable invoice-to-pay decision task at Apivend invoice-preflight was $0.25 (402 re-read, A/B benchmark delivered); XSI $0.09 is 64% lower, scope differs (no PDF Factur-X, no UK sanctions, beta diagnostic not official validation).
 - `POST /v1/supplier-payment-screen-eu` — $0.059/call (402 amount 59000).
   One-call pre-payment supplier screen (EU) for 1 supplier invoice, one settlement: required payment (IBAN format/length/mod-97, duplicate/anomaly vs buyer-supplied history) + company (FR/EU registry/LEI, EU FSF + OFAC sanctions); optional vat (VIES), domains (RDAP 1-5), urls (URL safety 1-5); advisory allow/review/block; not KYB, not onboarding/AML compliance, not a payment authorization; unknowns: UN sanctions, IBAN account holder, directors/UBO, UK/PEP sanctions, FR national freezes, invoice authenticity.
 - `POST /v1/supplier-payment-preflight` — $0.05/call (402 amount 50000).

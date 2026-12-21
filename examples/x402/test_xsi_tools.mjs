@@ -7,7 +7,7 @@ const EXPECTED = {
   company_verify_fr_eu: 4000, hacker_news: 5000,
   url_safety_preflight: 4000, url_safety_batch_25: 12000,
   eu_vat_verify: 2000, domain_rdap: 2000,
-  supplier_payment_screen_eu: 59000, supplier_payment_preflight: 50000, product_feed_validator: 90000,
+  invoice_to_pay_dossier_eu: 90000, supplier_payment_screen_eu: 59000, supplier_payment_preflight: 50000, product_feed_validator: 90000,
   token_safety_base: 20000, einvoice_diagnostic: 20000,
 };
 
@@ -18,7 +18,7 @@ const quote402 = (amount) => async () => ({
     asset: EXPECTED_ASSET, payTo: EXPECTED_PAY_TO }] }),
 });
 
-test("eleven tools, exact atomic amounts, paused routes absent", async () => {
+test("twelve tools, exact atomic amounts, paused routes absent", async () => {
   assert.deepEqual(Object.keys(TOOLS).sort(), Object.keys(EXPECTED).sort());
   assert.ok(!Object.keys(TOOLS).some((k) => /google|ads/.test(k)));
   for (const [name, amount] of Object.entries(EXPECTED)) {
@@ -31,6 +31,9 @@ test("eleven tools, exact atomic amounts, paused routes absent", async () => {
 });
 
 test("higher-ticket limits in descriptions", () => {
+  assert.match(TOOLS.invoice_to_pay_dossier_eu.description, /Not KYB, not onboarding, not a payment authorization, not an official EN 16931\/Peppol validator/);
+  assert.match(TOOLS.invoice_to_pay_dossier_eu.description, /UN unknown, not checked/);
+  assert.match(TOOLS.invoice_to_pay_dossier_eu.description, /rejected free \(400\)/);
   assert.match(TOOLS.supplier_payment_screen_eu.description, /not KYB, not onboarding\/AML compliance, not a payment authorization/);
   assert.match(TOOLS.supplier_payment_screen_eu.description, /UN sanctions, IBAN account holder, directors\/UBO, UK\/PEP sanctions, FR national freezes, invoice authenticity/);
   assert.match(TOOLS.supplier_payment_preflight.description, /no bank or account-holder verification/);

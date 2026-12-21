@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "XSI-AI x402 Agent APIs",
-    "version": "0.24.109",
+    "version": "0.24.110",
     "contact": {
       "name": "XSI-AI",
       "email": "bilal@xsi-ai.com",
@@ -12,7 +12,7 @@
     "x-logo": {
       "url": "https://xsi-ai.com/icon-512.png"
     },
-    "description": "Pay-per-call data APIs for AI agents, sold only via x402 (USDC on Base). Featured 5: company-verify-fr-eu $0.004/call, hacker-news-for-agents $0.005/call, url-safety-preflight $0.004/call for 1-5 URLs, eu-vat-verify $0.002/call for 1-5 VAT ids, domain-rdap $0.002/call for 1-5 domains. Structurally invalid input is rejected free (400) before payment (except malformed/DOCTYPE/non-invoice e-invoice XML in a valid envelope: charged rejected diagnostic; invalid envelope/oversize free); x402 settlement happens only on a successful result (or a charged rejected e-invoice diagnostic); every featured result declares continuation/relatedCalls for the next call. Lightweight spec: 13 selected tools (full catalog at /openapi.json). How to pay: POST without PAYMENT-SIGNATURE to get the 402 requirements (amount, asset, network, payTo), then retry with PAYMENT-SIGNATURE. Credit packs are no longer sold; existing credit balances remain usable with their API key (balance at GET /v1/balance). 831 routes = 76 products + 755 export-QA preset routes served by 1 export-QA engine (77 distinct capabilities incl. the engine, which has no route of its own); presets are not distinct products; new variants frozen. Refund policy: One policy everywhere: a GET/HEAD or empty-body discovery probe returns the 402 payment requirements and is never charged; invalid input (including an empty JSON object {}) is rejected free (400) before payment, and a payment sent with invalid input is never settled; x402 payments are settled only on a successful result. If a settled result is demonstrably false due to our error, open a support ticket (https://xsi-ai.com/support) or email bilal@xsi-ai.com with the endpoint, input, call time and Base tx hash: a verified false-result claim is refunded in USDC to the paying address. New calls are sold only via x402 (USDC on Base). Legacy note (existing accounts only): prepaid balances are no longer sold and are not cash-refundable; if execution fails after a legacy debit the balance is restored automatically to the same key, and a payment-provider refund or dispute claws back the corresponding unused balance. Support: bilal@xsi-ai.com. APIs.guru submission spec (updated 2026-12-21): the 5 featured tools, 3 batch tools at $0.012-$0.015/call (url-safety-batch-25 $0.012, prompt-injection-scanner-batch-20 $0.015, export-qa-batch $0.015) and 5 higher-ticket tools (supplier-payment-screen-eu $0.059/call advisory allow/review/block; not KYB, not onboarding/AML compliance, not a payment authorization; unknowns: UN sanctions, IBAN account holder, directors/UBO, UK/PEP sanctions, FR national freezes, invoice authenticity; supplier-payment-preflight $0.05/call format checks only, no bank or account-holder verification; product-feed-validator $0.09/call for up to 5000 buyer-supplied items, ready is not channel approval; token-safety-base $0.02/call facts only, not a trading signal or safety guarantee; einvoice-diagnostic $0.02/call beta 59-rule subset, not official Peppol/KoSIT validation), each price verified against the live unsigned 402 quote. Only live purchasable routes are included. UN sanctions lists are unknown (not checked), never reported as no_match. Public paid API: anyone can call by following the x402 steps above (pay USDC on Base per call, no account needed for new calls); persistent long-lived service, useful beyond its owner for agent pre-flight trust checks.",
+    "description": "Pay-per-call data APIs for AI agents, sold only via x402 (USDC on Base). Featured 5: company-verify-fr-eu $0.004/call, hacker-news-for-agents $0.005/call, url-safety-preflight $0.004/call for 1-5 URLs, eu-vat-verify $0.002/call for 1-5 VAT ids, domain-rdap $0.002/call for 1-5 domains. Structurally invalid input is rejected free (400) before payment (except malformed/DOCTYPE/non-invoice e-invoice XML in a valid envelope: charged rejected diagnostic; invalid envelope/oversize free); x402 settlement happens only on a successful result (or a charged rejected e-invoice diagnostic); every featured result declares continuation/relatedCalls for the next call. Lightweight spec: 14 selected tools (full catalog at /openapi.json). How to pay: POST without PAYMENT-SIGNATURE to get the 402 requirements (amount, asset, network, payTo), then retry with PAYMENT-SIGNATURE. Credit packs are no longer sold; existing credit balances remain usable with their API key (balance at GET /v1/balance). 832 routes = 77 products + 755 export-QA preset routes served by 1 export-QA engine (78 distinct capabilities incl. the engine, which has no route of its own); presets are not distinct products; new variants frozen. Refund policy: One policy everywhere: a GET/HEAD or empty-body discovery probe returns the 402 payment requirements and is never charged; invalid input (including an empty JSON object {}) is rejected free (400) before payment, and a payment sent with invalid input is never settled; x402 payments are settled only on a successful result. If a settled result is demonstrably false due to our error, open a support ticket (https://xsi-ai.com/support) or email bilal@xsi-ai.com with the endpoint, input, call time and Base tx hash: a verified false-result claim is refunded in USDC to the paying address. New calls are sold only via x402 (USDC on Base). Legacy note (existing accounts only): prepaid balances are no longer sold and are not cash-refundable; if execution fails after a legacy debit the balance is restored automatically to the same key, and a payment-provider refund or dispute claws back the corresponding unused balance. Support: bilal@xsi-ai.com. APIs.guru submission spec (updated 2026-12-21): the 5 featured tools, 3 batch tools at $0.012-$0.015/call (url-safety-batch-25 $0.012, prompt-injection-scanner-batch-20 $0.015, export-qa-batch $0.015) and 6 higher-ticket tools (invoice-to-pay-dossier-eu $0.09/call PRIORITY #1, Invoice-to-pay dossier (EU), one settlement: advisory allow/review/block before paying 1 buyer-supplied UBL/CII e-invoice XML (max 512 KiB) - deterministic extraction (supplier, VAT/SIREN, masked IBAN, totals) + 59-rule beta e-invoice diagnostic + company/sanctions (EU FSF + OFAC; UN unknown, not checked) + VIES + XML-to-payment cross-checks (expectedIban mismatch = block, IBAN-country mismatch = review). Not KYB, not onboarding, not a payment authorization, not an official EN 16931/Peppol validator. Malformed/DOCTYPE/non-invoice XML and invalid envelope rejected free (400) before payment; any attempted section failure/partial is not settled, retry free. Price check 2026-12-21: comparable invoice-to-pay decision task at Apivend invoice-preflight was $0.25 (402 re-read, A/B benchmark delivered); XSI $0.09 is 64% lower, scope differs (no PDF Factur-X, no UK sanctions, beta diagnostic not official validation). supplier-payment-screen-eu $0.059/call advisory allow/review/block; not KYB, not onboarding/AML compliance, not a payment authorization; unknowns: UN sanctions, IBAN account holder, directors/UBO, UK/PEP sanctions, FR national freezes, invoice authenticity; supplier-payment-preflight $0.05/call format checks only, no bank or account-holder verification; product-feed-validator $0.09/call for up to 5000 buyer-supplied items, ready is not channel approval; token-safety-base $0.02/call facts only, not a trading signal or safety guarantee; einvoice-diagnostic $0.02/call beta 59-rule subset, not official Peppol/KoSIT validation), each price verified against the live unsigned 402 quote. Only live purchasable routes are included. UN sanctions lists are unknown (not checked), never reported as no_match. Public paid API: anyone can call by following the x402 steps above (pay USDC on Base per call, no account needed for new calls); persistent long-lived service, useful beyond its owner for agent pre-flight trust checks.",
     "x-providerName": "xsi-ai.com",
     "x-serviceName": "api",
     "x-preferred": true,
@@ -25,7 +25,7 @@
       {
         "format": "openapi",
         "url": "https://raw.githubusercontent.com/xsi-hq/xsi-agent-tools/main/apis-guru/openapi.json",
-        "version": "0.24.109"
+        "version": "0.24.110"
       }
     ]
   },
@@ -2492,6 +2492,345 @@
                         "tool": "crm-deal-pipeline-export-qa",
                         "verdict": "READY",
                         "qualityScore": 100
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/InvalidInput"
+          },
+          "401": {
+            "$ref": "#/components/responses/InvalidKey"
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "502": {
+            "$ref": "#/components/responses/ExecutionFailure"
+          }
+        }
+      }
+    },
+    "/v1/invoice-to-pay-dossier-eu": {
+      "post": {
+        "operationId": "invoice-to-pay-dossier-eu",
+        "summary": "Invoice-to-pay dossier (EU), $0.09/call, one settlement, PRIORITY #1: Invoice-to-pay dossier (EU), one settlement: advisory allow/review/block before paying 1 buyer-supplied UBL/CII e-invoice XML (max 512 KiB) - deterministic extraction (supplier, VAT/SIREN, masked IBAN, totals) + 59-rule beta e-invoice diagnostic + company/sanctions (EU FSF + OFAC; UN unknown, not checked) + VIES + XML-to-payment cross-checks (expectedIban mismatch = block, IBAN-country mismatch = review). Not KYB, not onboarding, not a payment authorization, not an official EN 16931/Peppol validator. Malformed/DOCTYPE/non-invoice XML and invalid envelope rejected free (400) before payment; any attempted section failure/partial is not settled, retry free. Price check 2026-12-21: comparable invoice-to-pay decision task at Apivend invoice-preflight was $0.25 (402 re-read, A/B benchmark delivered); XSI $0.09 is 64% lower, scope differs (no PDF Factur-X, no UK sanctions, beta diagnostic not official validation).",
+        "description": "Invoice-to-pay dossier (EU), $0.09/call, one settlement, PRIORITY #1: Invoice-to-pay dossier (EU), one settlement: advisory allow/review/block before paying 1 buyer-supplied UBL/CII e-invoice XML (max 512 KiB) - deterministic extraction (supplier, VAT/SIREN, masked IBAN, totals) + 59-rule beta e-invoice diagnostic + company/sanctions (EU FSF + OFAC; UN unknown, not checked) + VIES + XML-to-payment cross-checks (expectedIban mismatch = block, IBAN-country mismatch = review). Not KYB, not onboarding, not a payment authorization, not an official EN 16931/Peppol validator. Malformed/DOCTYPE/non-invoice XML and invalid envelope rejected free (400) before payment; any attempted section failure/partial is not settled, retry free. Price check 2026-12-21: comparable invoice-to-pay decision task at Apivend invoice-preflight was $0.25 (402 re-read, A/B benchmark delivered); XSI $0.09 is 64% lower, scope differs (no PDF Factur-X, no UK sanctions, beta diagnostic not official validation).",
+        "tags": [
+          "supplier-payment",
+          "invoice-fraud",
+          "iban",
+          "accounts-payable",
+          "pre-payment",
+          "eu"
+        ],
+        "x-kind": "native",
+        "x-product-type": "product",
+        "x-status": "live",
+        "x-purchasable": true,
+        "x-featured": false,
+        "x-priority": true,
+        "x-showcase": false,
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "security": [
+          {
+            "bearerCredits": []
+          },
+          {}
+        ],
+        "x-payment-info": {
+          "protocol": "x402",
+          "version": 2,
+          "priceUsd": 0.09,
+          "amount": "90000",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe6b3a8a917223549a4AD858a63318779ED41DfC8",
+          "scheme": "exact",
+          "alternativeAuth": "bearer-credits"
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "xml"
+                ],
+                "properties": {
+                  "xml": {
+                    "type": "string",
+                    "maxLength": 524288,
+                    "description": "One buyer-supplied UBL/CII e-invoice XML (max 512 KiB). Malformed/DOCTYPE/non-invoice XML rejected free (400)."
+                  },
+                  "expectedIban": {
+                    "type": "string",
+                    "description": "Optional expected supplier IBAN; mismatch vs XML IBAN = block."
+                  },
+                  "supplierCountry": {
+                    "type": "string",
+                    "pattern": "^[A-Z]{2}$"
+                  },
+                  "domains": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "minItems": 1,
+                    "maxItems": 5
+                  },
+                  "urls": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "minItems": 1,
+                    "maxItems": 5
+                  }
+                }
+              },
+              "example": {
+                "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><Invoice xmlns=\"urn:oasis:names:specification:ubl:schema:xsd:Invoice-2\" xmlns:cac=\"urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2\" xmlns:cbc=\"urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2\"><cbc:CustomizationID>urn:cen.eu:en16931:2017</cbc:CustomizationID><cbc:ID>INV-2026-1250</cbc:ID><cbc:IssueDate>2026-12-15</cbc:IssueDate><cbc:DueDate>2027-01-15</cbc:DueDate><cbc:InvoiceTypeCode>380</cbc:InvoiceTypeCode><cbc:DocumentCurrencyCode>EUR</cbc:DocumentCurrencyCode><cac:AccountingSupplierParty><cac:Party><cac:PartyIdentification><cbc:ID schemeID=\"0002\">552032534</cbc:ID></cac:PartyIdentification><cac:PartyName><cbc:Name>DANONE</cbc:Name></cac:PartyName><cac:PostalAddress><cbc:CityName>Paris</cbc:CityName><cbc:PostalZone>75009</cbc:PostalZone><cac:Country><cbc:IdentificationCode>FR</cbc:IdentificationCode></cac:Country></cac:PostalAddress><cac:PartyTaxScheme><cbc:CompanyID>FR27552032534</cbc:CompanyID><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:PartyTaxScheme><cac:PartyLegalEntity><cbc:RegistrationName>DANONE</cbc:RegistrationName><cbc:CompanyID schemeID=\"0002\">552032534</cbc:CompanyID></cac:PartyLegalEntity></cac:Party></cac:AccountingSupplierParty><cac:AccountingCustomerParty><cac:Party><cac:PartyName><cbc:Name>Customer BV</cbc:Name></cac:PartyName><cac:PostalAddress><cbc:CityName>Brussels</cbc:CityName><cbc:PostalZone>1000</cbc:PostalZone><cac:Country><cbc:IdentificationCode>BE</cbc:IdentificationCode></cac:Country></cac:PostalAddress><cac:PartyLegalEntity><cbc:RegistrationName>Customer BV</cbc:RegistrationName></cac:PartyLegalEntity></cac:Party></cac:AccountingCustomerParty><cac:PaymentMeans><cbc:PaymentMeansCode>58</cbc:PaymentMeansCode><cac:PayeeFinancialAccount><cbc:ID>FR1420041010050500013M02606</cbc:ID></cac:PayeeFinancialAccount></cac:PaymentMeans><cac:TaxTotal><cbc:TaxAmount currencyID=\"EUR\">208.33</cbc:TaxAmount><cac:TaxSubtotal><cbc:TaxableAmount currencyID=\"EUR\">1041.67</cbc:TaxableAmount><cbc:TaxAmount currencyID=\"EUR\">208.33</cbc:TaxAmount><cac:TaxCategory><cbc:ID>S</cbc:ID><cbc:Percent>20</cbc:Percent><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:TaxCategory></cac:TaxSubtotal></cac:TaxTotal><cac:LegalMonetaryTotal><cbc:LineExtensionAmount currencyID=\"EUR\">1041.67</cbc:LineExtensionAmount><cbc:TaxExclusiveAmount currencyID=\"EUR\">1041.67</cbc:TaxExclusiveAmount><cbc:TaxInclusiveAmount currencyID=\"EUR\">1250.00</cbc:TaxInclusiveAmount><cbc:PayableAmount currencyID=\"EUR\">1250.00</cbc:PayableAmount></cac:LegalMonetaryTotal><cac:InvoiceLine><cbc:ID>1</cbc:ID><cbc:InvoicedQuantity unitCode=\"C62\">1</cbc:InvoicedQuantity><cbc:LineExtensionAmount currencyID=\"EUR\">1041.67</cbc:LineExtensionAmount><cac:Item><cbc:Name>Services</cbc:Name></cac:Item><cac:Price><cbc:PriceAmount currencyID=\"EUR\">1041.67</cbc:PriceAmount></cac:Price></cac:InvoiceLine></Invoice>",
+                "expectedIban": "FR1420041010050500013M02606"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Paid result (PAYMENT-RESPONSE header carries settlement; credits calls return payment.creditsCharged/balanceCredits)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "product": {
+                      "type": "string"
+                    },
+                    "priceUsdc": {
+                      "type": "number"
+                    },
+                    "decision": {
+                      "type": "string"
+                    },
+                    "advisory": {
+                      "type": "boolean"
+                    },
+                    "notKyb": {
+                      "type": "boolean"
+                    },
+                    "partial": {
+                      "type": "boolean"
+                    },
+                    "block_reasons": {
+                      "type": "array",
+                      "items": {}
+                    },
+                    "review_reasons": {
+                      "type": "array",
+                      "items": {}
+                    },
+                    "unknowns": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "sections": {
+                      "type": "object",
+                      "properties": {
+                        "payment": {
+                          "type": "object",
+                          "properties": {
+                            "decision": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "company": {
+                          "type": "object",
+                          "properties": {
+                            "verdict": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "vat": {
+                          "type": "object",
+                          "properties": {
+                            "results": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "valid": {
+                                    "type": "boolean"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "domainRdap": {
+                          "type": "object",
+                          "properties": {
+                            "results": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "domain": {
+                                    "type": "string"
+                                  },
+                                  "found": {
+                                    "type": "boolean"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "urlSafety": {
+                          "type": "object",
+                          "properties": {
+                            "summary": {
+                              "type": "object",
+                              "properties": {
+                                "total": {
+                                  "type": "integer"
+                                },
+                                "block": {
+                                  "type": "integer"
+                                },
+                                "warn": {
+                                  "type": "integer"
+                                },
+                                "clear": {
+                                  "type": "integer"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "limits": {
+                      "type": "string"
+                    },
+                    "continuation": {
+                      "type": "object",
+                      "properties": {
+                        "priceUsdc": {
+                          "type": "number"
+                        },
+                        "reason": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "relatedCalls": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "route": {
+                            "type": "string"
+                          },
+                          "priceUsdc": {
+                            "type": "number"
+                          },
+                          "reason": {
+                            "type": "string"
+                          },
+                          "example": {
+                            "type": "object",
+                            "properties": {
+                              "xml": {
+                                "type": "string"
+                              },
+                              "profile": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "product": "supplier-payment-screen-eu",
+                  "priceUsdc": 0.09,
+                  "decision": "allow",
+                  "advisory": true,
+                  "notKyb": true,
+                  "partial": false,
+                  "block_reasons": [],
+                  "review_reasons": [],
+                  "unknowns": [
+                    "un_sanctions",
+                    "iban_account_holder",
+                    "directors_ubo",
+                    "uk_pep_sanctions",
+                    "fr_national_freezes",
+                    "invoice_authenticity"
+                  ],
+                  "sections": {
+                    "payment": {
+                      "decision": "allow"
+                    },
+                    "company": {
+                      "verdict": "verified_active"
+                    },
+                    "vat": {
+                      "results": [
+                        {
+                          "valid": true
+                        }
+                      ]
+                    },
+                    "domainRdap": {
+                      "results": [
+                        {
+                          "domain": "danone.com",
+                          "found": true
+                        }
+                      ]
+                    },
+                    "urlSafety": {
+                      "summary": {
+                        "total": 1,
+                        "block": 0,
+                        "warn": 0,
+                        "clear": 1
+                      }
+                    }
+                  },
+                  "limits": "Advisory pre-payment signals only; not KYB, not onboarding/AML compliance, not a payment authorization. IBAN format/mod-97 only, no bank/account-holder verification; history buyer-supplied; sanctions EU FSF + OFAC only, UN unknown.",
+                  "continuation": {
+                    "priceUsdc": 0.09,
+                    "reason": "screen the next supplier invoice or bank-detail change before paying, same price; IBAN is never echoed, resubmit payment fields yourself"
+                  },
+                  "relatedCalls": [
+                    {
+                      "route": "/v1/einvoice-diagnostic",
+                      "priceUsdc": 0.02,
+                      "reason": "pre-check the supplier e-invoice XML (59-rule subset) before payment",
+                      "example": {
+                        "xml": "<Invoice xmlns=\"urn:oasis:names:specification:ubl:schema:xsd:Invoice-2\"><ID>INV-2026-001</ID></Invoice>",
+                        "profile": "auto"
                       }
                     }
                   ]

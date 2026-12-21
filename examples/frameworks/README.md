@@ -14,6 +14,7 @@ before any payment, except malformed/DOCTYPE/non-invoice e-invoice XML in a vali
 | url-safety-batch-25 | $0.012 | URL safety preflight, 1-25 URLs, one settlement |
 | prompt-injection-batch-20 | $0.015 | Scan 1-20 public HTTPS URLs for prompt injection before ingesting |
 | export-qa-batch | $0.015 | QA up to 100 export records total, 1-10 preset jobs, one call; more than 100 records total is rejected locally before any quote or payment |
+| invoice-to-pay-dossier-eu | $0.09 | Invoice-to-pay dossier (EU), one settlement: advisory allow/review/block before paying 1 buyer-supplied UBL/CII e-invoice XML (max 512 KiB) - deterministic extraction (supplier, VAT/SIREN, masked IBAN, totals) + 59-rule beta e-invoice diagnostic + company/sanctions (EU FSF + OFAC; UN unknown, not checked) + VIES + XML-to-payment cross-checks (expectedIban mismatch = block, IBAN-country mismatch = review). Not KYB, not onboarding, not a payment authorization, not an official EN 16931/Peppol validator. Malformed/DOCTYPE/non-invoice XML and invalid envelope rejected free (400) before payment; any attempted section failure/partial is not settled, retry free. |
 | supplier-payment-screen-eu | $0.059 | One-call pre-payment screen: required payment + company, optional vat/domains/urls; advisory allow/review/block; not KYB, not onboarding/AML compliance, not a payment authorization; unknowns: UN sanctions, IBAN account holder, directors/UBO, UK/PEP sanctions, FR national freezes, invoice authenticity |
 | supplier-payment-preflight | $0.05 | Preflight one buyer-supplied supplier invoice: IBAN format/length/mod-97, optional RF checksum, duplicate fingerprint vs buyer-supplied history (max 500, not stored), amount anomaly, due-date age; allow/review/block. Format checks only: no bank or account-holder verification, and the decision is not a payment authorization |
 | product-feed-validator | $0.09 | Validate 1-5,000 buyer-supplied product-feed items (2 MiB input, detail capped): duplicate/missing ids, price, currency, availability/condition, HTTPS links, GTIN checksum. Landing-page price/stock and channel approval are not checked; a ready score is not channel approval, fixes are proposals and prices are never auto-changed |
@@ -21,7 +22,7 @@ before any payment, except malformed/DOCTYPE/non-invoice e-invoice XML in a vali
 | einvoice-diagnostic | $0.02 | Beta e-invoice diagnostic (59-rule subset), one UBL XML document. Not official Peppol/KoSIT validation; malformed XML may be billable per `GET /v1/refunds` |
 
 Tier 1 facade: https://api.xsi-ai.com/llms.txt — full catalog
-(831 routes = 76 products + 755 export-QA presets): https://api.xsi-ai.com/?full=1
+(832 routes = 77 products + 755 export-QA presets): https://api.xsi-ai.com/?full=1
 
 ## Adapters
 
@@ -37,11 +38,11 @@ Tier 1 facade: https://api.xsi-ai.com/llms.txt — full catalog
   (`npm install @mastra/core@1.91.0 @x402/fetch@2.34.0 @x402/core@2.34.0 @x402/evm@2.34.0 viem@2.58.14 zod@3.25.76`)
 - `elizaos-xsi.ts` — ElizaOS plugin (requires Node.js >= 24, per
   `@elizaos/core@2.0.5` engines; `xsiElizaPlugin`, 7 actions incl.
-  supplier-payment-screen-eu, supplier-payment-preflight and product-feed-validator;
+  invoice-to-pay-dossier-eu, supplier-payment-screen-eu, supplier-payment-preflight and product-feed-validator;
   `createXsiElizaPlugin({ payFetch })` to inject your own payment fetch)
   (`npm install @elizaos/core@2.0.5 @x402/fetch@2.34.0 @x402/core@2.34.0 @x402/evm@2.34.0 viem@2.58.14 zod@4.6.7`)
 - `openai-agents-xsi.ts` — OpenAI Agents SDK `tool()` set (7 tools incl.
-  supplier-payment-screen-eu, supplier-payment-preflight and product-feed-validator;
+  invoice-to-pay-dossier-eu, supplier-payment-screen-eu, supplier-payment-preflight and product-feed-validator;
   `xsiOpenAiTools()`, or `xsiOpenAiTools({ payFetch })` to inject your own
   payment fetch)
   (`npm install @openai/agents@0.24.0 @x402/fetch@2.34.0 @x402/core@2.34.0 @x402/evm@2.34.0 viem@2.58.14 zod@4.6.7`)
@@ -72,7 +73,7 @@ The facilitator submits the settlement, so
 the wallet needs USDC but no ETH for gas. AgentKit, Vercel AI SDK and
 Mastra expose all 9 tools; ElizaOS and OpenAI Agents SDK expose 7
 (company, URL batch, prompt-injection batch, export-QA,
-supplier-payment-screen-eu, supplier-payment-preflight, product-feed-validator; token-safety and
+invoice-to-pay-dossier-eu, supplier-payment-screen-eu, supplier-payment-preflight, product-feed-validator; token-safety and
 einvoice-diagnostic are not in those two adapters yet).
 
 Notes before you wire this into a real agent:

@@ -16,6 +16,7 @@ const AMOUNT_BY_PATH = new Map([
   ["/v1/url-safety-batch-25", "12000"],
   ["/v1/actors/prompt-injection-scanner-batch-20", "15000"],
   ["/v1/export-qa-batch", "15000"],
+  ["/v1/invoice-to-pay-dossier-eu", "90000"],
   ["/v1/supplier-payment-screen-eu", "59000"],
   ["/v1/supplier-payment-preflight", "50000"],
   ["/v1/product-feed-validator", "90000"],
@@ -185,6 +186,6 @@ for (let i = 0; i < 7; i += 1) {
   console.log(`PASS openai invalid-unpaid ${tool.name}`);
 }
 
-assert.equal(quoteCalls, 14, "exactly 14 free quotes (valid inputs only)");
-assert.equal(payCalls, 14, "exactly 14 fake paid calls (valid inputs only)");
+assert.equal(quoteCalls, 16, "exactly 16 free quotes (valid inputs only)");
+assert.equal(payCalls, 16, "exactly 16 fake paid calls (valid inputs only)");
 console.log(`SMOKE PASS eliza=7+7 openai=7+7 quotes=${quoteCalls} fakePaid=${payCalls} paidPaths=${paidPaths.join(",")}`);
