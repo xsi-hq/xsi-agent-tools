@@ -4,11 +4,11 @@ import assert from "node:assert/strict";
 import { TOOLS, Budget, EXPECTED_ASSET, EXPECTED_PAY_TO, callTool } from "./xsi-tools.mjs";
 
 const EXPECTED = {
-  company_verify_fr_eu: 4000, hacker_news: 5000,
-  url_safety_preflight: 4000, url_safety_batch_25: 12000,
-  eu_vat_verify: 2000, domain_rdap: 2000,
+  company_verify_fr_eu: 6000, hacker_news: 6000,
+  url_safety_preflight: 6000, url_safety_batch_25: 12000,
+  eu_vat_verify: 6000, domain_rdap: 6000,
   invoice_to_pay_dossier_eu: 90000, supplier_payment_screen_eu: 59000, supplier_payment_preflight: 9000, product_feed_validator: 30000,
-  token_safety_base: 5000, einvoice_diagnostic: 20000,
+  token_safety_base: 6000, einvoice_diagnostic: 20000,
 };
 
 const quote402 = (amount) => async () => ({
@@ -35,7 +35,7 @@ test("higher-ticket limits in descriptions", () => {
   assert.match(TOOLS.invoice_to_pay_dossier_eu.description, /UN unknown, not checked/);
   assert.match(TOOLS.invoice_to_pay_dossier_eu.description, /rejected free \(400\)/);
   assert.match(TOOLS.supplier_payment_screen_eu.description, /not KYB, not onboarding\/AML compliance, not a payment authorization/);
-  assert.match(TOOLS.supplier_payment_screen_eu.description, /UN sanctions, IBAN account holder, directors\/UBO, UK\/PEP sanctions, FR national freezes, invoice authenticity/);
+  assert.match(TOOLS.supplier_payment_screen_eu.description, /UN sanctions, IBAN account holder, directors\/UBO, PEP sanctions, FR national freezes, invoice authenticity/);
   assert.match(TOOLS.supplier_payment_preflight.description, /no bank or account-holder verification/);
   assert.match(TOOLS.supplier_payment_preflight.description, /not a payment authorization/);
   assert.match(TOOLS.product_feed_validator.description, /ready score is not channel approval/);
@@ -87,7 +87,7 @@ test("quote mismatch and cap refuse pay; budget is shared", async () => {
   assert.equal(budget.remainingUsdc, 0);
   await assert.rejects(
     () => callTool("token_safety_base", TOOLS.token_safety_base.example,
-      { fetchImpl: okFetch(5000), pay, budget }),
+      { fetchImpl: okFetch(6000), pay, budget }),
     /aggregate budget exceeded/);
 });
 

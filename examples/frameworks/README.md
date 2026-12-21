@@ -4,13 +4,13 @@ Drop-in tools for agent frameworks. Payment uses a dedicated low-balance
 Base wallet you control (server-side only, never a browser bundle).
 No account and no API key: the agent pays per call in
 USDC on Base (eip155:8453) through [x402](https://x402.org), with a
-per-tool spend cap equal to the exact listed price ($0.004-$0.09) in
+per-tool spend cap equal to the exact listed price ($0.006-$0.09) in
 these examples. Structurally invalid input returns HTTP 400 free
 before any payment, except malformed/DOCTYPE/non-invoice e-invoice XML in a valid envelope, which returns a charged rejected diagnostic (invalid envelope/oversize is free). Re-read the live 402 amount before paying.
 
 | Tool | Price | What it does |
 |---|---|---|
-| company-verify by name | $0.004 | Verify a French/EU company by name (no SIREN needed) or SIREN/LEI + EU FSF/OFAC sanctions screen. UN list = unknown/not checked. |
+| company-verify by name | $0.006 | Verify a French/EU company by name (no SIREN needed) or SIREN/LEI + EU FSF/OFAC sanctions screen. UN list = unknown/not checked. |
 | url-safety-batch-25 | $0.012 | URL safety preflight, 1-25 URLs, one settlement |
 | prompt-injection-batch-20 | $0.015 | Scan 1-20 public HTTPS URLs for prompt injection before ingesting |
 | export-qa-batch | $0.015 | QA up to 100 export records total, 1-10 preset jobs, one call; more than 100 records total is rejected locally before any quote or payment |
@@ -18,7 +18,7 @@ before any payment, except malformed/DOCTYPE/non-invoice e-invoice XML in a vali
 | supplier-payment-screen-eu | $0.059 | One-call pre-payment screen: required payment + company, optional vat/domains/urls; advisory allow/review/block (allow only with trusted expectedIban match or buyer-supplied history; neither = review; expectedIban mismatch = block; IBAN EU27+GB/CH/NO); not KYB, not onboarding/AML compliance, not a payment authorization; unknowns: UN sanctions, IBAN account holder, directors/UBO, PEP sanctions, FR national freezes, invoice authenticity |
 | supplier-payment-preflight | $0.009 | Preflight one buyer-supplied supplier invoice: IBAN format/length/mod-97, optional RF checksum, duplicate fingerprint vs buyer-supplied history (max 500, not stored), amount anomaly, due-date age; allow/review/block. Format checks only: no bank or account-holder verification, and the decision is not a payment authorization; allow only with expected_iban match or clean history; IBAN never re-emitted in full |
 | product-feed-validator | $0.03 | Validate 1-5,000 buyer-supplied JSON product-feed items (2 MiB input, detail capped): duplicate/missing ids, title/description (description required), price/sale_price + dates, strict ISO 4217 currency, availability/condition, HTTPS links, strict GTIN, brand/identifiers, shipping/returns; errors/warnings with suggestions. JSON only, no feed_text/feed_url; ready != channel approval; landing-page price/stock not checked; not a Google/Merchant Center validator, fixes are proposals and prices are never auto-changed |
-| token-safety-base | $0.005 | Base token contract facts for one address. Facts only: not a trading signal, no safety guarantee |
+| token-safety-base | $0.006 | Base token contract facts for one address. Facts only: not a trading signal, no safety guarantee |
 | einvoice-diagnostic | $0.02 | Beta e-invoice diagnostic (64-rule (incl. BT-151) subset), one UBL XML document. Not official Peppol/KoSIT validation; malformed XML may be billable per `GET /v1/refunds` |
 
 Tier 1 facade: https://api.xsi-ai.com/llms.txt — full catalog
@@ -54,7 +54,7 @@ Set `EVM_PRIVATE_KEY` to a dedicated low-balance Base wallet holding a
 little USDC, server-side only. Safety rails in `xsi-core.mjs`: free quote
 asserted before paying (exact amount, Base USDC asset, exact payTo),
 per-tool cap equal to the exact listed price (one cached payment fetch
-per price, so the $0.09 cap never over-authorizes a $0.004 call),
+per price, so the $0.09 cap never over-authorizes a $0.006 call),
 export-QA local cap (100 records total max across 1-10 jobs, enforced
 in every adapter's zod schema and again in the shared core
 before the free quote, so oversize batches are never quoted or paid),
@@ -89,7 +89,7 @@ Notes before you wire this into a real agent:
 
 ```bash
 node verify-quotes.mjs
-# PASS companyVerifyByName status=402 amount=4000 expected=4000 network=eip155:8453
+# PASS companyVerifyByName status=402 amount=6000 expected=6000 network=eip155:8453
 # PASS companyVerifyByName invalid-input status=400 expected=400 (free)
 # ... (9 tools x quote + invalid-input)
 ```

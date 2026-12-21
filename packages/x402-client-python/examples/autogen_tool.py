@@ -8,10 +8,10 @@ Install the framework yourself, e.g. ``pip install autogen-core``, then:
     # Pass ``tools`` to an AutoGen agent / model client, or run one:
     #   await tools[0].run_json({"name": "DANONE"}, CancellationToken())
 
-Eight tools: company verify FR/EU by name (0.004 USDC, no SIREN needed;
+Eight tools: company verify FR/EU by name (0.006 USDC, no SIREN needed;
 EU FSF + OFAC + UK Sanctions List entity names, UN unknown/not checked), URL safety batch 25 (0.012),
 invoice-to-pay dossier EU (0.09; advisory allow/review/block; not KYB, not onboarding, not a payment authorization, not an official EN 16931/Peppol validator; UN sanctions unknown, malformed XML rejected free (400)), supplier payment screen EU (0.059; advisory allow/review/block (allow only with trusted expectedIban match or buyer-supplied history; neither = review; expectedIban mismatch = block; IBAN EU27+GB/CH/NO); not KYB, not onboarding/AML compliance, not a payment authorization; unknowns: UN sanctions, IBAN account holder, directors/UBO, PEP sanctions, FR national freezes, invoice authenticity), supplier payment preflight lite (0.009), product feed validator (0.03),
-token safety Base (0.005) and e-invoice diagnostic beta (0.02). Limits
+token safety Base (0.006) and e-invoice diagnostic beta (0.02). Limits
 are in each tool description (from ``xsi_ai_x402.TOOLS``): supplier
 checks are format only, with no bank or account-holder verification,
 and the decision is not a payment authorization; a feed ready score
@@ -79,7 +79,7 @@ def make_company_verify_tool(
     budget: Optional[Budget] = None,
     idempotency_key: Optional[str] = None,
 ):
-    """Company verify by name (0.004 USDC/call) as an AutoGen FunctionTool."""
+    """Company verify by name (0.006 USDC/call) as an AutoGen FunctionTool."""
     from autogen_core.tools import FunctionTool
 
     def company_verify_fr_eu(
@@ -90,7 +90,7 @@ def make_company_verify_tool(
     return FunctionTool(
         company_verify_fr_eu,
         description=TOOLS["company_verify_fr_eu"].description
-        + " Price 0.004 USDC per call via x402 on Base.",
+        + " Price 0.006 USDC per call via x402 on Base.",
         name="xsi_company_verify_fr_eu",
     )
 
@@ -225,7 +225,7 @@ def make_supplier_payment_screen_eu_tool(
     return FunctionTool(
         supplier_payment_screen_eu,
         description=TOOLS["supplier_payment_screen_eu"].description
-        + " Price 0.0099 USDC per call via x402 on Base.",
+        + " Price 0.059 USDC per call via x402 on Base.",
         name="xsi_supplier_payment_screen_eu",
     )
 
@@ -314,7 +314,7 @@ def make_token_safety_base_tool(
     budget: Optional[Budget] = None,
     idempotency_key: Optional[str] = None,
 ):
-    """Token safety Base (0.005 USDC/call) as an AutoGen FunctionTool.
+    """Token safety Base (0.006 USDC/call) as an AutoGen FunctionTool.
 
     Contract facts only, not a trading signal or safety guarantee; honeypot/liquidity/holders/source not measured; public RPC, no SLA; EOA = unknown.
     """
@@ -334,7 +334,7 @@ def make_token_safety_base_tool(
     return FunctionTool(
         token_safety_base,
         description=TOOLS["token_safety_base"].description
-        + " Price 0.005 USDC per call via x402 on Base.",
+        + " Price 0.006 USDC per call via x402 on Base.",
         name="xsi_token_safety_base",
     )
 
@@ -370,7 +370,7 @@ def make_einvoice_diagnostic_tool(
     return FunctionTool(
         einvoice_diagnostic,
         description=TOOLS["einvoice_diagnostic"].description
-        + " Price 0.005 USDC per call via x402 on Base.",
+        + " Price 0.006 USDC per call via x402 on Base.",
         name="xsi_einvoice_diagnostic",
     )
 

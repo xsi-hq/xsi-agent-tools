@@ -74,7 +74,7 @@ Higher-ticket routes:
   proposals; prices are never auto-changed. Example:
   `examples/product-feed-validator.mjs` (cap $0.04).
 - `POST https://api.xsi-ai.com/v1/token-safety-base` —
-  0.005 USDC/call. Base token contract facts for one address
+  0.006 USDC/call. Base token contract facts for one address
   (rugpull/honeypot pre-check facts, honeypot not simulated):
   pinned-block bytecode + implementation hashes, ERC-20
   metadata + interface, proxy facts (EIP-1967/ZeppelinOS/
@@ -102,16 +102,16 @@ Higher-ticket routes:
 Featured routes:
 
 - `POST https://api.xsi-ai.com/v1/company-verify-fr-eu` —
-  0.004 USDC/call. Verify a French/EU company by name, no SIREN
+  0.006 USDC/call. Verify a French/EU company by name, no SIREN
   needed (EU FSF + OFAC + UK Sanctions List sanctions screening; UN lists are unknown —
   not checked — never reported as no match).
 - `POST https://api.xsi-ai.com/v1/actors/hacker-news-for-agents` —
-  0.005 USDC/call. Hacker News for agents.
+  0.006 USDC/call. Hacker News for agents.
 - `POST https://api.xsi-ai.com/v1/url-safety-preflight` —
-  0.004 USDC/call. URL safety preflight.
-- `POST https://api.xsi-ai.com/v1/eu-vat-verify` — 0.002 USDC/call.
+  0.006 USDC/call. URL safety preflight.
+- `POST https://api.xsi-ai.com/v1/eu-vat-verify` — 0.006 USDC/call.
   EU VAT verification.
-- `POST https://api.xsi-ai.com/v1/domain-rdap` — 0.002 USDC/call.
+- `POST https://api.xsi-ai.com/v1/domain-rdap` — 0.006 USDC/call.
   Domain RDAP lookup.
 
 Paused, not sold: Google Ads Transparency, ad-signals and the 5 BYOK

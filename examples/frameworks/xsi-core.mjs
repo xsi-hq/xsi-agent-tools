@@ -16,9 +16,9 @@ export const BASE_NETWORK = "eip155:8453";
 export const XSI_TOOLS = {
   companyVerifyByName: {
     path: "/v1/company-verify-fr-eu",
-    priceUsd: 0.004,
+    priceUsd: 0.006,
     description:
-      "Verify a French/EU company by name (no SIREN needed), SIREN or LEI, with EU FSF + OFAC + UK Sanctions List sanctions screen. UN list = unknown/not checked. Costs $0.004 per call.",
+      "Verify a French/EU company by name (no SIREN needed), SIREN or LEI, with EU FSF + OFAC + UK Sanctions List sanctions screen. UN list = unknown/not checked. Costs $0.006 per call.",
     example: { name: "DANONE" },
   },
   urlSafetyBatch25: {
@@ -104,9 +104,9 @@ export const XSI_TOOLS = {
   },
   tokenSafetyBase: {
     path: "/v1/token-safety-base",
-    priceUsd: 0.005,
+    priceUsd: 0.006,
     description:
-      "Base token contract facts for one address (rugpull/honeypot pre-check facts, honeypot not simulated): pinned-block bytecode + implementation hashes, ERC-20 metadata + interface, proxy facts (EIP-1967/ZeppelinOS/EIP-1167/beacon, admin/pendingOwner/paused, owner balance/share, supply, contract ETH balance), PUSH4 selector presence (mint/pause/unpause/blacklist/upgrade), verdict NO_FLAG/CAUTION/HIGH_RISK_FLAGS/INSUFFICIENT_DATA with completeness. Facts only, not a trading signal or safety guarantee; honeypot/taxes/liquidity/holders/verified source not measured; public RPC, no SLA; empty bytecode/EOA = unknown (INSUFFICIENT_DATA); failed RPC execution not settled. Costs $0.005 per call.",
+      "Base token contract facts for one address (rugpull/honeypot pre-check facts, honeypot not simulated): pinned-block bytecode + implementation hashes, ERC-20 metadata + interface, proxy facts (EIP-1967/ZeppelinOS/EIP-1167/beacon, admin/pendingOwner/paused, owner balance/share, supply, contract ETH balance), PUSH4 selector presence (mint/pause/unpause/blacklist/upgrade), verdict NO_FLAG/CAUTION/HIGH_RISK_FLAGS/INSUFFICIENT_DATA with completeness. Facts only, not a trading signal or safety guarantee; honeypot/taxes/liquidity/holders/verified source not measured; public RPC, no SLA; empty bytecode/EOA = unknown (INSUFFICIENT_DATA); failed RPC execution not settled. Costs $0.006 per call.",
     example: { address: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913" },
   },
   einvoiceDiagnostic: {

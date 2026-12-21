@@ -38,11 +38,11 @@ Ready-to-submit OpenAPI definition for the APIs.guru OpenAPI Directory
 
 | Path | Price (USD/call) | Unsigned quote amount (USDC base units) |
 |---|---|---|
-| `POST /v1/company-verify-fr-eu` | 0.004 | 4000 |
-| `POST /v1/eu-vat-verify` | 0.002 | 2000 |
-| `POST /v1/domain-rdap` | 0.002 | 2000 |
-| `POST /v1/url-safety-preflight` | 0.004 | 4000 |
-| `POST /v1/actors/hacker-news-for-agents` | 0.005 | 5000 |
+| `POST /v1/company-verify-fr-eu` | 0.006 | 6000 |
+| `POST /v1/eu-vat-verify` | 0.006 | 6000 |
+| `POST /v1/domain-rdap` | 0.006 | 6000 |
+| `POST /v1/url-safety-preflight` | 0.006 | 6000 |
+| `POST /v1/actors/hacker-news-for-agents` | 0.006 | 6000 |
 | `POST /v1/url-safety-batch-25` | 0.012 | 12000 |
 | `POST /v1/actors/prompt-injection-scanner-batch-20` | 0.015 | 15000 |
 | `POST /v1/export-qa-batch` | 0.015 | 15000 |
@@ -50,7 +50,7 @@ Ready-to-submit OpenAPI definition for the APIs.guru OpenAPI Directory
 | `POST /v1/supplier-payment-screen-eu` | 0.059 | 59000 |
 | `POST /v1/supplier-payment-preflight` | 0.009 | 9000 |
 | `POST /v1/product-feed-validator` | 0.03 | 30000 |
-| `POST /v1/token-safety-base` | 0.005 | 5000 |
+| `POST /v1/token-safety-base` | 0.006 | 6000 |
 | `POST /v1/einvoice-diagnostic` | 0.02 | 20000 |
 
 Only live purchasable routes are included. UN sanctions lists are
