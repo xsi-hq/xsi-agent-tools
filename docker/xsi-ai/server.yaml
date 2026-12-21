@@ -1,0 +1,18 @@
+name: xsi-ai
+type: remote
+dynamic:
+  tools: true
+meta:
+  category: productivity
+  tags:
+    - x402
+    - payments
+    - company-verification
+    - remote
+about:
+  title: XSI-AI X402 Tools
+  description: "Read-only free MCP discovery (list_xsi_tools) and price estimation (estimate_xsi_cost) for pay-per-call x402 APIs, settled in USDC on Base; no account or API key. Higher-ticket routes: supplier-payment-preflight $0.05 (IBAN format/mod-97 and consistency only, no bank or account-holder verification, buyer-supplied history may be incomplete, decision is not a payment authorization), product-feed-validator $0.09 (buyer-supplied feed only, fixes are proposals, ready is not channel or landing-page approval), token-safety-base $0.02 (on-chain facts only, no trading signal, no safety guarantee), einvoice-diagnostic beta $0.02 (59-rule diagnostic, not official Peppol/KoSIT/EN 16931 validation). Featured: company verification by name, no SIREN needed ($0.004). MCP discovery lists priority + featured routes only (supplier and feed are not in list_xsi_tools; estimate_xsi_cost accepts any purchasable route ID). Execution is a POST to the product route on api.xsi-ai.com (/v1/supplier-payment-preflight, /v1/product-feed-validator, /v1/token-safety-base, /v1/einvoice-diagnostic, /v1/company-verify-fr-eu); an x402 client and a Base USDC wallet are required to pay; unpaid returns HTTP 402 with exact requirements. Structurally invalid input is rejected free (400) before payment, except malformed/DOCTYPE/non-invoice e-invoice XML in a valid envelope, which returns a charged rejected diagnostic; invalid envelope or oversize is free. Paused routes (Google Ads rights review, 5 BYOK) return 503 and are not sold."
+  icon: https://xsi-ai.com/icon-512.png
+remote:
+  transport_type: streamable-http
+  url: https://api.xsi-ai.com/mcp
