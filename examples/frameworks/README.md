@@ -14,33 +14,34 @@ before any payment, except malformed/DOCTYPE/non-invoice e-invoice XML in a vali
 | url-safety-batch-25 | $0.012 | URL safety preflight, 1-25 URLs, one settlement |
 | prompt-injection-batch-20 | $0.015 | Scan 1-20 public HTTPS URLs for prompt injection before ingesting |
 | export-qa-batch | $0.015 | QA up to 100 export records total, 1-10 preset jobs, one call; more than 100 records total is rejected locally before any quote or payment |
+| supplier-payment-screen-eu | $0.059 | One-call pre-payment screen: required payment + company, optional vat/domains/urls; advisory allow/review/block; not KYB, not onboarding/AML compliance, not a payment authorization; unknowns: UN sanctions, IBAN account holder, directors/UBO, UK/PEP sanctions, FR national freezes, invoice authenticity |
 | supplier-payment-preflight | $0.05 | Preflight one buyer-supplied supplier invoice: IBAN format/length/mod-97, optional RF checksum, duplicate fingerprint vs buyer-supplied history (max 500, not stored), amount anomaly, due-date age; allow/review/block. Format checks only: no bank or account-holder verification, and the decision is not a payment authorization |
 | product-feed-validator | $0.09 | Validate 1-5,000 buyer-supplied product-feed items (2 MiB input, detail capped): duplicate/missing ids, price, currency, availability/condition, HTTPS links, GTIN checksum. Landing-page price/stock and channel approval are not checked; a ready score is not channel approval, fixes are proposals and prices are never auto-changed |
 | token-safety-base | $0.02 | Base token contract facts for one address. Facts only: not a trading signal, no safety guarantee |
 | einvoice-diagnostic | $0.02 | Beta e-invoice diagnostic (59-rule subset), one UBL XML document. Not official Peppol/KoSIT validation; malformed XML may be billable per `GET /v1/refunds` |
 
 Tier 1 facade: https://api.xsi-ai.com/llms.txt — full catalog
-(830 routes = 75 products + 755 export-QA presets): https://api.xsi-ai.com/?full=1
+(831 routes = 76 products + 755 export-QA presets): https://api.xsi-ai.com/?full=1
 
 ## Adapters
 
-- `agentkit-xsi.ts` — Coinbase AgentKit action provider (8 actions;
+- `agentkit-xsi.ts` — Coinbase AgentKit action provider (9 actions;
   `xsiActionProvider({ payFetch })` to inject your own payment fetch)
   (`npm install @coinbase/agentkit@0.10.4 @x402/fetch@2.34.0 @x402/core@2.34.0 @x402/evm@2.34.0 viem@2.58.14 zod@3.25.76`)
-- `vercel-ai-sdk-xsi.ts` — Vercel AI SDK `tool()` set (8 tools;
+- `vercel-ai-sdk-xsi.ts` — Vercel AI SDK `tool()` set (9 tools;
   `xsiTools({ payFetch })` to inject your own payment fetch)
   (`npm install ai@7.1.15 @x402/fetch@2.34.0 @x402/core@2.34.0 @x402/evm@2.34.0 viem@2.58.14 zod@3.25.76`)
-- `mastra-xsi.ts` — Mastra `createTool` set (8 tools via
+- `mastra-xsi.ts` — Mastra `createTool` set (9 tools via
   `createXsiMastraTools()`, or `createXsiMastraTools({ payFetch })` to
   inject your own payment fetch; named `xsi*` exports are the defaults)
   (`npm install @mastra/core@1.91.0 @x402/fetch@2.34.0 @x402/core@2.34.0 @x402/evm@2.34.0 viem@2.58.14 zod@3.25.76`)
 - `elizaos-xsi.ts` — ElizaOS plugin (requires Node.js >= 24, per
-  `@elizaos/core@2.0.5` engines; `xsiElizaPlugin`, 6 actions incl.
-  supplier-payment-preflight and product-feed-validator;
+  `@elizaos/core@2.0.5` engines; `xsiElizaPlugin`, 7 actions incl.
+  supplier-payment-screen-eu, supplier-payment-preflight and product-feed-validator;
   `createXsiElizaPlugin({ payFetch })` to inject your own payment fetch)
   (`npm install @elizaos/core@2.0.5 @x402/fetch@2.34.0 @x402/core@2.34.0 @x402/evm@2.34.0 viem@2.58.14 zod@4.6.7`)
-- `openai-agents-xsi.ts` — OpenAI Agents SDK `tool()` set (6 tools incl.
-  supplier-payment-preflight and product-feed-validator;
+- `openai-agents-xsi.ts` — OpenAI Agents SDK `tool()` set (7 tools incl.
+  supplier-payment-screen-eu, supplier-payment-preflight and product-feed-validator;
   `xsiOpenAiTools()`, or `xsiOpenAiTools({ payFetch })` to inject your own
   payment fetch)
   (`npm install @openai/agents@0.24.0 @x402/fetch@2.34.0 @x402/core@2.34.0 @x402/evm@2.34.0 viem@2.58.14 zod@4.6.7`)
@@ -69,9 +70,9 @@ exact before it is invoked, but the payment fetch re-quotes internally,
 quote-to-payment TOCTOU, so its own cap is the last line of defence).
 The facilitator submits the settlement, so
 the wallet needs USDC but no ETH for gas. AgentKit, Vercel AI SDK and
-Mastra expose all 8 tools; ElizaOS and OpenAI Agents SDK expose 6
+Mastra expose all 9 tools; ElizaOS and OpenAI Agents SDK expose 7
 (company, URL batch, prompt-injection batch, export-QA,
-supplier-payment-preflight, product-feed-validator; token-safety and
+supplier-payment-screen-eu, supplier-payment-preflight, product-feed-validator; token-safety and
 einvoice-diagnostic are not in those two adapters yet).
 
 Notes before you wire this into a real agent:
@@ -89,5 +90,5 @@ Notes before you wire this into a real agent:
 node verify-quotes.mjs
 # PASS companyVerifyByName status=402 amount=4000 expected=4000 network=eip155:8453
 # PASS companyVerifyByName invalid-input status=400 expected=400 (free)
-# ... (8 tools x quote + invalid-input)
+# ... (9 tools x quote + invalid-input)
 ```

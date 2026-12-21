@@ -28,13 +28,13 @@ Ready-to-submit OpenAPI definition for the APIs.guru OpenAPI Directory
   not an event/hackathon API.
 - **Useful** — agent pre-flight trust checks (company/VAT/domain/URL
   verification, prompt-injection and export-QA batches, Hacker News for
-  agents, supplier payment preflight, product feed validation, Base token
+  agents, supplier payment screen EU, supplier payment preflight, product feed validation, Base token
   safety facts, e-invoice diagnostic beta), useful beyond the owner.
 - Machine-readable OpenAPI 3.1 definition; not already in the collection
   (checked `https://api.apis.guru/v2/list.json` and open upstream issues
   for `xsi-ai.com` / `XSI-AI` on 2026-12-20: absent, no duplicate).
 
-## Included operations (12, all live and purchasable)
+## Included operations (13, all live and purchasable)
 
 | Path | Price (USD/call) | Unsigned quote amount (USDC base units) |
 |---|---|---|
@@ -46,6 +46,7 @@ Ready-to-submit OpenAPI definition for the APIs.guru OpenAPI Directory
 | `POST /v1/url-safety-batch-25` | 0.012 | 12000 |
 | `POST /v1/actors/prompt-injection-scanner-batch-20` | 0.015 | 15000 |
 | `POST /v1/export-qa-batch` | 0.015 | 15000 |
+| `POST /v1/supplier-payment-screen-eu` | 0.059 | 59000 |
 | `POST /v1/supplier-payment-preflight` | 0.05 | 50000 |
 | `POST /v1/product-feed-validator` | 0.09 | 90000 |
 | `POST /v1/token-safety-base` | 0.02 | 20000 |
@@ -58,10 +59,9 @@ Only live purchasable routes are included. UN sanctions lists are
 
 For each of the 8 original paths: POST with the spec example body returned
 `402` with the exact amount above on `eip155:8453`, and POST `{}` returned
-`400`. 16/16 checks passed (2026-12-20). The 4 higher-ticket paths added
-2026-12-21 were re-probed the same way: example bodies returned `402` with
-amounts 50000/90000/20000/20000 and POST `{}` returned `400` — 8/8 passed.
-Limits stay explicit: supplier-payment-preflight is format checks only (no
+`400`. 16/16 checks passed (2026-12-20). The 5 higher-ticket paths were re-probed the same way on 2026-12-21: example bodies returned `402` with
+amounts 59000/50000/90000/20000/20000 and POST `{}` returned `400`.
+Limits stay explicit: supplier-payment-screen-eu is advisory allow/review/block; not KYB, not onboarding/AML compliance, not a payment authorization; unknowns: UN sanctions, IBAN account holder, directors/UBO, UK/PEP sanctions, FR national freezes, invoice authenticity; supplier-payment-preflight is format checks only (no
 bank or account-holder verification), product-feed-validator `ready` is not
 channel approval, token-safety-base is facts only (not a trading signal or
 safety guarantee), einvoice-diagnostic is a beta 59-rule subset (not
@@ -82,7 +82,7 @@ raw URL above, provider `xsi-ai.com`, service `api`, categories
 re-fetched from the raw source URL). Check
 `https://api.apis.guru/v2/list.json` and open upstream issues first.
 
-Note (2026-12-21): operation descriptions for the 4 higher-ticket paths carry
+Note (2026-12-21): operation descriptions for the 5 higher-ticket paths carry
 an explicit limits sentence in this submission spec; the live full OpenAPI
 summaries are truncated, so this spec is intentionally more explicit than
 live until the live summaries are aligned post-freeze.

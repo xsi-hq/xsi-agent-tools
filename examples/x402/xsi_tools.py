@@ -1,7 +1,7 @@
 """XSI x402 tools - framework-agnostic copy-paste core (verified 2026-12-21).
 
-Ten pay-per-call tools settled in USDC on Base via x402: featured 5,
-URL safety batch 25, and the higher-ticket supplier payment preflight
+Eleven pay-per-call tools settled in USDC on Base via x402: featured 5,
+URL safety batch 25, and the higher-ticket supplier payment screen EU (0.059 USDC; advisory allow/review/block; not KYB, not onboarding/AML compliance, not a payment authorization; unknowns: UN sanctions, IBAN account holder, directors/UBO, UK/PEP sanctions, FR national freezes, invoice authenticity), supplier payment preflight
 (0.05 USDC), product feed validator (0.09), token safety Base (0.02)
 and e-invoice diagnostic beta (0.02). Unpaid valid POST = HTTP 402 with
 the exact amount (free quote); invalid input = HTTP 400 free, before
@@ -39,7 +39,7 @@ from collections import namedtuple
 BASE = "https://api.xsi-ai.com"
 
 # Exact quote expectations, verified live 2026-12-21 on the free 402 of
-# the four higher-ticket tools (50000/90000/20000/20000 atomic USDC).
+# the five higher-ticket tools (59000/50000/90000/20000/20000 atomic USDC).
 EXPECTED_NETWORK = "eip155:8453"  # Base
 EXPECTED_ASSET = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"  # USDC on Base
 EXPECTED_PAY_TO = "0xe6b3a8a917223549a4AD858a63318779ED41DfC8"
@@ -98,6 +98,17 @@ TOOLS = {
         "route": "/v1/domain-rdap", "price_usdc": 0.002,
         "description": "RDAP lookup for 1-5 domains: registrar, expiry, age, DNSSEC.",
         "example": {"domains": ["example.com"]}},
+    "supplier_payment_screen_eu": {
+        "route": "/v1/supplier-payment-screen-eu", "price_usdc": 0.059,
+        "description": (
+            "One-call pre-payment supplier screen (EU), one settlement: required payment (IBAN format/length/mod-97 masked, duplicate/anomaly vs buyer-supplied history) + company (FR/EU registry/LEI, EU FSF + OFAC sanctions); optional vat (VIES), domains (RDAP 1-5), urls (URL safety 1-5); advisory allow/review/block; not KYB, not onboarding/AML compliance, not a payment authorization; unknowns: UN sanctions, IBAN account holder, directors/UBO, UK/PEP sanctions, FR national freezes, invoice authenticity."),
+        "example": {"payment": {"supplier_id": "acme-sas",
+                    "invoice_number": "INV-2026-001", "amount_cents": 125000,
+                    "currency": "EUR", "iban": "FR1420041010050500013M02606"},
+                    "company": {"name": "DANONE"},
+                    "vat": {"countryCode": "FR", "vatNumber": "27552032534"},
+                    "domains": ["danone.com"],
+                    "urls": ["https://www.danone.com/"]}},
     "supplier_payment_preflight": {
         "route": "/v1/supplier-payment-preflight", "price_usdc": 0.05,
         "description": (

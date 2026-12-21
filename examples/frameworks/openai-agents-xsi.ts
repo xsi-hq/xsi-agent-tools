@@ -2,7 +2,7 @@
 // Install: npm install @openai/agents@0.24.0 @x402/fetch@2.34.0 @x402/core@2.34.0 @x402/evm@2.34.0 viem@2.58.14 zod@4.6.7
 // Server-side only: the payment wallet key must never reach a browser bundle
 // and is never part of the agent-facing tool schema.
-// 6 tools (incl. supplier-payment-preflight $0.05, product-feed-validator
+// 7 tools (incl. supplier-payment-screen-eu $0.059, supplier-payment-preflight $0.05, product-feed-validator
 // $0.09). Per-tool cap = exact listed price, aggregate budget
 // XSI_MAX_TOTAL_USD (default $1 per process).
 // Usage:
@@ -98,6 +98,31 @@ const SupplierSchema = z.object({
     .describe("Optional buyer-supplied prior invoices for duplicate/anomaly checks (max 500, not stored), or null"),
   idempotencyKey: idem,
 });
+const SupplierScreenSchema = z.object({
+  payment: z.object({
+    supplier_id: z.string().min(1).max(128),
+    invoice_number: z.string().min(1).max(128),
+    amount_cents: z.number().int().positive(),
+    currency: z.enum(["EUR", "USD", "GBP", "CHF", "SEK", "NOK", "DKK", "PLN", "CZK"]),
+    iban: z.string().min(1).max(42),
+    rf_reference: z.string().min(1).max(25).nullable().optional(),
+    due_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullable().optional(),
+    history: z.array(z.record(z.string(), z.unknown())).max(500).nullable().optional(),
+  }),
+  company: z.object({
+    name: z.string().min(1).nullable().optional(),
+    siren: z.string().regex(/^\d{9}$/).nullable().optional(),
+    lei: z.string().length(20).nullable().optional(),
+  }).refine((v) => v.name || v.siren || v.lei, "Provide company name, siren or lei"),
+  vat: z.object({
+    countryCode: z.string().regex(/^[A-Z]{2}$/),
+    vatNumber: z.string().min(1).max(32),
+    expectedName: z.string().max(200).nullable().optional(),
+  }).nullable().optional(),
+  domains: z.array(z.string().min(1)).min(1).max(5).nullable().optional(),
+  urls: z.array(httpsUrl).min(1).max(5).nullable().optional(),
+  idempotencyKey: idem,
+});
 const ProductFeedSchema = z.object({
   items: z.array(z.record(z.string(), z.unknown())).min(1).max(5000)
     .refine((v) => new TextEncoder().encode(JSON.stringify(v)).byteLength <= 2 * 1024 * 1024, "items JSON must be <= 2 MiB")
@@ -184,6 +209,48 @@ export function xsiOpenAiTools(options: XsiOpenAiOptions = {}) {
           return { ok: false, error: `invalid parameters (not paid): ${parsed.error.issues.map((i) => i.message).join("; ")}` };
         }
         return runTool(XSI_TOOLS.exportQaBatch, { jobs: parsed.data.jobs }, payFetch, parsed.data.idempotencyKey);
+      },
+    }),
+    // strict:false: nested payment/company objects. Zod-validated in
+    // execute before any quote or payment.
+    tool({
+      name: "xsi_supplier_payment_screen_eu",
+      description: XSI_TOOLS.supplierPaymentScreenEu.description,
+      strict: false as const,
+      parameters: {
+        type: "object",
+        properties: {
+          payment: { type: "object", additionalProperties: true, description: "Required {supplier_id, invoice_number, amount_cents, currency, iban, rf_reference?, due_date?, history?}" },
+          company: { type: "object", additionalProperties: true, description: "Required {name} (no SIREN needed) or {siren} or {lei}" },
+          vat: { type: ["object", "null"], additionalProperties: true, description: "Optional {countryCode, vatNumber} (VIES), or null" },
+          domains: { type: ["array", "null"], items: { type: "string" }, description: "Optional 1-5 domains (RDAP), or null" },
+          urls: { type: ["array", "null"], items: { type: "string" }, description: "Optional 1-5 public HTTPS URLs (URL safety), or null" },
+          idempotencyKey: { type: ["string", "null"] },
+        },
+        required: ["payment", "company"],
+        additionalProperties: true,
+      },
+      timeoutMs: 120_000, // core quote 30s + paid 60s + margin
+      execute: async (input: unknown) => {
+        const parsed = SupplierScreenSchema.safeParse(
+          input && typeof input === "object"
+            ? { vat: null, domains: null, urls: null, idempotencyKey: null, ...input }
+            : input,
+        );
+        if (!parsed.success) {
+          return { ok: false, error: `invalid parameters (not paid): ${parsed.error.issues.map((i) => i.message).join("; ")}` };
+        }
+        const { idempotencyKey, payment, company, vat, domains, urls } = parsed.data;
+        const clean = (o: Record<string, unknown>) =>
+          Object.fromEntries(Object.entries(o).filter(([, v]) => v !== null && v !== undefined));
+        const body = {
+          payment: clean(payment),
+          company: clean(company),
+          ...(vat ? { vat: clean(vat) } : {}),
+          ...(domains ? { domains } : {}),
+          ...(urls ? { urls } : {}),
+        };
+        return runTool(XSI_TOOLS.supplierPaymentScreenEu, body, payFetch, idempotencyKey);
       },
     }),
     // strict:false: history entries are arbitrary-key objects. Zod-validated

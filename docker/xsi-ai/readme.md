@@ -4,8 +4,8 @@ Docs: https://xsi-ai.com/llms.txt
 
 Remote MCP discovery for XSI-AI pay-per-call APIs: https://api.xsi-ai.com/mcp
 (read-only free tools: `list_xsi_tools`, `estimate_xsi_cost`; no account or API key).
-`list_xsi_tools` covers priority + featured routes only — supplier and feed are
-not listed there; `estimate_xsi_cost` accepts any purchasable route ID.
+`list_xsi_tools` covers priority + featured routes only (supplier-payment-screen-eu
+is priority); supplier-payment-preflight and product-feed-validator are not listed there; `estimate_xsi_cost` accepts any purchasable route ID.
 
 Documentation: https://xsi-ai.com/llms.txt and https://api.xsi-ai.com/openapi-priority.json
 
@@ -16,6 +16,7 @@ to pay; always re-read the live 402 before paying.
 
 Higher-ticket routes (USDC per call, verified live 2026-12-21):
 
+- `POST /v1/supplier-payment-screen-eu` — $0.059. One-call pre-payment supplier screen (EU) for 1 supplier invoice, one settlement: required payment (IBAN format/length/mod-97, duplicate/anomaly vs buyer-supplied history) + company (FR/EU registry/LEI, EU FSF + OFAC sanctions); optional vat (VIES), domains (RDAP 1-5), urls (URL safety 1-5); advisory allow/review/block; not KYB, not onboarding/AML compliance, not a payment authorization; unknowns: UN sanctions, IBAN account holder, directors/UBO, UK/PEP sanctions, FR national freezes, invoice authenticity.
 - `POST /v1/supplier-payment-preflight` — $0.05. IBAN format/mod-97 and consistency
   checks only; no bank or account-holder verification; the decision is not a
   payment authorization; buyer-supplied history may be incomplete.
@@ -35,4 +36,4 @@ a charged rejected diagnostic; an invalid envelope or oversize payload is
 rejected free. Paused routes (Google Ads source-rights review and 5 BYOK
 routes) return HTTP 503 and are not sold.
 
-Catalogue: 830 routes = 75 products + 755 export-QA preset configurations.
+Catalogue: 831 routes = 76 products + 755 export-QA preset configurations.

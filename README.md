@@ -2,7 +2,7 @@
 
 Pay-per-call x402 APIs for AI agents, RAG pipelines and growth teams. Where external data is used, public or official sources only (no logins, no CAPTCHA bypass); buyer-supplied tools process only the input you send. Structurally invalid input is rejected free before payment, except malformed/DOCTYPE/non-invoice e-invoice XML in a valid envelope, which returns a charged rejected diagnostic (invalid envelope/oversize is free).
 
-**x402 pay-per-call API (agents):** 830 routes = 75 distinct products + 755 preset configurations, settled in USDC on Base, no account or API key needed. Featured 5: company verify by name — no SIREN needed (EU FSF + OFAC, UN unknown not checked) 0.004, Hacker News 0.005, URL safety 0.004, EU VAT 0.002, domain RDAP 0.002 USDC/call. Tier 1 discovery: https://xsi-ai.com/llms.txt · https://api.xsi-ai.com/openapi-priority.json · MCP https://api.xsi-ai.com/mcp · signed Ed25519 proof, verify free at https://api.xsi-ai.com/v1/verify-proof (JWKS https://api.xsi-ai.com/.well-known/jwks.json). Structurally invalid input = HTTP 400 free (except malformed/DOCTYPE/non-invoice e-invoice XML in a valid envelope: charged rejected diagnostic; invalid envelope/oversize free); unpaid valid POST = HTTP 402 exact amount. Google Ads Transparency and ad-signals are paused/not sold (503); 5 BYOK routes paused. Prices re-verified live 2026-12-20.
+**x402 pay-per-call API (agents):** 831 routes = 76 distinct products + 755 preset configurations, settled in USDC on Base, no account or API key needed. Featured 5: company verify by name — no SIREN needed (EU FSF + OFAC, UN unknown not checked) 0.004, Hacker News 0.005, URL safety 0.004, EU VAT 0.002, domain RDAP 0.002 USDC/call. Tier 1 discovery: https://xsi-ai.com/llms.txt · https://api.xsi-ai.com/openapi-priority.json · MCP https://api.xsi-ai.com/mcp · signed Ed25519 proof, verify free at https://api.xsi-ai.com/v1/verify-proof (JWKS https://api.xsi-ai.com/.well-known/jwks.json). Structurally invalid input = HTTP 400 free (except malformed/DOCTYPE/non-invoice e-invoice XML in a valid envelope: charged rejected diagnostic; invalid envelope/oversize free); unpaid valid POST = HTTP 402 exact amount. Google Ads Transparency and ad-signals are paused/not sold (503); 5 BYOK routes paused. Prices re-verified live 2026-12-21.
 
 **Paused, not sold:** Google Ads Transparency, ad-signals and the 5 BYOK routes (including AI visibility) return HTTP 503 on the x402 API — do not send payment for them. The sections below keep only the live agent-readiness Apify listing for reference; new calls are sold via x402 above.
 
@@ -10,6 +10,7 @@ Coding agents: this repository ships a root [`AGENTS.md`](AGENTS.md)
 (the open Markdown format many coding agents read when opening a
 repository) summarizing free read-only discovery (MCP
 `list_xsi_tools` / `estimate_xsi_cost`, llms.txt, openapi-priority),
+the higher-ticket routes `supplier-payment-screen-eu` 0.059,
 the higher-ticket routes `supplier-payment-preflight` 0.05,
 `product-feed-validator` 0.09, `token-safety-base` 0.02 and
 `einvoice-diagnostic` beta 0.02 USDC/call with their POST paths and
@@ -45,7 +46,7 @@ price estimation are free; execution is a paid x402 POST to the product route
 and needs an x402 client plus a Base USDC wallet — re-read the live HTTP 402
 amount before signing. Higher-ticket routes discoverable and price-estimable this way (execution
 is the paid POST above, not an MCP tool call):
-`supplier-payment-preflight` 0.05 USDC/call (format/mod-97 checks only, no bank or
+`supplier-payment-screen-eu` 0.059 USDC/call (advisory allow/review/block; not KYB, not onboarding/AML compliance, not a payment authorization; unknowns: UN sanctions, IBAN account holder, directors/UBO, UK/PEP sanctions, FR national freezes, invoice authenticity), `supplier-payment-preflight` 0.05 USDC/call (format/mod-97 checks only, no bank or
 account-holder verification, decision is not a payment authorization),
 `product-feed-validator` 0.09 USDC/call (buyer-supplied items only, a ready score
 is not channel approval), `token-safety-base` 0.02 USDC/call (contract facts only,
@@ -75,7 +76,7 @@ outside MCP, and needs an x402 client plus a Base USDC wallet — re-read the
 live HTTP 402 amount before authorizing any payment. Higher-ticket routes
 discoverable and price-estimable this way (execution is the paid POST above,
 not an MCP tool call), prices re-verified live 2026-12-21:
-`supplier-payment-preflight` 0.05 USDC/call (IBAN format/mod-97 and
+`supplier-payment-screen-eu` 0.059 USDC/call (advisory allow/review/block; not KYB, not onboarding/AML compliance, not a payment authorization; unknowns: UN sanctions, IBAN account holder, directors/UBO, UK/PEP sanctions, FR national freezes, invoice authenticity), `supplier-payment-preflight` 0.05 USDC/call (IBAN format/mod-97 and
 buyer-supplied-history checks only, no bank or account-holder verification,
 decision is not a payment authorization), `product-feed-validator` 0.09
 USDC/call (buyer-supplied items only, landing-page price/stock agreement not
@@ -102,7 +103,7 @@ in the CLI. Discovery (`list_xsi_tools`) and price estimation
 to the product route and needs an x402 client plus a Base USDC wallet —
 re-read the live HTTP 402 amount before signing. Higher-ticket routes
 discoverable and price-estimable this way (execution is the paid POST
-above, not an MCP tool call): `supplier-payment-preflight` 0.05 USDC/call
+above, not an MCP tool call): `supplier-payment-screen-eu` 0.059 USDC/call (advisory allow/review/block; not KYB, not onboarding/AML compliance, not a payment authorization; unknowns: UN sanctions, IBAN account holder, directors/UBO, UK/PEP sanctions, FR national freezes, invoice authenticity), `supplier-payment-preflight` 0.05 USDC/call
 (format/mod-97 checks only, no bank or account-holder verification,
 decision is not a payment authorization), `product-feed-validator`
 0.09 USDC/call (buyer-supplied items only, landing-page price/stock
@@ -131,7 +132,7 @@ are free and read-only; execution is a paid x402 POST to the product route and n
 USDC wallet — re-read the live HTTP 402 amount before signing.
 Higher-ticket routes discoverable and price-estimable this way (execution
 is the paid POST above, not an MCP tool call):
-`supplier-payment-preflight` 0.05 USDC/call (format/mod-97 checks only, no
+`supplier-payment-screen-eu` 0.059 USDC/call (advisory allow/review/block; not KYB, not onboarding/AML compliance, not a payment authorization; unknowns: UN sanctions, IBAN account holder, directors/UBO, UK/PEP sanctions, FR national freezes, invoice authenticity), `supplier-payment-preflight` 0.05 USDC/call (format/mod-97 checks only, no
 bank or account-holder verification, decision is not a payment
 authorization), `product-feed-validator` 0.09 USDC/call (buyer-supplied
 items only, landing-page price/stock agreement not checked, a ready score
@@ -172,7 +173,7 @@ malformed/DOCTYPE/non-invoice e-invoice XML in a valid envelope, which
 returns a charged rejected diagnostic; invalid envelope/oversize is
 free). Higher-ticket routes discoverable and price-estimable this way
 (execution is the paid POST above, not an MCP tool call), prices
-re-verified live 2026-12-21: `supplier-payment-preflight` 0.05 USDC/call
+re-verified live 2026-12-21: `supplier-payment-screen-eu` 0.059 USDC/call (advisory allow/review/block; not KYB, not onboarding/AML compliance, not a payment authorization; unknowns: UN sanctions, IBAN account holder, directors/UBO, UK/PEP sanctions, FR national freezes, invoice authenticity), `supplier-payment-preflight` 0.05 USDC/call
 (format/mod-97 checks only, no bank or account-holder verification,
 decision is not a payment authorization), `product-feed-validator`
 0.09 USDC/call (buyer-supplied items only, landing-page price/stock
@@ -204,6 +205,7 @@ HTTP 402 amount before authorizing; structurally invalid input is rejected free 
 - [URL safety batch 25](examples/url-safety-batch-25.mjs) — 0.012 USDC/call, cap $0.02
 - [Export-QA batch](examples/export-qa-batch.mjs) — 0.015 USDC/call, cap $0.02
 - [Prompt-injection batch 20](examples/prompt-injection-batch-20.mjs) — 0.015 USDC/call, cap $0.02
+- [Supplier payment screen (EU)](examples/supplier-payment-screen-eu.mjs) — 0.059 USDC/call, cap $0.07; advisory allow/review/block; not KYB, not onboarding/AML compliance, not a payment authorization; unknowns: UN sanctions, IBAN account holder, directors/UBO, UK/PEP sanctions, FR national freezes, invoice authenticity
 - [Supplier payment preflight](examples/supplier-payment-preflight.mjs) — 0.05 USDC/call, cap $0.06
 - [Product feed validator](examples/product-feed-validator.mjs) — 0.09 USDC/call, cap $0.10
 - [Token safety (Base)](examples/token-safety-base.mjs) — 0.02 USDC/call, cap $0.03; contract facts only, not a trading signal, no safety guarantee
@@ -216,7 +218,7 @@ Agent-framework tools (Coinbase AgentKit, Vercel AI SDK, Mastra, ElizaOS, OpenAI
 
 Free MCP discovery tools (execution is a paid x402 POST to the product route; unpaid valid POST = HTTP 402 exact amount, structurally invalid input = HTTP 400 free (except malformed/DOCTYPE/non-invoice e-invoice XML in a valid envelope: charged rejected diagnostic; invalid envelope/oversize free)):
 
-- `list_xsi_tools` — list/search the 830-route catalogue (75 products + 755 presets), featured 5 first.
+- `list_xsi_tools` — list/search the 831-route catalogue (76 products + 755 presets), featured 5 first.
 - `estimate_xsi_cost` — estimate the exact USDC cost before paying.
 
 Featured paid x402 tools (USDC on Base, no account/API key):
@@ -229,6 +231,7 @@ Featured paid x402 tools (USDC on Base, no account/API key):
 
 Higher-ticket tools (live, not featured; re-read the live HTTP 402 amount before paying, structurally invalid input = HTTP 400 free (except malformed/DOCTYPE/non-invoice e-invoice XML in a valid envelope: charged rejected diagnostic; invalid envelope/oversize free)):
 
+- `supplier-payment-screen-eu` — One-call pre-payment supplier screen (EU) for 1 supplier invoice, one settlement: required payment (IBAN format/length/mod-97, duplicate/anomaly vs buyer-supplied history) + company (FR/EU registry/LEI, EU FSF + OFAC sanctions); optional vat (VIES), domains (RDAP 1-5), urls (URL safety 1-5); advisory allow/review/block; not KYB, not onboarding/AML compliance, not a payment authorization; unknowns: UN sanctions, IBAN account holder, directors/UBO, UK/PEP sanctions, FR national freezes, invoice authenticity. — 0.059/call. Runnable example: [examples/supplier-payment-screen-eu.mjs](examples/supplier-payment-screen-eu.mjs), cap $0.07. Example input (official example): `{"payment":{"supplier_id":"acme-sas","invoice_number":"INV-2026-001","amount_cents":125000,"currency":"EUR","iban":"FR1420041010050500013M02606"},"company":{"name":"DANONE"},"vat":{"countryCode":"FR","vatNumber":"27552032534"},"domains":["danone.com"],"urls":["https://www.danone.com/"]}`
 - `supplier-payment-preflight` — preflight one buyer-supplied supplier invoice: IBAN format/mod-97, optional RF reference checksum, duplicate fingerprint and amount anomaly against buyer-supplied history, due-date age, decision allow/review/block. Format checks only: no bank or account-holder verification, and the decision is not a payment authorization — 0.05/call. Runnable example: [examples/supplier-payment-preflight.mjs](examples/supplier-payment-preflight.mjs), cap $0.06. Example input (illustrative values, including the IBAN): `{"supplier_id":"acme-sas","invoice_number":"INV-2026-001","amount_cents":125000,"currency":"EUR","iban":"FR1420041010050500013M02606"}`
 - `product-feed-validator` — validate up to 5,000 buyer-supplied product-feed items in one call (2 MiB input, detail capped): duplicate/missing ids, title, price/sale_price, currency, availability/condition enums, HTTPS link/image_link, GTIN checksum, shipping/returns. Landing-page price/stock agreement and channel approval are not checked; a ready score is not channel approval. Fixes are proposals and prices are never auto-changed — 0.09/call. Runnable example: [examples/product-feed-validator.mjs](examples/product-feed-validator.mjs), cap $0.10. Example input (one illustrative item): `{"items":[{"id":"sku-001","title":"Example product","price":49.99,"currency":"EUR","availability":"in_stock","condition":"new","link":"https://example.com/products/sku-001","image_link":"https://example.com/images/sku-001.jpg","gtin":"4006381333931","brand":"ExampleBrand","shipping":"5.99 EUR","returns":"30 days"}]}`
 
@@ -278,6 +281,6 @@ Website: https://xsi-ai.com/
 
 ## Agent Skills
 
-Agent Skills in [`skills/`](skills/README.md): installable x402 skills for supplier payment preflight (0.05 USDC/call, format checks only, decision is not a payment authorization), product feed validator (0.09 USDC/call, ready is not channel approval), token safety Base (0.02 USDC/call, facts only, not a trading signal), and e-invoice diagnostic beta (0.02 USDC/call, 59-rule subset, not official Peppol/KoSIT validation), plus the live agent-readiness skill and paused stubs for Google Ads Transparency, ad-signals and AI visibility (not sold, HTTP 503 — no Apify listing, price or call instructions). Web: https://xsi-ai.com/skills/index.html
+Agent Skills in [`skills/`](skills/README.md): installable x402 skills for supplier payment screen EU (0.059 USDC/call, advisory allow/review/block; not KYB, not onboarding/AML compliance, not a payment authorization; unknowns: UN sanctions, IBAN account holder, directors/UBO, UK/PEP sanctions, FR national freezes, invoice authenticity), installable x402 skills for supplier payment preflight (0.05 USDC/call, format checks only, decision is not a payment authorization), product feed validator (0.09 USDC/call, ready is not channel approval), token safety Base (0.02 USDC/call, facts only, not a trading signal), and e-invoice diagnostic beta (0.02 USDC/call, 59-rule subset, not official Peppol/KoSIT validation), plus the live agent-readiness skill and paused stubs for Google Ads Transparency, ad-signals and AI visibility (not sold, HTTP 503 — no Apify listing, price or call instructions). Web: https://xsi-ai.com/skills/index.html
 
 _XSI-AI: x402 pay-per-call APIs for agents — https://xsi-ai.com/llms.txt_

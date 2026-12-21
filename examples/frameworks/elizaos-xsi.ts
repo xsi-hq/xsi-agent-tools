@@ -2,7 +2,7 @@
 // Requires Node.js >= 24 (@elizaos/core@2.0.5 engines). Install: npm install @elizaos/core@2.0.5 @x402/fetch@2.34.0 @x402/core@2.34.0 @x402/evm@2.34.0 viem@2.58.14 zod@4.6.7
 // Server-side only: the payment wallet key must never reach a browser bundle
 // and is never part of the agent-facing action parameters.
-// 6 actions (incl. supplier-payment-preflight $0.05, product-feed-validator
+// 7 actions (incl. supplier-payment-screen-eu $0.059, supplier-payment-preflight $0.05, product-feed-validator
 // $0.09). Per-tool cap = exact listed price, aggregate budget
 // XSI_MAX_TOTAL_USD (default $1 per process).
 // Usage (character plugins):
@@ -87,6 +87,22 @@ const SupplierSchema = z.object({
   rf_reference: z.string().min(1).max(25).optional(),
   due_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
   history: z.array(z.record(z.string(), z.unknown())).max(500).optional(),
+  idempotencyKey: idem,
+});
+const SupplierScreenSchema = z.object({
+  payment: SupplierSchema.omit({ idempotencyKey: true }),
+  company: z.object({
+    name: z.string().min(1).optional(),
+    siren: z.string().regex(/^\d{9}$/).optional(),
+    lei: z.string().length(20).optional(),
+  }).refine((v) => v.name || v.siren || v.lei, "Provide company name, siren or lei"),
+  vat: z.object({
+    countryCode: z.string().regex(/^[A-Z]{2}$/),
+    vatNumber: z.string().min(1).max(32),
+    expectedName: z.string().max(200).optional(),
+  }).optional(),
+  domains: z.array(z.string().min(1)).min(1).max(5).optional(),
+  urls: z.array(httpsUrl).min(1).max(5).optional(),
   idempotencyKey: idem,
 });
 const ProductFeedSchema = z.object({
@@ -234,6 +250,25 @@ export function createXsiElizaPlugin(options: XsiElizaOptions = {}): Plugin {
       payFetch,
     ),
     makeAction(
+      "XSI_SUPPLIER_PAYMENT_SCREEN_EU",
+      XSI_TOOLS.supplierPaymentScreenEu.description,
+      [
+        { name: "payment", description: "Required supplier invoice payment object {supplier_id, invoice_number, amount_cents, currency, iban, rf_reference?, due_date?, history?}: IBAN format/length/mod-97 checked only, no bank or account-holder verification", required: true, schema: { type: "object", additionalProperties: true } },
+        { name: "company", description: "Required company object {name} (no SIREN needed) or {siren} or {lei}; EU FSF + OFAC sanctions, UN unknown", required: true, schema: { type: "object", additionalProperties: true } },
+        { name: "vat", description: "Optional VAT object {countryCode, vatNumber} (VIES)", required: false, schema: { type: "object", additionalProperties: true } },
+        { name: "domains", description: "Optional 1-5 domains (RDAP)", required: false, schema: { type: "array", items: { type: "string" } } },
+        { name: "urls", description: "Optional 1-5 public HTTPS URLs (URL safety)", required: false, schema: { type: "array", items: { type: "string", pattern: "^https://" } } },
+        idemParam,
+      ],
+      SupplierScreenSchema,
+      ["SUPPLIER_PAYMENT_SCREEN", "SCREEN_SUPPLIER_INVOICE", "SUPPLIER_SCREEN_EU"],
+      (input: Record<string, unknown> & { idempotencyKey?: string }) => {
+        const { idempotencyKey, ...body } = input;
+        return { toolDef: XSI_TOOLS.supplierPaymentScreenEu, body, idempotencyKey };
+      },
+      payFetch,
+    ),
+    makeAction(
       "XSI_SUPPLIER_PAYMENT_PREFLIGHT",
       XSI_TOOLS.supplierPaymentPreflight.description,
       [
@@ -277,7 +312,7 @@ export function createXsiElizaPlugin(options: XsiElizaOptions = {}): Plugin {
   ];
   return {
     name: "xsi-ai-x402",
-    description: "XSI-AI pay-per-call x402 tools (USDC on Base): company verify by name, URL safety batch, prompt-injection batch, export-QA batch, supplier-payment preflight ($0.05, format checks only, no bank/account-holder verification), product-feed validator ($0.09, ready score is not channel approval). Free quote asserted before paying; per-tool cap = exact listed price.",
+    description: "XSI-AI pay-per-call x402 tools (USDC on Base): company verify by name, URL safety batch, prompt-injection batch, export-QA batch, supplier-payment screen EU ($0.059, advisory allow/review/block; not KYB, not onboarding/AML compliance, not a payment authorization; unknowns: UN sanctions, IBAN account holder, directors/UBO, UK/PEP sanctions, FR national freezes, invoice authenticity), supplier-payment preflight ($0.05, format checks only, no bank/account-holder verification), product-feed validator ($0.09, ready score is not channel approval). Free quote asserted before paying; per-tool cap = exact listed price.",
     actions,
   };
 }

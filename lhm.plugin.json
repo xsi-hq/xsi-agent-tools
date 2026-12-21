@@ -2,7 +2,7 @@
   "author": "xsi-hq",
   "authorUrl": "https://github.com/xsi-hq",
   "cloudEndpoint": "https://api.xsi-ai.com/mcp",
-  "description": "XSI-AI x402 tools (830 routes = 75 products + 755 presets): supplier payment preflight $0.05 (format checks only; no bank/account-holder verification, decision is not payment authorization), product feed validator $0.09 (up to 5,000 items; ready is not channel approval), token safety Base $0.02 (facts only, not a trading signal or safety guarantee), e-invoice diagnostic beta $0.02 (documented rule subset, not full EN 16931/Peppol/KoSIT; malformed XML returns a charged rejected diagnostic), company verify by name no SIREN $0.004. USDC on Base, no account or API key. MCP tools are read-only discovery/pricing; execution is a POST to the product route returning HTTP 402 when unpaid.",
+  "description": "XSI-AI x402 tools (831 routes = 76 products + 755 presets): supplier payment screen EU $0.059 (advisory allow/review/block; not KYB, not onboarding/AML compliance, not a payment authorization; unknowns: UN sanctions, IBAN account holder, directors/UBO, UK/PEP sanctions, FR national freezes, invoice authenticity), supplier payment preflight $0.05 (format checks only; no bank/account-holder verification, decision is not payment authorization), product feed validator $0.09 (up to 5,000 items; ready is not channel approval), token safety Base $0.02 (facts only, not a trading signal or safety guarantee), e-invoice diagnostic beta $0.02 (documented rule subset, not full EN 16931/Peppol/KoSIT; malformed XML returns a charged rejected diagnostic), company verify by name no SIREN $0.004. USDC on Base, no account or API key. MCP tools are read-only discovery/pricing; execution is a POST to the product route returning HTTP 402 when unpaid.",
   "homepage": "https://xsi-ai.com/",
   "identifier": "bilal10b-xsi-agent-tools",
   "name": "XSI-AI x402 tools",
@@ -12,7 +12,7 @@
     {
       "name": "list_xsi_tools",
       "title": "XSI priority + featured x402 tools",
-      "description": "List the 9 priority (Tier 1 non-featured) and 5 featured XSI pay-per-call tools with x402 prices (USDC on Base), product routes and examples. Optional group: all (default), featured, priority. Read-only; no runs or payments are performed.",
+      "description": "List the 10 priority (Tier 1 non-featured) and 5 featured XSI pay-per-call tools with x402 prices (USDC on Base), product routes and examples. Optional group: all (default), featured, priority. Read-only; no runs or payments are performed.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -68,5 +68,5 @@
       }
     }
   ],
-  "version": "1.5.1"
+  "version": "1.5.2"
 }

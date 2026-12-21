@@ -1,6 +1,6 @@
 # xsi Agent Skills
 
-[Agent Skills](https://agentskills.io/specification) for xsi tools, updated 2026-12-21. New calls are sold via x402 pay-per-call APIs (USDC on Base, no account or API key): 830 routes = 75 distinct products + 755 preset configurations. Discovery: https://xsi-ai.com/llms.txt · https://api.xsi-ai.com/openapi-priority.json · MCP https://api.xsi-ai.com/mcp. Structurally invalid input is rejected free (HTTP 400), except malformed/DOCTYPE/non-invoice e-invoice XML in a valid envelope, which returns a charged rejected diagnostic (invalid envelope/oversize is free); an unpaid valid POST returns HTTP 402 with the exact amount.
+[Agent Skills](https://agentskills.io/specification) for xsi tools, updated 2026-12-21. New calls are sold via x402 pay-per-call APIs (USDC on Base, no account or API key): 831 routes = 76 distinct products + 755 preset configurations. Discovery: https://xsi-ai.com/llms.txt · https://api.xsi-ai.com/openapi-priority.json · MCP https://api.xsi-ai.com/mcp. Structurally invalid input is rejected free (HTTP 400), except malformed/DOCTYPE/non-invoice e-invoice XML in a valid envelope, which returns a charged rejected diagnostic (invalid envelope/oversize is free); an unpaid valid POST returns HTTP 402 with the exact amount.
 
 ## Paused, not sold (HTTP 503 — do not send payment)
 
@@ -14,10 +14,11 @@
 
 ## Live x402 skills
 
-Prices read live on 2026-12-20/21; always re-read the HTTP 402 amount before paying. These routes are live but not featured and not Tier 1.
+Prices read live on 2026-12-20/21; always re-read the HTTP 402 amount before paying. These routes are live but not featured; supplier-payment-screen-eu is Priority (Tier 1), the others below are not Tier 1.
 
 | Skill | Endpoint | What it does | Price |
 |---|---|---|---|
+| [supplier-payment-screen-eu](supplier-payment-screen-eu/SKILL.md) | `POST https://api.xsi-ai.com/v1/supplier-payment-screen-eu` | One-call pre-payment screen for 1 supplier invoice: required payment (IBAN format/mod-97 masked, duplicate/anomaly vs buyer-supplied history) + company (FR/EU registry/LEI, EU FSF + OFAC sanctions); optional vat/domains/urls; advisory allow/review/block; not KYB, not onboarding/AML compliance, not a payment authorization; unknowns: UN sanctions, IBAN account holder, directors/UBO, UK/PEP sanctions, FR national freezes, invoice authenticity | $0.059 per call |
 | [supplier-payment-preflight](supplier-payment-preflight/SKILL.md) | `POST https://api.xsi-ai.com/v1/supplier-payment-preflight` | Preflight 1 supplier invoice payment: IBAN format/mod-97 checksum (masked in output), optional RF reference checksum, duplicate fingerprint vs buyer-supplied history (max 500), amount anomaly, due-date age; allow/review/block with named reasons. Format checks only: no bank or account-holder verification, decision is not a payment authorization | $0.05 per call |
 | [product-feed-validator](product-feed-validator/SKILL.md) | `POST https://api.xsi-ai.com/v1/product-feed-validator` | Validate up to 5,000 buyer-supplied feed items (body max 2 MiB) in one settlement: duplicate/missing ids, price/sale_price, currency, availability/condition, HTTPS links, GTIN checksum, brand+MPN, variants, shipping/returns; ready/block verdict, score, per-item errors (max 500 detailed), safe proposed fixes. Landing-page agreement and channel approval are not checked; ready is not channel approval | $0.09 per call |
 | [token-safety-base](token-safety-base/SKILL.md) | `POST https://api.xsi-ai.com/v1/token-safety-base` | Verifiable Base token contract facts for 1 address: pinned-block bytecode/implementation hashes, ERC-20 metadata and selector presence, owner share of supply, proxy detection, privileged selectors, flags and explicit unknowns with evidence hash. Facts only: not a trading signal, not a safety guarantee; honeypot/liquidity/holders not measured | $0.02 per call |

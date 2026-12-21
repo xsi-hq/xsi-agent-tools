@@ -1,7 +1,7 @@
 // Vercel AI SDK tools for XSI-AI x402 APIs (pay per call, USDC on Base).
 // Install: npm install ai@7.1.15 @x402/fetch@2.34.0 @x402/core@2.34.0 @x402/evm@2.34.0 viem@2.58.14 zod@3.25.76
 // Server-side only: EVM_PRIVATE_KEY must never reach a browser bundle.
-// Per-tool cap = exact listed price ($0.004-$0.09, 8 tools), aggregate
+// Per-tool cap = exact listed price ($0.004-$0.09, 9 tools), aggregate
 // budget XSI_MAX_TOTAL_USD (default $1 per process).
 // Usage:
 //   import { generateText, stepCountIs } from "ai";
@@ -83,6 +83,22 @@ const SupplierSchema = z.object({
     .describe("Optional buyer-supplied prior invoices for duplicate/anomaly checks (max 500, not stored)"),
   idempotencyKey: idem,
 });
+const SupplierScreenSchema = z.object({
+  payment: SupplierSchema.omit({ idempotencyKey: true }),
+  company: z.object({
+    name: z.string().min(1).optional(),
+    siren: z.string().regex(/^\d{9}$/).optional(),
+    lei: z.string().length(20).optional(),
+  }).refine((v) => v.name || v.siren || v.lei, "Provide company name, siren or lei"),
+  vat: z.object({
+    countryCode: z.string().regex(/^[A-Z]{2}$/),
+    vatNumber: z.string().min(1).max(32),
+    expectedName: z.string().max(200).optional(),
+  }).optional(),
+  domains: z.array(z.string().min(1)).min(1).max(5).optional(),
+  urls: z.array(httpsUrl).min(1).max(5).optional(),
+  idempotencyKey: idem,
+});
 const ProductFeedSchema = z.object({
   items: z.array(z.record(z.string(), z.unknown())).min(1).max(5000)
     .refine((v) => new TextEncoder().encode(JSON.stringify(v)).byteLength <= 2 * 1024 * 1024, "items JSON must be <= 2 MiB")
@@ -122,6 +138,11 @@ export function xsiTools(options: XsiAdapterOptions = {}) {
       description: XSI_TOOLS.exportQaBatch.description,
       inputSchema: ExportQaSchema,
       execute: async ({ jobs, idempotencyKey }) => callTool(XSI_TOOLS.exportQaBatch, { jobs }, pay(XSI_TOOLS.exportQaBatch), idempotencyKey),
+    }),
+    xsiSupplierPaymentScreenEu: tool({
+      description: XSI_TOOLS.supplierPaymentScreenEu.description,
+      inputSchema: SupplierScreenSchema,
+      execute: async ({ idempotencyKey, ...body }) => callTool(XSI_TOOLS.supplierPaymentScreenEu, body, pay(XSI_TOOLS.supplierPaymentScreenEu), idempotencyKey),
     }),
     xsiSupplierPaymentPreflight: tool({
       description: XSI_TOOLS.supplierPaymentPreflight.description,

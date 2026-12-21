@@ -30,7 +30,7 @@ Expected: the priority + featured XSI pay-per-call tools with x402 prices in
 USDC on Base, product routes and examples. The MCP server itself performs no
 runs and no payments; it only lists tools and estimates cost.
 
-Catalogue: 830 routes = 75 distinct products + 755 preset configurations
+Catalogue: 831 routes = 76 distinct products + 755 preset configurations
 (presets are not distinct products). Discovery: https://xsi-ai.com/llms.txt
 and https://api.xsi-ai.com/openapi-priority.json
 
@@ -46,6 +46,8 @@ diagnostic (invalid envelope/oversize is free, HTTP 400).
 
 Higher-ticket routes (prices re-read from the live HTTP 402 before paying):
 
+- `POST /v1/supplier-payment-screen-eu` — $0.059/call (402 amount 59000).
+  One-call pre-payment supplier screen (EU) for 1 supplier invoice, one settlement: required payment (IBAN format/length/mod-97, duplicate/anomaly vs buyer-supplied history) + company (FR/EU registry/LEI, EU FSF + OFAC sanctions); optional vat (VIES), domains (RDAP 1-5), urls (URL safety 1-5); advisory allow/review/block; not KYB, not onboarding/AML compliance, not a payment authorization; unknowns: UN sanctions, IBAN account holder, directors/UBO, UK/PEP sanctions, FR national freezes, invoice authenticity.
 - `POST /v1/supplier-payment-preflight` — $0.05/call (402 amount 50000).
   IBAN format/length/mod-97 and related format checks only: no bank or
   account-holder verification. The allow/review/block decision is not a
