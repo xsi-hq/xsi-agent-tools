@@ -2,7 +2,7 @@
 // (verified 2026-12-21). Twelve pay-per-call tools settled in USDC on Base
 // via x402: featured 5, URL safety batch 25, and the higher-ticket
 // supplier payment screen EU (0.059 USDC; advisory allow/review/block (allow only with trusted expectedIban match or buyer-supplied history; neither = review; expectedIban mismatch = block; IBAN EU27+GB/CH/NO); not KYB, not onboarding/AML compliance, not a payment authorization; unknowns: UN sanctions, IBAN account holder, directors/UBO, PEP sanctions, FR national freezes, invoice authenticity), supplier payment preflight lite (0.009 USDC; format/duplicate/anomaly only; no bank or account-holder verification, no company or sanctions check; not a payment authorization; allow only with expected_iban match or clean supplied history (neither = review); IBAN masked, never re-emitted in full), product feed validator
-// (0.09), token safety Base (0.02) and e-invoice diagnostic beta
+// (0.09), token safety Base (0.005) and e-invoice diagnostic beta
 // (0.02). Unpaid valid POST = HTTP 402 exact amount (free quote);
 // invalid input = HTTP 400 free, before any payment, except a malformed
 // e-invoice XML diagnostic, which may be billable per GET /v1/refunds
@@ -117,9 +117,9 @@ export const TOOLS = {
       gtin: "4006381333931", brand: "ExampleBrand",
       shipping: "5.99 EUR", returns: "30 days" }] } },
   token_safety_base: {
-    route: "/v1/token-safety-base", price_usdc: 0.02,
-    description: "Base token contract facts for one address: not a trading signal, no safety guarantee.",
-    example: { address: "0x0000000000000000000000000000000000000001" } },
+    route: "/v1/token-safety-base", price_usdc: 0.005,
+    description: "Base token contract facts for one address (rugpull/honeypot pre-check facts, honeypot not simulated): pinned-block bytecode + implementation hashes, ERC-20 metadata + interface, proxy facts (EIP-1967/ZeppelinOS/EIP-1167/beacon, admin/pendingOwner/paused, owner balance/share, supply, contract ETH balance), PUSH4 selector presence (mint/pause/unpause/blacklist/upgrade), verdict NO_FLAG/CAUTION/HIGH_RISK_FLAGS/INSUFFICIENT_DATA with completeness. Facts only, not a trading signal or safety guarantee; honeypot/taxes/liquidity/holders/verified source not measured; public RPC, no SLA; empty bytecode/EOA = unknown (INSUFFICIENT_DATA); failed RPC execution not settled.",
+    example: { address: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913" } },
   einvoice_diagnostic: {
     route: "/v1/einvoice-diagnostic", price_usdc: 0.02,
     description: "Beta e-invoice diagnostic (64-rule (incl. BT-151) subset) for one UBL XML document: not official Peppol/KoSIT validation; malformed XML may be billable per GET /v1/refunds.",

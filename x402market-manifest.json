@@ -164,12 +164,12 @@
       "method": "POST",
       "path": "/v1/token-safety-base",
       "url": "https://api.xsi-ai.com/v1/token-safety-base",
-      "description": "Use when an agent needs verifiable Base token contract facts before interacting with one token address. Returns pinned-block bytecode and implementation hashes, ERC-20 metadata and core-interface selector presence, owner plus owner token balance share of supply, contract ETH balance, formatted total supply, proxy detection, privileged-selector presence, flags and explicit unknowns with an evidence hash. $0.02/call. Facts only: not a trading signal and not a safety guarantee; honeypot, liquidity and holders are not measured. RPC failure is not settled.",
-      "price": "0.02",
-      "priceUsdc": "0.02",
+      "description": "Use when an agent needs verifiable Base token contract facts before interacting with one token address. Returns pinned-block bytecode and implementation hashes, ERC-20 metadata and core-interface selector presence, owner plus owner token balance share of supply, contract ETH balance, formatted total supply, proxy detection, privileged-selector presence, flags and explicit unknowns with an evidence hash. $0.005/call. Facts only, not a trading signal or safety guarantee; honeypot/liquidity/holders/source not measured; public RPC, no SLA; empty bytecode/EOA = unknown (INSUFFICIENT_DATA); a failed RPC execution is not settled; Ed25519 proof, idempotent replay. RPC failure is not settled.",
+      "price": "0.005",
+      "priceUsdc": "0.005",
       "currency": "USDC",
       "paid": true,
-      "body": "{\"address\": \"0x0000000000000000000000000000000000000001\"}"
+      "body": "{\"address\": \"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913\"}"
     },
     {
       "name": "agent-site-discovery",
@@ -188,9 +188,9 @@
       "method": "POST",
       "path": "/v1/einvoice-diagnostic",
       "url": "https://api.xsi-ai.com/v1/einvoice-diagnostic",
-      "description": "Use when an agent must pre-check one UBL/CII e-invoice XML (beta diagnostic) before sending or booking it. Returns findings with rule, severity, XPath and correction plus an ordered repair_plan (errors first) and recheck guidance from a documented 64-rule (incl. BT-151) subset of EN 16931 plus XRechnung BR-DE and XML-safety checks, with explicit rules_not_evaluated. $0.02/call, max 512 KiB, XML not stored or logged. Not full EN 16931, XRechnung, Peppol or Factur-X validation; invalid envelope or oversize input is rejected free; malformed, DOCTYPE or non-invoice XML returns a charged rejected diagnostic.",
-      "price": "0.02",
-      "priceUsdc": "0.02",
+      "description": "Use when an agent must pre-check one UBL/CII e-invoice XML (beta diagnostic) before sending or booking it. Returns findings with rule, severity, XPath and correction plus an ordered repair_plan (errors first) and recheck guidance from a documented 64-rule (incl. BT-151) subset of EN 16931 plus XRechnung BR-DE and XML-safety checks, with explicit rules_not_evaluated. $0.005/call, max 512 KiB, XML not stored or logged. Not full EN 16931, XRechnung, Peppol or Factur-X validation; invalid envelope or oversize input is rejected free; malformed, DOCTYPE or non-invoice XML returns a charged rejected diagnostic.",
+      "price": "0.005",
+      "priceUsdc": "0.005",
       "currency": "USDC",
       "paid": true,
       "body": "{\"xml\": \"<?xml version=\\\"1.0\\\" encoding=\\\"UTF-8\\\"?><Invoice xmlns=\\\"urn:oasis:names:specification:ubl:schema:xsd:Invoice-2\\\" xmlns:cac=\\\"urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2\\\" xmlns:cbc=\\\"urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2\\\"><cbc:ID>INV-2026-001</cbc:ID><cbc:IssueDate>2026-12-01</cbc:IssueDate><cbc:InvoiceTypeCode>380</cbc:InvoiceTypeCode><cbc:DocumentCurrencyCode>EUR</cbc:DocumentCurrencyCode><cac:AccountingSupplierParty><cac:Party><cac:PartyName><cbc:Name>Supplier SAS</cbc:Name></cac:PartyName></cac:Party></cac:AccountingSupplierParty><cac:AccountingCustomerParty><cac:Party><cac:PartyName><cbc:Name>Customer BV</cbc:Name></cac:PartyName></cac:Party></cac:AccountingCustomerParty><cac:TaxTotal><cbc:TaxAmount currencyID=\\\"EUR\\\">21.00</cbc:TaxAmount></cac:TaxTotal><cac:LegalMonetaryTotal><cbc:LineExtensionAmount currencyID=\\\"EUR\\\">100.00</cbc:LineExtensionAmount><cbc:TaxExclusiveAmount currencyID=\\\"EUR\\\">100.00</cbc:TaxExclusiveAmount><cbc:TaxInclusiveAmount currencyID=\\\"EUR\\\">121.00</cbc:TaxInclusiveAmount><cbc:PayableAmount currencyID=\\\"EUR\\\">121.00</cbc:PayableAmount></cac:LegalMonetaryTotal><cac:InvoiceLine><cbc:ID>1</cbc:ID><cbc:InvoicedQuantity unitCode=\\\"C62\\\">1</cbc:InvoicedQuantity><cbc:LineExtensionAmount currencyID=\\\"EUR\\\">100.00</cbc:LineExtensionAmount><cac:Item><cbc:Name>Service</cbc:Name></cac:Item><cac:Price><cbc:PriceAmount currencyID=\\\"EUR\\\">100.00</cbc:PriceAmount></cac:Price></cac:InvoiceLine></Invoice>\", \"profile\": \"auto\"}"

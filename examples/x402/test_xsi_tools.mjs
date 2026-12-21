@@ -8,7 +8,7 @@ const EXPECTED = {
   url_safety_preflight: 4000, url_safety_batch_25: 12000,
   eu_vat_verify: 2000, domain_rdap: 2000,
   invoice_to_pay_dossier_eu: 90000, supplier_payment_screen_eu: 59000, supplier_payment_preflight: 9000, product_feed_validator: 30000,
-  token_safety_base: 20000, einvoice_diagnostic: 20000,
+  token_safety_base: 5000, einvoice_diagnostic: 20000,
 };
 
 const quote402 = (amount) => async () => ({
@@ -87,7 +87,7 @@ test("quote mismatch and cap refuse pay; budget is shared", async () => {
   assert.equal(budget.remainingUsdc, 0);
   await assert.rejects(
     () => callTool("token_safety_base", TOOLS.token_safety_base.example,
-      { fetchImpl: okFetch(20000), pay, budget }),
+      { fetchImpl: okFetch(5000), pay, budget }),
     /aggregate budget exceeded/);
 });
 

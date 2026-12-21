@@ -175,7 +175,7 @@ class AdapterWiringTest(unittest.TestCase):
         "token_safety_base",
         "einvoice_diagnostic",
     ]
-    _CAPS = [0.004, 0.012, 0.09, 0.059, 0.009, 0.03, 0.02, 0.02]
+    _CAPS = [0.004, 0.012, 0.09, 0.059, 0.009, 0.03, 0.005, 0.02]
 
     def _capture(self, mod):
         seen = []

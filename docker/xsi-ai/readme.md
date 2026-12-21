@@ -24,7 +24,7 @@ Higher-ticket routes (USDC per call, verified live 2026-12-21):
 - `POST /v1/product-feed-validator` — $0.03. Feed readiness checks (up to 5000 JSON items, description required, strict ISO 4217 currency); "ready" is not
   channel, marketplace or landing-page approval; buyer-supplied feed only,
   fixes are proposals.
-- `POST /v1/token-safety-base` — $0.02. On-chain contract facts only; no trading
+- `POST /v1/token-safety-base` — $0.005. On-chain contract facts only; no trading
   signal, no safety guarantee.
 - `POST /v1/einvoice-diagnostic` (beta) — $0.02. 64-rule (incl. BT-151) UBL/CII diagnostic; not
   official Peppol, KoSIT, EN 16931, XRechnung or Factur-X validation.
