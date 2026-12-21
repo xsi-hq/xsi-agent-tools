@@ -1,16 +1,23 @@
-# XSI-AI x402 tools — MCP plugin install for Claude Code
+# XSI-AI x402 tools — MCP plugin install
 
-MCP-only plugin for Claude Code. It bundles no skills, commands, agents or
-hooks; it registers one remote MCP server for read-only discovery and price
+MCP-only plugin. It bundles no skills, commands, agents or hooks; it
+registers one remote MCP server for read-only discovery and price
 estimation. Execution is a paid x402 POST to the product route and requires an
 x402-capable client and a Base wallet holding USDC. No account or API key is
 needed for discovery. Catalogue: 830 routes = 75 products + 755 preset
 configurations (presets are configurations of one engine, not distinct
 products), settled in USDC on Base (eip155:8453).
 
-## Install
+## Install the MCP plugin
 
-From your shell, install the MCP plugin:
+Codex MCP plugin install, from your shell:
+
+```bash
+codex plugin marketplace add xsi-hq/xsi-agent-tools
+codex plugin add xsi-ai@xsi-ai
+```
+
+Claude Code MCP plugin install, from your shell:
 
 ```bash
 claude plugin marketplace add xsi-hq/xsi-agent-tools
@@ -24,7 +31,8 @@ Inside a Claude Code session, the equivalents are
 ## What the MCP server does (read-only)
 
 Server: `https://api.xsi-ai.com/mcp` (declared in `.mcp.json` as
-`xsi-ai-x402`, type `http`).
+`xsi-ai-x402`, type `http`; the MCP plugin manifests point at that same
+`.mcp.json`).
 
 - `list_xsi_tools` — lists the 9 priority (Tier 1 non-featured) and 5
   featured tools with x402 prices, product routes and examples. It does not
