@@ -1,7 +1,7 @@
 // @xsi-ai/x402 — zero-dependency client for XSI-AI pay-per-call tools (x402, USDC on Base).
 //
 // Flow: POST a JSON payload unpaid -> HTTP 402 with the exact amount (free
-// quote, invalid input is HTTP 400 before any charge) -> your injected `pay`
+// quote; structurally invalid input is HTTP 400 before any charge (except malformed/DOCTYPE/non-invoice e-invoice XML in a valid envelope: charged rejected diagnostic; invalid envelope/oversize free)) -> your injected `pay`
 // callback signs with your own x402 stack and returns payment headers ->
 // one retry with the same Idempotency-Key (same key + same body within 24h
 // replays the settled result without a second charge). This package never
@@ -225,7 +225,7 @@ function newIdempotencyKey() {
 
 /**
  * Free quote: POST unpaid and parse the exact 402. Never pays.
- * Invalid input returns status 400 with quote null, before any charge.
+ * Structurally invalid input returns status 400 with quote null, before any charge (except malformed/DOCTYPE/non-invoice e-invoice XML in a valid envelope: charged rejected diagnostic; invalid envelope/oversize free).
  * @param {string} name Tool name (key of TOOLS).
  * @param {Record<string, unknown>} payload JSON payload.
  * @param {CallOptions} [options]

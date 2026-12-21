@@ -1,5 +1,5 @@
 // Free live check: every framework tool quotes HTTP 402 at its exact price,
-// and invalid input is HTTP 400 free (no payment). Run: node verify-quotes.mjs
+// and empty {} input is HTTP 400 free (no payment; malformed e-invoice XML instead quotes a charged rejected diagnostic). Run: node verify-quotes.mjs
 import { XSI_TOOLS, XSI_PAY_TO, BASE_USDC, quoteTool } from "./xsi-core.mjs";
 
 let fail = 0;

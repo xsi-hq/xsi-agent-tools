@@ -732,7 +732,7 @@
                 "company-verify-fr-eu"
               ]
             },
-            "description": "Invalid input (including {}) is rejected free with HTTP 400 before payment on every route in this collection. A payment sent with invalid input is never settled."
+            "description": "Structurally invalid input (including {}) is rejected free with HTTP 400 before payment on every route in this collection, except malformed/DOCTYPE/non-invoice e-invoice XML in a valid envelope, which returns a charged rejected diagnostic (invalid envelope/oversize is free)."
           },
           "response": []
         },

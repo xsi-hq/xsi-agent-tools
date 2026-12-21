@@ -1,6 +1,6 @@
 # xsi-ai-x402 (Python)
 
-Zero-dependency Python client for XSI-AI pay-per-call data tools for AI agents, settled in USDC on Base via the [x402](https://www.x402.org) protocol. No account or API key: POST a JSON payload, an unpaid call returns HTTP 402 with the exact amount (free quote; invalid input is HTTP 400 before any charge), then retry with payment headers from your own x402 stack. This package never holds keys and never signs payments — you inject a `pay` callback.
+Zero-dependency Python client for XSI-AI pay-per-call data tools for AI agents, settled in USDC on Base via the [x402](https://www.x402.org) protocol. No account or API key: POST a JSON payload, an unpaid call returns HTTP 402 with the exact amount (free quote; structurally invalid input is HTTP 400 before any charge, except malformed/DOCTYPE/non-invoice e-invoice XML in a valid envelope, which returns a charged rejected diagnostic (invalid envelope/oversize is free)), then retry with payment headers from your own x402 stack. This package never holds keys and never signs payments — you inject a `pay` callback.
 
 Prices verified live on 2026-12-20 (unpaid POST = HTTP 402 exact amount). Always re-read the live 402 before authorizing; before `pay` runs, `call_tool` asserts the free quote exactly (listed atomic amount, scheme `exact`, Base network `eip155:8453`, Base USDC asset, XSI-AI `payTo`), enforces the price cap (default: the listed price) and an optional shared aggregate `Budget`, and refuses to call `pay` on any mismatch.
 

@@ -18,4 +18,4 @@ Do not send payment for it. For live x402 tools, use the discovery files instead
 - https://api.xsi-ai.com/openapi-priority.json
 - MCP discovery: https://api.xsi-ai.com/mcp
 
-Invalid input on live routes is rejected free (HTTP 400); an unpaid valid POST returns HTTP 402 with the exact amount — always re-read that amount before authorizing.
+Structurally invalid input on live routes is rejected free (HTTP 400), except malformed/DOCTYPE/non-invoice e-invoice XML in a valid envelope, which returns a charged rejected diagnostic (invalid envelope/oversize is free); an unpaid valid POST returns HTTP 402 with the exact amount — always re-read that amount before authorizing.

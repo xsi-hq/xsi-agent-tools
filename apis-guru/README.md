@@ -22,8 +22,8 @@ Ready-to-submit OpenAPI definition for the APIs.guru OpenAPI Directory
 - **Public** — anyone can call: POST without payment returns the x402
   requirements (amount, asset, network `eip155:8453`, payTo); retry with
   `PAYMENT-SIGNATURE` (USDC on Base, pay per call, no account needed for
-  new calls). Invalid input (including `{}`) is rejected free with `400`
-  before payment; settlement happens only on a successful result.
+  new calls). Structurally invalid input (including `{}`) is rejected free with `400`
+  before payment, except malformed/DOCTYPE/non-invoice e-invoice XML in a valid envelope, which returns a charged rejected diagnostic (invalid envelope/oversize is free); settlement happens only on a successful result (or a charged rejected e-invoice diagnostic).
 - **Persistent** — long-lived production service at `https://api.xsi-ai.com`,
   not an event/hackathon API.
 - **Useful** — agent pre-flight trust checks (company/VAT/domain/URL

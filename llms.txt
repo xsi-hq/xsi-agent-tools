@@ -1,6 +1,6 @@
 # XSI-Ai Agent Tools
 
-> x402 pay-per-call APIs for agents: 830 routes = 75 distinct products + 755 preset configurations, USDC on Base, no account/API key. Featured 5: company verify by name — no SIREN needed 0.004, Hacker News 0.005, URL safety 0.004, EU VAT 0.002, domain RDAP 0.002 USDC/call. Discovery: https://xsi-ai.com/llms.txt · OpenAPI https://api.xsi-ai.com/openapi-priority.json · MCP https://api.xsi-ai.com/mcp · Ed25519 verify https://api.xsi-ai.com/v1/verify-proof. Invalid input HTTP 400 free; unpaid valid POST HTTP 402 exact amount.
+> x402 pay-per-call APIs for agents: 830 routes = 75 distinct products + 755 preset configurations, USDC on Base, no account/API key. Featured 5: company verify by name — no SIREN needed 0.004, Hacker News 0.005, URL safety 0.004, EU VAT 0.002, domain RDAP 0.002 USDC/call. Discovery: https://xsi-ai.com/llms.txt · OpenAPI https://api.xsi-ai.com/openapi-priority.json · MCP https://api.xsi-ai.com/mcp · Ed25519 verify https://api.xsi-ai.com/v1/verify-proof. Structurally invalid input HTTP 400 free (except malformed/DOCTYPE/non-invoice e-invoice XML in a valid envelope: charged rejected diagnostic; invalid envelope/oversize free); unpaid valid POST HTTP 402 exact amount.
 
 ## Paused, not sold (HTTP 503 — do not send payment)
 

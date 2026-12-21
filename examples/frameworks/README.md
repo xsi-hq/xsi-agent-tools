@@ -5,8 +5,8 @@ Base wallet you control (server-side only, never a browser bundle).
 No account and no API key: the agent pays per call in
 USDC on Base (eip155:8453) through [x402](https://x402.org), with a
 per-tool spend cap equal to the exact listed price ($0.004-$0.09) in
-these examples. Invalid input returns HTTP 400 free,
-before any payment. Re-read the live 402 amount before paying.
+these examples. Structurally invalid input returns HTTP 400 free
+before any payment, except malformed/DOCTYPE/non-invoice e-invoice XML in a valid envelope, which returns a charged rejected diagnostic (invalid envelope/oversize is free). Re-read the live 402 amount before paying.
 
 | Tool | Price | What it does |
 |---|---|---|
