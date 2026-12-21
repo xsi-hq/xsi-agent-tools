@@ -2,7 +2,7 @@
   "version": 1,
   "x402Version": 2,
   "name": "XSI-AI x402 API",
-  "description": "Pay-per-call pre-flight checks for AI agents, USDC on Base via x402: FR/EU company verification by name (no SIREN needed, UN sanctions unknown/not checked) $0.004, export-QA batch $0.015, prompt-injection scanner batch-20 $0.015, URL safety batch-25 $0.012, EU VAT (VIES) verify $0.002, domain RDAP $0.002. Invalid input is rejected free (400) before payment; an unpaid valid POST returns HTTP 402 with the exact amount. Support: bilal@xsi-ai.com. Full catalog: https://api.xsi-ai.com/llms.txt",
+  "description": "Pay-per-call pre-flight checks for AI agents, USDC on Base via x402: FR/EU company verification by name (no SIREN needed, UN sanctions unknown/not checked) $0.004, export-QA batch $0.015, prompt-injection scanner batch-20 $0.015, URL safety batch-25 $0.012, EU VAT (VIES) verify $0.002, domain RDAP $0.002. Higher-ticket checks: supplier payment preflight $0.05, product feed validator $0.09, token safety and e-invoice diagnostic (beta) $0.02. Structurally invalid input is rejected free (400) before payment; malformed e-invoice XML returns a charged rejected diagnostic; an unpaid valid POST returns HTTP 402 with the exact amount. Support: bilal@xsi-ai.com. Full catalog: https://api.xsi-ai.com/llms.txt",
   "facilitator": "https://api.cdp.coinbase.com/platform/v2/x402",
   "baseUrl": "https://api.xsi-ai.com",
   "base_url": "https://api.xsi-ai.com",
@@ -25,6 +25,46 @@
       "description": "Verify a French/EU company by company name (no SIREN needed), or by SIREN/SIRET or LEI. Example {\"name\":\"DANONE\"}. Returns SIRENE registry status, head-office SIRET and GLEIF LEI, plus EU FSF and OFAC sanctions screening with per-check evidence. UN sanctions lists are unknown/not checked, never reported as no_match. $0.004/call in USDC on Base via x402. Invalid input is rejected free (400) before payment.",
       "price": "0.004",
       "priceUsdc": "0.004",
+      "currency": "USDC"
+    },
+    {
+      "name": "supplier-payment-preflight",
+      "method": "POST",
+      "path": "/v1/supplier-payment-preflight",
+      "url": "https://api.xsi-ai.com/v1/supplier-payment-preflight",
+      "description": "Use when an agent must pre-check one buyer-supplied supplier invoice payment before paying it. Checks IBAN format/length/mod-97 (18 IBAN countries), optional RF reference checksum, duplicate fingerprint and amount anomaly against buyer-supplied history (max 500), and due-date age; returns an allow/review/block decision with named reasons. $0.05/call in USDC on Base via x402. Format checks only: no bank or account-holder verification, and the decision is not a payment authorization. Structurally invalid input is rejected free (400) before payment. Example {\"supplier_id\":\"acme-sas\",\"invoice_number\":\"INV-2026-001\",\"amount_cents\":125000,\"currency\":\"EUR\",\"iban\":\"FR1420041010050500013M02606\"}.",
+      "price": "0.05",
+      "priceUsdc": "0.05",
+      "currency": "USDC"
+    },
+    {
+      "name": "product-feed-validator",
+      "method": "POST",
+      "path": "/v1/product-feed-validator",
+      "url": "https://api.xsi-ai.com/v1/product-feed-validator",
+      "description": "Use when an agent must validate a buyer-supplied product feed before submitting it to a sales channel. Validates up to 5,000 items (JSON body max 2 MiB, detail capped at 500): duplicate/missing ids, title, price/sale_price, currency, availability/condition, HTTPS link/image_link, GTIN checksum, brand+MPN, variant, shipping/returns; returns a ready/block verdict with score and proposed fixes (prices are never auto-changed). $0.09/call in USDC on Base via x402. Landing-page price/stock agreement and channel approval are not checked; ready is not channel approval. Structurally invalid input is rejected free (400) before payment. Example {\"items\":[{\"id\":\"sku-1\",\"title\":\"Widget\",\"price\":\"9.99\",\"currency\":\"EUR\",\"availability\":\"in_stock\",\"condition\":\"new\",\"link\":\"https://example.com/p/1\",\"image_link\":\"https://example.com/i/1.jpg\",\"brand\":\"Acme\",\"mpn\":\"W-1\"}]}.",
+      "price": "0.09",
+      "priceUsdc": "0.09",
+      "currency": "USDC"
+    },
+    {
+      "name": "token-safety-base",
+      "method": "POST",
+      "path": "/v1/token-safety-base",
+      "url": "https://api.xsi-ai.com/v1/token-safety-base",
+      "description": "Use when an agent needs verifiable Base token contract facts before interacting with one token address. Returns pinned-block bytecode and implementation hashes, ERC-20 metadata and core-interface selector presence, owner plus owner token balance share of supply, contract ETH balance, formatted total supply, proxy detection, privileged-selector presence, flags and explicit unknowns with an evidence hash. $0.02/call. Facts only: not a trading signal and not a safety guarantee; honeypot, liquidity and holders are not measured. RPC failure is not settled. Example {\"address\":\"0x0000000000000000000000000000000000000001\"}.",
+      "price": "0.02",
+      "priceUsdc": "0.02",
+      "currency": "USDC"
+    },
+    {
+      "name": "einvoice-diagnostic",
+      "method": "POST",
+      "path": "/v1/einvoice-diagnostic",
+      "url": "https://api.xsi-ai.com/v1/einvoice-diagnostic",
+      "description": "Use when an agent must pre-check one UBL/CII e-invoice XML (beta diagnostic) before sending or booking it. Returns findings with rule, severity, XPath and correction plus an ordered repair_plan (errors first) and recheck guidance from a documented 59-rule subset of EN 16931 plus XRechnung BR-DE and XML-safety checks, with explicit rules_not_evaluated. $0.02/call, max 512 KiB, XML not stored or logged. Not full EN 16931, XRechnung, Peppol or Factur-X validation; invalid envelope or oversize input is rejected free; malformed, DOCTYPE or non-invoice XML returns a charged rejected diagnostic. Example {\"xml\":\"<UBL or CII invoice XML>\",\"profile\":\"auto\"}.",
+      "price": "0.02",
+      "priceUsdc": "0.02",
       "currency": "USDC"
     },
     {
