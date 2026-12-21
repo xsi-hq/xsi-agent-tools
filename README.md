@@ -55,6 +55,38 @@ malformed/DOCTYPE/non-invoice XML in a valid envelope returns a charged
 rejected diagnostic, invalid envelope/oversize is free). Paused routes return
 HTTP 503 and are not sold — do not send payment for them.
 
+Cursor: this repository ships [`.cursor/mcp.json`](.cursor/mcp.json) in
+Cursor's project format (`mcpServers`, remote `url` only, no `type`,
+headers, key, account, OAuth sign-in or local runtime). Review it before
+opening the repository in Cursor: Cursor merges it with `~/.cursor/mcp.json`
+and the project entry wins for the same server name (a global `xsi-ai-x402`
+entry is shadowed here; the same endpoint under a different name duplicates
+the tools), and the server can connect automatically on open/restart — no
+separate activation step is guaranteed. Check or toggle it under
+**Customize** > **MCPs** (older builds: the MCP section in Cursor Settings,
+label varies); if it is not listed, restart Cursor and check MCP Logs. To
+opt out, toggle it off there; do not commit a local removal, personal
+settings, secrets or a wallet key into this shared file. The server
+currently exposes two tools that are free and read-only from XSI,
+`list_xsi_tools` and `estimate_xsi_cost` (your Cursor model provider may
+still charge for model usage, and remote tool descriptions can evolve, so
+trust is ongoing). Execution is a paid x402 POST to the product route,
+outside MCP, and needs an x402 client plus a Base USDC wallet — re-read the
+live HTTP 402 amount before authorizing any payment. Higher-ticket routes
+discoverable and price-estimable this way (execution is the paid POST above,
+not an MCP tool call), prices re-verified live 2026-12-21:
+`supplier-payment-preflight` 0.05 USDC/call (IBAN format/mod-97 and
+buyer-supplied-history checks only, no bank or account-holder verification,
+decision is not a payment authorization), `product-feed-validator` 0.09
+USDC/call (buyer-supplied items only, landing-page price/stock agreement not
+checked, a ready score is not channel approval), `token-safety-base` 0.02
+USDC/call (contract facts only, not a trading signal, no safety guarantee)
+and `einvoice-diagnostic` 0.02 USDC/call (beta 59-rule subset, not official
+Peppol/KoSIT validation; malformed/DOCTYPE/non-invoice XML in a valid
+envelope returns a charged rejected diagnostic, invalid envelope/oversize is
+free). Google Ads Transparency, ad-signals and the 5 BYOK routes return HTTP
+503 and are not sold — do not send payment for them.
+
 Kilo Code: this repository ships [`.kilo/kilo.jsonc`](.kilo/kilo.jsonc)
 using Kilo's native top-level `mcp` key (not `mcpServers`): one remote
 server `xsi-ai-x402`, `type: "remote"`, `https://api.xsi-ai.com/mcp`, no key
