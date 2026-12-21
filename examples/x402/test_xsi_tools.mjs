@@ -7,7 +7,7 @@ const EXPECTED = {
   company_verify_fr_eu: 4000, hacker_news: 5000,
   url_safety_preflight: 4000, url_safety_batch_25: 12000,
   eu_vat_verify: 2000, domain_rdap: 2000,
-  invoice_to_pay_dossier_eu: 90000, supplier_payment_screen_eu: 59000, supplier_payment_preflight: 50000, product_feed_validator: 30000,
+  invoice_to_pay_dossier_eu: 90000, supplier_payment_screen_eu: 59000, supplier_payment_preflight: 9000, product_feed_validator: 30000,
   token_safety_base: 20000, einvoice_diagnostic: 20000,
 };
 
@@ -48,7 +48,7 @@ test("pay retries once, same Idempotency-Key on quote and retry", async () => {
   const seen = [];
   const fetchImpl = async (url, opts) => {
     seen.push(opts.headers);
-    if (seen.length === 1) return quote402(50000)();
+    if (seen.length === 1) return quote402(9000)();
     return { status: 200, text: async () => JSON.stringify({ ok: true }) };
   };
   const r = await callTool("supplier_payment_preflight",
@@ -74,14 +74,14 @@ test("quote mismatch and cap refuse pay; budget is shared", async () => {
     /price cap exceeded/);
   assert.equal(paid, 0);
 
-  const budget = new Budget(0.08); // supplier 0.05 + feed 0.03 exactly
+  const budget = new Budget(0.039); // supplier 0.009 + feed 0.03 exactly
   const okFetch = (amount) => {
     let calls = 0;
     return async () => (++calls === 1 ? quote402(amount)()
       : { status: 200, text: async () => '{"ok":true}' });
   };
   await callTool("supplier_payment_preflight", TOOLS.supplier_payment_preflight.example,
-    { fetchImpl: okFetch(50000), pay, budget });
+    { fetchImpl: okFetch(9000), pay, budget });
   await callTool("product_feed_validator", TOOLS.product_feed_validator.example,
     { fetchImpl: okFetch(30000), pay, budget });
   assert.equal(budget.remainingUsdc, 0);

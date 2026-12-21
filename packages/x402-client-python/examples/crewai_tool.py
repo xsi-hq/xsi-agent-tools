@@ -10,7 +10,7 @@ Install the framework yourself, e.g. ``pip install crewai``, then:
 
 Eight tools: company verify FR/EU by name (0.004 USDC, no SIREN needed;
 EU FSF + OFAC + UK Sanctions List entity names, UN unknown/not checked), URL safety batch 25 (0.012),
-invoice-to-pay dossier EU (0.09; advisory allow/review/block; not KYB, not onboarding, not a payment authorization, not an official EN 16931/Peppol validator; UN sanctions unknown, malformed XML rejected free (400)), supplier payment screen EU (0.059; advisory allow/review/block (allow only with trusted expectedIban match or buyer-supplied history; neither = review; expectedIban mismatch = block; IBAN EU27+GB/CH/NO); not KYB, not onboarding/AML compliance, not a payment authorization; unknowns: UN sanctions, IBAN account holder, directors/UBO, PEP sanctions, FR national freezes, invoice authenticity), supplier payment preflight (0.05), product feed validator (0.03),
+invoice-to-pay dossier EU (0.09; advisory allow/review/block; not KYB, not onboarding, not a payment authorization, not an official EN 16931/Peppol validator; UN sanctions unknown, malformed XML rejected free (400)), supplier payment screen EU (0.059; advisory allow/review/block (allow only with trusted expectedIban match or buyer-supplied history; neither = review; expectedIban mismatch = block; IBAN EU27+GB/CH/NO); not KYB, not onboarding/AML compliance, not a payment authorization; unknowns: UN sanctions, IBAN account holder, directors/UBO, PEP sanctions, FR national freezes, invoice authenticity), supplier payment preflight lite (0.009), product feed validator (0.03),
 token safety Base (0.02) and e-invoice diagnostic beta (0.02). Limits
 are in each tool description (from ``xsi_ai_x402.TOOLS``): supplier
 checks are format only, with no bank or account-holder verification,
@@ -288,7 +288,7 @@ class XsiSupplierPaymentScreenEuTool(_XsiTool):
     name: str = "xsi_supplier_payment_screen_eu"
     description: str = (
         TOOLS["supplier_payment_screen_eu"].description
-        + " Price 0.059 USDC per call via x402 on Base."
+        + " Price 0.0099 USDC per call via x402 on Base."
     )
     args_schema: Type[BaseModel] = SupplierPaymentScreenEuInput
 
@@ -314,7 +314,7 @@ class XsiSupplierPaymentScreenEuTool(_XsiTool):
 
 
 class XsiSupplierPaymentPreflightTool(_XsiTool):
-    """Supplier payment preflight (0.05 USDC/call) as a CrewAI tool.
+    """Supplier payment preflight lite (0.009 USDC/call) as a CrewAI tool.
 
     Format checks only: no bank or account-holder verification, and the
     allow/review/block decision is not a payment authorization.
@@ -323,7 +323,7 @@ class XsiSupplierPaymentPreflightTool(_XsiTool):
     name: str = "xsi_supplier_payment_preflight"
     description: str = (
         TOOLS["supplier_payment_preflight"].description
-        + " Price 0.05 USDC per call via x402 on Base."
+        + " Price 0.009 USDC per call via x402 on Base."
     )
     args_schema: Type[BaseModel] = SupplierPaymentPreflightInput
 

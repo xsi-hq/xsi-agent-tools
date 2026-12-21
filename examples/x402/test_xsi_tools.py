@@ -16,7 +16,7 @@ EXPECTED_ATOMIC = {
     "company_verify_fr_eu": 4000, "hacker_news": 5000,
     "url_safety_preflight": 4000, "url_safety_batch_25": 12000,
     "eu_vat_verify": 2000, "domain_rdap": 2000,
-    "invoice_to_pay_dossier_eu": 90000, "supplier_payment_screen_eu": 59000, "supplier_payment_preflight": 50000, "product_feed_validator": 30000,
+    "invoice_to_pay_dossier_eu": 90000, "supplier_payment_screen_eu": 59000, "supplier_payment_preflight": 9000, "product_feed_validator": 30000,
     "token_safety_base": 20000, "einvoice_diagnostic": 20000,
 }
 
@@ -125,7 +125,7 @@ class TestCallTool(unittest.TestCase):
         self.assertEqual(paid, [])
 
     def test_shared_budget_reserved_before_pay(self):
-        budget = Budget(0.08)  # supplier 0.05 + feed 0.03 exactly
+        budget = Budget(0.039)  # supplier 0.009 + feed 0.03 exactly
 
         def make_opener(amount):
             calls = []
@@ -139,7 +139,7 @@ class TestCallTool(unittest.TestCase):
 
         call_tool("supplier_payment_preflight",
                   TOOLS["supplier_payment_preflight"]["example"],
-                  pay=lambda p: {}, budget=budget, opener=make_opener(50000))
+                  pay=lambda p: {}, budget=budget, opener=make_opener(9000))
         call_tool("product_feed_validator",
                   TOOLS["product_feed_validator"]["example"],
                   pay=lambda p: {}, budget=budget, opener=make_opener(30000))

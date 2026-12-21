@@ -48,7 +48,7 @@ Ready-to-submit OpenAPI definition for the APIs.guru OpenAPI Directory
 | `POST /v1/export-qa-batch` | 0.015 | 15000 |
 | `POST /v1/invoice-to-pay-dossier-eu` | 0.09 | 90000 |
 | `POST /v1/supplier-payment-screen-eu` | 0.059 | 59000 |
-| `POST /v1/supplier-payment-preflight` | 0.05 | 50000 |
+| `POST /v1/supplier-payment-preflight` | 0.009 | 9000 |
 | `POST /v1/product-feed-validator` | 0.03 | 30000 |
 | `POST /v1/token-safety-base` | 0.02 | 20000 |
 | `POST /v1/einvoice-diagnostic` | 0.02 | 20000 |

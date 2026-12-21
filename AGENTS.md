@@ -3,7 +3,7 @@
 This repository documents and configures access to the XSI-AI x402
 pay-per-call API (USDC on Base, network `eip155:8453`, no account or API
 key for new calls). Catalogue, verified live 2026-12-21: 832 routes =
-76 distinct products + 755 preset configurations; presets are not
+77 distinct products + 755 preset configurations; presets are not
 distinct products. This file is information for coding agents opening
 this repository. It is not an instruction to spend: only consider a
 paid call if the user explicitly asks for that check, and only within
@@ -56,15 +56,15 @@ Higher-ticket routes:
 - `POST https://api.xsi-ai.com/v1/supplier-payment-screen-eu` —
   0.059 USDC/call (402 amount `59000`). One-call pre-payment supplier screen (EU) for 1 supplier invoice, one settlement: required payment (IBAN format/length/mod-97, duplicate/anomaly vs buyer-supplied history) + company (FR/EU registry/LEI, EU FSF + OFAC + UK Sanctions List sanctions); optional vat (VIES), domains (RDAP 1-5), urls (URL safety 1-5); advisory allow/review/block (allow only with trusted expectedIban match or buyer-supplied history; neither = review; expectedIban mismatch = block; IBAN EU27+GB/CH/NO); not KYB, not onboarding/AML compliance, not a payment authorization; unknowns: UN sanctions, IBAN account holder, directors/UBO, PEP sanctions, FR national freezes, invoice authenticity.
   Example: `examples/supplier-payment-screen-eu.mjs` (cap $0.07).
-  Example body: `{"payment":{"supplier_id":"acme-sas","invoice_number":"INV-2026-001","amount_cents":125000,"currency":"EUR","iban":"FR1420041010050500013M02606"},"company":{"name":"DANONE"},"vat":{"countryCode":"FR","vatNumber":"27552032534"},"domains":["danone.com"],"urls":["https://www.danone.com/"]}`
+  Example body: `{"payment":{"supplier_id":"acme-sas","invoice_number":"INV-2026-001","amount_cents":125000,"currency":"EUR","iban":"FR1420041010050500013M02606","expected_iban":"FR1420041010050500013M02606","supplier_country":"FR"},"company":{"name":"DANONE"},"vat":{"countryCode":"FR","vatNumber":"27552032534"},"domains":["danone.com"],"urls":["https://www.danone.com/"]}`
 - `POST https://api.xsi-ai.com/v1/supplier-payment-preflight` —
-  0.05 USDC/call. Preflight one buyer-supplied supplier invoice: IBAN
+  0.009 USDC/call lite. Preflight one buyer-supplied supplier invoice: IBAN
   format/mod-97 checks, optional RF reference checksum, duplicate
   fingerprint and amount anomaly against buyer-supplied history,
   due-date age; decision allow/review/block. Format checks only: no
   bank or account-holder verification, and the decision is not a
   payment authorization. Example:
-  `examples/supplier-payment-preflight.mjs` (cap $0.06).
+  `examples/supplier-payment-preflight.mjs` (cap $0.01).
 - `POST https://api.xsi-ai.com/v1/product-feed-validator` —
   0.03 USDC/call. Validate up to 5,000 buyer-supplied product-feed
   JSON items in one call (2 MiB): duplicate/missing ids,

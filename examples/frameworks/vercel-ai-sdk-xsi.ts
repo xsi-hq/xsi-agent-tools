@@ -28,7 +28,7 @@ export type XsiPayFetch = (input: string, init?: RequestInit) => Promise<Respons
 export interface XsiAdapterOptions { payFetch?: XsiPayFetch }
 
 // One cached payment fetch per tool price, capped at that exact price:
-// a single $0.02 cap would block the $0.05/$0.09 tools, and a single
+// a single $0.02 cap would block the $0.059/$0.09 tools, and a single
 // $0.09 cap would over-authorize the $0.004 tool. The aggregate
 // per-process budget (XSI_MAX_TOTAL_USD, default $1) still applies in core.
 const payFetchByPrice = new Map<number, XsiPayFetch>();
