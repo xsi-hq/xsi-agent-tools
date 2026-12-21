@@ -41,6 +41,33 @@ malformed/DOCTYPE/non-invoice XML in a valid envelope returns a charged
 rejected diagnostic, invalid envelope/oversize is free). Paused routes return
 HTTP 503 and are not sold — do not send payment for them.
 
+Kilo Code: this repository ships [`.kilo/kilo.jsonc`](.kilo/kilo.jsonc)
+using Kilo's native top-level `mcp` key (not `mcpServers`): one remote
+server `xsi-ai-x402`, `type: "remote"`, `https://api.xsi-ai.com/mcp`, no key
+and no local runtime. Note `"enabled": true`: opening this repository in
+Kilo Code (VS Code, JetBrains or CLI) connects the read-only server
+automatically and project config takes precedence over your global Kilo
+config for this server name — set `"enabled": false` locally to opt out,
+and do not commit personal Kilo settings or secrets into this file. Manage
+it under **Settings** > **Agent Behaviour** > **MCP Servers** in VS Code,
+**Settings** > **Tools** > **Kilo Code** in JetBrains, or `kilo mcp list`
+in the CLI. Discovery (`list_xsi_tools`) and price estimation
+(`estimate_xsi_cost`) are free and read-only; execution is a paid x402 POST
+to the product route and needs an x402 client plus a Base USDC wallet —
+re-read the live HTTP 402 amount before signing. Higher-ticket routes
+discoverable and price-estimable this way (execution is the paid POST
+above, not an MCP tool call): `supplier-payment-preflight` 0.05 USDC/call
+(format/mod-97 checks only, no bank or account-holder verification,
+decision is not a payment authorization), `product-feed-validator`
+0.09 USDC/call (buyer-supplied items only, landing-page price/stock
+agreement not checked, a ready score is not channel approval),
+`token-safety-base` 0.02 USDC/call (contract facts only, not a trading
+signal, no safety guarantee) and `einvoice-diagnostic` 0.02 USDC/call
+(beta 59-rule subset, not official Peppol/KoSIT validation;
+malformed/DOCTYPE/non-invoice XML in a valid envelope returns a charged
+rejected diagnostic, invalid envelope/oversize is free). Paused routes
+return HTTP 503 and are not sold — do not send payment for them.
+
 Free quote example (no key, no signature):
 
 ```bash

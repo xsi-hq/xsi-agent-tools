@@ -1,0 +1,9 @@
+{
+  "mcp": {
+    "xsi-ai-x402": {
+      "type": "remote",
+      "url": "https://api.xsi-ai.com/mcp",
+      "enabled": true
+    }
+  }
+}
