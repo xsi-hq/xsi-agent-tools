@@ -1,9 +1,9 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.xsi-hq/xsi-agent-tools",
-  "title": "XSI-AI x402 tools (832 routes = 77 products + 755 presets)",
+  "title": "XSI-AI x402 tools",
   "description": "x402 EU invoice/supplier checks, company verify and feed validation. USDC on Base.",
-  "version": "1.5.4",
+  "version": "1.5.5",
   "websiteUrl": "https://xsi-ai.com/",
   "repository": {
     "url": "https://github.com/xsi-hq/xsi-agent-tools",
@@ -27,7 +27,7 @@
   "_meta": {
     "io.modelcontextprotocol.registry/publisher-provided": {
       "channel": "x402 only (USDC on Base); no account, no API key, no subscription",
-      "catalogue": "832 routes = 77 products + 755 preset configurations (presets are not distinct products)",
+      "catalogue": "834 routes = 79 products + 755 preset configurations (presets are not distinct products)",
       "discovery": "https://api.xsi-ai.com/.well-known/x402",
       "openapi": "https://api.xsi-ai.com/openapi.json",
       "llms": "https://xsi-ai.com/llms.txt",
@@ -43,12 +43,12 @@
         "invoice-to-pay-dossier-eu": 0.09,
         "supplier-payment-screen-eu": 0.059,
         "supplier-payment-preflight": 0.009,
-        "product-feed-validator": 0.03,
+        "product-feed-validator": 0.029,
         "token-safety-base": 0.006,
-        "einvoice-diagnostic-beta": 0.02
+        "einvoice-diagnostic-beta": 0.009
       },
-      "mcpRole": "Free read-only discovery/price estimation (8 tools, 77 products + 755 presets). Execution: POST product route, unpaid=402 exact USDC Base; invalid input=400 free before payment.",
-      "priorityRoutes": "invoice-to-pay-dossier-eu $0.09; supplier-payment-screen-eu $0.059; supplier-payment-preflight $0.009; product-feed-validator $0.03; einvoice-diagnostic-beta $0.02 (not official validator); token-safety-base $0.006. Sanctions EU+OFAC+UK, UN unknown where applicable."
+      "mcpRole": "Free read-only discovery/price estimation (8 tools, 79 products + 755 presets). Execution: POST product route, unpaid=402 exact USDC Base; invalid input=400 free before payment.",
+      "priorityRoutes": "invoice-to-pay-dossier-eu $0.09; supplier-payment-screen-eu $0.059; supplier-payment-preflight $0.009; product-feed-validator $0.029; einvoice-diagnostic-beta $0.009 (not official validator); token-safety-base $0.006. Sanctions EU+OFAC+UK, UN unknown where applicable."
     }
   }
 }
