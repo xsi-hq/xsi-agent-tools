@@ -96,7 +96,7 @@ Google Ads Transparency, ad-signals and AI visibility (BYOK) are paused/not sold
 - x402 pay-per-call in USDC on Base; no account, no API key for new calls.
 - Invalid input is rejected free (HTTP 400) before payment; always re-read the live HTTP 402 amount before authorizing.
 
-Machine-readable descriptions: [llms.txt](llms.txt) · [llms-full.txt](llms-full.txt) · MCP registry entry: [server.json](server.json) · [API docs (ARA via Apify)](https://xsi-ai.com/api/). Updated 2026-12-20.
+Machine-readable descriptions: [llms.txt](llms.txt) · [llms-full.txt](llms-full.txt) · [A2A agent card example](examples/a2a/agent-card.json) · MCP registry entry: [server.json](server.json) · [API docs (ARA via Apify)](https://xsi-ai.com/api/). Updated 2026-12-21.
 
 License of this repository: MIT.
 
@@ -113,6 +113,6 @@ Website: https://xsi-ai.com/
 
 ## Agent Skills
 
-Agent Skills in [`skills/`](skills/README.md): the live agent-readiness skill (when to use it, Apify MCP `call-actor` example, exact pay-per-event price, limits) plus paused stubs for Google Ads Transparency, ad-signals and AI visibility (not sold, HTTP 503 — no Apify listing, price or call instructions). Web: https://xsi-ai.com/skills/index.html
+Agent Skills in [`skills/`](skills/README.md): installable x402 skills for supplier payment preflight (0.05 USDC/call, format checks only, decision is not a payment authorization), product feed validator (0.09 USDC/call, ready is not channel approval), token safety Base (0.02 USDC/call, facts only, not a trading signal), and e-invoice diagnostic beta (0.02 USDC/call, 59-rule subset, not official Peppol/KoSIT validation), plus the live agent-readiness skill and paused stubs for Google Ads Transparency, ad-signals and AI visibility (not sold, HTTP 503 — no Apify listing, price or call instructions). Web: https://xsi-ai.com/skills/index.html
 
 _XSI-AI: x402 pay-per-call APIs for agents — https://xsi-ai.com/llms.txt_
