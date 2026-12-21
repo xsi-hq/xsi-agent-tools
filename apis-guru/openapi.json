@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "XSI-AI x402 Agent APIs",
-    "version": "0.24.107",
+    "version": "0.24.109",
     "contact": {
       "name": "XSI-AI",
       "email": "bilal@xsi-ai.com",
@@ -25,7 +25,7 @@
       {
         "format": "openapi",
         "url": "https://raw.githubusercontent.com/xsi-hq/xsi-agent-tools/main/apis-guru/openapi.json",
-        "version": "0.24.107"
+        "version": "0.24.109"
       }
     ]
   },

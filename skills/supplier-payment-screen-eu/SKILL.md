@@ -1,6 +1,6 @@
 ---
 name: supplier-payment-screen-eu
-description: "Screen one supplier invoice before paying it or changing bank details, in one x402 settlement: IBAN format/length/mod-97 (18 countries, masked), duplicate/anomaly vs buyer-supplied history, FR/EU company registry + LEI by name (no SIREN needed) or SIREN/LEI, EU FSF + OFAC sanctions, optional VAT VIES, domain RDAP (1-5) and URL safety (1-5), with advisory allow/review/block. Use when an agent is about to pay a supplier invoice. Not KYB, not onboarding/AML compliance, not a payment authorization; unknowns include UN sanctions, IBAN account holder, directors/UBO, UK/PEP, FR national freezes and invoice authenticity."
+description: "Screen one supplier invoice before paying it or changing bank details, in one x402 settlement: IBAN format/length/mod-97 (18 countries, masked), duplicate/anomaly vs buyer-supplied history, FR/EU company registry + LEI by name (no SIREN needed) or SIREN/LEI, EU FSF + OFAC sanctions, optional VAT VIES, domain RDAP (1-5) and URL safety (1-5); IBAN-country vs supplier-country (FR SIREN and/or VAT country, when supplied) mismatch = review (crossChecks), with advisory allow/review/block. Use when an agent is about to pay a supplier invoice. Not KYB, not onboarding/AML compliance, not a payment authorization; unknowns include UN sanctions, IBAN account holder, directors/UBO, UK/PEP, FR national freezes and invoice authenticity."
 license: MIT
 compatibility: Needs an x402-capable HTTP client and a Base wallet holding USDC. No account, API key or subscription.
 metadata:
@@ -72,7 +72,10 @@ https://github.com/xsi-hq/xsi-agent-tools/blob/main/examples/supplier-payment-sc
 - Advisory only: not KYB, not onboarding/AML compliance, never a
   payment authorization.
 - IBAN format/length/mod-97 only, masked in output, never echoed in
-  full; no bank or account-holder verification.
+  full; no bank or account-holder verification. IBAN-country vs
+  supplier-country (FR SIREN and/or VAT country, when supplied)
+  mismatch = `review` with `crossChecks` in the output (cross-border
+  treasury can be legitimate; not checked from company name alone).
 - Sanctions screening is EU FSF + OFAC only; UN sanctions are unknown.
   Directors/UBO, UK/PEP sanctions, FR national freezes and invoice
   authenticity are unknown/not checked.
