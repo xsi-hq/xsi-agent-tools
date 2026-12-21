@@ -29,12 +29,10 @@ a per-payment cap and a total budget the user has approved.
 Discovery and price estimation are free from XSI (your model or tool
 provider may still charge for its own usage):
 
-- MCP (read-only): `https://api.xsi-ai.com/mcp` — exactly two tools,
-  `list_xsi_tools` (list/search tools with prices and routes) and
-  `estimate_xsi_cost` (estimate cost for a volume). Neither tool
-  executes a product or takes payment.
+- MCP (read-only): `https://api.xsi-ai.com/mcp` — 8 read-only tools: `list_xsi_tools` (`group=all` returns all 77 products, total 77, page/cursor pagination), 5 family tools (compliance 13, security 11, agents 20, content 14, enrichment 19 = 77 products), a presets tool (755 preset configurations) and `estimate_xsi_cost`.
+  No MCP tool executes a product or takes payment.
 - `https://xsi-ai.com/llms.txt`
-- `https://api.xsi-ai.com/openapi-priority.json`
+- OpenAPI index https://api.xsi-ai.com/openapi.json (45,174 bytes at live verification on 2026-12-21) with per-group specs, all HTTP 200 on 2026-12-21: https://api.xsi-ai.com/openapi.json?group=compliance (13 products) · https://api.xsi-ai.com/openapi.json?group=security (11) · https://api.xsi-ai.com/openapi.json?group=agents (20) · https://api.xsi-ai.com/openapi.json?group=content (14) · https://api.xsi-ai.com/openapi.json?group=enrichment (19) · https://api.xsi-ai.com/openapi.json?group=presets (755 presets) · https://api.xsi-ai.com/openapi.json?group=featured (5) · https://api.xsi-ai.com/openapi.json?group=priority (16) · https://api.xsi-ai.com/openapi.json?group=all (full 832-route spec; prefer per-group specs). Priority shortcut: https://api.xsi-ai.com/openapi-priority.json
 - Health/catalogue counts: `https://api.xsi-ai.com/healthz`
 
 Execution is separate from MCP: it is a paid x402 POST to the product

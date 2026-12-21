@@ -2,14 +2,17 @@
 
 Pay-per-call x402 APIs for AI agents, RAG pipelines and growth teams. Where external data is used, public or official sources only (no logins, no CAPTCHA bypass); buyer-supplied tools process only the input you send. Structurally invalid input is rejected free before payment, except malformed/DOCTYPE/non-invoice e-invoice XML in a valid envelope, which returns a charged rejected diagnostic (invalid envelope/oversize is free).
 
-**x402 pay-per-call API (agents):** 832 routes = 77 distinct products + 755 preset configurations, settled in USDC on Base, no account or API key needed. Featured 5: company verify by name — no SIREN needed (EU FSF + OFAC + UK Sanctions List entity names, UN unknown not checked) 0.004, Hacker News 0.005, URL safety 0.004, EU VAT 0.002, domain RDAP 0.002 USDC/call. Tier 1 discovery: https://xsi-ai.com/llms.txt · https://api.xsi-ai.com/openapi-priority.json · MCP https://api.xsi-ai.com/mcp · signed Ed25519 proof, verify free at https://api.xsi-ai.com/v1/verify-proof (JWKS https://api.xsi-ai.com/.well-known/jwks.json). Structurally invalid input = HTTP 400 free (except malformed/DOCTYPE/non-invoice e-invoice XML in a valid envelope: charged rejected diagnostic; invalid envelope/oversize free); unpaid valid POST = HTTP 402 exact amount. Google Ads Transparency and ad-signals are paused/not sold (503); 5 BYOK routes paused. Prices re-verified live 2026-12-21.
+**x402 pay-per-call API (agents):** 832 routes = 77 distinct products + 755 preset configurations, settled in USDC on Base, no account or API key needed. Featured 5: company verify by name — no SIREN needed (EU FSF + OFAC + UK Sanctions List entity names, UN unknown not checked) 0.004, Hacker News 0.005, URL safety 0.004, EU VAT 0.002, domain RDAP 0.002 USDC/call. Tier 1 discovery: https://xsi-ai.com/llms.txt · OpenAPI index https://api.xsi-ai.com/openapi.json (45,174 bytes at live verification on 2026-12-21) with per-group specs, all HTTP 200 on 2026-12-21: https://api.xsi-ai.com/openapi.json?group=compliance (13 products) · https://api.xsi-ai.com/openapi.json?group=security (11) · https://api.xsi-ai.com/openapi.json?group=agents (20) · https://api.xsi-ai.com/openapi.json?group=content (14) · https://api.xsi-ai.com/openapi.json?group=enrichment (19) · https://api.xsi-ai.com/openapi.json?group=presets (755 presets) · https://api.xsi-ai.com/openapi.json?group=featured (5) · https://api.xsi-ai.com/openapi.json?group=priority (16) · https://api.xsi-ai.com/openapi.json?group=all (full 832-route spec; prefer per-group specs). Priority shortcut: https://api.xsi-ai.com/openapi-priority.json · MCP https://api.xsi-ai.com/mcp (8 read-only tools: `list_xsi_tools` (`group=all` returns all 77 products, total 77, page/cursor pagination), 5 family tools (compliance 13, security 11, agents 20, content 14, enrichment 19 = 77 products), a presets tool (755 preset configurations) and `estimate_xsi_cost`; no MCP tool executes a product or takes payment) · signed Ed25519 proof, verify free at https://api.xsi-ai.com/v1/verify-proof (JWKS https://api.xsi-ai.com/.well-known/jwks.json). Structurally invalid input = HTTP 400 free (except malformed/DOCTYPE/non-invoice e-invoice XML in a valid envelope: charged rejected diagnostic; invalid envelope/oversize free); unpaid valid POST = HTTP 402 exact amount. Google Ads Transparency and ad-signals are paused/not sold (503); 5 BYOK routes paused. Prices re-verified live 2026-12-21.
 
 **Paused, not sold:** Google Ads Transparency, ad-signals and the 5 BYOK routes (including AI visibility) return HTTP 503 on the x402 API — do not send payment for them. The sections below keep only the live agent-readiness Apify listing for reference; new calls are sold via x402 above.
 
 Coding agents: this repository ships a root [`AGENTS.md`](AGENTS.md)
 (the open Markdown format many coding agents read when opening a
-repository) summarizing free read-only discovery (MCP
-`list_xsi_tools` / `estimate_xsi_cost`, llms.txt, openapi-priority),
+repository) summarizing free read-only discovery (MCP 8 tools:
+`list_xsi_tools` with `group=all` = all 77 products, 5 family tools
+compliance 13/security 11/agents 20/content 14/enrichment 19, a presets
+tool and `estimate_xsi_cost`; llms.txt; OpenAPI index and per-group specs
+at https://api.xsi-ai.com/openapi.json?group=<name>),
 the higher-ticket routes `invoice-to-pay-dossier-eu` 0.09 (PRIORITY #1),
 `supplier-payment-screen-eu` 0.059,
 the higher-ticket routes `supplier-payment-preflight` 0.009 lite,
@@ -38,8 +41,7 @@ Free read-only discovery and price estimation; execution is a POST to the produc
 
 VS Code / GitHub Copilot: this repository ships a workspace-root
 [`.mcp.json`](.mcp.json) in the portable `mcpServers` format (remote HTTP,
-no key, no local runtime), limited to the two read-only discovery tools
-`list_xsi_tools` and `estimate_xsi_cost`. Clone/open the repository in
+no key, no local runtime) for the read-only discovery server (8 read-only tools: `list_xsi_tools` (`group=all` returns all 77 products, total 77, page/cursor pagination), 5 family tools (compliance 13, security 11, agents 20, content 14, enrichment 19 = 77 products), a presets tool (755 preset configurations) and `estimate_xsi_cost`). Clone/open the repository in
 VS Code, select Copilot, then review and start the `xsi-ai-x402` server from
 **Chat: Open Customizations** > **MCP Servers** (or add the same endpoint via
 **MCP: Add Server** > **HTTP** > `https://api.xsi-ai.com/mcp`). Discovery and
@@ -69,8 +71,7 @@ separate activation step is guaranteed. Check or toggle it under
 label varies); if it is not listed, restart Cursor and check MCP Logs. To
 opt out, toggle it off there; do not commit a local removal, personal
 settings, secrets or a wallet key into this shared file. The server
-currently exposes two tools that are free and read-only from XSI,
-`list_xsi_tools` and `estimate_xsi_cost` (your Cursor model provider may
+currently exposes 8 read-only tools: `list_xsi_tools` (`group=all` returns all 77 products, total 77, page/cursor pagination), 5 family tools (compliance 13, security 11, agents 20, content 14, enrichment 19 = 77 products), a presets tool (755 preset configurations) and `estimate_xsi_cost`, free and read-only from XSI (your Cursor model provider may
 still charge for model usage, and remote tool descriptions can evolve, so
 trust is ongoing). Execution is a paid x402 POST to the product route,
 outside MCP, and needs an x402 client plus a Base USDC wallet — re-read the
@@ -151,8 +152,7 @@ runtime. No account, API key or OAuth sign-in is required for MCP
 discovery. Review the file first: in Restricted Mode Zed does not apply
 project settings or start project MCP servers; only after you trust this
 worktree does Zed connect automatically to `https://api.xsi-ai.com/mcp`
-and expose the two read-only tools `list_xsi_tools` and
-`estimate_xsi_cost` (tool calls ask for confirmation by default). Users
+and expose the 8 read-only tools: `list_xsi_tools` (`group=all` returns all 77 products, total 77, page/cursor pagination), 5 family tools (compliance 13, security 11, agents 20, content 14, enrichment 19 = 77 products), a presets tool (755 preset configurations) and `estimate_xsi_cost` (tool calls ask for confirmation by default). Users
 who enabled `trust_all_worktrees` bypass that trust gate by their own
 setting, and server tool descriptions can evolve over time
 (`tools/list_changed` is reloaded automatically), so trust is ongoing,
@@ -218,8 +218,12 @@ Agent-framework tools (Coinbase AgentKit, Vercel AI SDK, Mastra, ElizaOS, OpenAI
 
 Free MCP discovery tools (execution is a paid x402 POST to the product route; unpaid valid POST = HTTP 402 exact amount, structurally invalid input = HTTP 400 free (except malformed/DOCTYPE/non-invoice e-invoice XML in a valid envelope: charged rejected diagnostic; invalid envelope/oversize free)):
 
-- `list_xsi_tools` — list/search the 832-route catalogue (77 products + 755 presets), featured 5 first.
+- `list_xsi_tools` — list/search the catalogue; `group=all` returns all 77 products (total 77) with page/cursor pagination.
+- 5 family tools — compliance (13 products), security (11), agents (20), content (14) and enrichment (19); together they cover all 77 products.
+- Presets tool — the 755 preset configurations (presets are not distinct products).
 - `estimate_xsi_cost` — estimate the exact USDC cost before paying.
+
+That is 8 MCP tools in total, all read-only discovery/estimation; none executes a product or takes payment. OpenAPI index https://api.xsi-ai.com/openapi.json (45,174 bytes at live verification on 2026-12-21) with per-group specs, all HTTP 200 on 2026-12-21: https://api.xsi-ai.com/openapi.json?group=compliance (13 products) · https://api.xsi-ai.com/openapi.json?group=security (11) · https://api.xsi-ai.com/openapi.json?group=agents (20) · https://api.xsi-ai.com/openapi.json?group=content (14) · https://api.xsi-ai.com/openapi.json?group=enrichment (19) · https://api.xsi-ai.com/openapi.json?group=presets (755 presets) · https://api.xsi-ai.com/openapi.json?group=featured (5) · https://api.xsi-ai.com/openapi.json?group=priority (16) · https://api.xsi-ai.com/openapi.json?group=all (full 832-route spec; prefer per-group specs). Priority shortcut: https://api.xsi-ai.com/openapi-priority.json.
 
 Featured paid x402 tools (USDC on Base, no account/API key):
 
@@ -236,7 +240,7 @@ Higher-ticket tools (live, not featured; re-read the live HTTP 402 amount before
 - `supplier-payment-preflight` — preflight one buyer-supplied supplier invoice: IBAN format/mod-97, optional RF reference checksum, duplicate fingerprint and amount anomaly against buyer-supplied history, due-date age, decision allow/review/block. Format checks only: no bank or account-holder verification, and the decision is not a payment authorization; allow only with expected_iban match or clean supplied history (neither = review); IBAN never re-emitted in full; premium supplier-payment-screen-eu 0.059 adds company/sanctions — 0.009/call lite. Price check 2026-12-21: signed lite decision at $0.009/call, below Synthora pago-seguro at $0.0095/call; scopes differ (Synthora covers BEC/company signals, XSI lite is format/duplicate/anomaly only). Scale: lite $0.009 -> supplier-payment-screen-eu $0.059 premium adds company + EU/OFAC/UK sanctions screening. Runnable example: [examples/supplier-payment-preflight.mjs](examples/supplier-payment-preflight.mjs), cap $0.01. Example input (illustrative values, including the IBAN): `{"supplier_id":"acme-sas","invoice_number":"INV-2026-001","amount_cents":125000,"currency":"EUR","iban":"FR1420041010050500013M02606","expected_iban":"FR1420041010050500013M02606","supplier_country":"FR"}`
 - `product-feed-validator` — validate up to 5,000 buyer-supplied product-feed items in one call (2 MiB input, detail capped): duplicate/missing ids, title/description (description required), price/sale_price + sale dates, strict ISO 4217 currency, availability/condition enums, HTTPS link/image_link, strict GTIN (format/checksum/duplicates), brand/identifiers, shipping/returns; item errors/warnings with suggestions. JSON items only, no feed_text/feed_url input; ready != channel approval; landing-page price/stock not checked; not a Google/Merchant Center validator. Schema violations rejected free (400); business errors are the paid report. Price check 2026-12-21: same $0.03/call as VanBorn Labs merchant-feed/check (cap 2500/call, feed_text/feed_url CSV/XML input); XSI cap is 5000 JSON items/call with Ed25519 signed proof and idempotent replay; XSI has no feed_text/feed_url input. Fixes are proposals and prices are never auto-changed — 0.03/call. Runnable example: [examples/product-feed-validator.mjs](examples/product-feed-validator.mjs), cap $0.04. Example input (one illustrative item): `{"items":[{"id":"sku-001","title":"Example product","description":"Durable example product with a clear plain-text description for merchant feed submission.","price":49.99,"currency":"EUR","availability":"in_stock","condition":"new","link":"https://example.com/products/sku-001","image_link":"https://example.com/images/sku-001.jpg","gtin":"4006381333931","brand":"ExampleBrand","shipping":"5.99 EUR","returns":"30 days"}]}`
 
-Discovery: https://xsi-ai.com/llms.txt · https://api.xsi-ai.com/openapi-priority.json · MCP https://api.xsi-ai.com/mcp
+Discovery: https://xsi-ai.com/llms.txt · OpenAPI index https://api.xsi-ai.com/openapi.json (45,174 bytes at live verification on 2026-12-21) with per-group specs, all HTTP 200 on 2026-12-21: https://api.xsi-ai.com/openapi.json?group=compliance (13 products) · https://api.xsi-ai.com/openapi.json?group=security (11) · https://api.xsi-ai.com/openapi.json?group=agents (20) · https://api.xsi-ai.com/openapi.json?group=content (14) · https://api.xsi-ai.com/openapi.json?group=enrichment (19) · https://api.xsi-ai.com/openapi.json?group=presets (755 presets) · https://api.xsi-ai.com/openapi.json?group=featured (5) · https://api.xsi-ai.com/openapi.json?group=priority (16) · https://api.xsi-ai.com/openapi.json?group=all (full 832-route spec; prefer per-group specs). Priority shortcut: https://api.xsi-ai.com/openapi-priority.json · MCP https://api.xsi-ai.com/mcp (8 read-only tools, see Tools above)
 
 ## Live listing kept for reference
 
