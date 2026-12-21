@@ -28,7 +28,7 @@ Ready-to-submit OpenAPI definition for the APIs.guru OpenAPI Directory
   not an event/hackathon API.
 - **Useful** — agent pre-flight trust checks (company/VAT/domain/URL
   verification, prompt-injection and export-QA batches, Hacker News for
-  agents, supplier payment screen EU, supplier payment preflight, product feed validation, Base token
+  agents, invoice-to-pay dossier EU, supplier payment screen EU, supplier payment preflight, product feed validation, Base token
   safety facts, e-invoice diagnostic beta), useful beyond the owner.
 - Machine-readable OpenAPI 3.1 definition; not already in the collection
   (checked `https://api.apis.guru/v2/list.json` and open upstream issues
@@ -46,6 +46,7 @@ Ready-to-submit OpenAPI definition for the APIs.guru OpenAPI Directory
 | `POST /v1/url-safety-batch-25` | 0.012 | 12000 |
 | `POST /v1/actors/prompt-injection-scanner-batch-20` | 0.015 | 15000 |
 | `POST /v1/export-qa-batch` | 0.015 | 15000 |
+| `POST /v1/invoice-to-pay-dossier-eu` | 0.09 | 90000 |
 | `POST /v1/supplier-payment-screen-eu` | 0.059 | 59000 |
 | `POST /v1/supplier-payment-preflight` | 0.05 | 50000 |
 | `POST /v1/product-feed-validator` | 0.09 | 90000 |
@@ -61,7 +62,7 @@ For each of the 8 original paths: POST with the spec example body returned
 `402` with the exact amount above on `eip155:8453`, and POST `{}` returned
 `400`. 16/16 checks passed (2026-12-20). The 5 higher-ticket paths were re-probed the same way on 2026-12-21: example bodies returned `402` with
 amounts 59000/50000/90000/20000/20000 and POST `{}` returned `400`.
-Limits stay explicit: supplier-payment-screen-eu is advisory allow/review/block; not KYB, not onboarding/AML compliance, not a payment authorization; unknowns: UN sanctions, IBAN account holder, directors/UBO, UK/PEP sanctions, FR national freezes, invoice authenticity; supplier-payment-preflight is format checks only (no
+Limits stay explicit: invoice-to-pay-dossier-eu: Invoice-to-pay dossier (EU), one settlement: advisory allow/review/block before paying 1 buyer-supplied UBL/CII e-invoice XML (max 512 KiB) - deterministic extraction (supplier, VAT/SIREN, masked IBAN, totals) + 59-rule beta e-invoice diagnostic + company/sanctions (EU FSF + OFAC; UN unknown, not checked) + VIES + XML-to-payment cross-checks (expectedIban mismatch = block, IBAN-country mismatch = review). Not KYB, not onboarding, not a payment authorization, not an official EN 16931/Peppol validator. Malformed/DOCTYPE/non-invoice XML and invalid envelope rejected free (400) before payment; any attempted section failure/partial is not settled, retry free. Price check 2026-12-21: comparable invoice-to-pay decision task at Apivend invoice-preflight was $0.25 (402 re-read, A/B benchmark delivered); XSI $0.09 is 64% lower, scope differs (no PDF Factur-X, no UK sanctions, beta diagnostic not official validation). supplier-payment-screen-eu is advisory allow/review/block; not KYB, not onboarding/AML compliance, not a payment authorization; unknowns: UN sanctions, IBAN account holder, directors/UBO, UK/PEP sanctions, FR national freezes, invoice authenticity; supplier-payment-preflight is format checks only (no
 bank or account-holder verification), product-feed-validator `ready` is not
 channel approval, token-safety-base is facts only (not a trading signal or
 safety guarantee), einvoice-diagnostic is a beta 59-rule subset (not
