@@ -68,6 +68,35 @@ malformed/DOCTYPE/non-invoice XML in a valid envelope returns a charged
 rejected diagnostic, invalid envelope/oversize is free). Paused routes
 return HTTP 503 and are not sold — do not send payment for them.
 
+OpenCode: this repository ships [`opencode.jsonc`](opencode.jsonc) in the
+current OpenCode V2 project format (`mcp.servers`, not `mcpServers`): one
+remote server `xsi-ai-x402`, `type: "remote"`,
+`https://api.xsi-ai.com/mcp`, `"oauth": false` (no account, key or OAuth
+sign-in), no local runtime. Servers connect automatically when you open
+this repository in OpenCode — set `"disabled": true` in your local copy of
+this project file to opt out, and do not commit personal OpenCode settings
+or secrets into this file. Check the connection with `opencode mcp list` (or `/mcps` in the
+TUI). On OpenCode V1 this shipped file does not load as-is: before opening
+the repository, replace it locally — move the same server object to
+`mcp.xsi-ai-x402` and delete the `mcp.servers` wrapper — and use
+`"enabled": false` to opt out; do not commit that local V1 variant.
+Discovery (`list_xsi_tools`) and price estimation (`estimate_xsi_cost`)
+are free and read-only; execution is a paid x402 POST to the product route and needs an x402 client plus a Base
+USDC wallet — re-read the live HTTP 402 amount before signing.
+Higher-ticket routes discoverable and price-estimable this way (execution
+is the paid POST above, not an MCP tool call):
+`supplier-payment-preflight` 0.05 USDC/call (format/mod-97 checks only, no
+bank or account-holder verification, decision is not a payment
+authorization), `product-feed-validator` 0.09 USDC/call (buyer-supplied
+items only, landing-page price/stock agreement not checked, a ready score
+is not channel approval), `token-safety-base` 0.02 USDC/call (contract
+facts only, not a trading signal, no safety guarantee) and
+`einvoice-diagnostic` 0.02 USDC/call (beta 59-rule subset, not official
+Peppol/KoSIT validation; malformed/DOCTYPE/non-invoice XML in a valid
+envelope returns a charged rejected diagnostic, invalid envelope/oversize
+is free). Paused routes return HTTP 503 and are not sold — do not send
+payment for them.
+
 Free quote example (no key, no signature):
 
 ```bash
