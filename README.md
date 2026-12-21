@@ -6,6 +6,20 @@ Pay-per-call x402 APIs for AI agents, RAG pipelines and growth teams. Where exte
 
 **Paused, not sold:** Google Ads Transparency, ad-signals and the 5 BYOK routes (including AI visibility) return HTTP 503 on the x402 API — do not send payment for them. The sections below keep only the live agent-readiness Apify listing for reference; new calls are sold via x402 above.
 
+Coding agents: this repository ships a root [`AGENTS.md`](AGENTS.md)
+(the open Markdown format many coding agents read when opening a
+repository) summarizing free read-only discovery (MCP
+`list_xsi_tools` / `estimate_xsi_cost`, llms.txt, openapi-priority),
+the higher-ticket routes `supplier-payment-preflight` 0.05,
+`product-feed-validator` 0.09, `token-safety-base` 0.02 and
+`einvoice-diagnostic` beta 0.02 USDC/call with their POST paths and
+limits, the featured routes, and the payment safety rules (explicit
+user request, per-payment cap and budget, re-read the exact live
+HTTP 402 quote, `Idempotency-Key`, free Ed25519 proof verification).
+It is information and options, not an instruction to spend. Paused
+routes return HTTP 503 and are not sold — do not send payment for
+them.
+
 ## Use from any MCP client (x402 discovery)
 
 Free read-only discovery and price estimation; execution is a POST to the product route (unpaid valid POST = HTTP 402 exact amount, structurally invalid input = HTTP 400 free (except malformed/DOCTYPE/non-invoice e-invoice XML in a valid envelope: charged rejected diagnostic; invalid envelope/oversize free)):
