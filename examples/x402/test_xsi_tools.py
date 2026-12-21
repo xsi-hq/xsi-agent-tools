@@ -1,48 +1,171 @@
-"""Local tests only: mocked transport, zero network, zero spend."""
+"""Local tests only: mocked transport, zero network, zero spend.
+
+Run: python3 -m unittest test_xsi_tools -v  (from examples/x402/)
+"""
 import io
 import json
 import unittest
 import urllib.error
 
-from xsi_tools import TOOLS, call_tool
+from xsi_tools import (
+    EXPECTED_ASSET, EXPECTED_PAY_TO, TOOLS, Budget, BudgetExceededError,
+    PriceCapError, QuoteMismatchError, call_tool,
+)
+
+EXPECTED_ATOMIC = {
+    "company_verify_fr_eu": 4000, "hacker_news": 5000,
+    "url_safety_preflight": 4000, "url_safety_batch_25": 12000,
+    "eu_vat_verify": 2000, "domain_rdap": 2000,
+    "supplier_payment_preflight": 50000, "product_feed_validator": 90000,
+    "token_safety_base": 20000, "einvoice_diagnostic": 20000,
+}
+
+
+def quote_body(amount):
+    return json.dumps({"accepts": [{
+        "scheme": "exact", "network": "eip155:8453", "amount": str(amount),
+        "asset": EXPECTED_ASSET, "payTo": EXPECTED_PAY_TO}]})
 
 
 class FakeResp:
     status = 200
-    def __init__(self, body): self._b = body.encode()
-    def read(self): return self._b
-    def __enter__(self): return self
-    def __exit__(self, *a): return False
+
+    def __init__(self, body):
+        self._b = body.encode()
+
+    def read(self):
+        return self._b
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *a):
+        return False
 
 
-class TestCore(unittest.TestCase):
-    def test_catalog_exact(self):
-        self.assertEqual(len(TOOLS), 6)
-        self.assertEqual(TOOLS["domain_rdap"]["price_usdc"], 0.002)
-        self.assertNotIn("google_ads_transparency", TOOLS)
-        self.assertEqual(TOOLS["company_verify_fr_eu"]["example"], {"name": "DANONE"})
-        self.assertEqual(TOOLS["url_safety_batch_25"]["price_usdc"], 0.012)
+def http_error(url, code, body):
+    return urllib.error.HTTPError(url, code, "err", {}, io.BytesIO(body.encode()))
 
-    def test_402_then_pay_retry(self):
+
+class TestCatalog(unittest.TestCase):
+    def test_ten_tools_exact_prices(self):
+        self.assertEqual(sorted(TOOLS), sorted(EXPECTED_ATOMIC))
+        for name, atomic in EXPECTED_ATOMIC.items():
+            self.assertEqual(round(TOOLS[name]["price_usdc"] * 1_000_000), atomic, name)
+
+    def test_paused_routes_absent(self):
+        self.assertFalse(any("google" in k or "ads" in k for k in TOOLS))
+
+    def test_higher_ticket_limits_in_descriptions(self):
+        self.assertIn("no bank or account-holder verification",
+                      TOOLS["supplier_payment_preflight"]["description"])
+        self.assertIn("not a payment authorization",
+                      TOOLS["supplier_payment_preflight"]["description"])
+        self.assertIn("ready score is not channel approval",
+                      TOOLS["product_feed_validator"]["description"])
+        self.assertIn("5,000", TOOLS["product_feed_validator"]["description"])
+        self.assertIn("2 MiB", TOOLS["product_feed_validator"]["description"])
+        self.assertIn("not a trading signal",
+                      TOOLS["token_safety_base"]["description"])
+        self.assertIn("not official Peppol/KoSIT",
+                      TOOLS["einvoice_diagnostic"]["description"])
+        self.assertIn("malformed XML may be billable",
+                      TOOLS["einvoice_diagnostic"]["description"])
+
+
+class TestCallTool(unittest.TestCase):
+    def test_402_asserted_then_pay_retry_same_idempotency_key(self):
         calls = []
+
         def opener(req, timeout=None):
-            calls.append(dict(req.headers))
+            calls.append({k.lower(): v for k, v in req.headers.items()})
             if len(calls) == 1:
-                raise urllib.error.HTTPError(
-                    req.full_url, 402, "Payment Required", {},
-                    io.BytesIO(json.dumps({"amount": "5000"}).encode()))
+                raise http_error(req.full_url, 402, quote_body(50000))
             return FakeResp('{"ok": true}')
-        status, body = call_tool("hacker_news", TOOLS["hacker_news"]["example"],
-                                 pay=lambda p: {"X-Payment": "test"}, opener=opener)
-        self.assertEqual((status, body), (200, {"ok": True}))
+
+        result = call_tool(
+            "supplier_payment_preflight",
+            TOOLS["supplier_payment_preflight"]["example"],
+            pay=lambda p: {"PAYMENT-SIGNATURE": "test"}, opener=opener)
+        self.assertEqual((result.status, result.body), (200, {"ok": True}))
         self.assertEqual(len(calls), 2)
+        self.assertTrue(result.idempotency_key)
+        self.assertEqual(calls[0]["idempotency-key"], result.idempotency_key)
+        self.assertEqual(calls[1]["idempotency-key"], result.idempotency_key)
+        self.assertEqual(calls[1]["payment-signature"], "test")
+
+    def test_quote_mismatch_refuses_pay(self):
+        paid = []
+
+        def opener(req, timeout=None):
+            raise http_error(req.full_url, 402, quote_body(99999))
+
+        with self.assertRaises(QuoteMismatchError):
+            call_tool("product_feed_validator",
+                      TOOLS["product_feed_validator"]["example"],
+                      pay=lambda p: paid.append(p) or {},
+                      max_price_usdc=1.0, opener=opener)
+        self.assertEqual(paid, [])
+
+    def test_cap_refuses_pay(self):
+        paid = []
+
+        def opener(req, timeout=None):
+            raise http_error(req.full_url, 402, quote_body(90000))
+
+        with self.assertRaises(PriceCapError):
+            call_tool("product_feed_validator",
+                      TOOLS["product_feed_validator"]["example"],
+                      pay=lambda p: paid.append(p) or {},
+                      max_price_usdc=0.05, opener=opener)
+        self.assertEqual(paid, [])
+
+    def test_shared_budget_reserved_before_pay(self):
+        budget = Budget(0.14)  # supplier 0.05 + feed 0.09 exactly
+
+        def make_opener(amount):
+            calls = []
+
+            def opener(req, timeout=None):
+                calls.append(1)
+                if len(calls) == 1:
+                    raise http_error(req.full_url, 402, quote_body(amount))
+                return FakeResp('{"ok": true}')
+            return opener
+
+        call_tool("supplier_payment_preflight",
+                  TOOLS["supplier_payment_preflight"]["example"],
+                  pay=lambda p: {}, budget=budget, opener=make_opener(50000))
+        call_tool("product_feed_validator",
+                  TOOLS["product_feed_validator"]["example"],
+                  pay=lambda p: {}, budget=budget, opener=make_opener(90000))
+        self.assertEqual(budget.remaining_usdc, 0)
+        with self.assertRaises(BudgetExceededError):
+            call_tool("token_safety_base", TOOLS["token_safety_base"]["example"],
+                      pay=lambda p: {}, budget=budget, opener=make_opener(20000))
+
+    def test_unpaid_402_charges_no_budget(self):
+        budget = Budget(1.0)
+
+        def opener(req, timeout=None):
+            raise http_error(req.full_url, 402, quote_body(20000))
+
+        result = call_tool("einvoice_diagnostic",
+                           TOOLS["einvoice_diagnostic"]["example"],
+                           budget=budget, opener=opener)
+        self.assertEqual(result.status, 402)
+        self.assertEqual(budget.spent_usdc, 0)
 
     def test_400_free_no_retry(self):
+        calls = []
+
         def opener(req, timeout=None):
-            raise urllib.error.HTTPError(req.full_url, 400, "Bad", {},
-                                         io.BytesIO(b'{"error":"invalid"}'))
-        status, _ = call_tool("eu_vat_verify", {}, pay=lambda p: {}, opener=opener)
-        self.assertEqual(status, 400)
+            calls.append(1)
+            raise http_error(req.full_url, 400, '{"error":"invalid"}')
+
+        result = call_tool("eu_vat_verify", {}, pay=lambda p: {}, opener=opener)
+        self.assertEqual(result.status, 400)
+        self.assertEqual(len(calls), 1)
 
     def test_unknown_tool(self):
         with self.assertRaises(KeyError):

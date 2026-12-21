@@ -1,26 +1,48 @@
-"""LangChain adapter for XSI x402 tools.
+"""LangChain adapter for XSI x402 tools (copy-paste example).
 
-Tested 2026-12-15, catalogue aligned 2026-12-20 with langchain-core 1.9.5: 6 tools created, one unpaid
-call returned the live HTTP 402 payload (amount 2000 = 0.002 USDC), 0 spend.
-Inject `pay` from your x402 client stack to settle and retry automatically;
-without it, the 402 payload is returned to your agent as-is.
+Install the pinned framework yourself (not a dependency of this
+example): ``pip install langchain-core==1.9.5``. Ten tools are exposed,
+including supplier payment preflight (0.05 USDC), product feed
+validator (0.09), token safety Base (0.02) and e-invoice diagnostic
+beta (0.02); each description carries its honest limits (format checks
+only / ready score is not channel approval / not a trading signal /
+not official Peppol/KoSIT validation).
+
+Inject ``pay`` from your x402 client stack to settle and retry
+automatically; without it, the free HTTP 402 quote is returned to your
+agent as-is and nothing is charged. ``pay``, the shared ``Budget``
+(``budget_usdc``) and the per-call cap are closed over by the factory
+and are never part of any tool schema - the agent only supplies
+``payload_json``. Before ``pay`` runs, the free quote is asserted
+exactly and the cap (default: the listed price) and budget are
+enforced; results return the ``idempotency_key`` used.
 """
 import json
 
-from xsi_tools import TOOLS, call_tool
+from xsi_tools import TOOLS, Budget, call_tool
 
 
-def _run(name, payload_json, pay=None):
-    status, body = call_tool(name, json.loads(payload_json), pay=pay)
-    return json.dumps({"status": status, "body": body})
+def _run(name, payload_json, pay=None, budget=None, max_price_usdc=None):
+    result = call_tool(name, json.loads(payload_json), pay=pay,
+                       budget=budget, max_price_usdc=max_price_usdc)
+    return json.dumps({"status": result.status, "body": result.body,
+                       "idempotency_key": result.idempotency_key})
 
 
-def langchain_tools(pay=None):
-    """Requires: langchain-core. Returns list[StructuredTool]."""
+def langchain_tools(pay=None, budget_usdc=None, max_price_usdc=None):
+    """Requires: langchain-core==1.9.5. Returns list[StructuredTool].
+
+    ``budget_usdc`` creates one aggregate Budget shared by all ten
+    tools for this process (per-process, resets on restart, charged
+    before payment without refund on failure/replay).
+    """
     from langchain_core.tools import StructuredTool
+
+    budget = Budget(budget_usdc) if budget_usdc is not None else None
     return [
         StructuredTool.from_function(
-            func=lambda payload_json, _n=name: _run(_n, payload_json, pay),
+            func=lambda payload_json, _n=name: _run(
+                _n, payload_json, pay, budget, max_price_usdc),
             name=f"xsi_{name}",
             description=f"{spec['description']} Price {spec['price_usdc']} USDC/call via x402. "
                         f"Argument: JSON string, e.g. {json.dumps(spec['example'])}")
