@@ -2,7 +2,7 @@
   "author": "xsi-hq",
   "authorUrl": "https://github.com/xsi-hq",
   "cloudEndpoint": "https://api.xsi-ai.com/mcp",
-  "description": "XSI-AI x402 tools (830 routes = 75 products + 755 presets): company verify by name no SIREN, URL safety, EU VAT, RDAP, Hacker News. USDC on Base, no account or API key.",
+  "description": "XSI-AI x402 tools (830 routes = 75 products + 755 presets): supplier payment preflight $0.05 (format checks only; no bank/account-holder verification, decision is not payment authorization), product feed validator $0.09 (up to 5,000 items; ready is not channel approval), token safety Base $0.02 (facts only, not a trading signal or safety guarantee), e-invoice diagnostic beta $0.02 (documented rule subset, not full EN 16931/Peppol/KoSIT; malformed XML returns a charged rejected diagnostic), company verify by name no SIREN $0.004. USDC on Base, no account or API key. MCP tools are read-only discovery/pricing; execution is a POST to the product route returning HTTP 402 when unpaid.",
   "homepage": "https://xsi-ai.com/",
   "identifier": "bilal10b-xsi-agent-tools",
   "name": "XSI-AI x402 tools",
@@ -68,5 +68,5 @@
       }
     }
   ],
-  "version": "1.4.0"
+  "version": "1.5.1"
 }
