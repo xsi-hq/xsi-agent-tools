@@ -1,0 +1,56 @@
+# XSI-AI x402 tools — Gemini CLI extension context
+
+This extension connects the read-only XSI-AI MCP server
+(`https://api.xsi-ai.com/mcp`). It performs no runs and no payments.
+
+- `list_xsi_tools` lists the 9 priority (Tier 1 non-featured) and 5 featured
+  pay-per-call tools with x402 prices (USDC on Base), product routes and
+  examples. It does not list the full catalogue.
+- `estimate_xsi_cost` estimates the cost of successful calls for a featured
+  or priority product ID; any purchasable catalogue ID is accepted. Paused
+  products return an error and no price.
+- Catalogue: 830 routes = 75 products + 755 preset configurations (presets
+  are not distinct products). Discovery: https://api.xsi-ai.com/.well-known/x402
+  · OpenAPI: https://api.xsi-ai.com/openapi-priority.json ·
+  llms: https://xsi-ai.com/llms.txt
+
+## Executing a paid call
+
+Execution is a POST to the product route, outside MCP. It requires an
+x402-capable client and a Base USDC wallet; no account or API key. An unpaid
+POST returns HTTP 402 with the exact amount, asset, network (`eip155:8453`)
+and recipient — re-read the live 402 amount before signing, and stop if it
+differs from the price you expected. Invalid input is rejected free
+(HTTP 400) before payment, except the e-invoice case noted below. Paused
+routes (Google Ads rights, 5 BYOK) return 503 and are not sold.
+
+## Higher-ticket routes (prices verified live 2026-12-21)
+
+- `POST https://api.xsi-ai.com/v1/supplier-payment-preflight` — $0.05/call
+  (402 amount `50000`). One buyer-supplied supplier invoice payment: IBAN
+  format/length/mod-97 (18 IBAN countries), optional RF reference checksum,
+  duplicate fingerprint and amount anomaly vs buyer-supplied history
+  (max 500), due-date age; decision allow/review/block with named reasons.
+  Format checks only: no bank or account-holder verification; the history
+  is buyer-supplied and may be incomplete; the decision is not a payment
+  authorization.
+- `POST https://api.xsi-ai.com/v1/product-feed-validator` — $0.09/call
+  (402 amount `90000`). Up to 5,000 buyer-supplied feed items (JSON body
+  max 2 MiB, detail capped at 500): duplicate/missing ids, title,
+  price/sale_price, currency, availability/condition, HTTPS link/image_link,
+  GTIN checksum, brand+MPN, variant, shipping/returns; verdict ready/block
+  with score and proposed fixes (prices are never auto-changed).
+  Buyer-supplied feed only: landing-page agreement and channel approval are
+  not checked; `ready` is not channel approval.
+- `POST https://api.xsi-ai.com/v1/token-safety-base` — $0.02/call
+  (402 amount `20000`). One Base token address: pinned-block
+  bytecode/proxy/owner/privileged-selector facts with explicit unknowns.
+  Facts only: not a trading signal, not a safety guarantee;
+  honeypot/liquidity/holders are not measured.
+- `POST https://api.xsi-ai.com/v1/einvoice-diagnostic` — $0.02/call
+  (402 amount `20000`), beta. One UBL/CII XML document (max 512 KiB):
+  documented 59-rule subset. Not official Peppol/KoSIT/EN 16931/XRechnung/
+  Factur-X validation. Malformed/DOCTYPE/non-invoice XML inside a valid
+  envelope returns a charged rejected diagnostic; an invalid envelope,
+  oversize or structurally invalid input is rejected free (HTTP 400)
+  before payment.
