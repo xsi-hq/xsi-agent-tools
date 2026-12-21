@@ -1,4 +1,4 @@
-# XSI-AI x402 tools — Claude Code plugin
+# XSI-AI x402 tools — MCP plugin install for Claude Code
 
 MCP-only plugin for Claude Code. It bundles no skills, commands, agents or
 hooks; it registers one remote MCP server for read-only discovery and price
