@@ -1,6 +1,6 @@
 ---
 name: supplier-payment-screen-eu
-description: "Screen one supplier invoice before paying it or changing bank details, in one x402 settlement: IBAN format/length/mod-97 (EU27+GB/CH/NO (30 countries), masked), duplicate/anomaly vs buyer-supplied history, FR/EU company registry + LEI by name (no SIREN needed) or SIREN/LEI, EU FSF + OFAC sanctions, optional VAT VIES, domain RDAP (1-5) and URL safety (1-5); IBAN-country vs supplier-country (FR SIREN and/or VAT country, when supplied) mismatch = review (crossChecks), with advisory allow/review/block (allow only with trusted expectedIban match or buyer-supplied history; neither = review; expectedIban mismatch = block). Use when an agent is about to pay a supplier invoice. Not KYB, not onboarding/AML compliance, not a payment authorization; unknowns include UN sanctions, IBAN account holder, directors/UBO, UK/PEP, FR national freezes and invoice authenticity."
+description: "Screen one supplier invoice before paying it or changing bank details, in one x402 settlement: IBAN format/length/mod-97 (EU27+GB/CH/NO (30 countries), masked), duplicate/anomaly vs buyer-supplied history, FR/EU company registry + LEI by name (no SIREN needed) or SIREN/LEI, EU FSF + OFAC + UK Sanctions List sanctions, optional VAT VIES, domain RDAP (1-5) and URL safety (1-5); IBAN-country vs supplier-country (FR SIREN and/or VAT country, when supplied) mismatch = review (crossChecks), with advisory allow/review/block (allow only with trusted expectedIban match or buyer-supplied history; neither = review; expectedIban mismatch = block). Use when an agent is about to pay a supplier invoice. Not KYB, not onboarding/AML compliance, not a payment authorization; unknowns include UN sanctions, IBAN account holder, directors/UBO, PEP, FR national freezes and invoice authenticity."
 license: MIT
 compatibility: Needs an x402-capable HTTP client and a Base wallet holding USDC. No account, API key or subscription.
 metadata:
@@ -33,7 +33,7 @@ manually.
   this is advisory pre-payment signals only. An `allow` decision does
   not prove the supplier is legitimate or that the account belongs to it.
 - You need UN sanctions, IBAN account-holder verification,
-  directors/UBO, UK/PEP sanctions, FR national freezes or invoice
+  directors/UBO, PEP sanctions, FR national freezes or invoice
   authenticity: all are explicit unknowns, not checked.
 
 ## How to call it
@@ -80,8 +80,8 @@ https://github.com/xsi-hq/xsi-agent-tools/blob/main/examples/supplier-payment-sc
   supplier-country (FR SIREN and/or VAT country, when supplied)
   mismatch = `review` with `crossChecks` in the output (cross-border
   treasury can be legitimate; not checked from company name alone).
-- Sanctions screening is EU FSF + OFAC only; UN sanctions are unknown.
-  Directors/UBO, UK/PEP sanctions, FR national freezes and invoice
+- Sanctions screening is EU FSF + OFAC + UK Sanctions List (entity names/aliases, homonym = review); UN sanctions are unknown.
+  Directors/UBO, PEP sanctions, FR national freezes and invoice
   authenticity are unknown/not checked.
 - History is buyer-supplied, may be incomplete, and is not stored.
 - Prices can change: the live HTTP 402 amount is authoritative.

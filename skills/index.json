@@ -3,13 +3,13 @@
   "name": "invoice-to-pay-dossier-eu",
   "price": "$0.09 per call",
   "title": "Invoice-to-Pay Dossier (EU) (x402)",
-  "what": "Invoice-to-pay dossier (EU), one settlement: advisory allow/review/block before paying 1 buyer-supplied UBL/CII e-invoice XML (max 512 KiB) - extraction + 64-rule (incl. BT-151) beta diagnostic + company/sanctions (EU FSF + OFAC; UN unknown) + VIES + XML-to-payment cross-checks (expectedIban mismatch = block). Not KYB, not onboarding, not a payment authorization, not an official EN 16931/Peppol validator. Malformed XML rejected free (400). Price check 2026-12-21: Apivend invoice-preflight was $0.25 (402 re-read); XSI $0.09 priced lower for a narrower scope (64-rule beta incl. BT-151, not official Schematron; no PDF Factur-X, no UK sanctions) - not like-for-like."
+  "what": "Invoice-to-pay dossier (EU), one settlement: advisory allow/review/block before paying 1 buyer-supplied UBL/CII e-invoice XML (max 512 KiB) - extraction + 64-rule (incl. BT-151) beta diagnostic + company/sanctions (EU FSF + OFAC + UK Sanctions List entity names; UN unknown) + VIES + XML-to-payment cross-checks (expectedIban mismatch = block). Not KYB, not onboarding, not a payment authorization, not an official EN 16931/Peppol validator. Malformed XML rejected free (400). Price check 2026-12-21: Apivend invoice-preflight was $0.25 (402 re-read); XSI $0.09 priced lower for a narrower scope (64-rule beta incl. BT-151, not official Schematron; no PDF Factur-X; UK Sanctions List entity names screened since 2026-12-21) - not like-for-like."
  },
  {
   "name": "supplier-payment-screen-eu",
   "price": "$0.059 per call",
   "title": "Supplier Payment Screen (EU) (x402)",
-  "what": "One-call pre-payment screen for 1 supplier invoice: required payment (IBAN format/mod-97 masked, duplicate/anomaly vs buyer-supplied history) + company (FR/EU registry/LEI, EU FSF + OFAC sanctions); optional vat/domains/urls; advisory allow/review/block (allow only with trusted expectedIban match or buyer-supplied history; neither = review; expectedIban mismatch = block; IBAN EU27+GB/CH/NO); not KYB, not onboarding/AML compliance, not a payment authorization; unknowns: UN sanctions, IBAN account holder, directors/UBO, UK/PEP sanctions, FR national freezes, invoice authenticity"
+  "what": "One-call pre-payment screen for 1 supplier invoice: required payment (IBAN format/mod-97 masked, duplicate/anomaly vs buyer-supplied history) + company (FR/EU registry/LEI, EU FSF + OFAC + UK Sanctions List sanctions); optional vat/domains/urls; advisory allow/review/block (allow only with trusted expectedIban match or buyer-supplied history; neither = review; expectedIban mismatch = block; IBAN EU27+GB/CH/NO); not KYB, not onboarding/AML compliance, not a payment authorization; unknowns: UN sanctions, IBAN account holder, directors/UBO, PEP sanctions, FR national freezes, invoice authenticity"
  },
  {
   "name": "supplier-payment-preflight",

@@ -1,10 +1,10 @@
 // Screen one supplier invoice before paying it or changing bank details, in
 // one settlement: payment (IBAN format/length/mod-97 masked, duplicate/anomaly
-// vs buyer-supplied history) + company (FR/EU registry/LEI, EU FSF + OFAC
+// vs buyer-supplied history) + company (FR/EU registry/LEI, EU FSF + OFAC + UK Sanctions List
 // sanctions); optional vat (VIES), domains (RDAP 1-5), urls (URL safety 1-5).
 // Advisory allow/review/block (allow only with trusted expectedIban match or buyer-supplied history; neither = review; expectedIban mismatch = block; IBAN EU27+GB/CH/NO); not KYB, not onboarding/AML compliance, not a
 // payment authorization. Unknowns: UN sanctions, IBAN account holder,
-// directors/UBO, UK/PEP sanctions, FR national freezes, invoice authenticity.
+// directors/UBO, PEP sanctions, FR national freezes, invoice authenticity.
 // Cost: 0.059 USDC per call on Base (re-read the live 402 before paying).
 // Install: npm install @x402/fetch @x402/core @x402/evm viem
 // Run: EVM_PRIVATE_KEY=0x... node supplier-payment-screen-eu.mjs

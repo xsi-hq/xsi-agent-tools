@@ -1,7 +1,7 @@
 // Invoice-to-pay dossier (EU): advisory allow/review/block before paying
 // 1 buyer-supplied UBL/CII e-invoice XML (max 512 KiB), one settlement:
 // deterministic extraction (supplier, VAT/SIREN, masked IBAN, totals) +
-// 64-rule (incl. BT-151) beta e-invoice diagnostic + company/sanctions (EU FSF + OFAC;
+// 64-rule (incl. BT-151) beta e-invoice diagnostic + company/sanctions (EU FSF + OFAC + UK Sanctions List entity names;
 // UN unknown, not checked) + VIES + XML-to-payment cross-checks
 // (allow only on trusted expectedIban match; no expectedIban = review, IBAN ownership unverified; expectedIban mismatch = block; optional expectedAmount/expectedCurrency mismatch = block; IBAN EU27+GB/CH/NO; IBAN-country mismatch = review).
 // Not KYB, not onboarding, not a payment authorization, not an official
