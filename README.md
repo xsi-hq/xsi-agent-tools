@@ -20,6 +20,27 @@ Free read-only discovery and price estimation; execution is a POST to the produc
 }
 ```
 
+VS Code / GitHub Copilot: this repository ships a workspace-root
+[`.mcp.json`](.mcp.json) in the portable `mcpServers` format (remote HTTP,
+no key, no local runtime), limited to the two read-only discovery tools
+`list_xsi_tools` and `estimate_xsi_cost`. Clone/open the repository in
+VS Code, select Copilot, then review and start the `xsi-ai-x402` server from
+**Chat: Open Customizations** > **MCP Servers** (or add the same endpoint via
+**MCP: Add Server** > **HTTP** > `https://api.xsi-ai.com/mcp`). Discovery and
+price estimation are free; execution is a paid x402 POST to the product route
+and needs an x402 client plus a Base USDC wallet — re-read the live HTTP 402
+amount before signing. Higher-ticket routes discoverable and price-estimable this way (execution
+is the paid POST above, not an MCP tool call):
+`supplier-payment-preflight` 0.05 USDC/call (format/mod-97 checks only, no bank or
+account-holder verification, decision is not a payment authorization),
+`product-feed-validator` 0.09 USDC/call (buyer-supplied items only, a ready score
+is not channel approval), `token-safety-base` 0.02 USDC/call (contract facts only,
+not a trading signal, no safety guarantee) and `einvoice-diagnostic`
+0.02 USDC/call (beta 59-rule subset, not official Peppol/KoSIT validation;
+malformed/DOCTYPE/non-invoice XML in a valid envelope returns a charged
+rejected diagnostic, invalid envelope/oversize is free). Paused routes return
+HTTP 503 and are not sold — do not send payment for them.
+
 Free quote example (no key, no signature):
 
 ```bash
