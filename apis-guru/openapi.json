@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "XSI-AI x402 Agent APIs",
-    "version": "0.24.114",
+    "version": "0.24.115",
     "contact": {
       "name": "XSI-AI",
       "email": "bilal@xsi-ai.com",
@@ -12,7 +12,7 @@
     "x-logo": {
       "url": "https://xsi-ai.com/icon-512.png"
     },
-    "description": "Pay-per-call data APIs for AI agents, sold only via x402 (USDC on Base). Featured 5: company-verify-fr-eu $0.004/call, hacker-news-for-agents $0.005/call, url-safety-preflight $0.004/call for 1-5 URLs, eu-vat-verify $0.002/call for 1-5 VAT ids, domain-rdap $0.002/call for 1-5 domains. Structurally invalid input is rejected free (400) before payment (except malformed/DOCTYPE/non-invoice e-invoice XML in a valid envelope: charged rejected diagnostic; invalid envelope/oversize free); x402 settlement happens only on a successful result (or a charged rejected e-invoice diagnostic); every featured result declares continuation/relatedCalls for the next call. Lightweight spec: 14 selected tools (full catalog at /openapi.json). How to pay: POST without PAYMENT-SIGNATURE to get the 402 requirements (amount, asset, network, payTo), then retry with PAYMENT-SIGNATURE. Credit packs are no longer sold; existing credit balances remain usable with their API key (balance at GET /v1/balance). 832 routes = 77 products + 755 export-QA preset routes served by 1 export-QA engine (78 distinct capabilities incl. the engine, which has no route of its own); presets are not distinct products; new variants frozen. Refund policy: One policy everywhere: a GET/HEAD or empty-body discovery probe returns the 402 payment requirements and is never charged; invalid input (including an empty JSON object {}) is rejected free (400) before payment, and a payment sent with invalid input is never settled; x402 payments are settled only on a successful result. If a settled result is demonstrably false due to our error, open a support ticket (https://xsi-ai.com/support) or email bilal@xsi-ai.com with the endpoint, input, call time and Base tx hash: a verified false-result claim is refunded in USDC to the paying address. New calls are sold only via x402 (USDC on Base). Legacy note (existing accounts only): prepaid balances are no longer sold and are not cash-refundable; if execution fails after a legacy debit the balance is restored automatically to the same key, and a payment-provider refund or dispute claws back the corresponding unused balance. Support: bilal@xsi-ai.com. APIs.guru submission spec (updated 2026-12-21): the 5 featured tools, 3 batch tools at $0.012-$0.015/call (url-safety-batch-25 $0.012, prompt-injection-scanner-batch-20 $0.015, export-qa-batch $0.015) and 6 higher-ticket tools (invoice-to-pay-dossier-eu $0.09/call PRIORITY #1, Invoice-to-pay dossier (EU), one settlement: advisory allow/review/block before paying 1 buyer-supplied UBL/CII e-invoice XML (max 512 KiB) - deterministic extraction (supplier, VAT/SIREN, masked IBAN, totals) + 64-rule (incl. BT-151) beta e-invoice diagnostic + company/sanctions (EU FSF + OFAC + UK Sanctions List entity names; UN unknown, not checked) + VIES + XML-to-payment cross-checks (allow only on trusted expectedIban match; no expectedIban = review, IBAN ownership unverified; expectedIban mismatch = block; optional expectedAmount/expectedCurrency mismatch = block; IBAN EU27+GB/CH/NO; IBAN-country mismatch = review). Not KYB, not onboarding, not a payment authorization, not an official EN 16931/Peppol validator. Malformed/DOCTYPE/non-invoice XML and invalid envelope rejected free (400) before payment; any attempted section failure/partial is not settled, retry free. Price check 2026-12-21: Apivend invoice-preflight was $0.25 (402 re-read, A/B benchmark delivered); XSI $0.09 is priced lower for a narrower scope (64-rule beta subset incl. BT-151, not official EN 16931 Schematron validation; no PDF Factur-X; UK Sanctions List entity names screened since 2026-12-21) - not a like-for-like validation claim. supplier-payment-screen-eu $0.059/call advisory allow/review/block (allow only with trusted expectedIban match or buyer-supplied history; neither = review; expectedIban mismatch = block; IBAN EU27+GB/CH/NO); not KYB, not onboarding/AML compliance, not a payment authorization; unknowns: UN sanctions, IBAN account holder, directors/UBO, PEP sanctions, FR national freezes, invoice authenticity; supplier-payment-preflight lite $0.009/call format checks only, no bank or account-holder verification; product-feed-validator $0.03/call for up to 5000 buyer-supplied items, ready is not channel approval; token-safety-base $0.02/call facts only, not a trading signal or safety guarantee; einvoice-diagnostic $0.02/call beta 64-rule (incl. BT-151) subset, not official Peppol/KoSIT validation), each price verified against the live unsigned 402 quote. Only live purchasable routes are included. UN sanctions lists are unknown (not checked), never reported as no_match. Public paid API: anyone can call by following the x402 steps above (pay USDC on Base per call, no account needed for new calls); persistent long-lived service, useful beyond its owner for agent pre-flight trust checks.",
+    "description": "Pay-per-call data APIs for AI agents, sold only via x402 (USDC on Base). Featured 5: company-verify-fr-eu $0.004/call, hacker-news-for-agents $0.005/call, url-safety-preflight $0.004/call for 1-5 URLs, eu-vat-verify $0.002/call for 1-5 VAT ids, domain-rdap $0.002/call for 1-5 domains. Structurally invalid input is rejected free (400) before payment (except malformed/DOCTYPE/non-invoice e-invoice XML in a valid envelope: charged rejected diagnostic; invalid envelope/oversize free); x402 settlement happens only on a successful result (or a charged rejected e-invoice diagnostic); every featured result declares continuation/relatedCalls for the next call. Lightweight spec: 14 selected tools (full catalog at /openapi.json). How to pay: POST without PAYMENT-SIGNATURE to get the 402 requirements (amount, asset, network, payTo), then retry with PAYMENT-SIGNATURE. Credit packs are no longer sold; existing credit balances remain usable with their API key (balance at GET /v1/balance). 832 routes = 77 products + 755 export-QA preset routes served by 1 export-QA engine (78 distinct capabilities incl. the engine, which has no route of its own); presets are not distinct products; new variants frozen. Refund policy: One policy everywhere: a GET/HEAD or empty-body discovery probe returns the 402 payment requirements and is never charged; invalid input (including an empty JSON object {}) is rejected free (400) before payment, and a payment sent with invalid input is never settled; x402 payments are settled only on a successful result. If a settled result is demonstrably false due to our error, open a support ticket (https://xsi-ai.com/support) or email bilal@xsi-ai.com with the endpoint, input, call time and Base tx hash: a verified false-result claim is refunded in USDC to the paying address. New calls are sold only via x402 (USDC on Base). Legacy note (existing accounts only): prepaid balances are no longer sold and are not cash-refundable; if execution fails after a legacy debit the balance is restored automatically to the same key, and a payment-provider refund or dispute claws back the corresponding unused balance. Support: bilal@xsi-ai.com. APIs.guru submission spec (updated 2026-12-21): the 5 featured tools, 3 batch tools at $0.012-$0.015/call (url-safety-batch-25 $0.012, prompt-injection-scanner-batch-20 $0.015, export-qa-batch $0.015) and 6 higher-ticket tools (invoice-to-pay-dossier-eu $0.09/call PRIORITY #1, Invoice-to-pay dossier (EU), one settlement: advisory allow/review/block before paying 1 buyer-supplied UBL/CII e-invoice XML (max 512 KiB) - deterministic extraction (supplier, VAT/SIREN, masked IBAN, totals) + 64-rule (incl. BT-151) beta e-invoice diagnostic + company/sanctions (EU FSF + OFAC + UK Sanctions List entity names; UN unknown, not checked) + VIES + XML-to-payment cross-checks (allow only on trusted expectedIban match; no expectedIban = review, IBAN ownership unverified; expectedIban mismatch = block; optional expectedAmount/expectedCurrency mismatch = block; IBAN EU27+GB/CH/NO; IBAN-country mismatch = review). Not KYB, not onboarding, not a payment authorization, not an official EN 16931/Peppol validator. Malformed/DOCTYPE/non-invoice XML and invalid envelope rejected free (400) before payment; any attempted section failure/partial is not settled, retry free. Price check 2026-12-21: Apivend invoice-preflight was $0.25 (402 re-read, A/B benchmark delivered); XSI $0.09 is priced lower for a narrower scope (64-rule beta subset incl. BT-151, not official EN 16931 Schematron validation; no PDF Factur-X; UK Sanctions List entity names screened since 2026-12-21) - not a like-for-like validation claim. supplier-payment-screen-eu $0.059/call advisory allow/review/block (allow only with trusted expectedIban match or buyer-supplied history; neither = review; expectedIban mismatch = block; IBAN EU27+GB/CH/NO); not KYB, not onboarding/AML compliance, not a payment authorization; unknowns: UN sanctions, IBAN account holder, directors/UBO, PEP sanctions, FR national freezes, invoice authenticity; supplier-payment-preflight lite $0.009/call format checks only, no bank or account-holder verification; product-feed-validator $0.03/call for up to 5000 buyer-supplied items, ready is not channel approval; token-safety-base $0.005/call facts only, not a trading signal or safety guarantee; honeypot/liquidity/holders/source not measured; public RPC, no SLA; empty bytecode/EOA = unknown (INSUFFICIENT_DATA), never NO_FLAG; a failed RPC execution is not settled; Ed25519 signed proof, idempotent replay; einvoice-diagnostic $0.02/call beta 64-rule (incl. BT-151) subset, not official Peppol/KoSIT validation), each price verified against the live unsigned 402 quote. Only live purchasable routes are included. UN sanctions lists are unknown (not checked), never reported as no_match. Public paid API: anyone can call by following the x402 steps above (pay USDC on Base per call, no account needed for new calls); persistent long-lived service, useful beyond its owner for agent pre-flight trust checks.",
     "x-providerName": "xsi-ai.com",
     "x-serviceName": "api",
     "x-preferred": true,
@@ -25,7 +25,7 @@
       {
         "format": "openapi",
         "url": "https://raw.githubusercontent.com/xsi-hq/xsi-agent-tools/main/apis-guru/openapi.json",
-        "version": "0.24.114"
+        "version": "0.24.115"
       }
     ]
   },
@@ -3834,7 +3834,7 @@
       "post": {
         "operationId": "token-safety-base",
         "summary": "Use when an agent needs verifiable Base token contract facts before interacting with one token address. Returns pinned-block bytecode and implementation hashes, ERC-20 metadata and core-interface selector presence, owner plus owner token…",
-        "description": "Use when an agent needs verifiable Base token contract facts before interacting with one token address. Returns pinned-block bytecode and implementation hashes, ERC-20 metadata and core-interface selector presence, owner plus owner token… Limits: facts only; not a trading signal and not a safety guarantee; honeypot, liquidity and holders are not measured.",
+        "description": "Use when an agent needs verifiable Base token contract facts before interacting with one token address. Returns pinned-block bytecode and implementation hashes, ERC-20 metadata and core-interface selector presence, owner plus owner token… Limits: facts only, not a trading signal or safety guarantee; honeypot/liquidity/holders/source not measured; public RPC, no SLA; empty bytecode/EOA = unknown (INSUFFICIENT_DATA), never NO_FLAG; a failed RPC execution is not settled; Ed25519 signed proof, idempotent replay.",
         "tags": [
           "base",
           "token-safety",
@@ -3863,8 +3863,8 @@
         "x-payment-info": {
           "protocol": "x402",
           "version": 2,
-          "priceUsd": 0.02,
-          "amount": "20000",
+          "priceUsd": 0.005,
+          "amount": "5000",
           "network": "eip155:8453",
           "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
           "payTo": "0xe6b3a8a917223549a4AD858a63318779ED41DfC8",
@@ -3890,7 +3890,7 @@
                 }
               },
               "example": {
-                "address": "0x0000000000000000000000000000000000000001"
+                "address": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
               }
             }
           }
@@ -3904,73 +3904,213 @@
                   "$ref": "#/components/schemas/Output817"
                 },
                 "example": {
-                  "product": "token-safety-base",
-                  "chain": "base",
-                  "chainId": 8453,
-                  "address": "0x0000000000000000000000000000000000000001",
-                  "blockNumber": 72553779,
-                  "blockTag": "0x4531533",
-                  "isContract": true,
-                  "bytecodeBytes": 1234,
-                  "bytecodeHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                  "name": "Example Token",
-                  "symbol": "EXM",
-                  "decimals": 18,
-                  "totalSupply": "1000000000000000000000000",
-                  "owner": "0x0000000000000000000000000000000000000000",
-                  "proxy": {
-                    "implementation": "0x0000000000000000000000000000000000000000",
-                    "admin": "0x0000000000000000000000000000000000000000",
-                    "beacon": "0x0000000000000000000000000000000000000000"
-                  },
-                  "privilegedSelectors": {
-                    "mint": false,
-                    "pause": false,
-                    "blacklist": false,
-                    "setFee": false,
-                    "upgradeTo": false,
-                    "upgradeToAndCall": false,
-                    "renounceOwnership": false
-                  },
-                  "level": "NO_FLAG_OBSERVED",
-                  "flags": [
-                    {
-                      "code": "OWNER_RENOUNCED_OR_ZERO",
-                      "severity": "info",
-                      "evidence": "owner()=0x0...0"
-                    }
-                  ],
-                  "unknowns": [
-                    "proxy patterns other than EIP-1967 are not detected; zero EIP-1967 slots do not prove a contract is not upgradeable",
-                    "sellability/honeypot not simulated in v1",
-                    "holder concentration not measured in v1",
-                    "liquidity/LP lock not measured in v1",
-                    "source verification not checked in v1"
-                  ],
-                  "completenessPct": 100,
-                  "disclaimer": "Security facts only at pinned block. Not financial advice, not a trading signal, not a safety guarantee. Absence of a flag is not proof of safety.",
-                  "sources": [
-                    {
-                      "type": "base_json_rpc",
-                      "host": "base.drpc.org",
-                      "methods": [
-                        "eth_blockNumber",
-                        "eth_getCode",
-                        "eth_call",
-                        "eth_getStorageAt"
-                      ]
-                    }
-                  ],
-                  "evidenceHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                  "checkedAt": "2026-12-19T18:40:00.000Z",
-                  "continuation": {
-                    "nextInput": {
-                      "address": "0x0000000000000000000000000000000000000001"
+                    "product": "token-safety-base",
+                    "chain": "base",
+                    "chainId": 8453,
+                    "address": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+                    "blockNumber": 73244193,
+                    "blockTag": "0x45d9e21",
+                    "isContract": true,
+                    "bytecodeBytes": 1852,
+                    "bytecodeHash": "sha256:98d785fcb1bf847f287adc2310759fd94cc13e754b974bc72131382e8266f607",
+                    "name": "USD Coin",
+                    "symbol": "USDC",
+                    "decimals": 6,
+                    "totalSupply": "4147837467160328",
+                    "totalSupplyFormatted": "4147837467.160328",
+                    "owner": "0x3abd6f64a422225e61e435bae41db12096106df7",
+                    "pendingOwner": null,
+                    "paused": false,
+                    "ownerTokenBalance": "0",
+                    "ownerSharePct": 0,
+                    "contractEthBalanceWei": "9800646158085843",
+                    "proxy": {
+                      "implementation": "0x0000000000000000000000000000000000000000",
+                      "admin": "0x0000000000000000000000000000000000000000",
+                      "beacon": "0x0000000000000000000000000000000000000000",
+                      "zeppelinosImplementation": "0x2ce6311ddae708829bc0784c967b7d77d19fd779",
+                      "zeppelinosAdmin": "0x4fc7850364958d97b4d3f5a08f79db2493f8ca44",
+                      "minimalProxyImplementation": null,
+                      "beaconImplementation": null,
+                      "adminOwner": null,
+                      "zeppelinosAdminOwner": null,
+                      "beaconOwner": null
                     },
-                    "priceUsdc": 0.02,
-                    "reason": "resubmit nextInput as-is to re-check the same token at a fresh pinned block, or swap in the next Base token address"
+                    "implementationAddress": "0x2ce6311ddae708829bc0784c967b7d77d19fd779",
+                    "implementationAddresses": [
+                      "0x2ce6311ddae708829bc0784c967b7d77d19fd779"
+                    ],
+                    "implementationHashes": {
+                      "0x2ce6311ddae708829bc0784c967b7d77d19fd779": "sha256:dcb3b7ca28662970d0a7cdad420e529fb837d7bf8a246b1a680c20e153db79e8"
+                    },
+                    "implementationBytecodeEmpty": [],
+                    "implementationBytecodeBytes": 23464,
+                    "implementationBytecodeHash": "sha256:dcb3b7ca28662970d0a7cdad420e529fb837d7bf8a246b1a680c20e153db79e8",
+                    "privilegedSelectors": {
+                      "mint": true,
+                      "pause": true,
+                      "unpause": true,
+                      "blacklist": true,
+                      "addToBlacklist": false,
+                      "setFee": false,
+                      "setTaxFeePercent": false,
+                      "excludeFromFee": false,
+                      "setMaxTxAmount": false,
+                      "setTradingEnabled": false,
+                      "enableTrading": false,
+                      "setBot": false,
+                      "upgradeTo": true,
+                      "upgradeToAndCall": true,
+                      "renounceOwnership": false,
+                      "transferOwnership": true
+                    },
+                    "selectorSources": {
+                      "mint": "implementation",
+                      "pause": "implementation",
+                      "unpause": "implementation",
+                      "blacklist": "implementation",
+                      "addToBlacklist": null,
+                      "setFee": null,
+                      "setTaxFeePercent": null,
+                      "excludeFromFee": null,
+                      "setMaxTxAmount": null,
+                      "setTradingEnabled": null,
+                      "enableTrading": null,
+                      "setBot": null,
+                      "upgradeTo": "proxy",
+                      "upgradeToAndCall": "proxy",
+                      "renounceOwnership": null,
+                      "transferOwnership": "implementation"
+                    },
+                    "selectorSignatures": {
+                      "name": "name()",
+                      "symbol": "symbol()",
+                      "decimals": "decimals()",
+                      "totalSupply": "totalSupply()",
+                      "owner": "owner()",
+                      "getOwner": "getOwner()",
+                      "pendingOwner": "pendingOwner()",
+                      "paused": "paused()",
+                      "mint": "mint(address,uint256)",
+                      "pause": "pause()",
+                      "unpause": "unpause()",
+                      "blacklist": "blacklist(address)",
+                      "addToBlacklist": "addToBlacklist(address)",
+                      "setFee": "setFee(uint256)",
+                      "setTaxFeePercent": "setTaxFeePercent(uint256)",
+                      "excludeFromFee": "excludeFromFee(address,bool)",
+                      "setMaxTxAmount": "setMaxTxAmount(uint256)",
+                      "setTradingEnabled": "setTradingEnabled(bool)",
+                      "enableTrading": "enableTrading()",
+                      "setBot": "setBot(address,bool)",
+                      "upgradeTo": "upgradeTo(address)",
+                      "upgradeToAndCall": "upgradeToAndCall(address,bytes)",
+                      "renounceOwnership": "renounceOwnership()",
+                      "transferOwnership": "transferOwnership(address)",
+                      "implementation": "implementation()",
+                      "transfer": "transfer(address,uint256)",
+                      "transferFrom": "transferFrom(address,address,uint256)",
+                      "approve": "approve(address,uint256)",
+                      "allowance": "allowance(address,address)",
+                      "balanceOf": "balanceOf(address)"
+                    },
+                    "erc20Interface": {
+                      "transfer": true,
+                      "transferFrom": true,
+                      "approve": true,
+                      "allowance": true,
+                      "balanceOf": true
+                    },
+                    "unknowns": [
+                      "pendingOwner() unreadable: pending ownership transfer unknown",
+                      "proxy patterns other than EIP-1967/ZeppelinOS/EIP-1167/beacon are not detected (e.g. diamond, custom slots); zero slots do not prove a contract is not upgradeable",
+                      "sellability/honeypot not simulated",
+                      "holder concentration not measured",
+                      "liquidity/LP lock not measured",
+                      "source verification not checked",
+                      "AccessControl roles not enumerated; timelock/multisig nature of owner/admin not classified",
+                      "selector presence = PUSH4 dispatcher immediate in proxy/implementation bytecode; reachability and caller restrictions not proven"
+                    ],
+                    "level": "CAUTION_FLAGS",
+                    "flags": [
+                      {
+                        "code": "UPGRADEABLE_PROXY_ZEPPELINOS",
+                        "severity": "medium",
+                        "evidence": "ZeppelinOS implementation 0x2ce6311ddae708829bc0784c967b7d77d19fd779"
+                      },
+                      {
+                        "code": "PROXY_ADMIN_SET_ZEPPELINOS",
+                        "severity": "medium",
+                        "evidence": "ZeppelinOS admin 0x4fc7850364958d97b4d3f5a08f79db2493f8ca44; admin owner()=unreadable"
+                      },
+                      {
+                        "code": "OWNER_NOT_RENOUNCED",
+                        "severity": "low",
+                        "evidence": "owner()=0x3abd6f64a422225e61e435bae41db12096106df7"
+                      },
+                      {
+                        "code": "SELECTOR_PRESENT_MINT",
+                        "severity": "medium",
+                        "evidence": "selector 0x40c10f19 (mint(address,uint256)) PUSH4 dispatcher immediate in implementation bytecode (presence only, reachability not proven)"
+                      },
+                      {
+                        "code": "SELECTOR_PRESENT_PAUSE",
+                        "severity": "low",
+                        "evidence": "selector 0x8456cb59 (pause()) PUSH4 dispatcher immediate in implementation bytecode (presence only, reachability not proven)"
+                      },
+                      {
+                        "code": "SELECTOR_PRESENT_UNPAUSE",
+                        "severity": "low",
+                        "evidence": "selector 0x3f4ba83a (unpause()) PUSH4 dispatcher immediate in implementation bytecode (presence only, reachability not proven)"
+                      },
+                      {
+                        "code": "SELECTOR_PRESENT_BLACKLIST",
+                        "severity": "low",
+                        "evidence": "selector 0xf9f92be4 (blacklist(address)) PUSH4 dispatcher immediate in implementation bytecode (presence only, reachability not proven)"
+                      },
+                      {
+                        "code": "SELECTOR_PRESENT_UPGRADETO",
+                        "severity": "medium",
+                        "evidence": "selector 0x3659cfe6 (upgradeTo(address)) PUSH4 dispatcher immediate in proxy bytecode (presence only, reachability not proven)"
+                      },
+                      {
+                        "code": "SELECTOR_PRESENT_UPGRADETOANDCALL",
+                        "severity": "medium",
+                        "evidence": "selector 0x4f1ef286 (upgradeToAndCall(address,bytes)) PUSH4 dispatcher immediate in proxy bytecode (presence only, reachability not proven)"
+                      },
+                      {
+                        "code": "SELECTOR_PRESENT_TRANSFEROWNERSHIP",
+                        "severity": "low",
+                        "evidence": "selector 0xf2fde38b (transferOwnership(address)) PUSH4 dispatcher immediate in implementation bytecode (presence only, reachability not proven)"
+                      }
+                    ],
+                    "completenessPct": 100,
+                    "disclaimer": "Security facts only at pinned block. Not financial advice, not a trading signal, not a safety guarantee. Absence of a flag is not proof of safety.",
+                    "sources": [
+                      {
+                        "type": "base_json_rpc",
+                        "host": "base.drpc.org",
+                        "methods": [
+                          "eth_chainId",
+                          "eth_blockNumber",
+                          "eth_getCode",
+                          "eth_call",
+                          "eth_getStorageAt",
+                          "eth_getBalance"
+                        ]
+                      }
+                    ],
+                    "rpcCalls": 19,
+                    "evidenceHash": "sha256:0cc1a6b7cc23eaf68d99432a2533108b1594707cac1709faecbd60254814cdb4",
+                    "checkedAt": "2026-12-21T07:46:54.931Z",
+                    "continuation": {
+                      "nextInput": {
+                        "address": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+                      },
+                      "priceUsdc": 0.005,
+                      "reason": "resubmit nextInput as-is to re-check the same token at a fresh pinned block, or swap in the next Base token address"
+                    }
                   }
-                }
               }
             }
           },

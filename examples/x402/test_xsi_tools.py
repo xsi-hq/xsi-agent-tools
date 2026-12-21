@@ -17,7 +17,7 @@ EXPECTED_ATOMIC = {
     "url_safety_preflight": 4000, "url_safety_batch_25": 12000,
     "eu_vat_verify": 2000, "domain_rdap": 2000,
     "invoice_to_pay_dossier_eu": 90000, "supplier_payment_screen_eu": 59000, "supplier_payment_preflight": 9000, "product_feed_validator": 30000,
-    "token_safety_base": 20000, "einvoice_diagnostic": 20000,
+    "token_safety_base": 5000, "einvoice_diagnostic": 20000,
 }
 
 
@@ -146,7 +146,7 @@ class TestCallTool(unittest.TestCase):
         self.assertEqual(budget.remaining_usdc, 0)
         with self.assertRaises(BudgetExceededError):
             call_tool("token_safety_base", TOOLS["token_safety_base"]["example"],
-                      pay=lambda p: {}, budget=budget, opener=make_opener(20000))
+                      pay=lambda p: {}, budget=budget, opener=make_opener(5000))
 
     def test_unpaid_402_charges_no_budget(self):
         budget = Budget(1.0)

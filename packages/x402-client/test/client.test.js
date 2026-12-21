@@ -38,7 +38,7 @@ test("TOOLS lists 5 + 3 batches + 6 higher-ticket at exact prices, paused routes
     supplier_payment_screen_eu: 0.059,
     supplier_payment_preflight: 0.009,
     product_feed_validator: 0.03,
-    token_safety_base: 0.02,
+    token_safety_base: 0.005,
     einvoice_diagnostic: 0.02,
   });
   for (const tool of Object.values(TOOLS)) {

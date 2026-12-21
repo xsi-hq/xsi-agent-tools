@@ -47,11 +47,16 @@ routes (Google Ads rights, 5 BYOK) return 503 and are not sold.
   with score and proposed fixes (prices are never auto-changed).
   Buyer-supplied feed only: landing-page agreement and channel approval are
   not checked; `ready` is not channel approval.
-- `POST https://api.xsi-ai.com/v1/token-safety-base` — $0.02/call
-  (402 amount `20000`). One Base token address: pinned-block
-  bytecode/proxy/owner/privileged-selector facts with explicit unknowns.
-  Facts only: not a trading signal, not a safety guarantee;
-  honeypot/liquidity/holders are not measured.
+- `POST https://api.xsi-ai.com/v1/token-safety-base` — $0.005/call
+  (402 amount `5000`). One Base token address: pinned-block
+  bytecode + implementation hashes, ERC-20 metadata + interface,
+  proxy facts (EIP-1967/ZeppelinOS/EIP-1167/beacon,
+  admin/pendingOwner/paused, owner balance/share), PUSH4 selector
+  presence, verdict with completeness. Facts only, not a trading
+  signal or safety guarantee; honeypot/liquidity/holders/source
+  not measured; public RPC, no SLA; empty bytecode/EOA =
+  unknown (INSUFFICIENT_DATA); failed RPC execution not settled;
+  Ed25519 proof, idempotent replay.
 - `POST https://api.xsi-ai.com/v1/einvoice-diagnostic` — $0.02/call
   (402 amount `20000`), beta. One UBL/CII XML document (max 512 KiB):
   documented 64-rule (incl. BT-151) subset. Not official Peppol/KoSIT/EN 16931/XRechnung/

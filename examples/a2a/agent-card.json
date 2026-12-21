@@ -3,7 +3,7 @@
   "name": "XSI-AI x402 API",
   "description": "Pay-per-call data and verification APIs for AI agents, sold only via x402 (USDC on Base, eip155:8453). Catalogue: 832 routes = 77 distinct products + 755 preset configurations. Unpaid valid POST to a product route returns HTTP 402 with the exact amount and recipient; structurally invalid input is rejected free (HTTP 400) before payment (except malformed/DOCTYPE/non-invoice e-invoice XML in a valid envelope: charged rejected diagnostic; invalid envelope/oversize free) and an empty discovery probe returns 402 without charge. Re-read the live HTTP 402 amount before authorizing any payment. Google Ads Transparency, ad-signals and 5 BYOK routes are paused/not sold (HTTP 503). Credit packs are no longer sold; existing credit balances remain usable with their API key.",
   "url": "https://api.xsi-ai.com/",
-  "version": "0.24.114",
+  "version": "0.24.115",
   "supportedInterfaces": [
     {
       "url": "https://api.xsi-ai.com/",
@@ -178,7 +178,7 @@
     {
       "id": "token-safety-base",
       "name": "token-safety-base",
-      "description": "Use when an agent needs verifiable Base token contract facts before interacting with one token address. Returns pinned-block bytecode and implementation hashes, ERC-20 metadata and core-interface selector presence, owner plus owner token balance share of supply, contract ETH balance, formatted total supply, proxy detection, privileged-selector presence, flags and explicit unknowns with an evidence hash. $0.02/call. Facts only: not a trading signal and not a safety guarantee; honeypot, liquidity and holders are not measured. RPC failure is not settled.",
+      "description": "Use when an agent needs verifiable Base token contract facts before interacting with one token address. Returns pinned-block bytecode and implementation hashes, ERC-20 metadata and core-interface selector presence, owner plus owner token balance share of supply, contract ETH balance, formatted total supply, proxy detection, privileged-selector presence, flags and explicit unknowns with an evidence hash. $0.005/call. Facts only, not a trading signal or safety guarantee; honeypot/liquidity/holders/source not measured; public RPC, no SLA; empty bytecode/EOA = unknown (INSUFFICIENT_DATA), never NO_FLAG; a failed RPC execution is not settled; Ed25519 signed proof, idempotent replay.",
       "tags": [
         "x402",
         "pay-per-call",
@@ -187,7 +187,7 @@
         "priority"
       ],
       "examples": [
-        "POST https://api.xsi-ai.com/v1/token-safety-base {\"address\":\"0x0000000000000000000000000000000000000001\"} -> HTTP 402 amount 20000 micro-USDC (0.02 USD), then retry with x402 payment"
+        "POST https://api.xsi-ai.com/v1/token-safety-base {\"address\":\"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913\"} -> HTTP 402 amount 5000 micro-USDC (0.005 USD), then retry with x402 payment"
       ],
       "inputModes": [
         "application/json"

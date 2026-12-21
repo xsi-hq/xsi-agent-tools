@@ -59,9 +59,15 @@ Higher-ticket routes (prices re-read from the live HTTP 402 before paying):
   Validates buyer-supplied feed items; a ready verdict is not channel
   approval, landing-page agreement is not checked, and prices are never
   auto-changed (fixes are proposals).
-- `POST /v1/token-safety-base` — $0.02/call (402 amount 20000).
-  On-chain facts only: no trading signal, no safety guarantee;
-  honeypot/liquidity/holder behaviour is not measured.
+- `POST /v1/token-safety-base` — $0.005/call (402 amount 5000).
+  Base token contract facts only (honeypot not simulated):
+  pinned-block bytecode + implementation hashes, ERC-20 metadata
+  + interface, proxy/admin/pendingOwner/paused/owner facts,
+  PUSH4 selector presence, verdict with completeness. Not a
+  trading signal or safety guarantee;
+  honeypot/liquidity/holders/source not measured; public RPC,
+  no SLA; empty bytecode/EOA = unknown (INSUFFICIENT_DATA);
+  failed RPC execution not settled; Ed25519 proof, replay.
 - `POST /v1/einvoice-diagnostic` — $0.02/call (402 amount 20000), beta.
   64-rule (incl. BT-151) subset, not official Peppol/KoSIT/EN 16931/XRechnung/Factur-X
   validation. Malformed/DOCTYPE/non-invoice XML in a valid envelope is a

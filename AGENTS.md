@@ -76,11 +76,21 @@ Higher-ticket routes:
   proposals; prices are never auto-changed. Example:
   `examples/product-feed-validator.mjs` (cap $0.04).
 - `POST https://api.xsi-ai.com/v1/token-safety-base` —
-  0.02 USDC/call. Verifiable Base token contract facts for one
-  address. Facts only: not a trading signal, and no safety guarantee
-  — a result does not prove a token is safe to buy, hold or approve;
-  honeypot, liquidity and holders are not measured. Example:
-  `examples/token-safety-base.mjs` (cap $0.03).
+  0.005 USDC/call. Base token contract facts for one address
+  (rugpull/honeypot pre-check facts, honeypot not simulated):
+  pinned-block bytecode + implementation hashes, ERC-20
+  metadata + interface, proxy facts (EIP-1967/ZeppelinOS/
+  EIP-1167/beacon, admin/pendingOwner/paused, owner
+  balance/share, supply, contract ETH balance), PUSH4
+  selector presence (mint/pause/unpause/blacklist/upgrade),
+  verdict NO_FLAG/CAUTION/HIGH_RISK_FLAGS/INSUFFICIENT_DATA
+  with completeness. Facts only, not a trading signal or
+  safety guarantee; honeypot/taxes/liquidity/holders/
+  verified source not measured; public RPC, no SLA; empty
+  bytecode/EOA = unknown (INSUFFICIENT_DATA), never
+  NO_FLAG; a failed RPC execution is not settled; Ed25519
+  proof, idempotent replay. Example:
+  `examples/token-safety-base.mjs` (cap $0.01).
 - `POST https://api.xsi-ai.com/v1/einvoice-diagnostic` —
   0.02 USDC/call, beta. Diagnostic for one UBL/CII e-invoice XML from
   a documented 64-rule (incl. BT-151) subset, with explicit rules not evaluated.

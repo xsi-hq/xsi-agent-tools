@@ -13,7 +13,7 @@ repository) summarizing free read-only discovery (MCP
 the higher-ticket routes `invoice-to-pay-dossier-eu` 0.09 (PRIORITY #1),
 `supplier-payment-screen-eu` 0.059,
 the higher-ticket routes `supplier-payment-preflight` 0.009 lite,
-`product-feed-validator` 0.03, `token-safety-base` 0.02 and
+`product-feed-validator` 0.03, `token-safety-base` 0.005 and
 `einvoice-diagnostic` beta 0.02 USDC/call with their POST paths and
 limits, the featured routes, and the payment safety rules (explicit
 user request, per-payment cap and budget, re-read the exact live
@@ -50,7 +50,7 @@ is the paid POST above, not an MCP tool call):
 `invoice-to-pay-dossier-eu` 0.09 USDC/call (PRIORITY #1; Invoice-to-pay dossier (EU), one settlement: advisory allow/review/block before paying 1 buyer-supplied UBL/CII e-invoice XML (max 512 KiB) - deterministic extraction (supplier, VAT/SIREN, masked IBAN, totals) + 64-rule (incl. BT-151) beta e-invoice diagnostic + company/sanctions (EU FSF + OFAC + UK Sanctions List entity names; UN unknown, not checked) + VIES + XML-to-payment cross-checks (allow only on trusted expectedIban match; no expectedIban = review, IBAN ownership unverified; expectedIban mismatch = block; optional expectedAmount/expectedCurrency mismatch = block; IBAN EU27+GB/CH/NO; IBAN-country mismatch = review). Not KYB, not onboarding, not a payment authorization, not an official EN 16931/Peppol validator. Malformed/DOCTYPE/non-invoice XML and invalid envelope rejected free (400) before payment; any attempted section failure/partial is not settled, retry free. Price check 2026-12-21: Apivend invoice-preflight was $0.25 (402 re-read, A/B benchmark delivered); XSI $0.09 is priced lower for a narrower scope (64-rule beta subset incl. BT-151, not official EN 16931 Schematron validation; no PDF Factur-X; UK Sanctions List entity names screened since 2026-12-21) - not a like-for-like validation claim.), `supplier-payment-screen-eu` 0.059 USDC/call (advisory allow/review/block (allow only with trusted expectedIban match or buyer-supplied history; neither = review; expectedIban mismatch = block; IBAN EU27+GB/CH/NO); not KYB, not onboarding/AML compliance, not a payment authorization; unknowns: UN sanctions, IBAN account holder, directors/UBO, PEP sanctions, FR national freezes, invoice authenticity), `supplier-payment-preflight` 0.009 USDC/call (format/mod-97 checks only, no bank or
 account-holder verification, decision is not a payment authorization),
 `product-feed-validator` 0.03 USDC/call (buyer-supplied items only, a ready score
-is not channel approval), `token-safety-base` 0.02 USDC/call (contract facts only,
+is not channel approval), `token-safety-base` 0.005 USDC/call (contract facts only,
 not a trading signal, no safety guarantee) and `einvoice-diagnostic`
 0.02 USDC/call (beta 64-rule (incl. BT-151) subset, not official Peppol/KoSIT validation;
 malformed/DOCTYPE/non-invoice XML in a valid envelope returns a charged
@@ -81,7 +81,7 @@ not an MCP tool call), prices re-verified live 2026-12-21:
 buyer-supplied-history checks only, no bank or account-holder verification,
 decision is not a payment authorization), `product-feed-validator` 0.03
 USDC/call (buyer-supplied items only, landing-page price/stock agreement not
-checked, a ready score is not channel approval), `token-safety-base` 0.02
+checked, a ready score is not channel approval), `token-safety-base` 0.005
 USDC/call (contract facts only, not a trading signal, no safety guarantee)
 and `einvoice-diagnostic` 0.02 USDC/call (beta 64-rule (incl. BT-151) subset, not official
 Peppol/KoSIT validation; malformed/DOCTYPE/non-invoice XML in a valid
@@ -108,7 +108,7 @@ above, not an MCP tool call): `invoice-to-pay-dossier-eu` 0.09 USDC/call (PRIORI
 (format/mod-97 checks only, no bank or account-holder verification,
 decision is not a payment authorization), `product-feed-validator`
 0.03 USDC/call (up to 5000 JSON items, description required, strict ISO 4217 currency; ready != channel approval; landing-page price/stock not checked; not a Google/Merchant Center validator),
-`token-safety-base` 0.02 USDC/call (contract facts only, not a trading
+`token-safety-base` 0.005 USDC/call (contract facts only, not a trading
 signal, no safety guarantee) and `einvoice-diagnostic` 0.02 USDC/call
 (beta 64-rule (incl. BT-151) subset, not official Peppol/KoSIT validation;
 malformed/DOCTYPE/non-invoice XML in a valid envelope returns a charged
@@ -136,7 +136,7 @@ is the paid POST above, not an MCP tool call):
 bank or account-holder verification, decision is not a payment
 authorization), `product-feed-validator` 0.03 USDC/call (buyer-supplied
 items only, landing-page price/stock agreement not checked, a ready score
-is not channel approval), `token-safety-base` 0.02 USDC/call (contract
+is not channel approval), `token-safety-base` 0.005 USDC/call (contract
 facts only, not a trading signal, no safety guarantee) and
 `einvoice-diagnostic` 0.02 USDC/call (beta 64-rule (incl. BT-151) subset, not official
 Peppol/KoSIT validation; malformed/DOCTYPE/non-invoice XML in a valid
@@ -177,7 +177,7 @@ re-verified live 2026-12-21: `invoice-to-pay-dossier-eu` 0.09 USDC/call (PRIORIT
 (format/mod-97 checks only, no bank or account-holder verification,
 decision is not a payment authorization), `product-feed-validator`
 0.03 USDC/call (up to 5000 JSON items, description required, strict ISO 4217 currency; ready != channel approval; landing-page price/stock not checked; not a Google/Merchant Center validator),
-`token-safety-base` 0.02 USDC/call (contract facts only, not a trading
+`token-safety-base` 0.005 USDC/call (contract facts only, not a trading
 signal, no safety guarantee) and `einvoice-diagnostic` 0.02 USDC/call
 (beta 64-rule (incl. BT-151) subset, not official Peppol/KoSIT validation;
 malformed/DOCTYPE/non-invoice XML in a valid envelope returns a charged
@@ -208,7 +208,7 @@ HTTP 402 amount before authorizing; structurally invalid input is rejected free 
 - [Supplier payment screen (EU)](examples/supplier-payment-screen-eu.mjs) — 0.059 USDC/call, cap $0.07; advisory allow/review/block (allow only with trusted expectedIban match or buyer-supplied history; neither = review; expectedIban mismatch = block; IBAN EU27+GB/CH/NO); not KYB, not onboarding/AML compliance, not a payment authorization; unknowns: UN sanctions, IBAN account holder, directors/UBO, PEP sanctions, FR national freezes, invoice authenticity
 - [Supplier payment preflight lite](examples/supplier-payment-preflight.mjs) — 0.009 USDC/call, cap $0.01
 - [Product feed validator](examples/product-feed-validator.mjs) — 0.03 USDC/call, cap $0.04
-- [Token safety (Base)](examples/token-safety-base.mjs) — 0.02 USDC/call, cap $0.03; contract facts only, not a trading signal, no safety guarantee
+- [Token safety (Base)](examples/token-safety-base.mjs) — 0.005 USDC/call, cap $0.01; facts only, not a trading signal or safety guarantee; honeypot/liquidity/holders/source not measured; public RPC, no SLA; empty bytecode/EOA = unknown (INSUFFICIENT_DATA), never NO_FLAG; a failed RPC execution is not settled; Ed25519 signed proof, idempotent replay
 - [E-invoice diagnostic (beta)](examples/einvoice-diagnostic.mjs) — 0.02 USDC/call, cap $0.03; 64-rule (incl. BT-151) subset, not official Peppol/KoSIT validation, malformed XML may be billable (GET /v1/refunds)
 
 Python / JavaScript cores and a LangChain adapter: [`examples/x402/`](examples/x402/README.md).
@@ -282,6 +282,6 @@ Website: https://xsi-ai.com/
 
 ## Agent Skills
 
-Agent Skills in [`skills/`](skills/README.md): installable x402 skills for supplier payment screen EU (0.059 USDC/call, advisory allow/review/block (allow only with trusted expectedIban match or buyer-supplied history; neither = review; expectedIban mismatch = block; IBAN EU27+GB/CH/NO); not KYB, not onboarding/AML compliance, not a payment authorization; unknowns: UN sanctions, IBAN account holder, directors/UBO, PEP sanctions, FR national freezes, invoice authenticity), installable x402 skills for supplier payment preflight lite (0.009 USDC/call, format/duplicate/anomaly only; no bank or account-holder verification, no company or sanctions check; not a payment authorization; allow only with expected_iban match or clean supplied history (neither = review); IBAN masked, never re-emitted in full), product feed validator (0.03 USDC/call, ready is not channel approval), token safety Base (0.02 USDC/call, facts only, not a trading signal), and e-invoice diagnostic beta (0.02 USDC/call, 64-rule (incl. BT-151) subset, not official Peppol/KoSIT validation), plus the live agent-readiness skill and paused stubs for Google Ads Transparency, ad-signals and AI visibility (not sold, HTTP 503 — no Apify listing, price or call instructions). Web: https://xsi-ai.com/skills/index.html
+Agent Skills in [`skills/`](skills/README.md): installable x402 skills for supplier payment screen EU (0.059 USDC/call, advisory allow/review/block (allow only with trusted expectedIban match or buyer-supplied history; neither = review; expectedIban mismatch = block; IBAN EU27+GB/CH/NO); not KYB, not onboarding/AML compliance, not a payment authorization; unknowns: UN sanctions, IBAN account holder, directors/UBO, PEP sanctions, FR national freezes, invoice authenticity), installable x402 skills for supplier payment preflight lite (0.009 USDC/call, format/duplicate/anomaly only; no bank or account-holder verification, no company or sanctions check; not a payment authorization; allow only with expected_iban match or clean supplied history (neither = review); IBAN masked, never re-emitted in full), product feed validator (0.03 USDC/call, ready is not channel approval), token safety Base (0.005 USDC/call, facts only, not a trading signal or safety guarantee; honeypot/liquidity/holders/source not measured; public RPC, no SLA; empty bytecode/EOA = unknown (INSUFFICIENT_DATA), never NO_FLAG; a failed RPC execution is not settled; Ed25519 signed proof, idempotent replay), and e-invoice diagnostic beta (0.02 USDC/call, 64-rule (incl. BT-151) subset, not official Peppol/KoSIT validation), plus the live agent-readiness skill and paused stubs for Google Ads Transparency, ad-signals and AI visibility (not sold, HTTP 503 — no Apify listing, price or call instructions). Web: https://xsi-ai.com/skills/index.html
 
 _XSI-AI: x402 pay-per-call APIs for agents — https://xsi-ai.com/llms.txt_

@@ -101,7 +101,7 @@ proposals only and prices are never auto-changed.
 
 Skill: https://github.com/xsi-hq/xsi-agent-tools/blob/main/skills/product-feed-validator/SKILL.md
 
-### token-safety-base — $0.02/call (402 amount `20000`)
+### token-safety-base — $0.005/call (402 amount `5000`)
 
 `POST https://api.xsi-ai.com/v1/token-safety-base`
 

@@ -140,7 +140,7 @@ class CatalogTest(unittest.TestCase):
         self.assertEqual(TOOLS["supplier_payment_screen_eu"].price_usdc, 0.059)
         self.assertEqual(TOOLS["supplier_payment_preflight"].price_usdc, 0.009)
         self.assertEqual(TOOLS["product_feed_validator"].price_usdc, 0.03)
-        self.assertEqual(TOOLS["token_safety_base"].price_usdc, 0.02)
+        self.assertEqual(TOOLS["token_safety_base"].price_usdc, 0.005)
         self.assertEqual(TOOLS["einvoice_diagnostic"].price_usdc, 0.02)
         for name, tool in TOOLS.items():
             self.assertNotIn("google-ads", tool.route, name)
@@ -173,7 +173,7 @@ def _body402(amount, **over):
 HIGHER = [
     ("supplier_payment_preflight", 9000),
     ("product_feed_validator", 30000),
-    ("token_safety_base", 20000),
+    ("token_safety_base", 5000),
     ("einvoice_diagnostic", 20000),
 ]
 
@@ -230,7 +230,7 @@ class ExactQuoteTest(unittest.TestCase):
         )
         self.assertEqual(r1.status, 200)
         self.assertEqual(budget.spent_usdc, 0.03)
-        t2 = fake_transport([(402, _body402(20000))])
+        t2 = fake_transport([(402, _body402(5000))])
         called = []
         with self.assertRaises(BudgetExceededError):
             call_tool(
