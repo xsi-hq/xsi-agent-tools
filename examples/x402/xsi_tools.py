@@ -1,8 +1,8 @@
 """XSI x402 tools - framework-agnostic copy-paste core (verified 2026-12-21).
 
 Twelve pay-per-call tools settled in USDC on Base via x402: featured 5,
-URL safety batch 25, and the higher-ticket supplier payment screen EU (0.059 USDC; advisory allow/review/block (allow only with trusted expectedIban match or buyer-supplied history; neither = review; expectedIban mismatch = block; IBAN EU27+GB/CH/NO); not KYB, not onboarding/AML compliance, not a payment authorization; unknowns: UN sanctions, IBAN account holder, directors/UBO, PEP sanctions, FR national freezes, invoice authenticity), supplier payment preflight
-(0.05 USDC), product feed validator (0.03), token safety Base (0.02)
+URL safety batch 25, and the higher-ticket supplier payment screen EU (0.059 USDC; advisory allow/review/block (allow only with trusted expectedIban match or buyer-supplied history; neither = review; expectedIban mismatch = block; IBAN EU27+GB/CH/NO); not KYB, not onboarding/AML compliance, not a payment authorization; unknowns: UN sanctions, IBAN account holder, directors/UBO, PEP sanctions, FR national freezes, invoice authenticity), supplier payment preflight lite
+(0.009 USDC), product feed validator (0.03), token safety Base (0.02)
 and e-invoice diagnostic beta (0.02). Unpaid valid POST = HTTP 402 with
 the exact amount (free quote); invalid input = HTTP 400 free, before
 any payment, except a malformed e-invoice XML diagnostic, which may
@@ -114,9 +114,9 @@ TOOLS = {
                     "domains": ["danone.com"],
                     "urls": ["https://www.danone.com/"]}},
     "supplier_payment_preflight": {
-        "route": "/v1/supplier-payment-preflight", "price_usdc": 0.05,
+        "route": "/v1/supplier-payment-preflight", "price_usdc": 0.009,
         "description": (
-            "Preflight one buyer-supplied supplier invoice: IBAN format/length/mod-97, "
+            "Supplier payment preflight lite: IBAN format/BBAN/mod-97, optional RF checksum, duplicate fingerprint vs buyer-supplied history (max 500, not stored), amount anomaly, due-date age; decision allow/review/block. Format/duplicate/anomaly only: no bank or account-holder verification, no company or sanctions check; not a payment authorization; allow only with expected_iban match or clean supplied history (neither = review); IBAN masked, never re-emitted in full. Premium supplier-payment-screen-eu $0.059 adds company/sanctions."
             "optional RF checksum, duplicate fingerprint vs buyer-supplied history "
             "(max 500, not stored), amount anomaly, due-date age; decision "
             "allow/review/block. Format checks only: no bank or account-holder "

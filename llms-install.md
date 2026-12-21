@@ -51,7 +51,7 @@ Higher-ticket routes (prices re-read from the live HTTP 402 before paying):
   Price check 2026-12-21: Apivend invoice-preflight was $0.25 (402 re-read, A/B benchmark delivered); XSI $0.09 is priced lower for a narrower scope (64-rule beta subset incl. BT-151, not official EN 16931 Schematron validation; no PDF Factur-X; UK Sanctions List entity names screened since 2026-12-21) - not a like-for-like validation claim.
 - `POST /v1/supplier-payment-screen-eu` — $0.059/call (402 amount 59000).
   One-call pre-payment supplier screen (EU) for 1 supplier invoice, one settlement: required payment (IBAN format/length/mod-97, duplicate/anomaly vs buyer-supplied history) + company (FR/EU registry/LEI, EU FSF + OFAC + UK Sanctions List sanctions); optional vat (VIES), domains (RDAP 1-5), urls (URL safety 1-5); advisory allow/review/block (allow only with trusted expectedIban match or buyer-supplied history; neither = review; expectedIban mismatch = block; IBAN EU27+GB/CH/NO); not KYB, not onboarding/AML compliance, not a payment authorization; unknowns: UN sanctions, IBAN account holder, directors/UBO, PEP sanctions, FR national freezes, invoice authenticity.
-- `POST /v1/supplier-payment-preflight` — $0.05/call (402 amount 50000).
+- `POST /v1/supplier-payment-preflight` — $0.009/call (402 amount 9000).
   IBAN format/length/mod-97 and related format checks only: no bank or
   account-holder verification. The allow/review/block decision is not a
   payment authorization.

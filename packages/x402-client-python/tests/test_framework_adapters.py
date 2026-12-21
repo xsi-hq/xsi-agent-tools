@@ -77,7 +77,7 @@ class _Result:
 
     class quote:
         amount = "50000"
-        amount_usdc = 0.05
+        amount_usdc = 0.009
         network = "eip155:8453"
         asset = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
         pay_to = "0xe6b3a8a917223549a4AD858a63318779ED41DfC8"
@@ -95,10 +95,10 @@ class AdapterWiringTest(unittest.TestCase):
         out = json.loads(
             mod._run("supplier_payment_preflight", {"supplier_id": "x"}, pay="PAY")
         )
-        self.assertEqual(seen["max_price_usdc"], 0.05)
+        self.assertEqual(seen["max_price_usdc"], 0.009)
         self.assertLessEqual(seen["max_price_usdc"], 0.10)
         self.assertEqual(out["idempotency_key"], "stub-key")
-        self.assertEqual(out["quote_amount_atomic"], "50000")
+        self.assertEqual(out["quote_amount_atomic"], "9000")
         self.assertEqual(out["quote_pay_to"], _Result.quote.pay_to)
 
     def test_crewai_eight_tools_shared_budget(self):
@@ -175,7 +175,7 @@ class AdapterWiringTest(unittest.TestCase):
         "token_safety_base",
         "einvoice_diagnostic",
     ]
-    _CAPS = [0.004, 0.012, 0.09, 0.059, 0.05, 0.03, 0.02, 0.02]
+    _CAPS = [0.004, 0.012, 0.09, 0.059, 0.009, 0.03, 0.02, 0.02]
 
     def _capture(self, mod):
         seen = []

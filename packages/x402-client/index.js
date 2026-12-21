@@ -122,15 +122,17 @@ export const TOOLS = {
   },
   supplier_payment_preflight: {
     route: "/v1/supplier-payment-preflight",
-    priceUsdc: 0.05,
+    priceUsdc: 0.009,
     description:
-      "Preflight one buyer-supplied supplier invoice: IBAN format/mod-97, optional RF checksum, duplicate fingerprint vs buyer-supplied history (max 500, not stored), amount anomaly, due-date age; decision allow/review/block. Format checks only: no bank or account-holder verification; decision is not a payment authorization.",
+      "Supplier payment preflight lite: IBAN format/BBAN/mod-97, optional RF checksum, duplicate fingerprint vs buyer-supplied history (max 500, not stored), amount anomaly, due-date age; decision allow/review/block. Format/duplicate/anomaly only: no bank or account-holder verification, no company or sanctions check; not a payment authorization; allow only with expected_iban match or clean supplied history (neither = review); IBAN masked, never re-emitted in full. Premium supplier-payment-screen-eu $0.059 adds company/sanctions.",
     example: {
       supplier_id: "acme-sas",
       invoice_number: "INV-2026-001",
       amount_cents: 125000,
       currency: "EUR",
       iban: "FR1420041010050500013M02606",
+      expected_iban: "FR1420041010050500013M02606",
+      supplier_country: "FR",
     },
   },
   product_feed_validator: {

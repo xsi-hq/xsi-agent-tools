@@ -3,7 +3,7 @@
   "name": "XSI-AI x402 API",
   "description": "Pay-per-call data and verification APIs for AI agents, sold only via x402 (USDC on Base, eip155:8453). Catalogue: 832 routes = 77 distinct products + 755 preset configurations. Unpaid valid POST to a product route returns HTTP 402 with the exact amount and recipient; structurally invalid input is rejected free (HTTP 400) before payment (except malformed/DOCTYPE/non-invoice e-invoice XML in a valid envelope: charged rejected diagnostic; invalid envelope/oversize free) and an empty discovery probe returns 402 without charge. Re-read the live HTTP 402 amount before authorizing any payment. Google Ads Transparency, ad-signals and 5 BYOK routes are paused/not sold (HTTP 503). Credit packs are no longer sold; existing credit balances remain usable with their API key.",
   "url": "https://api.xsi-ai.com/",
-  "version": "0.24.113",
+  "version": "0.24.114",
   "supportedInterfaces": [
     {
       "url": "https://api.xsi-ai.com/",
@@ -61,7 +61,7 @@
         "priority"
       ],
       "examples": [
-        "POST https://api.xsi-ai.com/v1/supplier-payment-screen-eu {\"payment\":{\"supplier_id\":\"acme-sas\",\"invoice_number\":\"INV-2026-001\",\"amount_cents\":125000,\"currency\":\"EUR\",\"iban\":\"FR1420041010050500013M02606\"},\"company\":{\"name\":\"DANONE\"},\"vat\":{\"countryCode\":\"FR\",\"vatNumber\":\"27552032534\"},\"domains\":[\"danone.com\"],\"urls\":[\"https://www.danone.com/\"]} -> HTTP 402 amount 59000 micro-USDC (0.059 USD), then retry with x402 payment"
+        "POST https://api.xsi-ai.com/v1/supplier-payment-screen-eu {\"payment\":{\"supplier_id\":\"acme-sas\",\"invoice_number\":\"INV-2026-001\",\"amount_cents\":125000,\"currency\":\"EUR\",\"iban\":\"FR1420041010050500013M02606\",\"expected_iban\":\"FR1420041010050500013M02606\",\"supplier_country\":\"FR\"},\"company\":{\"name\":\"DANONE\"},\"vat\":{\"countryCode\":\"FR\",\"vatNumber\":\"27552032534\"},\"domains\":[\"danone.com\"],\"urls\":[\"https://www.danone.com/\"]} -> HTTP 402 amount 59000 micro-USDC (0.059 USD), then retry with x402 payment"
       ],
       "inputModes": [
         "application/json"
@@ -73,7 +73,7 @@
     {
       "id": "supplier-payment-preflight",
       "name": "supplier-payment-preflight",
-      "description": "Preflight one buyer-supplied supplier invoice payment before paying it: IBAN format/length/mod-97 checksum, optional RF creditor reference checksum, duplicate-invoice fingerprint and amount anomaly against buyer-supplied history (max 500), due-date age, decision allow/review/block with named reasons. $0.05/call. Format checks only: no bank or account-holder verification, history is buyer-supplied, and the decision is not a payment authorization. Invalid input is rejected free (HTTP 400).",
+      "description": "Preflight one buyer-supplied supplier invoice payment before paying it: IBAN format/length/mod-97 checksum, optional RF creditor reference checksum, duplicate-invoice fingerprint and amount anomaly against buyer-supplied history (max 500), due-date age, decision allow/review/block with named reasons. $0.009/call lite. Limits: format/duplicate/anomaly only; no bank or account-holder verification, no company or sanctions check; not a payment authorization; allow only with expected_iban match or clean supplied history (neither = review); IBAN masked, never re-emitted in full; history is buyer-supplied and may be incomplete. Invalid input is rejected free (HTTP 400).",
       "tags": [
         "x402",
         "pay-per-call",
@@ -82,7 +82,7 @@
         "priority"
       ],
       "examples": [
-        "POST https://api.xsi-ai.com/v1/supplier-payment-preflight {\"supplier_id\":\"acme-sas\",\"invoice_number\":\"INV-2026-001\",\"amount_cents\":125000,\"currency\":\"EUR\",\"iban\":\"FR1420041010050500013M02606\"} -> HTTP 402 amount 50000 micro-USDC (0.05 USD), then retry with x402 payment"
+        "POST https://api.xsi-ai.com/v1/supplier-payment-preflight {\"supplier_id\":\"acme-sas\",\"invoice_number\":\"INV-2026-001\",\"amount_cents\":125000,\"currency\":\"EUR\",\"iban\":\"FR1420041010050500013M02606\",\"expected_iban\":\"FR1420041010050500013M02606\",\"supplier_country\":\"FR\"} -> HTTP 402 amount 9000 micro-USDC (0.009 USD), then retry with x402 payment"
       ],
       "inputModes": [
         "application/json"
@@ -433,15 +433,15 @@
     "llms": "https://api.xsi-ai.com/llms.txt",
     "health": "https://api.xsi-ai.com/health",
     "counts": {
-      "entries": 831,
-      "routes": 831,
-      "nonPresetRoutes": 76,
+      "entries": 832,
+      "routes": 832,
+      "nonPresetRoutes": 77,
       "showcaseRoutes": 5,
       "featuredRoutes": 5,
-      "showcaseCapabilities": 77,
+      "showcaseCapabilities": 78,
       "exportPresetRoutes": 755,
-      "distinctProducts": 76,
-      "distinctCapabilities": 77,
+      "distinctProducts": 77,
+      "distinctCapabilities": 78,
       "honestCounter": "832 routes = 77 products + 755 export-QA preset routes served by 1 export-QA engine (78 distinct capabilities incl. the engine, which has no route of its own); presets are not distinct products; new variants frozen"
     },
     "refundPolicy": "One policy everywhere: a GET/HEAD or empty-body discovery probe returns the 402 payment requirements and is never charged; structurally invalid input (including an empty JSON object {}) is rejected free (400) before payment (except malformed/DOCTYPE/non-invoice e-invoice XML in a valid envelope: charged rejected diagnostic; invalid envelope/oversize free); x402 payments are settled only on a successful result or a charged rejected e-invoice diagnostic. If a settled result is demonstrably false due to our error, open a support ticket (https://xsi-ai.com/support) or email bilal@xsi-ai.com with the endpoint, input, call time and Base tx hash: a verified false-result claim is refunded in USDC to the paying address. New calls are sold only via x402 (USDC on Base). Legacy note (existing accounts only): prepaid balances are no longer sold and are not cash-refundable; if execution fails after a legacy debit the balance is restored automatically to the same key, and a payment-provider refund or dispute claws back the corresponding unused balance. Support: bilal@xsi-ai.com.",

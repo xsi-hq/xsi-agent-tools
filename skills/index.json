@@ -13,9 +13,9 @@
  },
  {
   "name": "supplier-payment-preflight",
-  "price": "$0.05 per call",
+  "price": "$0.009 per call",
   "title": "Supplier Payment Preflight (x402)",
-  "what": "Preflight 1 supplier invoice payment: IBAN format/mod-97 checksum (masked in output), optional RF reference checksum, duplicate fingerprint vs buyer-supplied history (max 500), amount anomaly, due-date age; allow/review/block with named reasons. Format checks only: no bank or account-holder verification"
+  "what": "Preflight 1 supplier invoice payment: IBAN format/mod-97 checksum (masked in output), optional RF reference checksum, duplicate fingerprint vs buyer-supplied history (max 500), amount anomaly, due-date age; allow/review/block with named reasons. Limits: format/duplicate/anomaly only; no bank or account-holder verification, no company or sanctions check; not a payment authorization; allow only with expected_iban match or clean supplied history (neither = review); IBAN masked, never re-emitted in full"
  },
  {
   "name": "product-feed-validator",

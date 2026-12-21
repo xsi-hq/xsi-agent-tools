@@ -2,7 +2,7 @@
 // Requires Node.js >= 24 (@elizaos/core@2.0.5 engines). Install: npm install @elizaos/core@2.0.5 @x402/fetch@2.34.0 @x402/core@2.34.0 @x402/evm@2.34.0 viem@2.58.14 zod@4.6.7
 // Server-side only: the payment wallet key must never reach a browser bundle
 // and is never part of the agent-facing action parameters.
-// 8 actions (incl. invoice-to-pay-dossier-eu $0.09, supplier-payment-screen-eu $0.059, supplier-payment-preflight $0.05, product-feed-validator
+// 8 actions (incl. invoice-to-pay-dossier-eu $0.09, supplier-payment-screen-eu $0.059, supplier-payment-preflight lite $0.009, product-feed-validator
 // $0.09). Per-tool cap = exact listed price, aggregate budget
 // XSI_MAX_TOTAL_USD (default $1 per process).
 // Usage (character plugins):
@@ -34,7 +34,7 @@ export interface XsiElizaOptions {
 }
 
 // One cached payment fetch per tool price, capped at that exact price:
-// a single $0.02 cap would block the $0.05/$0.09 tools, and a single
+// a single $0.02 cap would block the $0.059/$0.09 tools, and a single
 // $0.09 cap would over-authorize the $0.004 tool.
 const payFetchByPrice = new Map<number, ReturnType<typeof wrapFetchWithPayment>>();
 function payFetchFromEnv(tool: { priceUsd: number }) {
@@ -344,7 +344,7 @@ export function createXsiElizaPlugin(options: XsiElizaOptions = {}): Plugin {
   ];
   return {
     name: "xsi-ai-x402",
-    description: "XSI-AI pay-per-call x402 tools (USDC on Base): company verify by name, URL safety batch, prompt-injection batch, export-QA batch, invoice-to-pay dossier EU ($0.09, advisory allow/review/block; not KYB, not a payment authorization, not an official EN 16931/Peppol validator, UN unknown), supplier-payment screen EU ($0.059, advisory allow/review/block (allow only with trusted expectedIban match or buyer-supplied history; neither = review; expectedIban mismatch = block; IBAN EU27+GB/CH/NO); not KYB, not onboarding/AML compliance, not a payment authorization; unknowns: UN sanctions, IBAN account holder, directors/UBO, PEP sanctions, FR national freezes, invoice authenticity), supplier-payment preflight ($0.05, format checks only, no bank/account-holder verification), product-feed validator ($0.09, ready score is not channel approval). Free quote asserted before paying; per-tool cap = exact listed price.",
+    description: "XSI-AI pay-per-call x402 tools (USDC on Base): company verify by name, URL safety batch, prompt-injection batch, export-QA batch, invoice-to-pay dossier EU ($0.09, advisory allow/review/block; not KYB, not a payment authorization, not an official EN 16931/Peppol validator, UN unknown), supplier-payment screen EU ($0.059, advisory allow/review/block (allow only with trusted expectedIban match or buyer-supplied history; neither = review; expectedIban mismatch = block; IBAN EU27+GB/CH/NO); not KYB, not onboarding/AML compliance, not a payment authorization; unknowns: UN sanctions, IBAN account holder, directors/UBO, PEP sanctions, FR national freezes, invoice authenticity), supplier-payment preflight lite ($0.009, format checks only, no bank/account-holder verification), product-feed validator ($0.09, ready score is not channel approval). Free quote asserted before paying; per-tool cap = exact listed price.",
     actions,
   };
 }
