@@ -1,6 +1,6 @@
 ---
 name: invoice-to-pay-dossier-eu
-description: "Decide whether to pay one buyer-supplied EU e-invoice (UBL/CII XML, max 512 KiB) in one x402 settlement: deterministic extraction (supplier, VAT/SIREN, masked IBAN, totals), 64-rule (incl. BT-151) beta e-invoice diagnostic, company/sanctions (EU FSF + OFAC; UN unknown, not checked), VIES, and XML-to-payment cross-checks (allow only on trusted expectedIban match; no expectedIban = review, IBAN ownership unverified; expectedIban mismatch = block; optional expectedAmount/expectedCurrency mismatch = block; IBAN EU27+GB/CH/NO; IBAN-country mismatch = review), with advisory allow/review/block. Use when an agent or accounts-payable workflow is about to pay an e-invoice it received. Not KYB, not onboarding, not a payment authorization, not an official EN 16931/Peppol validator; malformed/DOCTYPE/non-invoice XML is rejected free (400) before payment."
+description: "Decide whether to pay one buyer-supplied EU e-invoice (UBL/CII XML, max 512 KiB) in one x402 settlement: deterministic extraction (supplier, VAT/SIREN, masked IBAN, totals), 64-rule (incl. BT-151) beta e-invoice diagnostic, company/sanctions (EU FSF + OFAC + UK Sanctions List entity names; UN unknown, not checked), VIES, and XML-to-payment cross-checks (allow only on trusted expectedIban match; no expectedIban = review, IBAN ownership unverified; expectedIban mismatch = block; optional expectedAmount/expectedCurrency mismatch = block; IBAN EU27+GB/CH/NO; IBAN-country mismatch = review), with advisory allow/review/block. Use when an agent or accounts-payable workflow is about to pay an e-invoice it received. Not KYB, not onboarding, not a payment authorization, not an official EN 16931/Peppol validator; malformed/DOCTYPE/non-invoice XML is rejected free (400) before payment."
 license: MIT
 compatibility: Needs an x402-capable HTTP client and a Base wallet holding USDC. No account, API key or subscription.
 metadata:
@@ -18,7 +18,7 @@ Price read live on 2026-12-21: **$0.09 per invoice**, one settlement
 live 402 amount, asset and recipient before authorizing a payment;
 never transfer funds manually.
 
-Price check 2026-12-21: Apivend invoice-preflight was $0.25 (402 re-read, A/B benchmark delivered); XSI $0.09 is priced lower for a narrower scope (64-rule beta subset incl. BT-151, not official EN 16931 Schematron validation; no PDF Factur-X, no UK sanctions) - not a like-for-like validation claim.
+Price check 2026-12-21: Apivend invoice-preflight was $0.25 (402 re-read, A/B benchmark delivered); XSI $0.09 is priced lower for a narrower scope (64-rule beta subset incl. BT-151, not official EN 16931 Schematron validation; no PDF Factur-X; UK Sanctions List entity names screened since 2026-12-21) - not a like-for-like validation claim.
 
 ## When to use it
 
@@ -39,7 +39,7 @@ Price check 2026-12-21: Apivend invoice-preflight was $0.25 (402 re-read, A/B be
 - You need official EN 16931/Peppol/Factur-X validation: the diagnostic
   is a documented 64-rule (incl. BT-151) beta subset, not an official validator, and
   PDF Factur-X is not parsed.
-- You need UN or UK sanctions: sanctions screening is EU FSF + OFAC
+- You need UN sanctions: sanctions screening is EU FSF + OFAC + UK Sanctions List entity names
   only; UN is unknown/not checked and UK sanctions are not checked.
 
 ## How to call it
@@ -74,7 +74,7 @@ https://github.com/xsi-hq/xsi-agent-tools/blob/main/examples/invoice-to-pay-doss
 - Advisory only: not KYB, not onboarding, never a payment authorization.
 - Not an official EN 16931/Peppol validator (64-rule (incl. BT-151) beta subset);
   no PDF Factur-X parsing.
-- Sanctions screening is EU FSF + OFAC only; UN sanctions are unknown
+- Sanctions screening is EU FSF + OFAC + UK Sanctions List (entity names/aliases, homonym = review); UN sanctions are unknown
   and UK sanctions are not checked. A printed identifier that is absent
   (identity/VAT/IBAN) is a named finding with `review`, never `allow`.
 - IBAN is masked in output, never echoed in full; no bank or
