@@ -1,0 +1,15 @@
+{
+  "description": "XSI-AI pay-per-call x402 APIs (USDC on Base) for Claude Code: read-only MCP discovery and price estimation, execution by paid x402 POST to the product route.",
+  "name": "xsi-ai",
+  "owner": {
+    "email": "bilal@xsi-ai.com",
+    "name": "XSI-AI"
+  },
+  "plugins": [
+    {
+      "description": "MCP-only plugin (no bundled skills): read-only discovery (9 priority + 5 featured tools) and price estimation for XSI-AI x402 APIs, catalogue 830 routes = 75 products + 755 presets, USDC on Base. Higher-ticket routes: supplier-payment-preflight $0.05/call (IBAN format/length/mod-97 only, no bank or account-holder verification, decision is not a payment authorization), product-feed-validator $0.09/call (ready is not channel approval; landing-page agreement not checked), token-safety-base $0.02/call (facts only, not a trading signal or safety guarantee), einvoice-diagnostic beta $0.02/call (59-rule subset, not full EN 16931/XRechnung/Peppol/Factur-X validation; malformed/DOCTYPE/non-invoice XML in a valid envelope returns a charged rejected diagnostic, invalid envelope/oversize is rejected free). Execution requires an x402-capable client and a Base USDC wallet; re-read the live HTTP 402 amount before signing. Paused routes return 503 and are not sold.",
+      "name": "xsi-ai",
+      "source": "./plugins/xsi-ai"
+    }
+  ]
+}
