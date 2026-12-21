@@ -1,6 +1,6 @@
 ---
 name: token-safety-base
-description: "Base token contract facts ($0.005/call) before interacting with one token address: pinned-block bytecode + implementation hashes, ERC-20 metadata + interface, proxy facts (EIP-1967/ZeppelinOS/EIP-1167/beacon, admin/pendingOwner/paused, owner balance/share, supply, contract ETH balance), PUSH4 selector presence (mint/pause/unpause/blacklist/upgrade), verdict NO_FLAG/CAUTION/HIGH_RISK_FLAGS/INSUFFICIENT_DATA with completeness and evidence hash. Use when an agent must inspect a Base (chainId 8453) token contract before a swap, approval or integration. Facts only, not a trading signal or safety guarantee; honeypot/liquidity/holders/source not measured; public RPC, no SLA; empty bytecode/EOA = unknown (INSUFFICIENT_DATA)."
+description: "Base token contract facts ($0.006/call) before interacting with one token address: pinned-block bytecode + implementation hashes, ERC-20 metadata + interface, proxy facts (EIP-1967/ZeppelinOS/EIP-1167/beacon, admin/pendingOwner/paused, owner balance/share, supply, contract ETH balance), PUSH4 selector presence (mint/pause/unpause/blacklist/upgrade), verdict NO_FLAG/CAUTION/HIGH_RISK_FLAGS/INSUFFICIENT_DATA with completeness and evidence hash. Use when an agent must inspect a Base (chainId 8453) token contract before a swap, approval or integration. Facts only, not a trading signal or safety guarantee; honeypot/liquidity/holders/source not measured; public RPC, no SLA; empty bytecode/EOA = unknown (INSUFFICIENT_DATA)."
 license: MIT
 compatibility: Needs an x402-capable HTTP client and a Base wallet holding USDC. No account, API key or subscription.
 metadata:
@@ -13,8 +13,8 @@ metadata:
 
 Pay-per-call API by XSI-AI, sold only via x402 (USDC on Base, eip155:8453).
 Endpoint: `POST https://api.xsi-ai.com/v1/token-safety-base`
-Price read live on 2026-12-21: **$0.005 per call** for 1 token contract
-address (HTTP 402 amount `5000` micro-USDC). Always re-read the live 402
+Price read live on 2026-12-21: **$0.006 per call** for 1 token contract
+address (HTTP 402 amount `6000` micro-USDC). Always re-read the live 402
 amount, asset and recipient before authorizing a payment; never transfer
 funds manually.
 
@@ -41,7 +41,7 @@ funds manually.
    rejected free with HTTP 400 before payment, with the input schema and
    an example in the response. Fix the input and retry.
 2. A valid unpaid POST returns HTTP 402 with the exact amount, asset,
-   network and recipient. Check the amount is `5000` (or stop and
+   network and recipient. Check the amount is `6000` (or stop and
    re-read the current price if it differs) before signing.
 3. Retry the same POST with the x402 payment and a private
    `Idempotency-Key` (16–128 characters). Reusing the same key with the

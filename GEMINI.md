@@ -47,8 +47,8 @@ routes (Google Ads rights, 5 BYOK) return 503 and are not sold.
   with score and proposed fixes (prices are never auto-changed).
   Buyer-supplied feed only: landing-page agreement and channel approval are
   not checked; `ready` is not channel approval.
-- `POST https://api.xsi-ai.com/v1/token-safety-base` — $0.005/call
-  (402 amount `5000`). One Base token address: pinned-block
+- `POST https://api.xsi-ai.com/v1/token-safety-base` — $0.006/call
+  (402 amount `6000`). One Base token address: pinned-block
   bytecode + implementation hashes, ERC-20 metadata + interface,
   proxy facts (EIP-1967/ZeppelinOS/EIP-1167/beacon,
   admin/pendingOwner/paused, owner balance/share), PUSH4 selector

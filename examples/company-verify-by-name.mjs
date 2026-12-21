@@ -1,5 +1,5 @@
 // Verify a French/EU company by name — no SIREN needed.
-// Cost: 0.004 USDC per call on Base (re-read the live 402 before paying).
+// Cost: 0.006 USDC per call on Base (re-read the live 402 before paying).
 // Install: npm install @x402/fetch @x402/core @x402/evm viem
 // Run: EVM_PRIVATE_KEY=0x... node company-verify-by-name.mjs "DANONE"
 import { wrapFetchWithPayment } from "@x402/fetch";

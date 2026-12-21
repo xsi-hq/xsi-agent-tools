@@ -3,7 +3,7 @@
 // Server-side only: the payment wallet key must never reach a browser bundle
 // and is never part of the agent-facing tool schema.
 // 8 tools (incl. invoice-to-pay-dossier-eu $0.09, supplier-payment-screen-eu $0.059, supplier-payment-preflight lite $0.009, product-feed-validator
-// $0.09). Per-tool cap = exact listed price, aggregate budget
+// $0.03). Per-tool cap = exact listed price, aggregate budget
 // XSI_MAX_TOTAL_USD (default $1 per process).
 // Usage:
 //   import { Agent, run } from "@openai/agents";
@@ -38,7 +38,7 @@ export interface XsiOpenAiOptions {
 
 // One cached payment fetch per tool price, capped at that exact price:
 // a single $0.02 cap would block the $0.059/$0.09 tools, and a single
-// $0.09 cap would over-authorize the $0.004 tool.
+// $0.09 cap would over-authorize the $0.006 tool.
 const payFetchByPrice = new Map<number, ReturnType<typeof wrapFetchWithPayment>>();
 function payFetchFromEnv(tool: { priceUsd: number }) {
   const cached = payFetchByPrice.get(tool.priceUsd);

@@ -3,7 +3,7 @@
 // or safety guarantee; honeypot/liquidity/holders/source not measured;
 // public RPC, no SLA; empty bytecode/EOA = unknown (INSUFFICIENT_DATA);
 // a failed RPC execution is not settled. Ed25519 proof + replay.
-// Cost: 0.005 USDC per call on Base (402 amount 5000; re-read the live
+// Cost: 0.006 USDC per call on Base (402 amount 6000; re-read the live
 // 402 before paying; invalid input is rejected free with HTTP 400).
 // Install: npm install @x402/fetch @x402/core @x402/evm viem
 // Run: EVM_PRIVATE_KEY=0x... node token-safety-base.mjs

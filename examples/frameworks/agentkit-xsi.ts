@@ -5,7 +5,7 @@
 // NOTE: payment uses a dedicated low-balance Base wallet from EVM_PRIVATE_KEY
 // (server-side only), NOT the AgentKit wallet provider: x402 signing needs an
 // EVM signer, which CDP/smart wallets do not expose as a raw key. Per-tool
-// cap = exact listed price ($0.004-$0.09, 9 actions), aggregate budget
+// cap = exact listed price ($0.006-$0.09, 9 actions), aggregate budget
 // XSI_MAX_TOTAL_USD (default $1 per process), quote asserted first.
 // Usage:
 //   const agentKit = await AgentKit.from({ walletProvider, actionProviders: [xsiActionProvider()] });
@@ -31,7 +31,7 @@ export interface XsiAdapterOptions { payFetch?: XsiPayFetch }
 
 // One cached payment fetch per tool price, capped at that exact price:
 // a single $0.02 cap would block the $0.059/$0.09 tools, and a single
-// $0.09 cap would over-authorize the $0.004 tool. The aggregate
+// $0.09 cap would over-authorize the $0.006 tool. The aggregate
 // per-process budget (XSI_MAX_TOTAL_USD, default $1) still applies in core.
 const payFetchByPrice = new Map<number, XsiPayFetch>();
 function payFetchFromEnv(tool: { priceUsd: number }): XsiPayFetch {

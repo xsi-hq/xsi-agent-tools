@@ -22,7 +22,7 @@ BODY_402 = {
         {
             "scheme": "exact",
             "network": "eip155:8453",
-            "amount": "4000",
+            "amount": "6000",
             "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
             "payTo": "0xe6b3a8a917223549a4AD858a63318779ED41DfC8",
         }
@@ -45,8 +45,8 @@ def fake_transport(responses):
 class ParseQuoteTest(unittest.TestCase):
     def test_parses_exact_amount(self):
         q = parse_quote(BODY_402)
-        self.assertEqual(q.amount, "4000")
-        self.assertEqual(q.amount_usdc, 0.004)
+        self.assertEqual(q.amount, "6000")
+        self.assertEqual(q.amount_usdc, 0.006)
         self.assertEqual(q.network, "eip155:8453")
 
     def test_rejects_unusable_bodies(self):
@@ -61,7 +61,7 @@ class QuoteTest(unittest.TestCase):
         transport = fake_transport([(402, BODY_402)])
         result = quote("company_verify_fr_eu", {"name": "DANONE"}, transport=transport)
         self.assertEqual(result.status, 402)
-        self.assertEqual(result.quote.amount, "4000")
+        self.assertEqual(result.quote.amount, "6000")
         self.assertEqual(len(transport.calls), 1)
         self.assertIn("Idempotency-Key", transport.calls[0][1])
 
@@ -84,7 +84,7 @@ class QuoteTest(unittest.TestCase):
 
         result = quote("hacker_news", {"input": {}}, transport=flaky)
         self.assertEqual(result.status, 402)
-        self.assertEqual(result.quote.amount, "4000")
+        self.assertEqual(result.quote.amount, "6000")
         keys = [call["Idempotency-Key"] for call in calls]
         self.assertEqual(len(set(keys)), 1)
 
@@ -112,7 +112,7 @@ class CallToolTest(unittest.TestCase):
             "company_verify_fr_eu", {"name": "DANONE"}, pay=pay, transport=transport
         )
         self.assertEqual(result.status, 200)
-        self.assertEqual(seen["amount"], "4000")
+        self.assertEqual(seen["amount"], "6000")
         keys = [call[1]["Idempotency-Key"] for call in transport.calls]
         self.assertEqual(keys[0], keys[1])
         self.assertEqual(transport.calls[1][1]["PAYMENT-SIGNATURE"], "test")
@@ -135,12 +135,12 @@ class CallToolTest(unittest.TestCase):
 class CatalogTest(unittest.TestCase):
     def test_tools_prices_and_no_paused(self):
         self.assertEqual(len(TOOLS), 14)
-        self.assertEqual(TOOLS["company_verify_fr_eu"].price_usdc, 0.004)
+        self.assertEqual(TOOLS["company_verify_fr_eu"].price_usdc, 0.006)
         self.assertEqual(TOOLS["export_qa_batch"].price_usdc, 0.015)
         self.assertEqual(TOOLS["supplier_payment_screen_eu"].price_usdc, 0.059)
         self.assertEqual(TOOLS["supplier_payment_preflight"].price_usdc, 0.009)
         self.assertEqual(TOOLS["product_feed_validator"].price_usdc, 0.03)
-        self.assertEqual(TOOLS["token_safety_base"].price_usdc, 0.005)
+        self.assertEqual(TOOLS["token_safety_base"].price_usdc, 0.006)
         self.assertEqual(TOOLS["einvoice_diagnostic"].price_usdc, 0.02)
         for name, tool in TOOLS.items():
             self.assertNotIn("google-ads", tool.route, name)
@@ -173,7 +173,7 @@ def _body402(amount, **over):
 HIGHER = [
     ("supplier_payment_preflight", 9000),
     ("product_feed_validator", 30000),
-    ("token_safety_base", 5000),
+    ("token_safety_base", 6000),
     ("einvoice_diagnostic", 20000),
 ]
 
@@ -230,7 +230,7 @@ class ExactQuoteTest(unittest.TestCase):
         )
         self.assertEqual(r1.status, 200)
         self.assertEqual(budget.spent_usdc, 0.03)
-        t2 = fake_transport([(402, _body402(5000))])
+        t2 = fake_transport([(402, _body402(6000))])
         called = []
         with self.assertRaises(BudgetExceededError):
             call_tool(

@@ -78,7 +78,7 @@ class ToolInfo:
 TOOLS: dict[str, ToolInfo] = {
     "company_verify_fr_eu": ToolInfo(
         route="/v1/company-verify-fr-eu",
-        price_usdc=0.004,
+        price_usdc=0.006,
         description=(
             "Verify a French/EU company by name - no SIREN needed "
             "(SIRENE/GLEIF + EU FSF and OFAC screening; UN unknown, not checked)."
@@ -87,25 +87,25 @@ TOOLS: dict[str, ToolInfo] = {
     ),
     "hacker_news": ToolInfo(
         route="/v1/actors/hacker-news-for-agents",
-        price_usdc=0.005,
+        price_usdc=0.006,
         description="Hacker News search/top stories with threaded comments as Markdown.",
         example={"input": {"source": "search", "query": "x402", "maxItems": 5}},
     ),
     "url_safety_preflight": ToolInfo(
         route="/v1/url-safety-preflight",
-        price_usdc=0.004,
+        price_usdc=0.006,
         description="Phishing/safety preflight for 1-5 public URLs before opening them.",
         example={"urls": ["http://github.com"]},
     ),
     "eu_vat_verify": ToolInfo(
         route="/v1/eu-vat-verify",
-        price_usdc=0.002,
+        price_usdc=0.006,
         description="EU VAT VIES check, 1-5 VAT numbers per call.",
         example={"countryCode": "FR", "vatNumber": "27552032534"},
     ),
     "domain_rdap": ToolInfo(
         route="/v1/domain-rdap",
-        price_usdc=0.002,
+        price_usdc=0.006,
         description="RDAP lookup for 1-5 domains: registrar, expiry, age, DNSSEC.",
         example={"domains": ["example.com"]},
     ),
@@ -192,7 +192,7 @@ TOOLS: dict[str, ToolInfo] = {
         route="/v1/product-feed-validator",
         price_usdc=0.03,
         description=(
-            "Validate up to 5,000 buyer-supplied product-feed items in one call (2 MiB input, detail capped): duplicate/missing ids, title/description (description required), price/sale_price + sale dates, strict ISO 4217 currency, availability/condition, HTTPS links, strict GTIN, brand/identifiers, shipping/returns; errors/warnings with suggestions. JSON items only, no feed_text/feed_url; ready != channel approval; landing-page price/stock not checked; not a Google/Merchant Center validator; fixes are proposals and prices are never auto-changed."
+            "Validate up to 5,000 buyer-supplied product-feed items in one call (2 MiB input, detail capped): duplicate/missing ids, title/description (description required), price/sale_price + sale dates, strict ISO 4217 currency, availability/condition, HTTPS links, strict GTIN, brand/identifiers, shipping/returns; errors/warnings with suggestions. JSON items only, no feed_text/feed_url; ready is not channel approval; landing-page price/stock not checked; not a Google/Merchant Center validator; fixes are proposals and prices are never auto-changed."
         ),
         example={
             "items": [
@@ -216,7 +216,7 @@ TOOLS: dict[str, ToolInfo] = {
     ),
     "token_safety_base": ToolInfo(
         route="/v1/token-safety-base",
-        price_usdc=0.005,
+        price_usdc=0.006,
         description="Base token contract facts for one address (rugpull/honeypot pre-check facts, honeypot not simulated): pinned-block bytecode + implementation hashes, ERC-20 metadata + interface, proxy facts (EIP-1967/ZeppelinOS/EIP-1167/beacon, admin/pendingOwner/paused, owner balance/share, supply, contract ETH balance), PUSH4 selector presence (mint/pause/unpause/blacklist/upgrade), verdict NO_FLAG/CAUTION/HIGH_RISK_FLAGS/INSUFFICIENT_DATA with completeness. Facts only, not a trading signal or safety guarantee; honeypot/taxes/liquidity/holders/verified source not measured; public RPC, no SLA; empty bytecode/EOA = unknown (INSUFFICIENT_DATA); failed RPC execution not settled.",
         example={"address": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"},
     ),

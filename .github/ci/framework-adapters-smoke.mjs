@@ -12,14 +12,14 @@ delete process.env.OPENAI_API_KEY;
 const PAY_TO = "0xe6b3a8a917223549a4AD858a63318779ED41DfC8";
 const ASSET = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913";
 const AMOUNT_BY_PATH = new Map([
-  ["/v1/company-verify-fr-eu", "4000"],
+  ["/v1/company-verify-fr-eu", "6000"],
   ["/v1/url-safety-batch-25", "12000"],
   ["/v1/actors/prompt-injection-scanner-batch-20", "15000"],
   ["/v1/export-qa-batch", "15000"],
   ["/v1/invoice-to-pay-dossier-eu", "90000"],
   ["/v1/supplier-payment-screen-eu", "59000"],
-  ["/v1/supplier-payment-preflight", "50000"],
-  ["/v1/product-feed-validator", "90000"],
+  ["/v1/supplier-payment-preflight", "9000"],
+  ["/v1/product-feed-validator", "30000"],
 ]);
 
 let quoteCalls = 0;

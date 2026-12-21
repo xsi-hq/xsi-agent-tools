@@ -76,7 +76,7 @@ class _Result:
     body = {"error": "payment_required"}
 
     class quote:
-        amount = "50000"
+        amount = "9000"
         amount_usdc = 0.009
         network = "eip155:8453"
         asset = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
@@ -175,7 +175,7 @@ class AdapterWiringTest(unittest.TestCase):
         "token_safety_base",
         "einvoice_diagnostic",
     ]
-    _CAPS = [0.004, 0.012, 0.09, 0.059, 0.009, 0.03, 0.005, 0.02]
+    _CAPS = [0.006, 0.012, 0.09, 0.059, 0.009, 0.03, 0.006, 0.02]
 
     def _capture(self, mod):
         seen = []

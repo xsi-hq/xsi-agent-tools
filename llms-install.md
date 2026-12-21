@@ -59,7 +59,7 @@ Higher-ticket routes (prices re-read from the live HTTP 402 before paying):
   Validates buyer-supplied feed items; a ready verdict is not channel
   approval, landing-page agreement is not checked, and prices are never
   auto-changed (fixes are proposals).
-- `POST /v1/token-safety-base` — $0.005/call (402 amount 5000).
+- `POST /v1/token-safety-base` — $0.006/call (402 amount 6000).
   Base token contract facts only (honeypot not simulated):
   pinned-block bytecode + implementation hashes, ERC-20 metadata
   + interface, proxy/admin/pendingOwner/paused/owner facts,

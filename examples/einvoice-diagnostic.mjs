@@ -1,4 +1,4 @@
-// Beta e-invoice diagnostic for one UBL XML document (59-rule subset).
+// Beta e-invoice diagnostic for one UBL XML document (64-rule subset).
 // Not official Peppol/KoSIT validation: a clean result is not official
 // compliance proof. Malformed XML may be billable — see
 // GET https://api.xsi-ai.com/v1/refunds before sending real documents.

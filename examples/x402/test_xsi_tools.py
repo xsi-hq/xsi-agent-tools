@@ -13,11 +13,11 @@ from xsi_tools import (
 )
 
 EXPECTED_ATOMIC = {
-    "company_verify_fr_eu": 4000, "hacker_news": 5000,
-    "url_safety_preflight": 4000, "url_safety_batch_25": 12000,
-    "eu_vat_verify": 2000, "domain_rdap": 2000,
+    "company_verify_fr_eu": 6000, "hacker_news": 6000,
+    "url_safety_preflight": 6000, "url_safety_batch_25": 12000,
+    "eu_vat_verify": 6000, "domain_rdap": 6000,
     "invoice_to_pay_dossier_eu": 90000, "supplier_payment_screen_eu": 59000, "supplier_payment_preflight": 9000, "product_feed_validator": 30000,
-    "token_safety_base": 5000, "einvoice_diagnostic": 20000,
+    "token_safety_base": 6000, "einvoice_diagnostic": 20000,
 }
 
 
@@ -59,7 +59,7 @@ class TestCatalog(unittest.TestCase):
     def test_higher_ticket_limits_in_descriptions(self):
         self.assertIn("not KYB, not onboarding/AML compliance, not a payment authorization",
                       TOOLS["supplier_payment_screen_eu"]["description"])
-        self.assertIn("UN sanctions, IBAN account holder, directors/UBO, UK/PEP sanctions, FR national freezes, invoice authenticity",
+        self.assertIn("UN sanctions, IBAN account holder, directors/UBO, PEP sanctions, FR national freezes, invoice authenticity",
                       TOOLS["supplier_payment_screen_eu"]["description"])
         self.assertIn("no bank or account-holder verification",
                       TOOLS["supplier_payment_preflight"]["description"])
@@ -84,7 +84,7 @@ class TestCallTool(unittest.TestCase):
         def opener(req, timeout=None):
             calls.append({k.lower(): v for k, v in req.headers.items()})
             if len(calls) == 1:
-                raise http_error(req.full_url, 402, quote_body(50000))
+                raise http_error(req.full_url, 402, quote_body(9000))
             return FakeResp('{"ok": true}')
 
         result = call_tool(
@@ -146,7 +146,7 @@ class TestCallTool(unittest.TestCase):
         self.assertEqual(budget.remaining_usdc, 0)
         with self.assertRaises(BudgetExceededError):
             call_tool("token_safety_base", TOOLS["token_safety_base"]["example"],
-                      pay=lambda p: {}, budget=budget, opener=make_opener(5000))
+                      pay=lambda p: {}, budget=budget, opener=make_opener(6000))
 
     def test_unpaid_402_charges_no_budget(self):
         budget = Budget(1.0)

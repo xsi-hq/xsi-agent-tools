@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "XSI-AI x402 Agent APIs",
-    "version": "0.24.115",
+    "version": "0.24.124",
     "contact": {
       "name": "XSI-AI",
       "email": "bilal@xsi-ai.com",
@@ -12,7 +12,7 @@
     "x-logo": {
       "url": "https://xsi-ai.com/icon-512.png"
     },
-    "description": "Pay-per-call data APIs for AI agents, sold only via x402 (USDC on Base). Featured 5: company-verify-fr-eu $0.004/call, hacker-news-for-agents $0.005/call, url-safety-preflight $0.004/call for 1-5 URLs, eu-vat-verify $0.002/call for 1-5 VAT ids, domain-rdap $0.002/call for 1-5 domains. Structurally invalid input is rejected free (400) before payment (except malformed/DOCTYPE/non-invoice e-invoice XML in a valid envelope: charged rejected diagnostic; invalid envelope/oversize free); x402 settlement happens only on a successful result (or a charged rejected e-invoice diagnostic); every featured result declares continuation/relatedCalls for the next call. Lightweight spec: 14 selected tools (full catalog at /openapi.json). How to pay: POST without PAYMENT-SIGNATURE to get the 402 requirements (amount, asset, network, payTo), then retry with PAYMENT-SIGNATURE. Credit packs are no longer sold; existing credit balances remain usable with their API key (balance at GET /v1/balance). 832 routes = 77 products + 755 export-QA preset routes served by 1 export-QA engine (78 distinct capabilities incl. the engine, which has no route of its own); presets are not distinct products; new variants frozen. Refund policy: One policy everywhere: a GET/HEAD or empty-body discovery probe returns the 402 payment requirements and is never charged; invalid input (including an empty JSON object {}) is rejected free (400) before payment, and a payment sent with invalid input is never settled; x402 payments are settled only on a successful result. If a settled result is demonstrably false due to our error, open a support ticket (https://xsi-ai.com/support) or email bilal@xsi-ai.com with the endpoint, input, call time and Base tx hash: a verified false-result claim is refunded in USDC to the paying address. New calls are sold only via x402 (USDC on Base). Legacy note (existing accounts only): prepaid balances are no longer sold and are not cash-refundable; if execution fails after a legacy debit the balance is restored automatically to the same key, and a payment-provider refund or dispute claws back the corresponding unused balance. Support: bilal@xsi-ai.com. APIs.guru submission spec (updated 2026-12-21): the 5 featured tools, 3 batch tools at $0.012-$0.015/call (url-safety-batch-25 $0.012, prompt-injection-scanner-batch-20 $0.015, export-qa-batch $0.015) and 6 higher-ticket tools (invoice-to-pay-dossier-eu $0.09/call PRIORITY #1, Invoice-to-pay dossier (EU), one settlement: advisory allow/review/block before paying 1 buyer-supplied UBL/CII e-invoice XML (max 512 KiB) - deterministic extraction (supplier, VAT/SIREN, masked IBAN, totals) + 64-rule (incl. BT-151) beta e-invoice diagnostic + company/sanctions (EU FSF + OFAC + UK Sanctions List entity names; UN unknown, not checked) + VIES + XML-to-payment cross-checks (allow only on trusted expectedIban match; no expectedIban = review, IBAN ownership unverified; expectedIban mismatch = block; optional expectedAmount/expectedCurrency mismatch = block; IBAN EU27+GB/CH/NO; IBAN-country mismatch = review). Not KYB, not onboarding, not a payment authorization, not an official EN 16931/Peppol validator. Malformed/DOCTYPE/non-invoice XML and invalid envelope rejected free (400) before payment; any attempted section failure/partial is not settled, retry free. Price check 2026-12-21: Apivend invoice-preflight was $0.25 (402 re-read, A/B benchmark delivered); XSI $0.09 is priced lower for a narrower scope (64-rule beta subset incl. BT-151, not official EN 16931 Schematron validation; no PDF Factur-X; UK Sanctions List entity names screened since 2026-12-21) - not a like-for-like validation claim. supplier-payment-screen-eu $0.059/call advisory allow/review/block (allow only with trusted expectedIban match or buyer-supplied history; neither = review; expectedIban mismatch = block; IBAN EU27+GB/CH/NO); not KYB, not onboarding/AML compliance, not a payment authorization; unknowns: UN sanctions, IBAN account holder, directors/UBO, PEP sanctions, FR national freezes, invoice authenticity; supplier-payment-preflight lite $0.009/call format checks only, no bank or account-holder verification; product-feed-validator $0.03/call for up to 5000 buyer-supplied items, ready is not channel approval; token-safety-base $0.005/call facts only, not a trading signal or safety guarantee; honeypot/liquidity/holders/source not measured; public RPC, no SLA; empty bytecode/EOA = unknown (INSUFFICIENT_DATA), never NO_FLAG; a failed RPC execution is not settled; Ed25519 signed proof, idempotent replay; einvoice-diagnostic $0.02/call beta 64-rule (incl. BT-151) subset, not official Peppol/KoSIT validation), each price verified against the live unsigned 402 quote. Only live purchasable routes are included. UN sanctions lists are unknown (not checked), never reported as no_match. Public paid API: anyone can call by following the x402 steps above (pay USDC on Base per call, no account needed for new calls); persistent long-lived service, useful beyond its owner for agent pre-flight trust checks.",
+    "description": "Pay-per-call data APIs for AI agents, sold only via x402 (USDC on Base). Featured 5: company-verify-fr-eu $0.006/call, hacker-news-for-agents $0.006/call, url-safety-preflight $0.006/call for 1-5 URLs, eu-vat-verify $0.006/call for 1-5 VAT ids, domain-rdap $0.006/call for 1-5 domains. Structurally invalid input is rejected free (400) before payment (except malformed/DOCTYPE/non-invoice e-invoice XML in a valid envelope: charged rejected diagnostic; invalid envelope/oversize free); x402 settlement happens only on a successful result (or a charged rejected e-invoice diagnostic); every featured result declares continuation/relatedCalls for the next call. Lightweight spec: 14 selected tools (full catalog at /openapi.json). How to pay: POST without PAYMENT-SIGNATURE to get the 402 requirements (amount, asset, network, payTo), then retry with PAYMENT-SIGNATURE. Credit packs are no longer sold; existing credit balances remain usable with their API key (balance at GET /v1/balance). 832 routes = 77 products + 755 export-QA preset routes served by 1 export-QA engine (78 distinct capabilities incl. the engine, which has no route of its own); presets are not distinct products; new variants frozen. Refund policy: One policy everywhere: a GET/HEAD or empty-body discovery probe returns the 402 payment requirements and is never charged; invalid input (including an empty JSON object {}) is rejected free (400) before payment, and a payment sent with invalid input is never settled; x402 payments are settled only on a successful result. If a settled result is demonstrably false due to our error, open a support ticket (https://xsi-ai.com/support) or email bilal@xsi-ai.com with the endpoint, input, call time and Base tx hash: a verified false-result claim is refunded in USDC to the paying address. New calls are sold only via x402 (USDC on Base). Legacy note (existing accounts only): prepaid balances are no longer sold and are not cash-refundable; if execution fails after a legacy debit the balance is restored automatically to the same key, and a payment-provider refund or dispute claws back the corresponding unused balance. Support: bilal@xsi-ai.com. APIs.guru submission spec (updated 2026-12-21): the 5 featured tools, 3 batch tools at $0.012-$0.015/call (url-safety-batch-25 $0.012, prompt-injection-scanner-batch-20 $0.015, export-qa-batch $0.015) and 6 higher-ticket tools (invoice-to-pay-dossier-eu $0.09/call PRIORITY #1, Invoice-to-pay dossier (EU), one settlement: advisory allow/review/block before paying 1 buyer-supplied UBL/CII e-invoice XML (max 512 KiB) - deterministic extraction (supplier, VAT/SIREN, masked IBAN, totals) + 64-rule (incl. BT-151) beta e-invoice diagnostic + company/sanctions (EU FSF + OFAC + UK Sanctions List entity names; UN unknown, not checked) + VIES + XML-to-payment cross-checks (allow only on trusted expectedIban match; no expectedIban = review, IBAN ownership unverified; expectedIban mismatch = block; optional expectedAmount/expectedCurrency mismatch = block; IBAN EU27+GB/CH/NO; IBAN-country mismatch = review). Not KYB, not onboarding, not a payment authorization, not an official EN 16931/Peppol validator. Malformed/DOCTYPE/non-invoice XML and invalid envelope rejected free (400) before payment; any attempted section failure/partial is not settled, retry free. Price check 2026-12-21: Apivend invoice-preflight was $0.25 (402 re-read, A/B benchmark delivered); XSI $0.09 is priced lower for a narrower scope (64-rule beta subset incl. BT-151, not official EN 16931 Schematron validation; no PDF Factur-X; UK Sanctions List entity names screened since 2026-12-21) - not a like-for-like validation claim. supplier-payment-screen-eu $0.059/call advisory allow/review/block (allow only with trusted expectedIban match or buyer-supplied history; neither = review; expectedIban mismatch = block; IBAN EU27+GB/CH/NO); not KYB, not onboarding/AML compliance, not a payment authorization; unknowns: UN sanctions, IBAN account holder, directors/UBO, PEP sanctions, FR national freezes, invoice authenticity; supplier-payment-preflight lite $0.009/call format checks only, no bank or account-holder verification; product-feed-validator $0.03/call for up to 5000 buyer-supplied items, ready is not channel approval; token-safety-base $0.006/call facts only, not a trading signal or safety guarantee; honeypot/liquidity/holders/source not measured; public RPC, no SLA; empty bytecode/EOA = unknown (INSUFFICIENT_DATA), never NO_FLAG; a failed RPC execution is not settled; Ed25519 signed proof, idempotent replay; einvoice-diagnostic $0.02/call beta 64-rule (incl. BT-151) subset, not official Peppol/KoSIT validation), each price verified against the live unsigned 402 quote. Only live purchasable routes are included. UN sanctions lists are unknown (not checked), never reported as no_match. Public paid API: anyone can call by following the x402 steps above (pay USDC on Base per call, no account needed for new calls); persistent long-lived service, useful beyond its owner for agent pre-flight trust checks.",
     "x-providerName": "xsi-ai.com",
     "x-serviceName": "api",
     "x-preferred": true,
@@ -25,7 +25,7 @@
       {
         "format": "openapi",
         "url": "https://raw.githubusercontent.com/xsi-hq/xsi-agent-tools/main/apis-guru/openapi.json",
-        "version": "0.24.115"
+        "version": "0.24.124"
       }
     ]
   },
@@ -38,8 +38,8 @@
     "/v1/company-verify-fr-eu": {
       "post": {
         "operationId": "company-verify-fr-eu",
-        "summary": "Counterparty KYB verification by company name — no SIREN needed. Use when an agent must verify a French/EU counterparty before onboarding, invoicing or paying it. Search by company name (exact legal name; no exact match returns candidates, never a guessed match), or by SIREN/SIRET or LEI. Returns SIRENE registry status, head-office SIRET and GLEIF LEI, plus EU FSF and OFAC sanctions screening with per-check evidence. $0.004/call. UN lists are unknown (not checked, rights not established), never reported as no_match; a match is a review signal. Checksum-invalid input is rejected free before payment. Synchronous: the result returns in the same HTTP response; replaying the same PAYMENT-SIGNATURE and body returns the stored result with x-idempotent-replay:true and X-XSI-Exec-Ms:0, with no second settlement or execution (different body = 409 idempotency_conflict; twin in flight = 409 with retry-after). X-XSI-Exec-Ms is pure Worker execution time (cache, upstream and sanctions screening included), excluding client RTT, input validation, ledger writes and facilitator verify/settle.",
-        "description": "Counterparty KYB verification by company name — no SIREN needed. Use when an agent must verify a French/EU counterparty before onboarding, invoicing or paying it. Search by company name (exact legal name; no exact match returns candidates, never a guessed match), or by SIREN/SIRET or LEI. Returns SIRENE registry status, head-office SIRET and GLEIF LEI, plus EU FSF and OFAC sanctions screening with per-check evidence. $0.004/call. UN lists are unknown (not checked, rights not established), never reported as no_match; a match is a review signal. Checksum-invalid input is rejected free before payment. Synchronous: the result returns in the same HTTP response; replaying the same PAYMENT-SIGNATURE and body returns the stored result with x-idempotent-replay:true and X-XSI-Exec-Ms:0, with no second settlement or execution (different body = 409 idempotency_conflict; twin in flight = 409 with retry-after). X-XSI-Exec-Ms is pure Worker execution time (cache, upstream and sanctions screening included), excluding client RTT, input validation, ledger writes and facilitator verify/settle.",
+        "summary": "Counterparty KYB verification by company name — no SIREN needed. Use when an agent must verify a French/EU counterparty before onboarding, invoicing or paying it. Search by company name (exact legal name; no exact match returns candidates, never a guessed match), or by SIREN/SIRET or LEI. Returns SIRENE registry status, head-office SIRET and GLEIF LEI, plus EU FSF and OFAC sanctions screening with per-check evidence. $0.006/call. UN lists are unknown (not checked, rights not established), never reported as no_match; a match is a review signal. Checksum-invalid input is rejected free before payment. Synchronous: the result returns in the same HTTP response; replaying the same PAYMENT-SIGNATURE and body returns the stored result with x-idempotent-replay:true and X-XSI-Exec-Ms:0, with no second settlement or execution (different body = 409 idempotency_conflict; twin in flight = 409 with retry-after). X-XSI-Exec-Ms is pure Worker execution time (cache, upstream and sanctions screening included), excluding client RTT, input validation, ledger writes and facilitator verify/settle.",
+        "description": "Counterparty KYB verification by company name — no SIREN needed. Use when an agent must verify a French/EU counterparty before onboarding, invoicing or paying it. Search by company name (exact legal name; no exact match returns candidates, never a guessed match), or by SIREN/SIRET or LEI. Returns SIRENE registry status, head-office SIRET and GLEIF LEI, plus EU FSF and OFAC sanctions screening with per-check evidence. $0.006/call. UN lists are unknown (not checked, rights not established), never reported as no_match; a match is a review signal. Checksum-invalid input is rejected free before payment. Synchronous: the result returns in the same HTTP response; replaying the same PAYMENT-SIGNATURE and body returns the stored result with x-idempotent-replay:true and X-XSI-Exec-Ms:0, with no second settlement or execution (different body = 409 idempotency_conflict; twin in flight = 409 with retry-after). X-XSI-Exec-Ms is pure Worker execution time (cache, upstream and sanctions screening included), excluding client RTT, input validation, ledger writes and facilitator verify/settle.",
         "tags": [
           "company verification",
           "kyb",
@@ -68,8 +68,8 @@
         "x-payment-info": {
           "protocol": "x402",
           "version": 2,
-          "priceUsd": 0.004,
-          "amount": "4000",
+          "priceUsd": 0.006,
+          "amount": "6000",
           "network": "eip155:8453",
           "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
           "payTo": "0xe6b3a8a917223549a4AD858a63318779ED41DfC8",
@@ -505,13 +505,13 @@
                     "nextInput": {
                       "siren": "552032534"
                     },
-                    "priceUsdc": 0.004,
+                    "priceUsdc": 0.006,
                     "reason": "re-verify this counterparty in 30 days or on a registry/sanctions change; resubmit nextInput as-is"
                   },
                   "relatedCalls": [
                     {
                       "route": "/v1/eu-vat-verify",
-                      "priceUsdc": 0.002,
+                      "priceUsdc": 0.006,
                       "reason": "check the counterparty EU VAT number next",
                       "example": {
                         "countryCode": "FR",
@@ -520,7 +520,7 @@
                     },
                     {
                       "route": "/v1/domain-rdap",
-                      "priceUsdc": 0.002,
+                      "priceUsdc": 0.006,
                       "reason": "check who controls the counterparty domain and when it expires",
                       "example": {
                         "domains": [
@@ -557,8 +557,8 @@
     "/v1/eu-vat-verify": {
       "post": {
         "operationId": "eu-vat-verify",
-        "summary": "Use when invoicing or KYB-checking EU B2B customers and you need official VIES validity, not a checksum guess. Returns valid/invalid for 1-5 VAT numbers, trader name/address where disclosed, nameMatch against your expected name, and consultationNumber when you send requesterVatNumber (your own EU VAT id with country prefix, e.g. FR27552032534; consultationNumber is null without it, never invented). $0.002/call. Settles only when every number resolves; a VIES outage item is not settled and can be retried free. Synchronous: the result returns in the same HTTP response; replaying the same PAYMENT-SIGNATURE and body returns the stored result with x-idempotent-replay:true and X-XSI-Exec-Ms:0, with no second settlement or execution (different body = 409 idempotency_conflict; twin in flight = 409 with retry-after). X-XSI-Exec-Ms is pure Worker execution time (cache, upstream and sanctions screening included), excluding client RTT, input validation, ledger writes and facilitator verify/settle.",
-        "description": "Use when invoicing or KYB-checking EU B2B customers and you need official VIES validity, not a checksum guess. Returns valid/invalid for 1-5 VAT numbers, trader name/address where disclosed, nameMatch against your expected name, and consultationNumber when you send requesterVatNumber (your own EU VAT id with country prefix, e.g. FR27552032534; consultationNumber is null without it, never invented). $0.002/call. Settles only when every number resolves; a VIES outage item is not settled and can be retried free. Synchronous: the result returns in the same HTTP response; replaying the same PAYMENT-SIGNATURE and body returns the stored result with x-idempotent-replay:true and X-XSI-Exec-Ms:0, with no second settlement or execution (different body = 409 idempotency_conflict; twin in flight = 409 with retry-after). X-XSI-Exec-Ms is pure Worker execution time (cache, upstream and sanctions screening included), excluding client RTT, input validation, ledger writes and facilitator verify/settle.",
+        "summary": "Use when invoicing or KYB-checking EU B2B customers and you need official VIES validity, not a checksum guess. Returns valid/invalid for 1-5 VAT numbers, trader name/address where disclosed, nameMatch against your expected name, and consultationNumber when you send requesterVatNumber (your own EU VAT id with country prefix, e.g. FR27552032534; consultationNumber is null without it, never invented). $0.006/call. Settles only when every number resolves; a VIES outage item is not settled and can be retried free. Synchronous: the result returns in the same HTTP response; replaying the same PAYMENT-SIGNATURE and body returns the stored result with x-idempotent-replay:true and X-XSI-Exec-Ms:0, with no second settlement or execution (different body = 409 idempotency_conflict; twin in flight = 409 with retry-after). X-XSI-Exec-Ms is pure Worker execution time (cache, upstream and sanctions screening included), excluding client RTT, input validation, ledger writes and facilitator verify/settle.",
+        "description": "Use when invoicing or KYB-checking EU B2B customers and you need official VIES validity, not a checksum guess. Returns valid/invalid for 1-5 VAT numbers, trader name/address where disclosed, nameMatch against your expected name, and consultationNumber when you send requesterVatNumber (your own EU VAT id with country prefix, e.g. FR27552032534; consultationNumber is null without it, never invented). $0.006/call. Settles only when every number resolves; a VIES outage item is not settled and can be retried free. Synchronous: the result returns in the same HTTP response; replaying the same PAYMENT-SIGNATURE and body returns the stored result with x-idempotent-replay:true and X-XSI-Exec-Ms:0, with no second settlement or execution (different body = 409 idempotency_conflict; twin in flight = 409 with retry-after). X-XSI-Exec-Ms is pure Worker execution time (cache, upstream and sanctions screening included), excluding client RTT, input validation, ledger writes and facilitator verify/settle.",
         "tags": [
           "eu vat verify",
           "eu vat",
@@ -587,8 +587,8 @@
         "x-payment-info": {
           "protocol": "x402",
           "version": 2,
-          "priceUsd": 0.002,
-          "amount": "2000",
+          "priceUsd": 0.006,
+          "amount": "6000",
           "network": "eip155:8453",
           "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
           "payTo": "0xe6b3a8a917223549a4AD858a63318779ED41DfC8",
@@ -645,7 +645,7 @@
                     "type": "array",
                     "minItems": 1,
                     "maxItems": 5,
-                    "description": "Batch alternative: 1 to 5 unique {countryCode, vatNumber, expectedName?} objects, same $0.002/call; response {count, succeeded, partial:false, results}; any VIES outage item = not settled, retry free",
+                    "description": "Batch alternative: 1 to 5 unique {countryCode, vatNumber, expectedName?} objects, same $0.006/call; response {count, succeeded, partial:false, results}; any VIES outage item = not settled, retry free",
                     "items": {
                       "type": "object"
                     }
@@ -955,13 +955,13 @@
                       "countryCode": "FR",
                       "vatNumber": "27552032534"
                     },
-                    "priceUsdc": 0.002,
+                    "priceUsdc": 0.006,
                     "reason": "re-check before the next invoice or in 30 days; resubmit nextInput as-is (1-5 numbers per call, same price)"
                   },
                   "relatedCalls": [
                     {
                       "route": "/v1/company-verify-fr-eu",
-                      "priceUsdc": 0.004,
+                      "priceUsdc": 0.006,
                       "reason": "verify the counterparty registry record and sanctions screening next",
                       "example": {
                         "siren": "552032534"
@@ -993,8 +993,8 @@
     "/v1/domain-rdap": {
       "post": {
         "operationId": "domain-rdap",
-        "summary": "Use when checking who controls a domain or when it expires before trusting, linking or paying it. Returns registrar, IANA id, registration/expiry dates, age, days to expiry, status, transfer lock, nameservers, DNSSEC and abuse email for 1-5 domains from direct registry RDAP. $0.002/call. Malformed input is free; a batch with at least one resolved domain delivers explicit found:null unknowns for unsupported-TLD domains (e.g. .be/.eu, no RDAP service) with a public DNS signal, never a guessed not-registered; a single unresolved domain or an all-unresolved batch is not settled.",
-        "description": "Use when checking who controls a domain or when it expires before trusting, linking or paying it. Returns registrar, IANA id, registration/expiry dates, age, days to expiry, status, transfer lock, nameservers, DNSSEC and abuse email for 1-5 domains from direct registry RDAP. $0.002/call. Malformed input is free; a batch with at least one resolved domain delivers explicit found:null unknowns for unsupported-TLD domains (e.g. .be/.eu, no RDAP service) with a public DNS signal, never a guessed not-registered; a single unresolved domain or an all-unresolved batch is not settled.",
+        "summary": "Use when checking who controls a domain or when it expires before trusting, linking or paying it. Returns registrar, IANA id, registration/expiry dates, age, days to expiry, status, transfer lock, nameservers, DNSSEC and abuse email for 1-5 domains from direct registry RDAP. $0.006/call. Malformed input is free; a batch with at least one resolved domain delivers explicit found:null unknowns for unsupported-TLD domains (e.g. .be/.eu, no RDAP service) with a public DNS signal, never a guessed not-registered; a single unresolved domain or an all-unresolved batch is not settled.",
+        "description": "Use when checking who controls a domain or when it expires before trusting, linking or paying it. Returns registrar, IANA id, registration/expiry dates, age, days to expiry, status, transfer lock, nameservers, DNSSEC and abuse email for 1-5 domains from direct registry RDAP. $0.006/call. Malformed input is free; a batch with at least one resolved domain delivers explicit found:null unknowns for unsupported-TLD domains (e.g. .be/.eu, no RDAP service) with a public DNS signal, never a guessed not-registered; a single unresolved domain or an all-unresolved batch is not settled.",
         "tags": [
           "domain rdap",
           "rdap",
@@ -1024,8 +1024,8 @@
         "x-payment-info": {
           "protocol": "x402",
           "version": 2,
-          "priceUsd": 0.002,
-          "amount": "2000",
+          "priceUsd": 0.006,
+          "amount": "6000",
           "network": "eip155:8453",
           "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
           "payTo": "0xe6b3a8a917223549a4AD858a63318779ED41DfC8",
@@ -1222,13 +1222,13 @@
                         "example.fr"
                       ]
                     },
-                    "priceUsdc": 0.002,
+                    "priceUsdc": 0.006,
                     "reason": "re-check registration/expiry in 30 days or before renewal/transfer; resubmit nextInput as-is (1-5 domains per call, same price)"
                   },
                   "relatedCalls": [
                     {
                       "route": "/v1/url-safety-preflight",
-                      "priceUsdc": 0.004,
+                      "priceUsdc": 0.006,
                       "reason": "screen these domains for phishing/blocklist signals before trusting or paying them",
                       "example": {
                         "urls": [
@@ -1262,8 +1262,8 @@
     "/v1/url-safety-preflight": {
       "post": {
         "operationId": "url-safety-preflight",
-        "summary": "Use when an agent must decide whether to open, click or pay 1-5 links. Returns a block/warn/clear verdict per URL from Phishing.Database (MIT) and MetaMask eth-phishing-detect listings as of lists.loadedAt, redirect chain, RDAP domain age, punycode/homograph and brand-lookalike flags. $0.004/call. Listed/not listed by the source, not an XSI-AI determination that a site is fraudulent or safe; private or malformed URLs are rejected free.",
-        "description": "Use when an agent must decide whether to open, click or pay 1-5 links. Returns a block/warn/clear verdict per URL from Phishing.Database (MIT) and MetaMask eth-phishing-detect listings as of lists.loadedAt, redirect chain, RDAP domain age, punycode/homograph and brand-lookalike flags. $0.004/call. Listed/not listed by the source, not an XSI-AI determination that a site is fraudulent or safe; private or malformed URLs are rejected free.",
+        "summary": "Use when an agent must decide whether to open, click or pay 1-5 links. Returns a block/warn/clear verdict per URL from Phishing.Database (MIT) and MetaMask eth-phishing-detect listings as of lists.loadedAt, redirect chain, RDAP domain age, punycode/homograph and brand-lookalike flags. $0.006/call. Listed/not listed by the source, not an XSI-AI determination that a site is fraudulent or safe; private or malformed URLs are rejected free.",
+        "description": "Use when an agent must decide whether to open, click or pay 1-5 links. Returns a block/warn/clear verdict per URL from Phishing.Database (MIT) and MetaMask eth-phishing-detect listings as of lists.loadedAt, redirect chain, RDAP domain age, punycode/homograph and brand-lookalike flags. $0.006/call. Listed/not listed by the source, not an XSI-AI determination that a site is fraudulent or safe; private or malformed URLs are rejected free.",
         "tags": [
           "url safety",
           "phishing check",
@@ -1292,8 +1292,8 @@
         "x-payment-info": {
           "protocol": "x402",
           "version": 2,
-          "priceUsd": 0.004,
-          "amount": "4000",
+          "priceUsd": 0.006,
+          "amount": "6000",
           "network": "eip155:8453",
           "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
           "payTo": "0xe6b3a8a917223549a4AD858a63318779ED41DfC8",
@@ -1604,13 +1604,13 @@
                         "http://github.com"
                       ]
                     },
-                    "priceUsdc": 0.004,
+                    "priceUsdc": 0.006,
                     "reason": "re-screen before opening/paying again, or screen the next 1-5 URLs at the same price"
                   },
                   "relatedCalls": [
                     {
                       "route": "/v1/domain-rdap",
-                      "priceUsdc": 0.002,
+                      "priceUsdc": 0.006,
                       "reason": "check registration, registrar and expiry of the final domains",
                       "example": {
                         "domains": [
@@ -1644,8 +1644,8 @@
     "/v1/actors/hacker-news-for-agents": {
       "post": {
         "operationId": "actor-hacker-news-for-agents",
-        "summary": "Use when an agent needs Hacker News headlines plus the discussion, not titles alone. Returns top/new/best/ask/show/job stories or keyword search, up to 5 stories with up to 50 threaded comments each, points, comment counts and URLs in Markdown with a continuation cursor. $0.005/call, no account or API key. Sample-size digest, not a bulk feed; invalid input is rejected free.",
-        "description": "Use when an agent needs Hacker News headlines plus the discussion, not titles alone. Returns top/new/best/ask/show/job stories or keyword search, up to 5 stories with up to 50 threaded comments each, points, comment counts and URLs in Markdown with a continuation cursor. $0.005/call, no account or API key. Sample-size digest, not a bulk feed; invalid input is rejected free.",
+        "summary": "Use when an agent needs Hacker News headlines plus the discussion, not titles alone. Returns top/new/best/ask/show/job stories or keyword search, up to 5 stories with up to 50 threaded comments each, points, comment counts and URLs in Markdown with a continuation cursor. $0.006/call, no account or API key. Sample-size digest, not a bulk feed; invalid input is rejected free.",
+        "description": "Use when an agent needs Hacker News headlines plus the discussion, not titles alone. Returns top/new/best/ask/show/job stories or keyword search, up to 5 stories with up to 50 threaded comments each, points, comment counts and URLs in Markdown with a continuation cursor. $0.006/call, no account or API key. Sample-size digest, not a bulk feed; invalid input is rejected free.",
         "tags": [
           "hacker news",
           "hacker news stories",
@@ -1674,8 +1674,8 @@
         "x-payment-info": {
           "protocol": "x402",
           "version": 2,
-          "priceUsd": 0.005,
-          "amount": "5000",
+          "priceUsd": 0.006,
+          "amount": "6000",
           "network": "eip155:8453",
           "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
           "payTo": "0xe6b3a8a917223549a4AD858a63318779ED41DfC8",
@@ -1999,13 +1999,13 @@
                         "maxCommentsPerStory": 20
                       }
                     },
-                    "priceUsdc": 0.005,
+                    "priceUsdc": 0.006,
                     "reason": "new stories matching your query since the cursor; resubmit nextInput as-is"
                   },
                   "relatedCalls": [
                     {
                       "route": "/v1/url-safety-preflight",
-                      "priceUsdc": 0.004,
+                      "priceUsdc": 0.006,
                       "reason": "screen the returned story links before opening them",
                       "example": {
                         "urls": [
@@ -2015,7 +2015,7 @@
                     },
                     {
                       "route": "/v1/actors/website-to-llm-markdown",
-                      "priceUsdc": 0.003,
+                      "priceUsdc": 0.009,
                       "reason": "read a returned story article as Markdown",
                       "example": {
                         "input": {
@@ -2187,8 +2187,8 @@
     "/v1/actors/prompt-injection-scanner-batch-20": {
       "post": {
         "operationId": "actor-prompt-injection-scanner-batch-20",
-        "summary": "Prompt-injection scanner batch, $0.015/call, one settlement: scan 1-20 public HTTPS URLs with the same native engine as the single-URL scanner ($0.004/URL unchanged), passages with offsets, unicodeAudit, redacted exfiltration-link…",
-        "description": "Prompt-injection scanner batch, $0.015/call, one settlement: scan 1-20 public HTTPS URLs with the same native engine as the single-URL scanner ($0.004/URL unchanged), passages with offsets, unicodeAudit, redacted exfiltration-link…",
+        "summary": "Prompt-injection scanner batch, $0.015/call, one settlement: scan 1-20 public HTTPS URLs with the same native engine as the single-URL scanner ($0.006/URL unchanged), passages with offsets, unicodeAudit, redacted exfiltration-link…",
+        "description": "Prompt-injection scanner batch, $0.015/call, one settlement: scan 1-20 public HTTPS URLs with the same native engine as the single-URL scanner ($0.006/URL unchanged), passages with offsets, unicodeAudit, redacted exfiltration-link…",
         "tags": [
           "prompt-injection",
           "llm-security",
@@ -3572,7 +3572,7 @@
                   "relatedCalls": [
                     {
                       "route": "/v1/company-verify-fr-eu",
-                      "priceUsdc": 0.004,
+                      "priceUsdc": 0.006,
                       "reason": "verify the supplier company (registry + LEI + sanctions) before first payment",
                       "example": {
                         "siren": "552032534"
@@ -3799,7 +3799,7 @@
                   "relatedCalls": [
                     {
                       "route": "/v1/url-safety-preflight",
-                      "priceUsdc": 0.004,
+                      "priceUsdc": 0.006,
                       "reason": "screen product landing URLs for phishing/blocklist signals before publishing the feed",
                       "example": {
                         "urls": [
@@ -3863,8 +3863,8 @@
         "x-payment-info": {
           "protocol": "x402",
           "version": 2,
-          "priceUsd": 0.005,
-          "amount": "5000",
+          "priceUsd": 0.006,
+          "amount": "6000",
           "network": "eip155:8453",
           "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
           "payTo": "0xe6b3a8a917223549a4AD858a63318779ED41DfC8",
@@ -4107,7 +4107,7 @@
                       "nextInput": {
                         "address": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
                       },
-                      "priceUsdc": 0.005,
+                      "priceUsdc": 0.006,
                       "reason": "resubmit nextInput as-is to re-check the same token at a fresh pinned block, or swap in the next Base token address"
                     }
                   }
@@ -4334,7 +4334,7 @@
                   "relatedCalls": [
                     {
                       "route": "/v1/company-verify-fr-eu",
-                      "priceUsdc": 0.004,
+                      "priceUsdc": 0.006,
                       "reason": "verify the counterparty company before issuing the invoice",
                       "example": {
                         "siren": "552032534"

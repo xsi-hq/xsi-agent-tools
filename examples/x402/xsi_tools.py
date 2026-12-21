@@ -2,7 +2,7 @@
 
 Twelve pay-per-call tools settled in USDC on Base via x402: featured 5,
 URL safety batch 25, and the higher-ticket supplier payment screen EU (0.059 USDC; advisory allow/review/block (allow only with trusted expectedIban match or buyer-supplied history; neither = review; expectedIban mismatch = block; IBAN EU27+GB/CH/NO); not KYB, not onboarding/AML compliance, not a payment authorization; unknowns: UN sanctions, IBAN account holder, directors/UBO, PEP sanctions, FR national freezes, invoice authenticity), supplier payment preflight lite
-(0.009 USDC), product feed validator (0.03), token safety Base (0.005)
+(0.009 USDC), product feed validator (0.03), token safety Base (0.006)
 and e-invoice diagnostic beta (0.02). Unpaid valid POST = HTTP 402 with
 the exact amount (free quote); invalid input = HTTP 400 free, before
 any payment, except a malformed e-invoice XML diagnostic, which may
@@ -75,15 +75,15 @@ _EINVOICE_EXAMPLE_XML = (
 
 TOOLS = {
     "company_verify_fr_eu": {
-        "route": "/v1/company-verify-fr-eu", "price_usdc": 0.004,
+        "route": "/v1/company-verify-fr-eu", "price_usdc": 0.006,
         "description": "Verify a French/EU company by name - no SIREN needed (SIRENE/GLEIF + EU FSF and OFAC screening; UN unknown, not checked).",
         "example": {"name": "DANONE"}},
     "hacker_news": {
-        "route": "/v1/actors/hacker-news-for-agents", "price_usdc": 0.005,
+        "route": "/v1/actors/hacker-news-for-agents", "price_usdc": 0.006,
         "description": "Hacker News search/top stories with threaded comments as Markdown.",
         "example": {"input": {"source": "search", "query": "x402", "maxItems": 5}}},
     "url_safety_preflight": {
-        "route": "/v1/url-safety-preflight", "price_usdc": 0.004,
+        "route": "/v1/url-safety-preflight", "price_usdc": 0.006,
         "description": "Phishing/safety preflight for 1-5 public URLs before opening them.",
         "example": {"urls": ["http://github.com"]}},
     "url_safety_batch_25": {
@@ -91,11 +91,11 @@ TOOLS = {
         "description": "Screen 1-25 URLs in one settlement: block/warn/clear per URL.",
         "example": {"urls": ["http://github.com"]}},
     "eu_vat_verify": {
-        "route": "/v1/eu-vat-verify", "price_usdc": 0.002,
+        "route": "/v1/eu-vat-verify", "price_usdc": 0.006,
         "description": "EU VAT VIES check, 1-5 VAT numbers per call.",
         "example": {"countryCode": "FR", "vatNumber": "27552032534"}},
     "domain_rdap": {
-        "route": "/v1/domain-rdap", "price_usdc": 0.002,
+        "route": "/v1/domain-rdap", "price_usdc": 0.006,
         "description": "RDAP lookup for 1-5 domains: registrar, expiry, age, DNSSEC.",
         "example": {"domains": ["example.com"]}},
     "invoice_to_pay_dossier_eu": {
@@ -141,7 +141,7 @@ TOOLS = {
             "gtin": "4006381333931", "brand": "ExampleBrand",
             "shipping": "5.99 EUR", "returns": "30 days"}]}},
     "token_safety_base": {
-        "route": "/v1/token-safety-base", "price_usdc": 0.005,
+        "route": "/v1/token-safety-base", "price_usdc": 0.006,
         "description": "Base token contract facts for one address (rugpull/honeypot pre-check facts, honeypot not simulated): pinned-block bytecode + implementation hashes, ERC-20 metadata + interface, proxy facts (EIP-1967/ZeppelinOS/EIP-1167/beacon, admin/pendingOwner/paused, owner balance/share, supply, contract ETH balance), PUSH4 selector presence (mint/pause/unpause/blacklist/upgrade), verdict NO_FLAG/CAUTION/HIGH_RISK_FLAGS/INSUFFICIENT_DATA with completeness. Facts only, not a trading signal or safety guarantee; honeypot/taxes/liquidity/holders/verified source not measured; public RPC, no SLA; empty bytecode/EOA = unknown (INSUFFICIENT_DATA); failed RPC execution not settled.",
         "example": {"address": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"}},
     "einvoice_diagnostic": {

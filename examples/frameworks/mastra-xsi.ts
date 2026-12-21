@@ -1,7 +1,7 @@
 // Mastra tools for XSI-AI x402 APIs (pay per call, USDC on Base).
 // Install: npm install @mastra/core@1.91.0 @x402/fetch@2.34.0 @x402/core@2.34.0 @x402/evm@2.34.0 viem@2.58.14 zod@3.25.76
 // Server-side only: EVM_PRIVATE_KEY must never reach a browser bundle.
-// Per-tool cap = exact listed price ($0.004-$0.09, 9 tools), aggregate
+// Per-tool cap = exact listed price ($0.006-$0.09, 9 tools), aggregate
 // budget XSI_MAX_TOTAL_USD (default $1 per process).
 // Usage: new Agent({ id: "buyer", name: "buyer", instructions: "...", model,
 //   tools: createXsiMastraTools() })  // all 9 tools
@@ -28,7 +28,7 @@ export interface XsiAdapterOptions { payFetch?: XsiPayFetch }
 
 // One cached payment fetch per tool price, capped at that exact price:
 // a single $0.02 cap would block the $0.059/$0.09 tools, and a single
-// $0.09 cap would over-authorize the $0.004 tool. The aggregate
+// $0.09 cap would over-authorize the $0.006 tool. The aggregate
 // per-process budget (XSI_MAX_TOTAL_USD, default $1) still applies in core.
 const payFetchByPrice = new Map<number, XsiPayFetch>();
 function payFetchFromEnv(tool: { priceUsd: number }): XsiPayFetch {

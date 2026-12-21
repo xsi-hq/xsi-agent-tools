@@ -26,11 +26,11 @@ function fakeFetch(responses, calls) {
 test("TOOLS lists 5 + 3 batches + 6 higher-ticket at exact prices, paused routes absent", () => {
   const prices = Object.fromEntries(Object.entries(TOOLS).map(([k, v]) => [k, v.priceUsdc]));
   assert.deepEqual(prices, {
-    company_verify_fr_eu: 0.004,
-    hacker_news: 0.005,
-    url_safety_preflight: 0.004,
-    eu_vat_verify: 0.002,
-    domain_rdap: 0.002,
+    company_verify_fr_eu: 0.006,
+    hacker_news: 0.006,
+    url_safety_preflight: 0.006,
+    eu_vat_verify: 0.006,
+    domain_rdap: 0.006,
     export_qa_batch: 0.015,
     prompt_injection_batch_20: 0.015,
     url_safety_batch_25: 0.012,
@@ -38,7 +38,7 @@ test("TOOLS lists 5 + 3 batches + 6 higher-ticket at exact prices, paused routes
     supplier_payment_screen_eu: 0.059,
     supplier_payment_preflight: 0.009,
     product_feed_validator: 0.03,
-    token_safety_base: 0.005,
+    token_safety_base: 0.006,
     einvoice_diagnostic: 0.02,
   });
   for (const tool of Object.values(TOOLS)) {
@@ -47,22 +47,22 @@ test("TOOLS lists 5 + 3 batches + 6 higher-ticket at exact prices, paused routes
 });
 
 test("parseQuote parses amount/network/payTo and rejects garbage", () => {
-  const q = parseQuote(body402(4000));
-  assert.equal(q.amount, "4000");
-  assert.equal(q.amountUsdc, 0.004);
+  const q = parseQuote(body402(6000));
+  assert.equal(q.amount, "6000");
+  assert.equal(q.amountUsdc, 0.006);
   assert.equal(q.network, "eip155:8453");
   assert.equal(parseQuote(null), null);
   assert.equal(parseQuote({ accepts: [] }), null);
   assert.equal(parseQuote({ accepts: [{ amount: "abc" }] }), null);
-  assert.equal(parseQuote({ accepts: [{ maxAmountRequired: "2000" }] }).amountUsdc, 0.002);
+  assert.equal(parseQuote({ accepts: [{ maxAmountRequired: "6000" }] }).amountUsdc, 0.006);
 });
 
 test("quote is a free unpaid POST returning the exact 402, with Idempotency-Key", async () => {
   const calls = [];
-  const fetchImpl = fakeFetch([{ status: 402, body: body402(4000) }], calls);
+  const fetchImpl = fakeFetch([{ status: 402, body: body402(6000) }], calls);
   const res = await quote("company_verify_fr_eu", { name: "DANONE" }, { fetchImpl });
   assert.equal(res.status, 402);
-  assert.equal(res.quote.amountUsdc, 0.004);
+  assert.equal(res.quote.amountUsdc, 0.006);
   assert.equal(calls.length, 1);
   assert.equal(calls[0].url, "https://api.xsi-ai.com/v1/company-verify-fr-eu");
   assert.ok(calls[0].init.headers["Idempotency-Key"]);
@@ -71,7 +71,7 @@ test("quote is a free unpaid POST returning the exact 402, with Idempotency-Key"
 
 test("callTool without pay surfaces the 402 and never retries", async () => {
   const calls = [];
-  const fetchImpl = fakeFetch([{ status: 402, body: body402(2000) }], calls);
+  const fetchImpl = fakeFetch([{ status: 402, body: body402(6000) }], calls);
   const res = await callTool("domain_rdap", { domains: ["example.com"] }, { fetchImpl });
   assert.equal(res.status, 402);
   assert.equal(calls.length, 1);
@@ -81,7 +81,7 @@ test("callTool with pay retries once, same Idempotency-Key, payment headers merg
   const calls = [];
   const fetchImpl = fakeFetch(
     [
-      { status: 402, body: body402(2000) },
+      { status: 402, body: body402(6000) },
       { status: 200, body: { ok: true } },
     ],
     calls,
@@ -97,7 +97,7 @@ test("callTool with pay retries once, same Idempotency-Key, payment headers merg
   });
   assert.equal(res.status, 200);
   assert.deepEqual(res.body, { ok: true });
-  assert.equal(seenQuote.amount, "2000");
+  assert.equal(seenQuote.amount, "6000");
   assert.equal(calls.length, 2);
   assert.equal(calls[0].init.headers["Idempotency-Key"], "test-key-1");
   assert.equal(calls[1].init.headers["Idempotency-Key"], "test-key-1");
@@ -127,14 +127,14 @@ test("explicit maxPriceUsdc overrides the listed-price cap", async () => {
   const calls = [];
   const fetchImpl = fakeFetch(
     [
-      { status: 402, body: body402(3000) },
+      { status: 402, body: body402(9000) },
       { status: 200, body: { ok: true } },
     ],
     calls,
   );
   const res = await callTool("eu_vat_verify", { countryCode: "FR", vatNumber: "27552032534" }, {
     fetchImpl,
-    maxPriceUsdc: 0.005,
+    maxPriceUsdc: 0.01,
     pay: async () => ({ "PAYMENT-SIGNATURE": "signed" }),
   });
   assert.equal(res.status, 200);
