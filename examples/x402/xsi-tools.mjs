@@ -29,7 +29,7 @@ import { randomUUID } from "node:crypto";
 export const BASE = "https://api.xsi-ai.com";
 
 // Exact quote expectations, verified live 2026-12-21 on the free 402
-// of the five higher-ticket tools (59000/50000/90000/20000/20000 atomic).
+// of the five higher-ticket tools (59000/50000/30000/20000/20000 atomic).
 export const EXPECTED_NETWORK = "eip155:8453"; // Base
 export const EXPECTED_ASSET = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"; // USDC on Base
 export const EXPECTED_PAY_TO = "0xe6b3a8a917223549a4AD858a63318779ED41DfC8";
@@ -107,10 +107,10 @@ export const TOOLS = {
                amount_cents: 125000, currency: "EUR",
                iban: "FR1420041010050500013M02606" } },
   product_feed_validator: {
-    route: "/v1/product-feed-validator", price_usdc: 0.09,
-    description: "Validate 1-5,000 buyer-supplied product-feed items in one call (2 MiB input, detail capped): duplicate/missing ids, price, currency, availability/condition, HTTPS links, GTIN checksum. Landing-page price/stock and channel approval are not checked; a ready score is not channel approval; fixes are proposals and prices are never auto-changed.",
+    route: "/v1/product-feed-validator", price_usdc: 0.03,
+    description: "Validate 1-5,000 buyer-supplied JSON product-feed items in one call (2 MiB input, detail capped): duplicate/missing ids, title/description (description required), price/sale_price + dates, strict ISO 4217 currency, availability/condition, HTTPS links, strict GTIN, brand/identifiers, shipping/returns; errors/warnings with suggestions. JSON only, no feed_text/feed_url; ready != channel approval; landing-page price/stock not checked; not a Google/Merchant Center validator; fixes are proposals and prices are never auto-changed.",
     example: { items: [{
-      id: "sku-001", title: "Example product", price: 49.99,
+      id: "sku-001", title: "Example product", description: "Durable example product with a clear plain-text description for merchant feed submission.", price: 49.99,
       currency: "EUR", availability: "in_stock", condition: "new",
       link: "https://example.com/products/sku-001",
       image_link: "https://example.com/images/sku-001.jpg",

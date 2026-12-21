@@ -66,14 +66,15 @@ Higher-ticket routes:
   payment authorization. Example:
   `examples/supplier-payment-preflight.mjs` (cap $0.06).
 - `POST https://api.xsi-ai.com/v1/product-feed-validator` —
-  0.09 USDC/call. Validate up to 5,000 buyer-supplied product-feed
-  items in one call: duplicate/missing ids, title, price/sale_price,
-  currency, availability/condition enums, HTTPS link/image_link, GTIN
-  checksum, shipping/returns. Buyer-supplied items only:
-  landing-page price/stock agreement and channel approval are not
-  checked, and a ready score is not channel approval. Fixes are
+  0.03 USDC/call. Validate up to 5,000 buyer-supplied product-feed
+  JSON items in one call (2 MiB): duplicate/missing ids,
+  title/description (description required), price/sale_price + sale
+  dates, strict ISO 4217 currency, availability/condition enums,
+  HTTPS link/image_link, strict GTIN, brand/identifiers,
+  shipping/returns; errors/warnings with suggestions. JSON items
+  only, no feed_text/feed_url; ready != channel approval; landing-page price/stock not checked; not a Google/Merchant Center validator. Fixes are
   proposals; prices are never auto-changed. Example:
-  `examples/product-feed-validator.mjs` (cap $0.10).
+  `examples/product-feed-validator.mjs` (cap $0.04).
 - `POST https://api.xsi-ai.com/v1/token-safety-base` —
   0.02 USDC/call. Verifiable Base token contract facts for one
   address. Facts only: not a trading signal, and no safety guarantee

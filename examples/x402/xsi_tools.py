@@ -2,7 +2,7 @@
 
 Twelve pay-per-call tools settled in USDC on Base via x402: featured 5,
 URL safety batch 25, and the higher-ticket supplier payment screen EU (0.059 USDC; advisory allow/review/block (allow only with trusted expectedIban match or buyer-supplied history; neither = review; expectedIban mismatch = block; IBAN EU27+GB/CH/NO); not KYB, not onboarding/AML compliance, not a payment authorization; unknowns: UN sanctions, IBAN account holder, directors/UBO, PEP sanctions, FR national freezes, invoice authenticity), supplier payment preflight
-(0.05 USDC), product feed validator (0.09), token safety Base (0.02)
+(0.05 USDC), product feed validator (0.03), token safety Base (0.02)
 and e-invoice diagnostic beta (0.02). Unpaid valid POST = HTTP 402 with
 the exact amount (free quote); invalid input = HTTP 400 free, before
 any payment, except a malformed e-invoice XML diagnostic, which may
@@ -39,7 +39,7 @@ from collections import namedtuple
 BASE = "https://api.xsi-ai.com"
 
 # Exact quote expectations, verified live 2026-12-21 on the free 402 of
-# the five higher-ticket tools (59000/50000/90000/20000/20000 atomic USDC).
+# the five higher-ticket tools (59000/50000/30000/20000/20000 atomic USDC).
 EXPECTED_NETWORK = "eip155:8453"  # Base
 EXPECTED_ASSET = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"  # USDC on Base
 EXPECTED_PAY_TO = "0xe6b3a8a917223549a4AD858a63318779ED41DfC8"
@@ -125,7 +125,7 @@ TOOLS = {
                     "amount_cents": 125000, "currency": "EUR",
                     "iban": "FR1420041010050500013M02606"}},
     "product_feed_validator": {
-        "route": "/v1/product-feed-validator", "price_usdc": 0.09,
+        "route": "/v1/product-feed-validator", "price_usdc": 0.03,
         "description": (
             "Validate 1-5,000 buyer-supplied product-feed items in one call "
             "(2 MiB input, detail capped): duplicate/missing ids, price, currency, "
@@ -134,7 +134,7 @@ TOOLS = {
             "not channel approval; fixes are proposals and prices are never "
             "auto-changed."),
         "example": {"items": [{
-            "id": "sku-001", "title": "Example product", "price": 49.99,
+            "id": "sku-001", "title": "Example product", "description": "Durable example product with a clear plain-text description for merchant feed submission.", "price": 49.99,
             "currency": "EUR", "availability": "in_stock", "condition": "new",
             "link": "https://example.com/products/sku-001",
             "image_link": "https://example.com/images/sku-001.jpg",

@@ -19,7 +19,7 @@
  },
  {
   "name": "product-feed-validator",
-  "price": "$0.09 per call",
+  "price": "$0.03 per call",
   "title": "Product Feed Validator (x402)",
   "what": "Validate up to 5,000 buyer-supplied feed items in one settlement: duplicate/missing ids, price/sale_price, currency, availability/condition, HTTPS links, GTIN checksum, brand+MPN, variants, shipping/returns; ready/block verdict, score, per-item errors, safe proposed fixes. Landing-page agreement and channel approval are not checked"
  },

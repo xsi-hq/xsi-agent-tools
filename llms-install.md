@@ -55,7 +55,7 @@ Higher-ticket routes (prices re-read from the live HTTP 402 before paying):
   IBAN format/length/mod-97 and related format checks only: no bank or
   account-holder verification. The allow/review/block decision is not a
   payment authorization.
-- `POST /v1/product-feed-validator` — $0.09/call (402 amount 90000).
+- `POST /v1/product-feed-validator` — $0.03/call (402 amount 30000), up to 5000 JSON items (2 MiB), description required, strict ISO 4217 currency; ready != channel approval; landing-page price/stock not checked; not a Google/Merchant Center validator.
   Validates buyer-supplied feed items; a ready verdict is not channel
   approval, landing-page agreement is not checked, and prices are never
   auto-changed (fixes are proposals).

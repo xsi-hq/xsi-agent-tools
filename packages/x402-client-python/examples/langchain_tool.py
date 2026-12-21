@@ -8,7 +8,7 @@ Install the framework yourself, e.g. ``pip install langchain-core``, then:
 
 Eight tools: company verify FR/EU by name (0.004 USDC, no SIREN needed;
 EU FSF + OFAC + UK Sanctions List entity names, UN unknown/not checked), URL safety batch 25 (0.012),
-invoice-to-pay dossier EU (0.09; advisory allow/review/block; not KYB, not onboarding, not a payment authorization, not an official EN 16931/Peppol validator; UN sanctions unknown, malformed XML rejected free (400)), supplier payment screen EU (0.059; advisory allow/review/block (allow only with trusted expectedIban match or buyer-supplied history; neither = review; expectedIban mismatch = block; IBAN EU27+GB/CH/NO); not KYB, not onboarding/AML compliance, not a payment authorization; unknowns: UN sanctions, IBAN account holder, directors/UBO, PEP sanctions, FR national freezes, invoice authenticity), supplier payment preflight (0.05), product feed validator (0.09),
+invoice-to-pay dossier EU (0.09; advisory allow/review/block; not KYB, not onboarding, not a payment authorization, not an official EN 16931/Peppol validator; UN sanctions unknown, malformed XML rejected free (400)), supplier payment screen EU (0.059; advisory allow/review/block (allow only with trusted expectedIban match or buyer-supplied history; neither = review; expectedIban mismatch = block; IBAN EU27+GB/CH/NO); not KYB, not onboarding/AML compliance, not a payment authorization; unknowns: UN sanctions, IBAN account holder, directors/UBO, PEP sanctions, FR national freezes, invoice authenticity), supplier payment preflight (0.05), product feed validator (0.03),
 token safety Base (0.02) and e-invoice diagnostic beta (0.02). Limits
 are in each tool description (from ``xsi_ai_x402.TOOLS``): supplier
 checks are format only, with no bank or account-holder verification,
@@ -307,7 +307,7 @@ def make_product_feed_validator_tool(
     budget: Optional[Budget] = None,
     idempotency_key: Optional[str] = None,
 ):
-    """Product feed validator (0.09 USDC/call) as a LangChain tool.
+    """Product feed validator (0.03 USDC/call) as a LangChain tool.
 
     Landing-page price/stock and channel approval are not checked; a
     ready score is not channel approval, fixes are proposals and prices
@@ -333,7 +333,7 @@ def make_product_feed_validator_tool(
         func=product_feed_validator,
         name="xsi_product_feed_validator",
         description=TOOLS["product_feed_validator"].description
-        + " Price 0.09 USDC per call via x402 on Base.",
+        + " Price 0.03 USDC per call via x402 on Base.",
         args_schema=ProductFeedValidatorInput,
     )
 

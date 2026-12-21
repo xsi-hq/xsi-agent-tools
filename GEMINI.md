@@ -39,8 +39,8 @@ routes (Google Ads rights, 5 BYOK) return 503 and are not sold.
   Format checks only: no bank or account-holder verification; the history
   is buyer-supplied and may be incomplete; the decision is not a payment
   authorization.
-- `POST https://api.xsi-ai.com/v1/product-feed-validator` — $0.09/call
-  (402 amount `90000`). Up to 5,000 buyer-supplied feed items (JSON body
+- `POST https://api.xsi-ai.com/v1/product-feed-validator` — $0.03/call
+  (402 amount `30000`). Up to 5,000 buyer-supplied JSON feed items (JSON body
   max 2 MiB, detail capped at 500): duplicate/missing ids, title,
   price/sale_price, currency, availability/condition, HTTPS link/image_link,
   GTIN checksum, brand+MPN, variant, shipping/returns; verdict ready/block

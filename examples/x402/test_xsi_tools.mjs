@@ -7,7 +7,7 @@ const EXPECTED = {
   company_verify_fr_eu: 4000, hacker_news: 5000,
   url_safety_preflight: 4000, url_safety_batch_25: 12000,
   eu_vat_verify: 2000, domain_rdap: 2000,
-  invoice_to_pay_dossier_eu: 90000, supplier_payment_screen_eu: 59000, supplier_payment_preflight: 50000, product_feed_validator: 90000,
+  invoice_to_pay_dossier_eu: 90000, supplier_payment_screen_eu: 59000, supplier_payment_preflight: 50000, product_feed_validator: 30000,
   token_safety_base: 20000, einvoice_diagnostic: 20000,
 };
 
@@ -74,7 +74,7 @@ test("quote mismatch and cap refuse pay; budget is shared", async () => {
     /price cap exceeded/);
   assert.equal(paid, 0);
 
-  const budget = new Budget(0.14); // supplier 0.05 + feed 0.09 exactly
+  const budget = new Budget(0.08); // supplier 0.05 + feed 0.03 exactly
   const okFetch = (amount) => {
     let calls = 0;
     return async () => (++calls === 1 ? quote402(amount)()
@@ -83,7 +83,7 @@ test("quote mismatch and cap refuse pay; budget is shared", async () => {
   await callTool("supplier_payment_preflight", TOOLS.supplier_payment_preflight.example,
     { fetchImpl: okFetch(50000), pay, budget });
   await callTool("product_feed_validator", TOOLS.product_feed_validator.example,
-    { fetchImpl: okFetch(90000), pay, budget });
+    { fetchImpl: okFetch(30000), pay, budget });
   assert.equal(budget.remainingUsdc, 0);
   await assert.rejects(
     () => callTool("token_safety_base", TOOLS.token_safety_base.example,

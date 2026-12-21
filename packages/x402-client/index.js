@@ -135,14 +135,15 @@ export const TOOLS = {
   },
   product_feed_validator: {
     route: "/v1/product-feed-validator",
-    priceUsdc: 0.09,
+    priceUsdc: 0.03,
     description:
-      "Validate up to 5,000 buyer-supplied product-feed items in one call (2 MiB input, detail capped): duplicate/missing ids, price, currency, availability/condition, HTTPS links, GTIN checksum. Landing-page price/stock and channel approval are not checked; a ready score is not channel approval; fixes are proposals and prices are never auto-changed.",
+      "Validate up to 5,000 buyer-supplied product-feed items in one call (2 MiB input, detail capped): duplicate/missing ids, title/description (description required), price/sale_price + sale dates, strict ISO 4217 currency, availability/condition, HTTPS links, strict GTIN, brand/identifiers, shipping/returns; errors/warnings with suggestions. JSON items only, no feed_text/feed_url; ready != channel approval; landing-page price/stock not checked; not a Google/Merchant Center validator; fixes are proposals and prices are never auto-changed.",
     example: {
       items: [
         {
           id: "sku-001",
           title: "Example product",
+          description: "Durable example product with a clear plain-text description for merchant feed submission.",
           price: 49.99,
           currency: "EUR",
           availability: "in_stock",

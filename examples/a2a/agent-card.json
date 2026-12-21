@@ -3,7 +3,7 @@
   "name": "XSI-AI x402 API",
   "description": "Pay-per-call data and verification APIs for AI agents, sold only via x402 (USDC on Base, eip155:8453). Catalogue: 832 routes = 77 distinct products + 755 preset configurations. Unpaid valid POST to a product route returns HTTP 402 with the exact amount and recipient; structurally invalid input is rejected free (HTTP 400) before payment (except malformed/DOCTYPE/non-invoice e-invoice XML in a valid envelope: charged rejected diagnostic; invalid envelope/oversize free) and an empty discovery probe returns 402 without charge. Re-read the live HTTP 402 amount before authorizing any payment. Google Ads Transparency, ad-signals and 5 BYOK routes are paused/not sold (HTTP 503). Credit packs are no longer sold; existing credit balances remain usable with their API key.",
   "url": "https://api.xsi-ai.com/",
-  "version": "0.24.112",
+  "version": "0.24.113",
   "supportedInterfaces": [
     {
       "url": "https://api.xsi-ai.com/",
@@ -94,7 +94,7 @@
     {
       "id": "product-feed-validator",
       "name": "product-feed-validator",
-      "description": "Validate up to 5,000 buyer-supplied product-feed items in one call (JSON body max 2 MiB): duplicate/missing ids, title, price/sale_price, currency, availability/condition enums, HTTPS link/image_link, GTIN checksum, brand+MPN fallback, variant color/size, shipping/returns presence; verdict ready/block, score, per-item errors/warnings (max 500 detailed) and safe proposed fixes. $0.09/call. Landing-page price/stock agreement and channel approval are not checked; ready is not channel approval. Fixes are proposals and prices are never auto-changed. Invalid input is rejected free (HTTP 400).",
+      "description": "Validate up to 5,000 buyer-supplied product-feed items in one call (JSON body max 2 MiB): duplicate/missing ids, title/description (description required), price/sale_price + sale dates, strict ISO 4217 currency, availability/condition, HTTPS links, strict GTIN, brand/identifiers, shipping/returns; verdict ready/block, score (warnings count), item errors/warnings with suggestions (max 500 detailed), safe proposed fixes. $0.03/call. JSON items only, no feed_text/feed_url; ready != channel approval; landing-page price/stock not checked; not a Google/Merchant Center validator. Fixes are proposals and prices are never auto-changed. Invalid input is rejected free (HTTP 400).",
       "tags": [
         "x402",
         "pay-per-call",
@@ -103,7 +103,7 @@
         "priority"
       ],
       "examples": [
-        "POST https://api.xsi-ai.com/v1/product-feed-validator {\"items\":[{\"id\":\"sku-001\",\"title\":\"Example product\",\"price\":49.99,\"currency\":\"EUR\",\"availability\":\"in_stock\",\"condition\":\"new\",\"link\":\"https://example.com/products/sku-001\",\"image_link\":\"https://example.com/images/sku-001.jpg\",\"gtin\":\"4006381333931\",\"brand\":\"ExampleBrand\",\"shipping\":\"5.99 EUR\",\"returns\":\"30 days\"}]} -> HTTP 402 amount 90000 micro-USDC (0.09 USD), then retry with x402 payment"
+        "POST https://api.xsi-ai.com/v1/product-feed-validator {\"items\":[{\"id\":\"sku-001\",\"title\":\"Example product\",\"description\":\"Durable example product with a clear plain-text description for merchant feed submission.\",\"price\":49.99,\"currency\":\"EUR\",\"availability\":\"in_stock\",\"condition\":\"new\",\"link\":\"https://example.com/products/sku-001\",\"image_link\":\"https://example.com/images/sku-001.jpg\",\"gtin\":\"4006381333931\",\"brand\":\"ExampleBrand\",\"shipping\":\"5.99 EUR\",\"returns\":\"30 days\"}]} -> HTTP 402 amount 30000 micro-USDC (0.03 USD), then retry with x402 payment"
       ],
       "inputModes": [
         "application/json"

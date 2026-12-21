@@ -49,7 +49,7 @@ Ready-to-submit OpenAPI definition for the APIs.guru OpenAPI Directory
 | `POST /v1/invoice-to-pay-dossier-eu` | 0.09 | 90000 |
 | `POST /v1/supplier-payment-screen-eu` | 0.059 | 59000 |
 | `POST /v1/supplier-payment-preflight` | 0.05 | 50000 |
-| `POST /v1/product-feed-validator` | 0.09 | 90000 |
+| `POST /v1/product-feed-validator` | 0.03 | 30000 |
 | `POST /v1/token-safety-base` | 0.02 | 20000 |
 | `POST /v1/einvoice-diagnostic` | 0.02 | 20000 |
 
@@ -61,7 +61,7 @@ Only live purchasable routes are included. UN sanctions lists are
 For each of the 8 original paths: POST with the spec example body returned
 `402` with the exact amount above on `eip155:8453`, and POST `{}` returned
 `400`. 16/16 checks passed (2026-12-20). The 5 higher-ticket paths were re-probed the same way on 2026-12-21: example bodies returned `402` with
-amounts 59000/50000/90000/20000/20000 and POST `{}` returned `400`.
+amounts 59000/50000/30000/20000/20000 and POST `{}` returned `400`.
 Limits stay explicit: invoice-to-pay-dossier-eu: Invoice-to-pay dossier (EU), one settlement: advisory allow/review/block before paying 1 buyer-supplied UBL/CII e-invoice XML (max 512 KiB) - deterministic extraction (supplier, VAT/SIREN, masked IBAN, totals) + 64-rule (incl. BT-151) beta e-invoice diagnostic + company/sanctions (EU FSF + OFAC + UK Sanctions List entity names; UN unknown, not checked) + VIES + XML-to-payment cross-checks (allow only on trusted expectedIban match; no expectedIban = review, IBAN ownership unverified; expectedIban mismatch = block; optional expectedAmount/expectedCurrency mismatch = block; IBAN EU27+GB/CH/NO; IBAN-country mismatch = review). Not KYB, not onboarding, not a payment authorization, not an official EN 16931/Peppol validator. Malformed/DOCTYPE/non-invoice XML and invalid envelope rejected free (400) before payment; any attempted section failure/partial is not settled, retry free. Price check 2026-12-21: Apivend invoice-preflight was $0.25 (402 re-read, A/B benchmark delivered); XSI $0.09 is priced lower for a narrower scope (64-rule beta subset incl. BT-151, not official EN 16931 Schematron validation; no PDF Factur-X; UK Sanctions List entity names screened since 2026-12-21) - not a like-for-like validation claim. supplier-payment-screen-eu is advisory allow/review/block (allow only with trusted expectedIban match or buyer-supplied history; neither = review; expectedIban mismatch = block; IBAN EU27+GB/CH/NO); not KYB, not onboarding/AML compliance, not a payment authorization; unknowns: UN sanctions, IBAN account holder, directors/UBO, PEP sanctions, FR national freezes, invoice authenticity; supplier-payment-preflight is format checks only (no
 bank or account-holder verification), product-feed-validator `ready` is not
 channel approval, token-safety-base is facts only (not a trading signal or
