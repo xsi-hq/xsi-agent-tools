@@ -5,7 +5,9 @@ URL safety batch 25, and the higher-ticket supplier payment preflight
 (0.05 USDC), product feed validator (0.09), token safety Base (0.02)
 and e-invoice diagnostic beta (0.02). Unpaid valid POST = HTTP 402 with
 the exact amount (free quote); invalid input = HTTP 400 free, before
-any payment. Paused, not sold (HTTP 503, do not send payment): Google
+any payment, except a malformed e-invoice XML diagnostic, which may
+be billable per GET /v1/refunds (empty/invalid envelope is free).
+Paused, not sold (HTTP 503, do not send payment): Google
 Ads Transparency, ad-signals and the 5 BYOK routes - absent from TOOLS.
 
 This module does NOT sign payments and never holds keys: inject a

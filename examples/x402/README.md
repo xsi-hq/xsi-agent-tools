@@ -6,7 +6,9 @@ the higher-ticket supplier payment preflight, product feed validator, token
 safety (Base) and e-invoice diagnostic (beta). No account or API key needed,
 pay per call only: POST a JSON payload, an unpaid call returns HTTP 402 with
 the exact amount (free quote), retry with your x402 payment headers. Invalid
-input is rejected free (400) before any charge. Prices verified live on
+input is rejected free (400) before any charge, except a malformed
+e-invoice XML diagnostic, which may be billable (see its row below and
+`GET /v1/refunds`); an empty/invalid envelope is free. Prices verified live on
 2026-12-21 (unpaid POST = HTTP 402 exact amount, empty input = HTTP 400;
 re-run `python3 verify_quotes.py`). Paused, not sold (HTTP 503, do not send
 payment): Google Ads Transparency, ad-signals and the 5 BYOK routes.
@@ -137,6 +139,7 @@ Every response is designed for the next call: batch inputs (1–5 items on
 VAT/RDAP/URL-safety at the same per-call price, up to 5,000 feed items in
 one validator call), `relatedCalls`/`nextInput` hints in payloads, and stable
 routes/prices — poll `list_xsi_tools` or the 402 amount to detect any change
-before paying. Errors and invalid input are never charged.
+before paying. Errors and invalid input are never charged, except the
+disclosed malformed e-invoice XML diagnostic (see `GET /v1/refunds`).
 
 Catalog: https://xsi-ai.com/llms.txt · OpenAPI priority (14 tools): https://api.xsi-ai.com/openapi-priority.json · Signed Ed25519 proof, verify free: `POST https://api.xsi-ai.com/v1/verify-proof` (JWKS https://api.xsi-ai.com/.well-known/jwks.json).
