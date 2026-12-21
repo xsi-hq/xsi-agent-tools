@@ -2,7 +2,7 @@
   "version": 1,
   "x402Version": 2,
   "name": "XSI-AI x402 API",
-  "description": "Pay-per-call pre-flight checks for AI agents, USDC on Base via x402: FR/EU company verification by name (no SIREN needed, UN sanctions unknown/not checked) $0.004, export-QA batch $0.015, prompt-injection scanner batch-20 $0.015, URL safety batch-25 $0.012, EU VAT (VIES) verify $0.002, domain RDAP $0.002. Higher-ticket checks: supplier payment preflight $0.05, product feed validator $0.09, token safety and e-invoice diagnostic (beta) $0.02. Structurally invalid input is rejected free (400) before payment; malformed e-invoice XML returns a charged rejected diagnostic; an unpaid valid POST returns HTTP 402 with the exact amount. Support: bilal@xsi-ai.com. Full catalog: https://api.xsi-ai.com/llms.txt",
+  "description": "Pay-per-call pre-flight checks for AI agents, USDC on Base via x402: FR/EU company verification by name (no SIREN needed, UN sanctions unknown/not checked) $0.004, export-QA batch $0.015, prompt-injection scanner batch-20 $0.015, URL safety batch-25 $0.012, EU VAT (VIES) verify $0.002, domain RDAP $0.002. Higher-ticket checks: supplier payment screen EU $0.059 (advisory allow/review/block; not KYB, not onboarding/AML compliance, not a payment authorization; unknowns: UN sanctions, IBAN account holder, directors/UBO, UK/PEP sanctions, FR national freezes, invoice authenticity), supplier payment preflight $0.05, product feed validator $0.09, token safety and e-invoice diagnostic (beta) $0.02. Structurally invalid input is rejected free (400) before payment; malformed e-invoice XML returns a charged rejected diagnostic; an unpaid valid POST returns HTTP 402 with the exact amount. Support: bilal@xsi-ai.com. Full catalog: https://api.xsi-ai.com/llms.txt",
   "facilitator": "https://api.cdp.coinbase.com/platform/v2/x402",
   "baseUrl": "https://api.xsi-ai.com",
   "base_url": "https://api.xsi-ai.com",
@@ -25,6 +25,16 @@
       "description": "Verify a French/EU company by company name (no SIREN needed), or by SIREN/SIRET or LEI. Example {\"name\":\"DANONE\"}. Returns SIRENE registry status, head-office SIRET and GLEIF LEI, plus EU FSF and OFAC sanctions screening with per-check evidence. UN sanctions lists are unknown/not checked, never reported as no_match. $0.004/call in USDC on Base via x402. Invalid input is rejected free (400) before payment.",
       "price": "0.004",
       "priceUsdc": "0.004",
+      "currency": "USDC"
+    },
+    {
+      "name": "supplier-payment-screen-eu",
+      "method": "POST",
+      "path": "/v1/supplier-payment-screen-eu",
+      "url": "https://api.xsi-ai.com/v1/supplier-payment-screen-eu",
+      "description": "Use when an agent must screen one supplier invoice before paying it or changing bank details. One settlement: required payment (IBAN format/length/mod-97 18 countries masked, optional RF checksum, duplicate fingerprint and amount anomaly vs buyer-supplied history max 500, due-date age) + company (FR/EU registry/LEI by name, no SIREN needed, or SIREN/LEI; EU FSF + OFAC sanctions); optional vat (VIES), domains (RDAP 1-5), urls (URL safety 1-5). $0.059/call in USDC on Base via x402. Advisory allow/review/block; not KYB, not onboarding/AML compliance, not a payment authorization; unknowns: UN sanctions, IBAN account holder, directors/UBO, UK/PEP sanctions, FR national freezes, invoice authenticity. Structurally invalid input is rejected free (400) before payment. Example {\"payment\":{\"supplier_id\":\"acme-sas\",\"invoice_number\":\"INV-2026-001\",\"amount_cents\":125000,\"currency\":\"EUR\",\"iban\":\"FR1420041010050500013M02606\"},\"company\":{\"name\":\"DANONE\"},\"vat\":{\"countryCode\":\"FR\",\"vatNumber\":\"27552032534\"},\"domains\":[\"danone.com\"],\"urls\":[\"https://www.danone.com/\"]}.",
+      "price": "0.059",
+      "priceUsdc": "0.059",
       "currency": "USDC"
     },
     {

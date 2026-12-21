@@ -16,6 +16,7 @@ const AMOUNT_BY_PATH = new Map([
   ["/v1/url-safety-batch-25", "12000"],
   ["/v1/actors/prompt-injection-scanner-batch-20", "15000"],
   ["/v1/export-qa-batch", "15000"],
+  ["/v1/supplier-payment-screen-eu", "59000"],
   ["/v1/supplier-payment-preflight", "50000"],
   ["/v1/product-feed-validator", "90000"],
 ]);
@@ -54,6 +55,16 @@ const fakePayFetch = async (url, init = {}) => {
 const exportJobs = [
   { preset: "tool-crm-deal-pipeline-export-qa", records: [{ dealId: "ex-001" }] },
 ];
+const screenValid = {
+  payment: {
+    supplier_id: "acme-sas", invoice_number: "INV-2026-001", amount_cents: 125000,
+    currency: "EUR", iban: "FR1420041010050500013M02606",
+  },
+  company: { name: "DANONE" },
+  vat: { countryCode: "FR", vatNumber: "27552032534" },
+  domains: ["danone.com"],
+  urls: ["https://www.danone.com/"],
+};
 const supplierValid = {
   supplier_id: "acme-sas", invoice_number: "INV-2026-001", amount_cents: 125000,
   currency: "EUR", iban: "FR1420041010050500013M02606",
@@ -64,13 +75,13 @@ const tooManyRecords = [
   { preset: "tool-crm-deal-pipeline-export-qa", records: Array.from({ length: 101 }, (_, i) => ({ dealId: `ex-${i}` })) },
 ];
 
-// --- ElizaOS: 6 actions ---
+// --- ElizaOS: 7 actions ---
 const { createXsiElizaPlugin } = await import("./dist/elizaos-xsi.js");
 const plugin = createXsiElizaPlugin({ payFetch: fakePayFetch });
 assert.equal(plugin.name, "xsi-ai-x402");
 assert.deepEqual(
   plugin.actions.map((a) => a.name),
-  ["XSI_COMPANY_VERIFY", "XSI_URL_SAFETY_BATCH_25", "XSI_PROMPT_INJECTION_BATCH_20", "XSI_EXPORT_QA_BATCH", "XSI_SUPPLIER_PAYMENT_PREFLIGHT", "XSI_PRODUCT_FEED_VALIDATOR"],
+  ["XSI_COMPANY_VERIFY", "XSI_URL_SAFETY_BATCH_25", "XSI_PROMPT_INJECTION_BATCH_20", "XSI_EXPORT_QA_BATCH", "XSI_SUPPLIER_PAYMENT_SCREEN_EU", "XSI_SUPPLIER_PAYMENT_PREFLIGHT", "XSI_PRODUCT_FEED_VALIDATOR"],
 );
 for (const action of plugin.actions) {
   assert.ok(Array.isArray(action.similes) && action.similes.length > 0, `${action.name} similes`);
@@ -81,6 +92,7 @@ const elizaValid = [
   { urls: ["https://example.com"] },
   { urls: ["https://example.com/"], includeCleanedText: false },
   { jobs: exportJobs },
+  screenValid,
   supplierValid,
   feedValid,
 ];
@@ -89,10 +101,11 @@ const elizaInvalid = [
   { urls: ["http://example.com"] },
   { urls: [] },
   { jobs: tooManyRecords },
+  { payment: { ...screenValid.payment, amount_cents: 0 }, company: screenValid.company },
   { ...supplierValid, amount_cents: 0 },
   tooManyItems,
 ];
-for (let i = 0; i < 6; i += 1) {
+for (let i = 0; i < 7; i += 1) {
   const action = plugin.actions[i];
   const beforeQuote = quoteCalls;
   const beforePay = payCalls;
@@ -110,23 +123,24 @@ for (let i = 0; i < 6; i += 1) {
   console.log(`PASS eliza invalid-unpaid ${action.name}`);
 }
 
-// --- OpenAI Agents SDK: 6 tools ---
+// --- OpenAI Agents SDK: 7 tools ---
 const { Agent, RunContext } = await import("@openai/agents");
 const { xsiOpenAiTools } = await import("./dist/openai-agents-xsi.js");
 const tools = xsiOpenAiTools({ payFetch: fakePayFetch });
 assert.deepEqual(
   tools.map((t) => t.name),
-  ["xsi_company_verify", "xsi_url_safety_batch_25", "xsi_prompt_injection_batch_20", "xsi_export_qa_batch", "xsi_supplier_payment_preflight", "xsi_product_feed_validator"],
+  ["xsi_company_verify", "xsi_url_safety_batch_25", "xsi_prompt_injection_batch_20", "xsi_export_qa_batch", "xsi_supplier_payment_screen_eu", "xsi_supplier_payment_preflight", "xsi_product_feed_validator"],
 );
 const agent = new Agent({ name: "xsi-ci-smoke", instructions: "smoke only", tools });
-assert.equal(agent.tools.length, 6);
-console.log("PASS openai Agent construction with 6 tools");
+assert.equal(agent.tools.length, 7);
+console.log("PASS openai Agent construction with 7 tools");
 
 const openAiValid = [
   { name: "DANONE", siren: null, lei: null, idempotencyKey: null },
   { urls: ["https://example.com"], idempotencyKey: null },
   { urls: ["https://example.com/"], includeCleanedText: false, idempotencyKey: null },
   { jobs: exportJobs, idempotencyKey: null },
+  { ...screenValid, idempotencyKey: null },
   { ...supplierValid, rf_reference: null, due_date: null, history: null, idempotencyKey: null },
   { ...feedValid, idempotencyKey: null },
 ];
@@ -135,6 +149,7 @@ const openAiInvalid = [
   { urls: ["http://example.com"], idempotencyKey: null },
   { urls: [], includeCleanedText: false, idempotencyKey: null },
   { jobs: tooManyRecords, idempotencyKey: null },
+  { payment: { ...screenValid.payment, amount_cents: 12.5 }, company: screenValid.company, vat: null, domains: null, urls: null, idempotencyKey: null },
   { ...supplierValid, amount_cents: 12.5, rf_reference: null, due_date: null, history: null, idempotencyKey: null },
   { ...tooManyItems, idempotencyKey: null },
 ];
@@ -146,7 +161,7 @@ function parseResult(result) {
   return result;
 }
 
-for (let i = 0; i < 6; i += 1) {
+for (let i = 0; i < 7; i += 1) {
   const tool = tools[i];
   const beforeQuote = quoteCalls;
   const beforePay = payCalls;
@@ -170,6 +185,6 @@ for (let i = 0; i < 6; i += 1) {
   console.log(`PASS openai invalid-unpaid ${tool.name}`);
 }
 
-assert.equal(quoteCalls, 12, "exactly 12 free quotes (valid inputs only)");
-assert.equal(payCalls, 12, "exactly 12 fake paid calls (valid inputs only)");
-console.log(`SMOKE PASS eliza=6+6 openai=6+6 quotes=${quoteCalls} fakePaid=${payCalls} paidPaths=${paidPaths.join(",")}`);
+assert.equal(quoteCalls, 14, "exactly 14 free quotes (valid inputs only)");
+assert.equal(payCalls, 14, "exactly 14 fake paid calls (valid inputs only)");
+console.log(`SMOKE PASS eliza=7+7 openai=7+7 quotes=${quoteCalls} fakePaid=${payCalls} paidPaths=${paidPaths.join(",")}`);

@@ -1,8 +1,8 @@
 {
   "name": "xsi-ai-x402",
   "displayName": "XSI-AI x402 tools",
-  "version": "1.5.1",
-  "description": "Read-only MCP discovery (priority + featured tools) and price estimation for XSI-AI pay-per-call x402 APIs (catalogue 830 routes = 75 products + 755 presets, USDC on Base, no account or API key for discovery). Higher-ticket routes: supplier-payment-preflight $0.05/call (IBAN format/length/mod-97 only, no bank or account-holder verification, decision is not a payment authorization), product-feed-validator $0.09/call (ready is not channel approval; landing-page agreement not checked; fixes are proposals, prices never auto-changed), token-safety-base $0.02/call (facts only, not a trading signal or safety guarantee), einvoice-diagnostic beta $0.02/call (59-rule subset, not full EN 16931/XRechnung/Peppol/Factur-X validation; malformed/DOCTYPE/non-invoice XML in a valid envelope returns a charged rejected diagnostic, invalid envelope/oversize is rejected free). Execution is a POST to the product route and requires an x402-capable client and a Base USDC wallet; unpaid returns HTTP 402, re-read the live 402 amount before signing. Invalid input is rejected free (HTTP 400) before payment, except the charged e-invoice diagnostic above. Paused routes (Google Ads rights, 5 BYOK) return 503 and are not sold.",
+  "version": "1.5.2",
+  "description": "Read-only MCP discovery (priority + featured tools) and price estimation for XSI-AI pay-per-call x402 APIs (catalogue 831 routes = 76 products + 755 presets, USDC on Base, no account or API key for discovery). Higher-ticket routes: supplier-payment-screen-eu $0.059/call (advisory allow/review/block; not KYB, not onboarding/AML compliance, not a payment authorization; unknowns: UN sanctions, IBAN account holder, directors/UBO, UK/PEP sanctions, FR national freezes, invoice authenticity), supplier-payment-preflight $0.05/call (IBAN format/length/mod-97 only, no bank or account-holder verification, decision is not a payment authorization), product-feed-validator $0.09/call (ready is not channel approval; landing-page agreement not checked; fixes are proposals, prices never auto-changed), token-safety-base $0.02/call (facts only, not a trading signal or safety guarantee), einvoice-diagnostic beta $0.02/call (59-rule subset, not full EN 16931/XRechnung/Peppol/Factur-X validation; malformed/DOCTYPE/non-invoice XML in a valid envelope returns a charged rejected diagnostic, invalid envelope/oversize is rejected free). Execution is a POST to the product route and requires an x402-capable client and a Base USDC wallet; unpaid returns HTTP 402, re-read the live 402 amount before signing. Invalid input is rejected free (HTTP 400) before payment, except the charged e-invoice diagnostic above. Paused routes (Google Ads rights, 5 BYOK) return 503 and are not sold.",
   "author": {
     "name": "XSI-AI",
     "email": "bilal@xsi-ai.com"
@@ -24,6 +24,7 @@
   "category": "developer-tools",
   "mcpServers": "./mcp.json",
   "skills": [
+    "./skills/supplier-payment-screen-eu/",
     "./skills/supplier-payment-preflight/",
     "./skills/product-feed-validator/",
     "./skills/token-safety-base/",

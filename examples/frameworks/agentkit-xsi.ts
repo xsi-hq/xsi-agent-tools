@@ -5,7 +5,7 @@
 // NOTE: payment uses a dedicated low-balance Base wallet from EVM_PRIVATE_KEY
 // (server-side only), NOT the AgentKit wallet provider: x402 signing needs an
 // EVM signer, which CDP/smart wallets do not expose as a raw key. Per-tool
-// cap = exact listed price ($0.004-$0.09, 8 actions), aggregate budget
+// cap = exact listed price ($0.004-$0.09, 9 actions), aggregate budget
 // XSI_MAX_TOTAL_USD (default $1 per process), quote asserted first.
 // Usage:
 //   const agentKit = await AgentKit.from({ walletProvider, actionProviders: [xsiActionProvider()] });
@@ -85,6 +85,22 @@ const SupplierSchema = z.object({
     .describe("Optional buyer-supplied prior invoices for duplicate/anomaly checks (max 500, not stored)"),
   idempotencyKey: idem,
 });
+const SupplierScreenSchema = z.object({
+  payment: SupplierSchema.omit({ idempotencyKey: true }),
+  company: z.object({
+    name: z.string().min(1).optional(),
+    siren: z.string().regex(/^\d{9}$/).optional(),
+    lei: z.string().length(20).optional(),
+  }).refine((v) => v.name || v.siren || v.lei, "Provide company name, siren or lei"),
+  vat: z.object({
+    countryCode: z.string().regex(/^[A-Z]{2}$/),
+    vatNumber: z.string().min(1).max(32),
+    expectedName: z.string().max(200).optional(),
+  }).optional(),
+  domains: z.array(z.string().min(1)).min(1).max(5).optional(),
+  urls: z.array(httpsUrl).min(1).max(5).optional(),
+  idempotencyKey: idem,
+});
 const ProductFeedSchema = z.object({
   items: z.array(z.record(z.string(), z.unknown())).min(1).max(5000)
     .refine((v) => new TextEncoder().encode(JSON.stringify(v)).byteLength <= 2 * 1024 * 1024, "items JSON must be <= 2 MiB")
@@ -126,6 +142,12 @@ class XsiActionProvider extends ActionProvider<WalletProvider> {
     return JSON.stringify(await callTool(XSI_TOOLS.exportQaBatch, { jobs: args.jobs }, this.pay(XSI_TOOLS.exportQaBatch), args.idempotencyKey));
   }
 
+
+  @CreateAction({ name: "xsi_supplier_payment_screen_eu", description: XSI_TOOLS.supplierPaymentScreenEu.description, schema: SupplierScreenSchema })
+  async supplierPaymentScreenEu(args: z.infer<typeof SupplierScreenSchema>): Promise<string> {
+    const { idempotencyKey, ...body } = args;
+    return JSON.stringify(await callTool(XSI_TOOLS.supplierPaymentScreenEu, body, this.pay(XSI_TOOLS.supplierPaymentScreenEu), idempotencyKey));
+  }
 
   @CreateAction({ name: "xsi_supplier_payment_preflight", description: XSI_TOOLS.supplierPaymentPreflight.description, schema: SupplierSchema })
   async supplierPaymentPreflight(args: z.infer<typeof SupplierSchema>): Promise<string> {

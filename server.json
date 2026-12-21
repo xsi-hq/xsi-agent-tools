@@ -1,9 +1,9 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.xsi-hq/xsi-agent-tools",
-  "title": "XSI-AI x402 tools (830 routes = 75 products + 755 presets)",
-  "description": "x402 APIs: supplier payment preflight, feed validator, company verify. USDC on Base.",
-  "version": "1.5.1",
+  "title": "XSI-AI x402 tools (831 routes = 76 products + 755 presets)",
+  "description": "x402 APIs: supplier payment screen EU, supplier payment preflight, feed validator, company verify. USDC on Base.",
+  "version": "1.5.2",
   "websiteUrl": "https://xsi-ai.com/",
   "repository": {
     "url": "https://github.com/xsi-hq/xsi-agent-tools",
@@ -28,7 +28,7 @@
     "io.modelcontextprotocol.registry/publisher-provided": {
       "channel": "x402 only (USDC on Base); no account, no API key, no subscription",
       "mcpRole": "Read-only free discovery (list_xsi_tools) and price estimation (estimate_xsi_cost). Execution is a POST to the product route; unpaid returns HTTP 402. Invalid envelope/input is rejected free (400) before payment, except malformed/DOCTYPE/non-invoice e-invoice XML, which returns a charged rejected diagnostic (see higherTicketRoutes).",
-      "catalogue": "830 routes = 75 products + 755 preset configurations (presets are not distinct products)",
+      "catalogue": "831 routes = 76 products + 755 preset configurations (presets are not distinct products)",
       "discovery": "https://api.xsi-ai.com/.well-known/x402",
       "openapi": "https://api.xsi-ai.com/openapi-priority.json",
       "llms": "https://xsi-ai.com/llms.txt",
@@ -41,12 +41,14 @@
         "domain-rdap": 0.002
       },
       "higherTicketPricesUsdcPerCallVerifiedLive2026-12-21": {
+        "supplier-payment-screen-eu": 0.059,
         "supplier-payment-preflight": 0.05,
         "product-feed-validator": 0.09,
         "token-safety-base": 0.02,
         "einvoice-diagnostic-beta": 0.02
       },
       "higherTicketRoutes": {
+        "supplier-payment-screen-eu": "POST https://api.xsi-ai.com/v1/supplier-payment-screen-eu — Use when an agent must screen one supplier invoice before paying it or changing bank details. One settlement: required payment (IBAN format/length/mod-97 18 countries masked, optional RF checksum, duplicate fingerprint and amount anomaly vs buyer-supplied history max 500, due-date age) + company (FR/EU registry/LEI by name, no SIREN needed, or SIREN/LEI; EU FSF + OFAC sanctions); optional vat (VIES), domains (RDAP 1-5), urls (URL safety 1-5). $0.059/call in USDC on Base via x402. Advisory allow/review/block; not KYB, not onboarding/AML compliance, not a payment authorization; unknowns: UN sanctions, IBAN account holder, directors/UBO, UK/PEP sanctions, FR national freezes, invoice authenticity. Structurally invalid input is rejected free (400) before payment. Example: {\"payment\":{\"supplier_id\":\"acme-sas\",\"invoice_number\":\"INV-2026-001\",\"amount_cents\":125000,\"currency\":\"EUR\",\"iban\":\"FR1420041010050500013M02606\"},\"company\":{\"name\":\"DANONE\"},\"vat\":{\"countryCode\":\"FR\",\"vatNumber\":\"27552032534\"},\"domains\":[\"danone.com\"],\"urls\":[\"https://www.danone.com/\"]}",
         "supplier-payment-preflight": "POST https://api.xsi-ai.com/v1/supplier-payment-preflight — 1 buyer-supplied supplier invoice payment: IBAN format/length/mod-97 (18 IBAN countries), optional RF reference checksum, duplicate fingerprint and amount anomaly vs buyer-supplied history (max 500), due-date age; decision allow/review/block with named reasons. Format checks only: no bank or account-holder verification; decision is not a payment authorization.",
         "product-feed-validator": "POST https://api.xsi-ai.com/v1/product-feed-validator — up to 5,000 buyer-supplied feed items (JSON body max 2 MiB, detail capped at 500): duplicate/missing ids, title, price/sale_price, currency, availability/condition, HTTPS link/image_link, GTIN checksum, brand+MPN, variant, shipping/returns; verdict ready/block with score and proposed fixes (prices never auto-changed). Landing-page agreement and channel approval are not checked; ready is not channel approval.",
         "token-safety-base": "POST https://api.xsi-ai.com/v1/token-safety-base — 1 Base token address {\"address\":\"0x...\"}: pinned-block bytecode/proxy/owner/privileged-selector facts with explicit unknowns. Facts only: not a trading signal, not a safety guarantee; honeypot/liquidity/holders not measured.",

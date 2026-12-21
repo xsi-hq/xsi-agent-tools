@@ -1,6 +1,6 @@
 // Shared core for XSI-AI x402 tools — used by the framework adapters in
-// this folder (AgentKit, Vercel AI SDK and Mastra expose all 8 tools;
-// ElizaOS and OpenAI Agents SDK expose 6, incl. supplier/feed). No account
+// this folder (AgentKit, Vercel AI SDK and Mastra expose all 9 tools;
+// ElizaOS and OpenAI Agents SDK expose 7, incl. supplier screen/preflight/feed). No account
 // needed: each call
 // is paid per use in USDC on Base (eip155:8453) through x402.
 // Safety: callTool re-quotes for free and refuses to pay unless amount,
@@ -44,6 +44,25 @@ export const XSI_TOOLS = {
         preset: "tool-crm-deal-pipeline-export-qa",
         records: [{ dealId: "ex-001", stage: "example", ownerRef: "ex-001", amount: 10, probability: 10, expectedCloseAt: "2026-12-01", createdAt: "2026-12-01" }],
       }],
+    },
+  },
+  supplierPaymentScreenEu: {
+    path: "/v1/supplier-payment-screen-eu",
+    priceUsd: 0.059,
+    description:
+      "One-call pre-payment supplier screen (EU), one settlement: required payment (IBAN format/length/mod-97 masked, duplicate/anomaly vs buyer-supplied history) + company (FR/EU registry/LEI, EU FSF + OFAC sanctions); optional vat (VIES), domains (RDAP 1-5), urls (URL safety 1-5); advisory allow/review/block; not KYB, not onboarding/AML compliance, not a payment authorization; unknowns: UN sanctions, IBAN account holder, directors/UBO, UK/PEP sanctions, FR national freezes, invoice authenticity. Costs $0.059 per call.",
+    example: {
+      payment: {
+        supplier_id: "acme-sas",
+        invoice_number: "INV-2026-001",
+        amount_cents: 125000,
+        currency: "EUR",
+        iban: "FR1420041010050500013M02606",
+      },
+      company: { name: "DANONE" },
+      vat: { countryCode: "FR", vatNumber: "27552032534" },
+      domains: ["danone.com"],
+      urls: ["https://www.danone.com/"],
     },
   },
   supplierPaymentPreflight: {

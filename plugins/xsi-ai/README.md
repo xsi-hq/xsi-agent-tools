@@ -4,7 +4,7 @@ MCP-only plugin. It bundles no skills, commands, agents or hooks; it
 registers one remote MCP server for read-only discovery and price
 estimation. Execution is a paid x402 POST to the product route and requires an
 x402-capable client and a Base wallet holding USDC. No account or API key is
-needed for discovery. Catalogue: 830 routes = 75 products + 755 preset
+needed for discovery. Catalogue: 831 routes = 76 products + 755 preset
 configurations (presets are configurations of one engine, not distinct
 products), settled in USDC on Base (eip155:8453).
 
@@ -34,12 +34,12 @@ Server: `https://api.xsi-ai.com/mcp` (declared in `.mcp.json` as
 `xsi-ai-x402`, type `http`; the MCP plugin manifests point at that same
 `.mcp.json`).
 
-- `list_xsi_tools` — lists the 9 priority (Tier 1 non-featured) and 5
+- `list_xsi_tools` — lists the 10 priority (Tier 1 non-featured) and 5
   featured tools with x402 prices, product routes and examples. It does not
-  list the whole 830-route catalogue; the full catalogue is at
+  list the whole 831-route catalogue; the full catalogue is at
   https://xsi-ai.com/llms.txt and https://api.xsi-ai.com/llms-full.txt
 - `estimate_xsi_cost` — estimates the exact USDC cost for a purchasable
-  catalogue tool id and volume, including the four higher-ticket routes
+  catalogue tool id and volume, including the five higher-ticket routes
   below. Paused products return an error and no price.
 
 Neither tool runs a product or takes a payment.
@@ -51,6 +51,15 @@ Always re-read the live 402 amount, asset and recipient before signing; never
 transfer funds manually. Structurally invalid input (including `{}`) is
 rejected free with HTTP 400 before payment, except the charged e-invoice
 diagnostic noted below.
+
+### supplier-payment-screen-eu — $0.059/call (402 amount `59000`)
+
+`POST https://api.xsi-ai.com/v1/supplier-payment-screen-eu`
+
+One-call pre-payment supplier screen (EU) for 1 supplier invoice, one settlement: required payment (IBAN format/length/mod-97, duplicate/anomaly vs buyer-supplied history) + company (FR/EU registry/LEI, EU FSF + OFAC sanctions); optional vat (VIES), domains (RDAP 1-5), urls (URL safety 1-5); advisory allow/review/block; not KYB, not onboarding/AML compliance, not a payment authorization; unknowns: UN sanctions, IBAN account holder, directors/UBO, UK/PEP sanctions, FR national freezes, invoice authenticity. Required: `payment` + `company`; optional: `vat`, `domains`, `urls`.
+Example body (official example): `{"payment":{"supplier_id":"acme-sas","invoice_number":"INV-2026-001","amount_cents":125000,"currency":"EUR","iban":"FR1420041010050500013M02606"},"company":{"name":"DANONE"},"vat":{"countryCode":"FR","vatNumber":"27552032534"},"domains":["danone.com"],"urls":["https://www.danone.com/"]}`
+
+Skill: https://github.com/xsi-hq/xsi-agent-tools/blob/main/skills/supplier-payment-screen-eu/SKILL.md
 
 ### supplier-payment-preflight — $0.05/call (402 amount `50000`)
 
@@ -117,7 +126,7 @@ Skill: https://github.com/xsi-hq/xsi-agent-tools/blob/main/skills/einvoice-diagn
 Google Ads Transparency, ad-signals and the 5 BYOK routes are paused, return
 HTTP 503 and are not sold. Do not send payment for them. This plugin does not
 bundle the repository `skills/` directory, so paused skills are not loaded by
-installing it; use the four skill links above for the higher-ticket routes.
+installing it; use the five skill links above for the higher-ticket routes.
 
 ## Support
 

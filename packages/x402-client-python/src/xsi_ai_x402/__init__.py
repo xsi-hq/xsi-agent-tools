@@ -143,7 +143,28 @@ TOOLS: dict[str, ToolInfo] = {
         price_usdc=0.012,
         description="Screen 1-25 URLs in one settlement: block/warn/clear per URL.",
         example={"urls": ["http://github.com"]},
-    ),    "supplier_payment_preflight": ToolInfo(
+    ),
+    "supplier_payment_screen_eu": ToolInfo(
+        route="/v1/supplier-payment-screen-eu",
+        price_usdc=0.059,
+        description=(
+            "One-call pre-payment supplier screen (EU), one settlement: required payment (IBAN format/length/mod-97 masked, duplicate/anomaly vs buyer-supplied history) + company (FR/EU registry/LEI, EU FSF + OFAC sanctions); optional vat (VIES), domains (RDAP 1-5), urls (URL safety 1-5); advisory allow/review/block; not KYB, not onboarding/AML compliance, not a payment authorization; unknowns: UN sanctions, IBAN account holder, directors/UBO, UK/PEP sanctions, FR national freezes, invoice authenticity."
+        ),
+        example={
+            "payment": {
+                "supplier_id": "acme-sas",
+                "invoice_number": "INV-2026-001",
+                "amount_cents": 125000,
+                "currency": "EUR",
+                "iban": "FR1420041010050500013M02606",
+            },
+            "company": {"name": "DANONE"},
+            "vat": {"countryCode": "FR", "vatNumber": "27552032534"},
+            "domains": ["danone.com"],
+            "urls": ["https://www.danone.com/"],
+        },
+    ),
+"supplier_payment_preflight": ToolInfo(
         route="/v1/supplier-payment-preflight",
         price_usdc=0.05,
         description=(

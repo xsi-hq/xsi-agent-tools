@@ -8,9 +8,9 @@ Install the framework yourself, e.g. ``pip install autogen-core``, then:
     # Pass ``tools`` to an AutoGen agent / model client, or run one:
     #   await tools[0].run_json({"name": "DANONE"}, CancellationToken())
 
-Six tools: company verify FR/EU by name (0.004 USDC, no SIREN needed;
+Seven tools: company verify FR/EU by name (0.004 USDC, no SIREN needed;
 EU FSF + OFAC, UN unknown/not checked), URL safety batch 25 (0.012),
-supplier payment preflight (0.05), product feed validator (0.09),
+supplier payment screen EU (0.059; advisory allow/review/block; not KYB, not onboarding/AML compliance, not a payment authorization; unknowns: UN sanctions, IBAN account holder, directors/UBO, UK/PEP sanctions, FR national freezes, invoice authenticity), supplier payment preflight (0.05), product feed validator (0.09),
 token safety Base (0.02) and e-invoice diagnostic beta (0.02). Limits
 are in each tool description (from ``xsi_ai_x402.TOOLS``): supplier
 checks are format only, with no bank or account-holder verification,
@@ -117,6 +117,53 @@ def make_url_safety_batch_tool(
         description=TOOLS["url_safety_batch_25"].description
         + " Price 0.012 USDC per call via x402 on Base.",
         name="xsi_url_safety_batch_25",
+    )
+
+
+def make_supplier_payment_screen_eu_tool(
+    pay: Optional[Callable] = None,
+    budget: Optional[Budget] = None,
+    idempotency_key: Optional[str] = None,
+):
+    """Supplier payment screen EU (0.059 USDC/call) as an AutoGen FunctionTool.
+
+    advisory allow/review/block; not KYB, not onboarding/AML compliance, not a payment authorization; unknowns: UN sanctions, IBAN account holder, directors/UBO, UK/PEP sanctions, FR national freezes, invoice authenticity
+    """
+    from autogen_core.tools import FunctionTool
+
+    def supplier_payment_screen_eu(
+        payment: Annotated[
+            dict[str, Any],
+            "Required {supplier_id, invoice_number, amount_cents, currency, iban}.",
+        ],
+        company: Annotated[
+            dict[str, Any],
+            "Required {name} (no SIREN needed) or {siren} or {lei}.",
+        ],
+        vat: Annotated[
+            Optional[dict[str, Any]], "Optional {countryCode, vatNumber} (VIES)."
+        ] = None,
+        domains: Annotated[
+            Optional[list[str]], "Optional 1-5 domains (RDAP)."
+        ] = None,
+        urls: Annotated[
+            Optional[list[str]], "Optional 1-5 public URLs (URL safety)."
+        ] = None,
+    ) -> str:
+        body: dict[str, Any] = {"payment": payment, "company": company}
+        if vat is not None:
+            body["vat"] = vat
+        if domains is not None:
+            body["domains"] = domains
+        if urls is not None:
+            body["urls"] = urls
+        return _run("supplier_payment_screen_eu", body, pay, budget, idempotency_key)
+
+    return FunctionTool(
+        supplier_payment_screen_eu,
+        description=TOOLS["supplier_payment_screen_eu"].description
+        + " Price 0.059 USDC per call via x402 on Base.",
+        name="xsi_supplier_payment_screen_eu",
     )
 
 
@@ -268,15 +315,16 @@ def make_einvoice_diagnostic_tool(
 def make_tools(
     pay: Optional[Callable] = None, budget_usdc: Optional[float] = None
 ) -> list:
-    """All six XSI-AI tools, ready for an AutoGen agent's tool list.
+    """All seven XSI-AI tools, ready for an AutoGen agent's tool list.
 
-    ``budget_usdc`` creates one aggregate Budget shared by all six tools
+    ``budget_usdc`` creates one aggregate Budget shared by all seven tools
     for this process (see ``xsi_ai_x402.Budget`` limits).
     """
     budget = Budget(budget_usdc) if budget_usdc is not None else None
     return [
         make_company_verify_tool(pay, budget),
         make_url_safety_batch_tool(pay, budget),
+        make_supplier_payment_screen_eu_tool(pay, budget),
         make_supplier_payment_preflight_tool(pay, budget),
         make_product_feed_validator_tool(pay, budget),
         make_token_safety_base_tool(pay, budget),

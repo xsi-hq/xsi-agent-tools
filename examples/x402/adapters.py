@@ -1,8 +1,8 @@
 """LangChain adapter for XSI x402 tools (copy-paste example).
 
 Install the pinned framework yourself (not a dependency of this
-example): ``pip install langchain-core==1.9.5``. Ten tools are exposed,
-including supplier payment preflight (0.05 USDC), product feed
+example): ``pip install langchain-core==1.9.5``. Eleven tools are exposed,
+including supplier payment screen EU (0.059 USDC; advisory, not KYB/not onboarding/not a payment authorization), supplier payment preflight (0.05 USDC), product feed
 validator (0.09), token safety Base (0.02) and e-invoice diagnostic
 beta (0.02); each description carries its honest limits (format checks
 only / ready score is not channel approval / not a trading signal /

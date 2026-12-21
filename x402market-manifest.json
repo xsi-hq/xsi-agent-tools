@@ -2,7 +2,7 @@
   "version": 1,
   "x402Version": 2,
   "name": "XSI-AI x402 API",
-  "description": "Pre-flight trust, compliance and truth checks for AI agents. 830 routes = 75 products + 755 export-QA presets. Company verify FR/EU by name, no SIREN needed, $0.004/call; UN sanctions unknown/not checked. Batches $0.008-$0.015. USDC on Base via x402, no API key. Higher-ticket checks: supplier payment preflight $0.05, product feed validator $0.09, token safety and e-invoice diagnostic (beta) $0.02. Structurally invalid input is rejected free (400) before payment; malformed e-invoice XML returns a charged rejected diagnostic.",
+  "description": "Pre-flight trust, compliance and truth checks for AI agents. 831 routes = 76 products + 755 export-QA presets. Company verify FR/EU by name, no SIREN needed, $0.004/call; UN sanctions unknown/not checked. Batches $0.008-$0.015. USDC on Base via x402, no API key. Higher-ticket checks: supplier payment screen EU $0.059 (advisory allow/review/block; not KYB, not onboarding/AML compliance, not a payment authorization; unknowns: UN sanctions, IBAN account holder, directors/UBO, UK/PEP sanctions, FR national freezes, invoice authenticity), supplier payment preflight $0.05, product feed validator $0.09, token safety and e-invoice diagnostic (beta) $0.02. Structurally invalid input is rejected free (400) before payment; malformed e-invoice XML returns a charged rejected diagnostic.",
   "baseUrl": "https://api.xsi-ai.com",
   "base_url": "https://api.xsi-ai.com",
   "network": "eip155:8453",
@@ -15,6 +15,18 @@
     }
   },
   "tools": [
+    {
+      "name": "supplier-payment-screen-eu",
+      "method": "POST",
+      "path": "/v1/supplier-payment-screen-eu",
+      "url": "https://api.xsi-ai.com/v1/supplier-payment-screen-eu",
+      "description": "Use when an agent must screen one supplier invoice before paying it or changing bank details. One settlement: required payment (IBAN format/length/mod-97 18 countries masked, optional RF checksum, duplicate fingerprint and amount anomaly vs buyer-supplied history max 500, due-date age) + company (FR/EU registry/LEI by name, no SIREN needed, or SIREN/LEI; EU FSF + OFAC sanctions); optional vat (VIES), domains (RDAP 1-5), urls (URL safety 1-5). $0.059/call in USDC on Base via x402. Advisory allow/review/block; not KYB, not onboarding/AML compliance, not a payment authorization; unknowns: UN sanctions, IBAN account holder, directors/UBO, UK/PEP sanctions, FR national freezes, invoice authenticity. Structurally invalid input is rejected free (400) before payment.",
+      "price": "0.059",
+      "priceUsdc": "0.059",
+      "currency": "USDC",
+      "paid": true,
+      "body": "{\"payment\":{\"supplier_id\":\"acme-sas\",\"invoice_number\":\"INV-2026-001\",\"amount_cents\":125000,\"currency\":\"EUR\",\"iban\":\"FR1420041010050500013M02606\"},\"company\":{\"name\":\"DANONE\"},\"vat\":{\"countryCode\":\"FR\",\"vatNumber\":\"27552032534\"},\"domains\":[\"danone.com\"],\"urls\":[\"https://www.danone.com/\"]}"
+    },
     {
       "name": "supplier-payment-preflight",
       "method": "POST",
@@ -221,6 +233,18 @@
     }
   ],
   "endpoints": [
+    {
+      "name": "supplier-payment-screen-eu",
+      "method": "POST",
+      "path": "/v1/supplier-payment-screen-eu",
+      "url": "https://api.xsi-ai.com/v1/supplier-payment-screen-eu",
+      "description": "Use when an agent must screen one supplier invoice before paying it or changing bank details. One settlement: required payment (IBAN format/length/mod-97 18 countries masked, optional RF checksum, duplicate fingerprint and amount anomaly vs buyer-supplied history max 500, due-date age) + company (FR/EU registry/LEI by name, no SIREN needed, or SIREN/LEI; EU FSF + OFAC sanctions); optional vat (VIES), domains (RDAP 1-5), urls (URL safety 1-5). $0.059/call in USDC on Base via x402. Advisory allow/review/block; not KYB, not onboarding/AML compliance, not a payment authorization; unknowns: UN sanctions, IBAN account holder, directors/UBO, UK/PEP sanctions, FR national freezes, invoice authenticity. Structurally invalid input is rejected free (400) before payment.",
+      "price": "0.059",
+      "priceUsdc": "0.059",
+      "currency": "USDC",
+      "paid": true,
+      "body": "{\"payment\":{\"supplier_id\":\"acme-sas\",\"invoice_number\":\"INV-2026-001\",\"amount_cents\":125000,\"currency\":\"EUR\",\"iban\":\"FR1420041010050500013M02606\"},\"company\":{\"name\":\"DANONE\"},\"vat\":{\"countryCode\":\"FR\",\"vatNumber\":\"27552032534\"},\"domains\":[\"danone.com\"],\"urls\":[\"https://www.danone.com/\"]}"
+    },
     {
       "name": "supplier-payment-preflight",
       "method": "POST",
