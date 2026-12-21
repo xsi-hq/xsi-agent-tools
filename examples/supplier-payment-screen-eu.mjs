@@ -2,7 +2,7 @@
 // one settlement: payment (IBAN format/length/mod-97 masked, duplicate/anomaly
 // vs buyer-supplied history) + company (FR/EU registry/LEI, EU FSF + OFAC
 // sanctions); optional vat (VIES), domains (RDAP 1-5), urls (URL safety 1-5).
-// Advisory allow/review/block; not KYB, not onboarding/AML compliance, not a
+// Advisory allow/review/block (allow only with trusted expectedIban match or buyer-supplied history; neither = review; expectedIban mismatch = block; IBAN EU27+GB/CH/NO); not KYB, not onboarding/AML compliance, not a
 // payment authorization. Unknowns: UN sanctions, IBAN account holder,
 // directors/UBO, UK/PEP sanctions, FR national freezes, invoice authenticity.
 // Cost: 0.059 USDC per call on Base (re-read the live 402 before paying).
@@ -40,6 +40,7 @@ const res = await payFetch("https://api.xsi-ai.com/v1/supplier-payment-screen-eu
       iban: "FR1420041010050500013M02606",
     },
     company: { name: "DANONE" },
+    expectedIban: "FR1420041010050500013M02606",
     vat: { countryCode: "FR", vatNumber: "27552032534" },
     domains: ["danone.com"],
     urls: ["https://www.danone.com/"],

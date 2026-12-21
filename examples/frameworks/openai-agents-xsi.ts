@@ -88,7 +88,9 @@ const ExportQaSchema = z.object({
 // execute, exactly like export-QA below.
 const InvoiceDossierSchema = z.object({
   xml: z.string().min(1).max(524288).describe("One buyer-supplied UBL/CII e-invoice XML (max 512 KiB). Advisory only: not KYB, not a payment authorization, not an official EN 16931/Peppol validator; malformed XML rejected free (400)"),
-  expectedIban: z.string().min(1).max(42).nullable().optional().describe("Optional expected supplier IBAN; mismatch vs XML IBAN = block"),
+  expectedIban: z.string().min(1).max(42).nullable().optional().describe("Optional trusted expected supplier IBAN, required for allow (absent = review, ownership unverified); mismatch vs XML IBAN = block"),
+  expectedAmount: z.number().positive().nullable().optional().describe("Optional expected payable amount; mismatch = block"),
+  expectedCurrency: z.string().regex(/^[A-Z]{3}$/).nullable().optional().describe("Optional expected currency (ISO 3-letter); mismatch = block"),
   supplierCountry: z.string().regex(/^[A-Z]{2}$/).nullable().optional(),
   domains: z.array(z.string().min(1)).min(1).max(5).nullable().optional(),
   urls: z.array(httpsUrl).min(1).max(5).nullable().optional(),
@@ -122,6 +124,7 @@ const SupplierScreenSchema = z.object({
     siren: z.string().regex(/^\d{9}$/).nullable().optional(),
     lei: z.string().length(20).nullable().optional(),
   }).refine((v) => v.name || v.siren || v.lei, "Provide company name, siren or lei"),
+  expectedIban: z.string().min(1).max(42).nullable().optional().describe("Optional trusted expected supplier IBAN; allow only on match or with buyer-supplied history, neither = review; mismatch = block"),
   vat: z.object({
     countryCode: z.string().regex(/^[A-Z]{2}$/),
     vatNumber: z.string().min(1).max(32),
@@ -229,7 +232,9 @@ export function xsiOpenAiTools(options: XsiOpenAiOptions = {}) {
         type: "object",
         properties: {
           xml: { type: "string", description: "Required buyer-supplied UBL/CII e-invoice XML (max 512 KiB); malformed XML rejected free (400)" },
-          expectedIban: { type: ["string", "null"], description: "Optional expected supplier IBAN; mismatch vs XML IBAN = block, or null" },
+          expectedIban: { type: ["string", "null"], description: "Optional trusted expected supplier IBAN, required for allow (absent = review, ownership unverified); mismatch vs XML IBAN = block, or null" },
+          expectedAmount: { type: ["number", "null"], description: "Optional expected payable amount; mismatch = block, or null" },
+          expectedCurrency: { type: ["string", "null"], description: "Optional expected currency (ISO 3-letter); mismatch = block, or null" },
           supplierCountry: { type: ["string", "null"], description: "Optional supplier country (ISO 2-letter), or null" },
           domains: { type: ["array", "null"], items: { type: "string" }, description: "Optional 1-5 domains (RDAP), or null" },
           urls: { type: ["array", "null"], items: { type: "string" }, description: "Optional 1-5 public HTTPS URLs (URL safety), or null" },
@@ -242,16 +247,18 @@ export function xsiOpenAiTools(options: XsiOpenAiOptions = {}) {
       execute: async (input: unknown) => {
         const parsed = InvoiceDossierSchema.safeParse(
           input && typeof input === "object"
-            ? { expectedIban: null, supplierCountry: null, domains: null, urls: null, idempotencyKey: null, ...input }
+            ? { expectedIban: null, expectedAmount: null, expectedCurrency: null, supplierCountry: null, domains: null, urls: null, idempotencyKey: null, ...input }
             : input,
         );
         if (!parsed.success) {
           return { ok: false, error: `invalid parameters (not paid): ${parsed.error.issues.map((i) => i.message).join("; ")}` };
         }
-        const { idempotencyKey, xml, expectedIban, supplierCountry, domains, urls } = parsed.data;
+        const { idempotencyKey, xml, expectedIban, expectedAmount, expectedCurrency, supplierCountry, domains, urls } = parsed.data;
         const body = {
           xml,
           ...(expectedIban ? { expectedIban } : {}),
+          ...(expectedAmount ? { expectedAmount } : {}),
+          ...(expectedCurrency ? { expectedCurrency } : {}),
           ...(supplierCountry ? { supplierCountry } : {}),
           ...(domains ? { domains } : {}),
           ...(urls ? { urls } : {}),

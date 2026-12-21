@@ -27,10 +27,10 @@ routes (Google Ads rights, 5 BYOK) return 503 and are not sold.
 ## Higher-ticket routes (prices verified live 2026-12-21)
 
 - `POST https://api.xsi-ai.com/v1/invoice-to-pay-dossier-eu` — $0.09/call
-  (402 amount `90000`), PRIORITY #1. Invoice-to-pay dossier (EU), one settlement: advisory allow/review/block before paying 1 buyer-supplied UBL/CII e-invoice XML (max 512 KiB) - deterministic extraction (supplier, VAT/SIREN, masked IBAN, totals) + 59-rule beta e-invoice diagnostic + company/sanctions (EU FSF + OFAC; UN unknown, not checked) + VIES + XML-to-payment cross-checks (expectedIban mismatch = block, IBAN-country mismatch = review). Not KYB, not onboarding, not a payment authorization, not an official EN 16931/Peppol validator. Malformed/DOCTYPE/non-invoice XML and invalid envelope rejected free (400) before payment; any attempted section failure/partial is not settled, retry free.
-  Price check 2026-12-21: comparable invoice-to-pay decision task at Apivend invoice-preflight was $0.25 (402 re-read, A/B benchmark delivered); XSI $0.09 is 64% lower, scope differs (no PDF Factur-X, no UK sanctions, beta diagnostic not official validation).
+  (402 amount `90000`), PRIORITY #1. Invoice-to-pay dossier (EU), one settlement: advisory allow/review/block before paying 1 buyer-supplied UBL/CII e-invoice XML (max 512 KiB) - deterministic extraction (supplier, VAT/SIREN, masked IBAN, totals) + 64-rule (incl. BT-151) beta e-invoice diagnostic + company/sanctions (EU FSF + OFAC; UN unknown, not checked) + VIES + XML-to-payment cross-checks (allow only on trusted expectedIban match; no expectedIban = review, IBAN ownership unverified; expectedIban mismatch = block; optional expectedAmount/expectedCurrency mismatch = block; IBAN EU27+GB/CH/NO; IBAN-country mismatch = review). Not KYB, not onboarding, not a payment authorization, not an official EN 16931/Peppol validator. Malformed/DOCTYPE/non-invoice XML and invalid envelope rejected free (400) before payment; any attempted section failure/partial is not settled, retry free.
+  Price check 2026-12-21: Apivend invoice-preflight was $0.25 (402 re-read, A/B benchmark delivered); XSI $0.09 is priced lower for a narrower scope (64-rule beta subset incl. BT-151, not official EN 16931 Schematron validation; no PDF Factur-X, no UK sanctions) - not a like-for-like validation claim.
 - `POST https://api.xsi-ai.com/v1/supplier-payment-screen-eu` — $0.059/call
-  (402 amount `59000`). One-call pre-payment supplier screen (EU) for 1 supplier invoice, one settlement: required payment (IBAN format/length/mod-97, duplicate/anomaly vs buyer-supplied history) + company (FR/EU registry/LEI, EU FSF + OFAC sanctions); optional vat (VIES), domains (RDAP 1-5), urls (URL safety 1-5); advisory allow/review/block; not KYB, not onboarding/AML compliance, not a payment authorization; unknowns: UN sanctions, IBAN account holder, directors/UBO, UK/PEP sanctions, FR national freezes, invoice authenticity.
+  (402 amount `59000`). One-call pre-payment supplier screen (EU) for 1 supplier invoice, one settlement: required payment (IBAN format/length/mod-97, duplicate/anomaly vs buyer-supplied history) + company (FR/EU registry/LEI, EU FSF + OFAC sanctions); optional vat (VIES), domains (RDAP 1-5), urls (URL safety 1-5); advisory allow/review/block (allow only with trusted expectedIban match or buyer-supplied history; neither = review; expectedIban mismatch = block; IBAN EU27+GB/CH/NO); not KYB, not onboarding/AML compliance, not a payment authorization; unknowns: UN sanctions, IBAN account holder, directors/UBO, UK/PEP sanctions, FR national freezes, invoice authenticity.
 - `POST https://api.xsi-ai.com/v1/supplier-payment-preflight` — $0.05/call
   (402 amount `50000`). One buyer-supplied supplier invoice payment: IBAN
   format/length/mod-97 (18 IBAN countries), optional RF reference checksum,
@@ -54,7 +54,7 @@ routes (Google Ads rights, 5 BYOK) return 503 and are not sold.
   honeypot/liquidity/holders are not measured.
 - `POST https://api.xsi-ai.com/v1/einvoice-diagnostic` — $0.02/call
   (402 amount `20000`), beta. One UBL/CII XML document (max 512 KiB):
-  documented 59-rule subset. Not official Peppol/KoSIT/EN 16931/XRechnung/
+  documented 64-rule (incl. BT-151) subset. Not official Peppol/KoSIT/EN 16931/XRechnung/
   Factur-X validation. Malformed/DOCTYPE/non-invoice XML inside a valid
   envelope returns a charged rejected diagnostic; an invalid envelope,
   oversize or structurally invalid input is rejected free (HTTP 400)

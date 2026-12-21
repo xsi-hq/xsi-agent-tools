@@ -1,9 +1,9 @@
 // Invoice-to-pay dossier (EU): advisory allow/review/block before paying
 // 1 buyer-supplied UBL/CII e-invoice XML (max 512 KiB), one settlement:
 // deterministic extraction (supplier, VAT/SIREN, masked IBAN, totals) +
-// 59-rule beta e-invoice diagnostic + company/sanctions (EU FSF + OFAC;
+// 64-rule (incl. BT-151) beta e-invoice diagnostic + company/sanctions (EU FSF + OFAC;
 // UN unknown, not checked) + VIES + XML-to-payment cross-checks
-// (expectedIban mismatch = block, IBAN-country mismatch = review).
+// (allow only on trusted expectedIban match; no expectedIban = review, IBAN ownership unverified; expectedIban mismatch = block; optional expectedAmount/expectedCurrency mismatch = block; IBAN EU27+GB/CH/NO; IBAN-country mismatch = review).
 // Not KYB, not onboarding, not a payment authorization, not an official
 // EN 16931/Peppol validator. Malformed/DOCTYPE/non-invoice XML and
 // invalid envelope are rejected free (400) before payment; any attempted
@@ -54,7 +54,7 @@ const xml =
   "t><cbc:TaxInclusiveAmount currencyID=\"EUR\">1250.00</cbc:TaxInclusiveAmount><cbc:PayableAmount currencyID=\"EUR\"" +
   ">1250.00</cbc:PayableAmount></cac:LegalMonetaryTotal><cac:InvoiceLine><cbc:ID>1</cbc:ID><cbc:InvoicedQuantity " +
   "unitCode=\"C62\">1</cbc:InvoicedQuantity><cbc:LineExtensionAmount currencyID=\"EUR\">1041.67</cbc:LineExtensionAmo" +
-  "unt><cac:Item><cbc:Name>Services</cbc:Name></cac:Item><cac:Price><cbc:PriceAmount currencyID=\"EUR\">1041.67</cb" +
+  "unt><cac:Item><cbc:Name>Services</cbc:Name><cac:ClassifiedTaxCategory><cbc:ID>S</cbc:ID><cbc:Percent>20</cbc:Percent><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:ClassifiedTaxCategory></cac:Item><cac:Price><cbc:PriceAmount currencyID=\"EUR\">1041.67</cb" +
   "c:PriceAmount></cac:Price></cac:InvoiceLine></Invoice>";
 
 const res = await payFetch("https://api.xsi-ai.com/v1/invoice-to-pay-dossier-eu", {
@@ -64,6 +64,6 @@ const res = await payFetch("https://api.xsi-ai.com/v1/invoice-to-pay-dossier-eu"
     // Same key + same body within 24h re-reads the settled result, no second charge.
     "idempotency-key": randomUUID(),
   },
-  body: JSON.stringify({ xml, expectedIban: "FR1420041010050500013M02606" }),
+  body: JSON.stringify({ xml, expectedIban: "FR1420041010050500013M02606", expectedAmount: 1250, expectedCurrency: "EUR" }),
 });
 console.log(res.status, await res.text());

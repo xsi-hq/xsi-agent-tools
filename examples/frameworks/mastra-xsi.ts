@@ -72,7 +72,9 @@ const ExportQaSchema = z.object({
 
 const InvoiceDossierSchema = z.object({
   xml: z.string().min(1).max(524288).describe("One buyer-supplied UBL/CII e-invoice XML (max 512 KiB). Advisory only: not KYB, not a payment authorization, not an official EN 16931/Peppol validator; malformed XML rejected free (400)"),
-  expectedIban: z.string().min(1).max(42).optional().describe("Optional expected supplier IBAN; mismatch vs XML IBAN = block"),
+  expectedIban: z.string().min(1).max(42).optional().describe("Optional trusted expected supplier IBAN, required for allow (absent = review, ownership unverified); mismatch vs XML IBAN = block"),
+  expectedAmount: z.number().positive().optional().describe("Optional expected payable amount; mismatch = block"),
+  expectedCurrency: z.string().regex(/^[A-Z]{3}$/).optional().describe("Optional expected currency (ISO 3-letter); mismatch = block"),
   supplierCountry: z.string().regex(/^[A-Z]{2}$/).optional(),
   domains: z.array(z.string().min(1)).min(1).max(5).optional(),
   urls: z.array(httpsUrl).min(1).max(5).optional(),
@@ -97,6 +99,7 @@ const SupplierScreenSchema = z.object({
     siren: z.string().regex(/^\d{9}$/).optional(),
     lei: z.string().length(20).optional(),
   }).refine((v) => v.name || v.siren || v.lei, "Provide company name, siren or lei"),
+  expectedIban: z.string().min(1).max(42).optional().describe("Optional trusted expected supplier IBAN; allow only on match or with buyer-supplied history, neither = review; mismatch = block"),
   vat: z.object({
     countryCode: z.string().regex(/^[A-Z]{2}$/),
     vatNumber: z.string().min(1).max(32),

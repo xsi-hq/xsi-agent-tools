@@ -10,7 +10,7 @@ Install the framework yourself, e.g. ``pip install autogen-core``, then:
 
 Eight tools: company verify FR/EU by name (0.004 USDC, no SIREN needed;
 EU FSF + OFAC, UN unknown/not checked), URL safety batch 25 (0.012),
-invoice-to-pay dossier EU (0.09; advisory allow/review/block; not KYB, not onboarding, not a payment authorization, not an official EN 16931/Peppol validator; UN sanctions unknown, malformed XML rejected free (400)), supplier payment screen EU (0.059; advisory allow/review/block; not KYB, not onboarding/AML compliance, not a payment authorization; unknowns: UN sanctions, IBAN account holder, directors/UBO, UK/PEP sanctions, FR national freezes, invoice authenticity), supplier payment preflight (0.05), product feed validator (0.09),
+invoice-to-pay dossier EU (0.09; advisory allow/review/block; not KYB, not onboarding, not a payment authorization, not an official EN 16931/Peppol validator; UN sanctions unknown, malformed XML rejected free (400)), supplier payment screen EU (0.059; advisory allow/review/block (allow only with trusted expectedIban match or buyer-supplied history; neither = review; expectedIban mismatch = block; IBAN EU27+GB/CH/NO); not KYB, not onboarding/AML compliance, not a payment authorization; unknowns: UN sanctions, IBAN account holder, directors/UBO, UK/PEP sanctions, FR national freezes, invoice authenticity), supplier payment preflight (0.05), product feed validator (0.09),
 token safety Base (0.02) and e-invoice diagnostic beta (0.02). Limits
 are in each tool description (from ``xsi_ai_x402.TOOLS``): supplier
 checks are format only, with no bank or account-holder verification,
@@ -137,7 +137,13 @@ def make_invoice_to_pay_dossier_eu_tool(
             "Required buyer-supplied UBL/CII e-invoice XML (max 512 KiB).",
         ],
         expectedIban: Annotated[
-            Optional[str], "Optional expected supplier IBAN; mismatch = block."
+            Optional[str], "Optional trusted expected supplier IBAN, required for allow (absent = review); mismatch = block."
+        ] = None,
+        expectedAmount: Annotated[
+            Optional[float], "Optional expected payable amount; mismatch = block."
+        ] = None,
+        expectedCurrency: Annotated[
+            Optional[str], "Optional expected currency (ISO 3-letter); mismatch = block."
         ] = None,
         supplierCountry: Annotated[
             Optional[str], "Optional supplier country (ISO 2-letter)."
@@ -152,6 +158,10 @@ def make_invoice_to_pay_dossier_eu_tool(
         body: dict[str, Any] = {"xml": xml}
         if expectedIban is not None:
             body["expectedIban"] = expectedIban
+        if expectedAmount is not None:
+            body["expectedAmount"] = expectedAmount
+        if expectedCurrency is not None:
+            body["expectedCurrency"] = expectedCurrency
         if supplierCountry is not None:
             body["supplierCountry"] = supplierCountry
         if domains is not None:
@@ -175,7 +185,7 @@ def make_supplier_payment_screen_eu_tool(
 ):
     """Supplier payment screen EU (0.059 USDC/call) as an AutoGen FunctionTool.
 
-    advisory allow/review/block; not KYB, not onboarding/AML compliance, not a payment authorization; unknowns: UN sanctions, IBAN account holder, directors/UBO, UK/PEP sanctions, FR national freezes, invoice authenticity
+    advisory allow/review/block (allow only with trusted expectedIban match or buyer-supplied history; neither = review; expectedIban mismatch = block; IBAN EU27+GB/CH/NO); not KYB, not onboarding/AML compliance, not a payment authorization; unknowns: UN sanctions, IBAN account holder, directors/UBO, UK/PEP sanctions, FR national freezes, invoice authenticity
     """
     from autogen_core.tools import FunctionTool
 
@@ -188,6 +198,9 @@ def make_supplier_payment_screen_eu_tool(
             dict[str, Any],
             "Required {name} (no SIREN needed) or {siren} or {lei}.",
         ],
+        expectedIban: Annotated[
+            Optional[str], "Optional trusted expected supplier IBAN; allow only on match or with history, neither = review; mismatch = block."
+        ] = None,
         vat: Annotated[
             Optional[dict[str, Any]], "Optional {countryCode, vatNumber} (VIES)."
         ] = None,
@@ -199,6 +212,8 @@ def make_supplier_payment_screen_eu_tool(
         ] = None,
     ) -> str:
         body: dict[str, Any] = {"payment": payment, "company": company}
+        if expectedIban is not None:
+            body["expectedIban"] = expectedIban
         if vat is not None:
             body["vat"] = vat
         if domains is not None:
@@ -331,7 +346,7 @@ def make_einvoice_diagnostic_tool(
 ):
     """E-invoice diagnostic beta (0.02 USDC/call) as an AutoGen FunctionTool.
 
-    Beta 59-rule subset, not official Peppol/KoSIT validation; malformed
+    Beta 64-rule (incl. BT-151) subset, not official Peppol/KoSIT validation; malformed
     XML may be billable per GET /v1/refunds.
     """
     from autogen_core.tools import FunctionTool

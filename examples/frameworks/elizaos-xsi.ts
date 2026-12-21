@@ -80,7 +80,9 @@ const ExportQaSchema = z.object({
 
 const InvoiceDossierSchema = z.object({
   xml: z.string().min(1).max(524288).describe("One buyer-supplied UBL/CII e-invoice XML (max 512 KiB). Advisory only: not KYB, not a payment authorization, not an official EN 16931/Peppol validator; malformed XML rejected free (400)"),
-  expectedIban: z.string().min(1).max(42).optional().describe("Optional expected supplier IBAN; mismatch vs XML IBAN = block"),
+  expectedIban: z.string().min(1).max(42).optional().describe("Optional trusted expected supplier IBAN, required for allow (absent = review, ownership unverified); mismatch vs XML IBAN = block"),
+  expectedAmount: z.number().positive().optional().describe("Optional expected payable amount; mismatch = block"),
+  expectedCurrency: z.string().regex(/^[A-Z]{3}$/).optional().describe("Optional expected currency (ISO 3-letter); mismatch = block"),
   supplierCountry: z.string().regex(/^[A-Z]{2}$/).optional(),
   domains: z.array(z.string().min(1)).min(1).max(5).optional(),
   urls: z.array(httpsUrl).min(1).max(5).optional(),
@@ -104,6 +106,7 @@ const SupplierScreenSchema = z.object({
     siren: z.string().regex(/^\d{9}$/).optional(),
     lei: z.string().length(20).optional(),
   }).refine((v) => v.name || v.siren || v.lei, "Provide company name, siren or lei"),
+  expectedIban: z.string().min(1).max(42).optional().describe("Optional trusted expected supplier IBAN; allow only on match or with buyer-supplied history, neither = review; mismatch = block"),
   vat: z.object({
     countryCode: z.string().regex(/^[A-Z]{2}$/),
     vatNumber: z.string().min(1).max(32),
@@ -262,7 +265,9 @@ export function createXsiElizaPlugin(options: XsiElizaOptions = {}): Plugin {
       XSI_TOOLS.invoiceToPayDossierEu.description,
       [
         { name: "xml", description: "Required buyer-supplied UBL/CII e-invoice XML string (max 512 KiB); malformed XML rejected free (400), not an official validator", required: true, schema: { type: "string", minLength: 1, maxLength: 524288 } },
-        { name: "expectedIban", description: "Optional expected supplier IBAN; mismatch vs XML IBAN = block", required: false, schema: { type: "string" } },
+        { name: "expectedIban", description: "Optional trusted expected supplier IBAN, required for allow (absent = review, ownership unverified); mismatch vs XML IBAN = block", required: false, schema: { type: "string" } },
+        { name: "expectedAmount", description: "Optional expected payable amount; mismatch = block", required: false, schema: { type: "number" } },
+        { name: "expectedCurrency", description: "Optional expected currency (ISO 3-letter); mismatch = block", required: false, schema: { type: "string", pattern: "^[A-Z]{3}$" } },
         { name: "supplierCountry", description: "Optional supplier country (ISO 2-letter)", required: false, schema: { type: "string", pattern: "^[A-Z]{2}$" } },
         { name: "domains", description: "Optional 1-5 domains (RDAP)", required: false, schema: { type: "array", items: { type: "string" } } },
         { name: "urls", description: "Optional 1-5 public HTTPS URLs (URL safety)", required: false, schema: { type: "array", items: { type: "string", pattern: "^https://" } } },
@@ -339,7 +344,7 @@ export function createXsiElizaPlugin(options: XsiElizaOptions = {}): Plugin {
   ];
   return {
     name: "xsi-ai-x402",
-    description: "XSI-AI pay-per-call x402 tools (USDC on Base): company verify by name, URL safety batch, prompt-injection batch, export-QA batch, invoice-to-pay dossier EU ($0.09, advisory allow/review/block; not KYB, not a payment authorization, not an official EN 16931/Peppol validator, UN unknown), supplier-payment screen EU ($0.059, advisory allow/review/block; not KYB, not onboarding/AML compliance, not a payment authorization; unknowns: UN sanctions, IBAN account holder, directors/UBO, UK/PEP sanctions, FR national freezes, invoice authenticity), supplier-payment preflight ($0.05, format checks only, no bank/account-holder verification), product-feed validator ($0.09, ready score is not channel approval). Free quote asserted before paying; per-tool cap = exact listed price.",
+    description: "XSI-AI pay-per-call x402 tools (USDC on Base): company verify by name, URL safety batch, prompt-injection batch, export-QA batch, invoice-to-pay dossier EU ($0.09, advisory allow/review/block; not KYB, not a payment authorization, not an official EN 16931/Peppol validator, UN unknown), supplier-payment screen EU ($0.059, advisory allow/review/block (allow only with trusted expectedIban match or buyer-supplied history; neither = review; expectedIban mismatch = block; IBAN EU27+GB/CH/NO); not KYB, not onboarding/AML compliance, not a payment authorization; unknowns: UN sanctions, IBAN account holder, directors/UBO, UK/PEP sanctions, FR national freezes, invoice authenticity), supplier-payment preflight ($0.05, format checks only, no bank/account-holder verification), product-feed validator ($0.09, ready score is not channel approval). Free quote asserted before paying; per-tool cap = exact listed price.",
     actions,
   };
 }

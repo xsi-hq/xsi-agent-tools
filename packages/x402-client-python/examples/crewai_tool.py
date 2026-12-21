@@ -10,7 +10,7 @@ Install the framework yourself, e.g. ``pip install crewai``, then:
 
 Eight tools: company verify FR/EU by name (0.004 USDC, no SIREN needed;
 EU FSF + OFAC, UN unknown/not checked), URL safety batch 25 (0.012),
-invoice-to-pay dossier EU (0.09; advisory allow/review/block; not KYB, not onboarding, not a payment authorization, not an official EN 16931/Peppol validator; UN sanctions unknown, malformed XML rejected free (400)), supplier payment screen EU (0.059; advisory allow/review/block; not KYB, not onboarding/AML compliance, not a payment authorization; unknowns: UN sanctions, IBAN account holder, directors/UBO, UK/PEP sanctions, FR national freezes, invoice authenticity), supplier payment preflight (0.05), product feed validator (0.09),
+invoice-to-pay dossier EU (0.09; advisory allow/review/block; not KYB, not onboarding, not a payment authorization, not an official EN 16931/Peppol validator; UN sanctions unknown, malformed XML rejected free (400)), supplier payment screen EU (0.059; advisory allow/review/block (allow only with trusted expectedIban match or buyer-supplied history; neither = review; expectedIban mismatch = block; IBAN EU27+GB/CH/NO); not KYB, not onboarding/AML compliance, not a payment authorization; unknowns: UN sanctions, IBAN account holder, directors/UBO, UK/PEP sanctions, FR national freezes, invoice authenticity), supplier payment preflight (0.05), product feed validator (0.09),
 token safety Base (0.02) and e-invoice diagnostic beta (0.02). Limits
 are in each tool description (from ``xsi_ai_x402.TOOLS``): supplier
 checks are format only, with no bank or account-holder verification,
@@ -105,7 +105,13 @@ class InvoiceToPayDossierEuInput(BaseModel):
         description="Required buyer-supplied UBL/CII e-invoice XML (max 512 KiB).",
     )
     expectedIban: Optional[str] = Field(
-        default=None, description="Optional expected supplier IBAN; mismatch = block."
+        default=None, description="Optional trusted expected supplier IBAN, required for allow (absent = review); mismatch = block."
+    )
+    expectedAmount: Optional[float] = Field(
+        default=None, description="Optional expected payable amount; mismatch = block."
+    )
+    expectedCurrency: Optional[str] = Field(
+        default=None, description="Optional expected currency (ISO 3-letter); mismatch = block."
     )
     supplierCountry: Optional[str] = Field(
         default=None, description="Optional supplier country (ISO 2-letter)."
@@ -124,6 +130,9 @@ class SupplierPaymentScreenEuInput(BaseModel):
     )
     company: dict[str, Any] = Field(
         ..., description="Required {name} (no SIREN needed) or {siren} or {lei}."
+    )
+    expectedIban: Optional[str] = Field(
+        default=None, description="Optional trusted expected supplier IBAN; allow only on match or with history, neither = review; mismatch = block."
     )
     vat: Optional[dict[str, Any]] = Field(
         default=None, description="Optional {countryCode, vatNumber} (VIES)."
@@ -248,6 +257,8 @@ class XsiInvoiceToPayDossierEuTool(_XsiTool):
         self,
         xml: str,
         expectedIban: Optional[str] = None,
+        expectedAmount: Optional[float] = None,
+        expectedCurrency: Optional[str] = None,
         supplierCountry: Optional[str] = None,
         domains: Optional[list[str]] = None,
         urls: Optional[list[str]] = None,
@@ -255,6 +266,10 @@ class XsiInvoiceToPayDossierEuTool(_XsiTool):
         body: dict[str, Any] = {"xml": xml}
         if expectedIban is not None:
             body["expectedIban"] = expectedIban
+        if expectedAmount is not None:
+            body["expectedAmount"] = expectedAmount
+        if expectedCurrency is not None:
+            body["expectedCurrency"] = expectedCurrency
         if supplierCountry is not None:
             body["supplierCountry"] = supplierCountry
         if domains is not None:
@@ -267,7 +282,7 @@ class XsiInvoiceToPayDossierEuTool(_XsiTool):
 class XsiSupplierPaymentScreenEuTool(_XsiTool):
     """Supplier payment screen EU (0.059 USDC/call) as a CrewAI tool.
 
-    advisory allow/review/block; not KYB, not onboarding/AML compliance, not a payment authorization; unknowns: UN sanctions, IBAN account holder, directors/UBO, UK/PEP sanctions, FR national freezes, invoice authenticity
+    advisory allow/review/block (allow only with trusted expectedIban match or buyer-supplied history; neither = review; expectedIban mismatch = block; IBAN EU27+GB/CH/NO); not KYB, not onboarding/AML compliance, not a payment authorization; unknowns: UN sanctions, IBAN account holder, directors/UBO, UK/PEP sanctions, FR national freezes, invoice authenticity
     """
 
     name: str = "xsi_supplier_payment_screen_eu"
@@ -281,11 +296,14 @@ class XsiSupplierPaymentScreenEuTool(_XsiTool):
         self,
         payment: dict[str, Any],
         company: dict[str, Any],
+        expectedIban: Optional[str] = None,
         vat: Optional[dict[str, Any]] = None,
         domains: Optional[list[str]] = None,
         urls: Optional[list[str]] = None,
     ) -> str:
         body: dict[str, Any] = {"payment": payment, "company": company}
+        if expectedIban is not None:
+            body["expectedIban"] = expectedIban
         if vat is not None:
             body["vat"] = vat
         if domains is not None:
@@ -370,7 +388,7 @@ class XsiTokenSafetyBaseTool(_XsiTool):
 class XsiEinvoiceDiagnosticTool(_XsiTool):
     """E-invoice diagnostic beta (0.02 USDC/call) as a CrewAI tool.
 
-    Beta 59-rule subset, not official Peppol/KoSIT validation; malformed
+    Beta 64-rule (incl. BT-151) subset, not official Peppol/KoSIT validation; malformed
     XML may be billable per GET /v1/refunds.
     """
 

@@ -1,6 +1,6 @@
 ---
 name: supplier-payment-screen-eu
-description: "Screen one supplier invoice before paying it or changing bank details, in one x402 settlement: IBAN format/length/mod-97 (18 countries, masked), duplicate/anomaly vs buyer-supplied history, FR/EU company registry + LEI by name (no SIREN needed) or SIREN/LEI, EU FSF + OFAC sanctions, optional VAT VIES, domain RDAP (1-5) and URL safety (1-5); IBAN-country vs supplier-country (FR SIREN and/or VAT country, when supplied) mismatch = review (crossChecks), with advisory allow/review/block. Use when an agent is about to pay a supplier invoice. Not KYB, not onboarding/AML compliance, not a payment authorization; unknowns include UN sanctions, IBAN account holder, directors/UBO, UK/PEP, FR national freezes and invoice authenticity."
+description: "Screen one supplier invoice before paying it or changing bank details, in one x402 settlement: IBAN format/length/mod-97 (EU27+GB/CH/NO (30 countries), masked), duplicate/anomaly vs buyer-supplied history, FR/EU company registry + LEI by name (no SIREN needed) or SIREN/LEI, EU FSF + OFAC sanctions, optional VAT VIES, domain RDAP (1-5) and URL safety (1-5); IBAN-country vs supplier-country (FR SIREN and/or VAT country, when supplied) mismatch = review (crossChecks), with advisory allow/review/block (allow only with trusted expectedIban match or buyer-supplied history; neither = review; expectedIban mismatch = block). Use when an agent is about to pay a supplier invoice. Not KYB, not onboarding/AML compliance, not a payment authorization; unknowns include UN sanctions, IBAN account holder, directors/UBO, UK/PEP, FR national freezes and invoice authenticity."
 license: MIT
 compatibility: Needs an x402-capable HTTP client and a Base wallet holding USDC. No account, API key or subscription.
 metadata:
@@ -39,7 +39,10 @@ manually.
 ## How to call it
 
 1. POST the JSON body unpaid first. `payment` and `company` are
-   required; `vat`, `domains` (1-5) and `urls` (1-5) are optional.
+   required; `expectedIban` (trusted; allow only on match or with
+   buyer-supplied history, neither = `review`, mismatch = `block`),
+   `vat`, `domains` (1-5) and `urls` (1-5) are optional. IBAN
+   coverage EU27+GB/CH/NO.
    Invalid input (including `{}`) is rejected free with HTTP 400 before
    payment, with the input schema and an example in the response.
 2. A valid unpaid POST returns HTTP 402 with the exact amount, asset,
@@ -54,7 +57,7 @@ manually.
 Example body (official example):
 
 ```json
-{"payment":{"supplier_id":"acme-sas","invoice_number":"INV-2026-001","amount_cents":125000,"currency":"EUR","iban":"FR1420041010050500013M02606"},"company":{"name":"DANONE"},"vat":{"countryCode":"FR","vatNumber":"27552032534"},"domains":["danone.com"],"urls":["https://www.danone.com/"]}
+{"payment":{"supplier_id":"acme-sas","invoice_number":"INV-2026-001","amount_cents":125000,"currency":"EUR","iban":"FR1420041010050500013M02606"},"company":{"name":"DANONE"},"expectedIban":"FR1420041010050500013M02606","vat":{"countryCode":"FR","vatNumber":"27552032534"},"domains":["danone.com"],"urls":["https://www.danone.com/"]}
 ```
 
 `payment` accepts the supplier-payment-preflight fields (`supplier_id`,
@@ -70,7 +73,8 @@ https://github.com/xsi-hq/xsi-agent-tools/blob/main/examples/supplier-payment-sc
 ## Limits
 
 - Advisory only: not KYB, not onboarding/AML compliance, never a
-  payment authorization.
+  payment authorization. `allow` only with trusted `expectedIban`
+  match or buyer-supplied history; neither = `review`.
 - IBAN format/length/mod-97 only, masked in output, never echoed in
   full; no bank or account-holder verification. IBAN-country vs
   supplier-country (FR SIREN and/or VAT country, when supplied)
