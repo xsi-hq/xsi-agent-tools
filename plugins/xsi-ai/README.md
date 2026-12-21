@@ -10,7 +10,7 @@ products), settled in USDC on Base (eip155:8453).
 
 ## Install
 
-From your shell:
+From your shell, install the MCP plugin:
 
 ```bash
 claude plugin marketplace add xsi-hq/xsi-agent-tools
