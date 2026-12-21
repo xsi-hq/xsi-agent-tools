@@ -34,10 +34,13 @@ Tier 1 facade: https://api.xsi-ai.com/llms.txt — full catalog
   `createXsiMastraTools()`, or `createXsiMastraTools({ payFetch })` to
   inject your own payment fetch; named `xsi*` exports are the defaults)
   (`npm install @mastra/core@1.91.0 @x402/fetch@2.34.0 @x402/core@2.34.0 @x402/evm@2.34.0 viem@2.58.14 zod@3.25.76`)
-- `elizaos-xsi.ts` — ElizaOS plugin (`xsiElizaPlugin`, first 4 tools;
+- `elizaos-xsi.ts` — ElizaOS plugin (requires Node.js >= 24, per
+  `@elizaos/core@2.0.5` engines; `xsiElizaPlugin`, 6 actions incl.
+  supplier-payment-preflight and product-feed-validator;
   `createXsiElizaPlugin({ payFetch })` to inject your own payment fetch)
   (`npm install @elizaos/core@2.0.5 @x402/fetch@2.34.0 @x402/core@2.34.0 @x402/evm@2.34.0 viem@2.58.14 zod@4.6.7`)
-- `openai-agents-xsi.ts` — OpenAI Agents SDK `tool()` set (first 4 tools;
+- `openai-agents-xsi.ts` — OpenAI Agents SDK `tool()` set (6 tools incl.
+  supplier-payment-preflight and product-feed-validator;
   `xsiOpenAiTools()`, or `xsiOpenAiTools({ payFetch })` to inject your own
   payment fetch)
   (`npm install @openai/agents@0.24.0 @x402/fetch@2.34.0 @x402/core@2.34.0 @x402/evm@2.34.0 viem@2.58.14 zod@4.6.7`)
@@ -51,18 +54,34 @@ asserted before paying (exact amount, Base USDC asset, exact payTo),
 per-tool cap equal to the exact listed price (one cached payment fetch
 per price, so the $0.09 cap never over-authorizes a $0.004 call),
 export-QA local cap (100 records total max across 1-10 jobs, enforced
-in the AgentKit/Vercel/Mastra zod schemas and again in the shared core
+in every adapter's zod schema and again in the shared core
 before the free quote, so oversize batches are never quoted or paid),
 aggregate budget `XSI_MAX_TOTAL_USD` (default $1 per process, reset on
-restart, not shared across processes), and an `Idempotency-Key` returned
+restart, not shared across processes; charged before the paid call, so
+failures and idempotent replays also count, conservatively), and an
+`Idempotency-Key` returned
 on every call (reuse it with the same body within 24h to re-read a
 settled result, no second charge). An injected `payFetch` is closed
 over, never part of any tool schema, and must carry its own spend cap
-(the free quote is asserted exact before it is invoked, but the payment
-fetch re-quotes internally). The facilitator submits the settlement, so
+(cap it at the exact price of the most expensive tool it serves — $0.09
+for these adapters — or tighter per tool; the free quote is asserted
+exact before it is invoked, but the payment fetch re-quotes internally,
+quote-to-payment TOCTOU, so its own cap is the last line of defence).
+The facilitator submits the settlement, so
 the wallet needs USDC but no ETH for gas. AgentKit, Vercel AI SDK and
-Mastra expose all 8 tools; ElizaOS and OpenAI Agents SDK expose the
-first 4.
+Mastra expose all 8 tools; ElizaOS and OpenAI Agents SDK expose 6
+(company, URL batch, prompt-injection batch, export-QA,
+supplier-payment-preflight, product-feed-validator; token-safety and
+einvoice-diagnostic are not in those two adapters yet).
+
+Notes before you wire this into a real agent:
+
+- **zod major versions differ per adapter**: AgentKit / Vercel AI SDK /
+  Mastra pin `zod@3.25.76`, ElizaOS / OpenAI Agents pin `zod@4.6.7`. One
+  project cannot install all five adapters against a single zod; pick the
+  adapters for your framework, or isolate them in separate packages.
+- **Budget is per process**: see `XSI_MAX_TOTAL_USD` above. For a hard
+  fleet-wide cap, enforce it in your own payment fetch / wallet policy.
 
 ## Verify before you pay (free)
 

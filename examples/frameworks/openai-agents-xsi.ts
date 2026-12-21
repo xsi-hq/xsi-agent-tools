@@ -2,7 +2,9 @@
 // Install: npm install @openai/agents@0.24.0 @x402/fetch@2.34.0 @x402/core@2.34.0 @x402/evm@2.34.0 viem@2.58.14 zod@4.6.7
 // Server-side only: the payment wallet key must never reach a browser bundle
 // and is never part of the agent-facing tool schema.
-// Per-call cap $0.02, aggregate budget XSI_MAX_TOTAL_USD (default $1).
+// 6 tools (incl. supplier-payment-preflight $0.05, product-feed-validator
+// $0.09). Per-tool cap = exact listed price, aggregate budget
+// XSI_MAX_TOTAL_USD (default $1 per process).
 // Usage:
 //   import { Agent, run } from "@openai/agents";
 //   import { xsiOpenAiTools } from "./openai-agents-xsi";
@@ -21,20 +23,34 @@ import { z } from "zod";
 import { XSI_TOOLS, callTool } from "./xsi-core.mjs";
 
 export interface XsiOpenAiOptions {
-  /** Payment-wrapped fetch injected by the host app (outside the tool schema). */
+  /**
+   * Payment-wrapped fetch injected by the host app (outside the tool schema).
+   * The per-tool cap (exact listed price) is only enforced on the env-wallet
+   * path; an injected fetch must carry its own spend controls (cap it at the
+   * exact price of the most expensive tool it serves, $0.09 here, or tighter
+   * per tool). The core still asserts the exact quoted
+   * amount/asset/payTo before paying and enforces the aggregate budget, but
+   * the paid call re-quotes server-side (quote-to-payment TOCTOU): the 402 of
+   * the paid request is what your fetch actually signs.
+   */
   payFetch?: typeof fetch;
 }
 
-let cachedPayFetch: ReturnType<typeof wrapFetchWithPayment> | undefined;
-function payFetchFromEnv() {
-  if (cachedPayFetch) return cachedPayFetch;
+// One cached payment fetch per tool price, capped at that exact price:
+// a single $0.02 cap would block the $0.05/$0.09 tools, and a single
+// $0.09 cap would over-authorize the $0.004 tool.
+const payFetchByPrice = new Map<number, ReturnType<typeof wrapFetchWithPayment>>();
+function payFetchFromEnv(tool: { priceUsd: number }) {
+  const cached = payFetchByPrice.get(tool.priceUsd);
+  if (cached) return cached;
   const key = process.env.EVM_PRIVATE_KEY;
   if (!key || !/^0x[0-9a-fA-F]{64}$/.test(key)) throw new Error("Set EVM_PRIVATE_KEY (0x + 64 hex) to a dedicated low-balance Base wallet holding a little USDC, or inject { payFetch }. Server-side only, never ship it to a browser bundle.");
   const client = new x402Client();
-  client.setSpendControls({ maxAmountPerPayment: "$0.02" });
+  client.setSpendControls({ maxAmountPerPayment: `$${tool.priceUsd}` });
   client.register("eip155:8453", new ExactEvmScheme(privateKeyToAccount(key as `0x${string}`)));
-  cachedPayFetch = wrapFetchWithPayment(fetch, client);
-  return cachedPayFetch;
+  const payFetch = wrapFetchWithPayment(fetch, client);
+  payFetchByPrice.set(tool.priceUsd, payFetch);
+  return payFetch;
 }
 
 // Strict-mode tool schemas: optional fields are nullable, never omitted.
@@ -46,8 +62,8 @@ const idem = z.string().uuid().nullable()
 
 const CompanySchema = z.object({
   name: z.string().min(1).nullable().describe("Company name, e.g. DANONE (no SIREN needed)"),
-  siren: z.string().regex(/^\d{9}$/).nullable(),
-  lei: z.string().length(20).nullable(),
+  siren: z.string().regex(/^\d{9}$/).nullable().describe("9-digit French SIREN, or null"),
+  lei: z.string().length(20).nullable().describe("20-character LEI, or null"),
   idempotencyKey: idem,
 });
 const Urls25Schema = z.object({ urls: z.array(httpsUrl).min(1).max(25), idempotencyKey: idem });
@@ -59,8 +75,33 @@ const Urls20Schema = z.object({
 const ExportQaSchema = z.object({
   jobs: z.array(z.object({
     preset: z.string().min(1),
-    records: z.array(z.record(z.string(), z.unknown())).min(1),
+    records: z.array(z.record(z.string(), z.unknown())).min(1).max(100),
   })).min(1).max(10),
+  idempotencyKey: idem,
+}).refine(
+  (v) => v.jobs.reduce((n, j) => n + j.records.length, 0) <= 100,
+  "100 records total max across jobs (rejected locally, not paid)",
+);
+
+// Optional fields are nullable (strict-mode convention); history/items are
+// arbitrary-key objects, so those two tools use strict:false + zod in
+// execute, exactly like export-QA below.
+const SupplierSchema = z.object({
+  supplier_id: z.string().min(1).max(128).describe("Your supplier id"),
+  invoice_number: z.string().min(1).max(128),
+  amount_cents: z.number().int().positive().describe("Invoice amount in minor units (cents); floats are rejected free"),
+  currency: z.enum(["EUR", "USD", "GBP", "CHF", "SEK", "NOK", "DKK", "PLN", "CZK"]),
+  iban: z.string().min(1).max(42).describe("Supplier IBAN: format/length/mod-97 checked only, no bank or account-holder verification"),
+  rf_reference: z.string().min(1).max(25).nullable().describe("Optional RF creditor reference (checksum only), or null"),
+  due_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullable().describe("Optional ISO due date, or null"),
+  history: z.array(z.record(z.string(), z.unknown())).max(500).nullable()
+    .describe("Optional buyer-supplied prior invoices for duplicate/anomaly checks (max 500, not stored), or null"),
+  idempotencyKey: idem,
+});
+const ProductFeedSchema = z.object({
+  items: z.array(z.record(z.string(), z.unknown())).min(1).max(5000)
+    .refine((v) => new TextEncoder().encode(JSON.stringify(v)).byteLength <= 2 * 1024 * 1024, "items JSON must be <= 2 MiB")
+    .describe("1-5,000 buyer-supplied feed items (2 MiB input, detail capped). Landing-page price/stock and channel approval are not checked; a ready score is not channel approval"),
   idempotencyKey: idem,
 });
 
@@ -69,7 +110,7 @@ async function runTool(
   toolDef: unknown, body: unknown, payFetch: PayFetch | undefined, idempotencyKey: string | null,
 ) {
   try {
-    return await callTool(toolDef, body, payFetch ?? payFetchFromEnv(), idempotencyKey ?? undefined);
+    return await callTool(toolDef, body, payFetch ?? payFetchFromEnv(toolDef as { priceUsd: number }), idempotencyKey ?? undefined);
   } catch (err) {
     // Structured error, never a thrown payment failure the agent cannot read.
     return { ok: false, error: err instanceof Error ? err.message : String(err) };
@@ -83,7 +124,7 @@ export function xsiOpenAiTools(options: XsiOpenAiOptions = {}) {
       name: "xsi_company_verify",
       description: XSI_TOOLS.companyVerifyByName.description,
       parameters: CompanySchema,
-      timeoutMs: 90_000,
+      timeoutMs: 120_000, // core quote 30s + paid 60s + margin
       execute: async ({ name, siren, lei, idempotencyKey }) => {
         if (!name && !siren && !lei) return { ok: false, error: "Provide name, siren or lei (not paid)" };
         const body = { ...(name ? { name } : {}), ...(siren ? { siren } : {}), ...(lei ? { lei } : {}) };
@@ -94,7 +135,7 @@ export function xsiOpenAiTools(options: XsiOpenAiOptions = {}) {
       name: "xsi_url_safety_batch_25",
       description: XSI_TOOLS.urlSafetyBatch25.description,
       parameters: Urls25Schema,
-      timeoutMs: 90_000,
+      timeoutMs: 120_000, // core quote 30s + paid 60s + margin
       execute: async ({ urls, idempotencyKey }) =>
         runTool(XSI_TOOLS.urlSafetyBatch25, { urls }, payFetch, idempotencyKey),
     }),
@@ -102,7 +143,7 @@ export function xsiOpenAiTools(options: XsiOpenAiOptions = {}) {
       name: "xsi_prompt_injection_batch_20",
       description: XSI_TOOLS.promptInjectionBatch20.description,
       parameters: Urls20Schema,
-      timeoutMs: 90_000,
+      timeoutMs: 120_000, // core quote 30s + paid 60s + margin
       execute: async ({ urls, includeCleanedText, idempotencyKey }) =>
         runTool(XSI_TOOLS.promptInjectionBatch20, { input: { urls, includeCleanedText } }, payFetch, idempotencyKey),
     }),
@@ -122,7 +163,7 @@ export function xsiOpenAiTools(options: XsiOpenAiOptions = {}) {
               type: "object",
               properties: {
                 preset: { type: "string", minLength: 1 },
-                records: { type: "array", minItems: 1, items: { type: "object", additionalProperties: true } },
+                records: { type: "array", minItems: 1, maxItems: 100, items: { type: "object", additionalProperties: true } },
               },
               required: ["preset", "records"],
             },
@@ -132,7 +173,7 @@ export function xsiOpenAiTools(options: XsiOpenAiOptions = {}) {
         required: ["jobs"],
         additionalProperties: true,
       },
-      timeoutMs: 90_000,
+      timeoutMs: 120_000, // core quote 30s + paid 60s + margin
       execute: async (input: unknown) => {
         const parsed = ExportQaSchema.safeParse(
           input && typeof input === "object" && !("idempotencyKey" in input)
@@ -143,6 +184,76 @@ export function xsiOpenAiTools(options: XsiOpenAiOptions = {}) {
           return { ok: false, error: `invalid parameters (not paid): ${parsed.error.issues.map((i) => i.message).join("; ")}` };
         }
         return runTool(XSI_TOOLS.exportQaBatch, { jobs: parsed.data.jobs }, payFetch, parsed.data.idempotencyKey);
+      },
+    }),
+    // strict:false: history entries are arbitrary-key objects. Zod-validated
+    // in execute before any quote or payment.
+    tool({
+      name: "xsi_supplier_payment_preflight",
+      description: XSI_TOOLS.supplierPaymentPreflight.description,
+      strict: false as const,
+      parameters: {
+        type: "object",
+        properties: {
+          supplier_id: { type: "string", minLength: 1, maxLength: 128 },
+          invoice_number: { type: "string", minLength: 1, maxLength: 128 },
+          amount_cents: { type: "integer", minimum: 1 },
+          currency: { type: "string", enum: ["EUR", "USD", "GBP", "CHF", "SEK", "NOK", "DKK", "PLN", "CZK"] },
+          iban: { type: "string", minLength: 1, maxLength: 42 },
+          rf_reference: { type: ["string", "null"], maxLength: 25 },
+          due_date: { type: ["string", "null"], pattern: "^\\d{4}-\\d{2}-\\d{2}$" },
+          history: { type: ["array", "null"], maxItems: 500, items: { type: "object", additionalProperties: true } },
+          idempotencyKey: { type: ["string", "null"] },
+        },
+        required: ["supplier_id", "invoice_number", "amount_cents", "currency", "iban"],
+        additionalProperties: true,
+      },
+      timeoutMs: 120_000, // core quote 30s + paid 60s + margin
+      execute: async (input: unknown) => {
+        const parsed = SupplierSchema.safeParse(
+          input && typeof input === "object"
+            ? { rf_reference: null, due_date: null, history: null, idempotencyKey: null, ...input }
+            : input,
+        );
+        if (!parsed.success) {
+          return { ok: false, error: `invalid parameters (not paid): ${parsed.error.issues.map((i) => i.message).join("; ")}` };
+        }
+        const { idempotencyKey, rf_reference, due_date, history, ...rest } = parsed.data;
+        const body = {
+          ...rest,
+          ...(rf_reference ? { rf_reference } : {}),
+          ...(due_date ? { due_date } : {}),
+          ...(history ? { history } : {}),
+        };
+        return runTool(XSI_TOOLS.supplierPaymentPreflight, body, payFetch, idempotencyKey);
+      },
+    }),
+    // strict:false: feed items are arbitrary-key objects. Zod-validated in
+    // execute (1-5,000 items, items JSON <= 2 MiB) before any quote/payment.
+    tool({
+      name: "xsi_product_feed_validator",
+      description: XSI_TOOLS.productFeedValidator.description,
+      strict: false as const,
+      parameters: {
+        type: "object",
+        properties: {
+          items: { type: "array", minItems: 1, maxItems: 5000, items: { type: "object", additionalProperties: true } },
+          idempotencyKey: { type: ["string", "null"] },
+        },
+        required: ["items"],
+        additionalProperties: true,
+      },
+      timeoutMs: 120_000, // core quote 30s + paid 60s + margin
+      execute: async (input: unknown) => {
+        const parsed = ProductFeedSchema.safeParse(
+          input && typeof input === "object" && !("idempotencyKey" in input)
+            ? { ...input, idempotencyKey: null }
+            : input,
+        );
+        if (!parsed.success) {
+          return { ok: false, error: `invalid parameters (not paid): ${parsed.error.issues.map((i) => i.message).join("; ")}` };
+        }
+        return runTool(XSI_TOOLS.productFeedValidator, { items: parsed.data.items }, payFetch, parsed.data.idempotencyKey);
       },
     }),
   ];
