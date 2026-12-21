@@ -12,6 +12,18 @@
   "what": "Validate up to 5,000 buyer-supplied feed items in one settlement: duplicate/missing ids, price/sale_price, currency, availability/condition, HTTPS links, GTIN checksum, brand+MPN, variants, shipping/returns; ready/block verdict, score, per-item errors, safe proposed fixes. Landing-page agreement and channel approval are not checked"
  },
  {
+  "name": "token-safety-base",
+  "price": "$0.02 per call",
+  "title": "Base Token Safety Facts (x402)",
+  "what": "Verifiable Base token contract facts for 1 address: pinned-block bytecode/implementation hashes, ERC-20 metadata and selector presence, owner share of supply, proxy detection, privileged selectors, flags and explicit unknowns with evidence hash. Facts only: not a trading signal, not a safety guarantee; honeypot/liquidity/holders not measured"
+ },
+ {
+  "name": "einvoice-diagnostic",
+  "price": "$0.02 per call",
+  "title": "UBL/CII E-Invoice Pre-Check, Beta (x402)",
+  "what": "Beta pre-check of 1 UBL/CII e-invoice XML (max 512 KiB): findings with rule/severity/XPath/correction, ordered repair_plan, 59-rule EN 16931 subset plus XRechnung BR-DE, explicit rules_not_evaluated. Not official, not full EN 16931/XRechnung/Peppol/Factur-X validation; malformed/DOCTYPE/non-invoice XML in a valid envelope is charged"
+ },
+ {
   "name": "agent-readiness-audit",
   "price": "$0.004 per `domain-audited` (FREE plan)",
   "title": "AI Agent & AI Search Readiness Audit: llms.txt, Schema",
