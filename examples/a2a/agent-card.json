@@ -3,7 +3,7 @@
   "name": "XSI-AI x402 API",
   "description": "Pay-per-call data and verification APIs for AI agents, sold only via x402 (USDC on Base, eip155:8453). Catalogue: 831 routes = 76 distinct products + 755 preset configurations. Unpaid valid POST to a product route returns HTTP 402 with the exact amount and recipient; structurally invalid input is rejected free (HTTP 400) before payment (except malformed/DOCTYPE/non-invoice e-invoice XML in a valid envelope: charged rejected diagnostic; invalid envelope/oversize free) and an empty discovery probe returns 402 without charge. Re-read the live HTTP 402 amount before authorizing any payment. Google Ads Transparency, ad-signals and 5 BYOK routes are paused/not sold (HTTP 503). Credit packs are no longer sold; existing credit balances remain usable with their API key.",
   "url": "https://api.xsi-ai.com/",
-  "version": "0.24.107",
+  "version": "0.24.109",
   "supportedInterfaces": [
     {
       "url": "https://api.xsi-ai.com/",
