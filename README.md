@@ -104,6 +104,8 @@ License of this repository: MIT.
 
 Website: https://xsi-ai.com/
 
+- [Verify a French company by SIREN via x402](docs/x402-siren.md): direct XSI API for supplier workflows, separate from the Apify tools above.
+
 - [Is there a Google Ads Transparency Center API? 6 ways to get the data (2026)](https://xsi-ai.com/guides/google-ads-transparency-api.html)
 - [Best tools to test a brand’s AI visibility in 2026 (brand mentions in AI answers)](https://xsi-ai.com/guides/best-ai-visibility-trackers.html)
 - [How to check if your website is ready for AI agents (llms.txt, GPTBot, schema)](https://xsi-ai.com/guides/website-ai-agent-readiness.html)
