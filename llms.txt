@@ -16,6 +16,13 @@
 - [Domain RDAP](https://api.xsi-ai.com/v1/domain-rdap): 0.002 USDC/call.
 
 
+## Higher-ticket x402 (live, not featured)
+
+- [Supplier Payment Preflight](https://api.xsi-ai.com/v1/supplier-payment-preflight): 0.05 USDC/call for 1 buyer-supplied supplier invoice payment. IBAN format/length/mod-97 (18 IBAN countries), optional RF reference checksum, duplicate fingerprint and amount anomaly against buyer-supplied history (max 500), due-date age; decision allow/review/block with named reasons. Format checks only: no bank or account-holder verification; the decision is not a payment authorization. Example: {"supplier_id":"acme-sas","invoice_number":"INV-2026-001","amount_cents":125000,"currency":"EUR","iban":"FR1420041010050500013M02606"}
+- [Product Feed Validator](https://api.xsi-ai.com/v1/product-feed-validator): 0.09 USDC/call for up to 5,000 buyer-supplied feed items (JSON body max 2 MiB, detail capped at 500). Input: {"items":[...]}. Duplicate/missing ids, title, price/sale_price, currency, availability/condition, HTTPS link/image_link, GTIN checksum, brand+MPN, variant, shipping/returns; verdict ready/block with score and proposed fixes (prices never auto-changed). Landing-page price/stock agreement and channel approval are not checked; ready is not channel approval.
+- [Base Token Safety Facts](https://api.xsi-ai.com/v1/token-safety-base): 0.02 USDC/call for 1 Base token address. Input: {"address":"0x..."}. Pinned-block bytecode/proxy/owner/privileged-selector facts with explicit unknowns. Facts only: not a trading signal and not a safety guarantee; honeypot/liquidity/holders are not measured.
+- [E-invoice Diagnostic (beta)](https://api.xsi-ai.com/v1/einvoice-diagnostic): 0.02 USDC/call for 1 UBL/CII XML (max 512 KiB). Documented 59-rule subset of EN 16931 plus XRechnung BR-DE and XML-safety checks, with rules_not_evaluated. Not full EN 16931/XRechnung/Peppol/Factur-X validation. Malformed/DOCTYPE/non-invoice XML returns a charged rejected diagnostic; invalid envelope/oversize is rejected free.
+
 ## Website intelligence
 
 - [AI Agent & AI Search Readiness Audit: llms.txt, Schema](https://apify.com/xsi/agent-readiness-audit): Check whether AI search crawlers and agents can read your site, with a 0-100 score. Price: from $4 per 1,000 sites.
