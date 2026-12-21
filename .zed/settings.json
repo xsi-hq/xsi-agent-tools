@@ -1,0 +1,7 @@
+{
+  "context_servers": {
+    "xsi-ai-x402": {
+      "url": "https://api.xsi-ai.com/mcp"
+    }
+  }
+}

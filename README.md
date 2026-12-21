@@ -97,6 +97,48 @@ envelope returns a charged rejected diagnostic, invalid envelope/oversize
 is free). Paused routes return HTTP 503 and are not sold — do not send
 payment for them.
 
+Zed: this repository ships [`.zed/settings.json`](.zed/settings.json) using
+Zed's native `context_servers` key (not `mcpServers`): one remote server
+`xsi-ai-x402`, `https://api.xsi-ai.com/mcp`, no local command, key or
+runtime. No account, API key or OAuth sign-in is required for MCP
+discovery. Review the file first: in Restricted Mode Zed does not apply
+project settings or start project MCP servers; only after you trust this
+worktree does Zed connect automatically to `https://api.xsi-ai.com/mcp`
+and expose the two read-only tools `list_xsi_tools` and
+`estimate_xsi_cost` (tool calls ask for confirmation by default). Users
+who enabled `trust_all_worktrees` bypass that trust gate by their own
+setting, and server tool descriptions can evolve over time
+(`tools/list_changed` is reloaded automatically), so trust is ongoing,
+not one-off. To opt out, stay in Restricted Mode, disable the server
+under **Settings** > **AI** > **MCP Servers**, or set `"enabled": false`
+locally; do not commit personal Zed settings or secrets into this file,
+and never put a wallet key in it. If you already configured
+`xsi-ai-x402` in your user settings, do not add a second copy: the same
+name in project settings shadows the global one, and a different name
+duplicates the tools (the same applies to external agents that also read
+their own native MCP config). Discovery and price estimation are free
+from XSI (your Zed model provider may still charge for model usage);
+execution is a paid x402 POST to the product route, outside MCP, and
+needs an x402 client plus a Base USDC wallet — re-read the live HTTP 402
+amount before authorizing any payment (unpaid valid POST = HTTP 402 exact
+amount; structurally invalid input = HTTP 400 free, except
+malformed/DOCTYPE/non-invoice e-invoice XML in a valid envelope, which
+returns a charged rejected diagnostic; invalid envelope/oversize is
+free). Higher-ticket routes discoverable and price-estimable this way
+(execution is the paid POST above, not an MCP tool call), prices
+re-verified live 2026-12-21: `supplier-payment-preflight` 0.05 USDC/call
+(format/mod-97 checks only, no bank or account-holder verification,
+decision is not a payment authorization), `product-feed-validator`
+0.09 USDC/call (buyer-supplied items only, landing-page price/stock
+agreement not checked, a ready score is not channel approval),
+`token-safety-base` 0.02 USDC/call (contract facts only, not a trading
+signal, no safety guarantee) and `einvoice-diagnostic` 0.02 USDC/call
+(beta 59-rule subset, not official Peppol/KoSIT validation;
+malformed/DOCTYPE/non-invoice XML in a valid envelope returns a charged
+rejected diagnostic, invalid envelope/oversize is free). Google Ads
+Transparency, ad-signals and the 5 BYOK routes return HTTP 503 and are
+not sold — do not send payment for them.
+
 Free quote example (no key, no signature):
 
 ```bash
