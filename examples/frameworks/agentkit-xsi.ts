@@ -73,6 +73,14 @@ const ExportQaSchema = z.object({
   "100 records total max across jobs (rejected locally, not paid)",
 );
 
+const InvoiceDossierSchema = z.object({
+  xml: z.string().min(1).max(524288).describe("One buyer-supplied UBL/CII e-invoice XML (max 512 KiB). Advisory only: not KYB, not a payment authorization, not an official EN 16931/Peppol validator; malformed XML rejected free (400)"),
+  expectedIban: z.string().min(1).max(42).optional().describe("Optional expected supplier IBAN; mismatch vs XML IBAN = block"),
+  supplierCountry: z.string().regex(/^[A-Z]{2}$/).optional(),
+  domains: z.array(z.string().min(1)).min(1).max(5).optional(),
+  urls: z.array(httpsUrl).min(1).max(5).optional(),
+  idempotencyKey: idem,
+});
 const SupplierSchema = z.object({
   supplier_id: z.string().min(1).max(128).describe("Your supplier id"),
   invoice_number: z.string().min(1).max(128),
@@ -142,6 +150,12 @@ class XsiActionProvider extends ActionProvider<WalletProvider> {
     return JSON.stringify(await callTool(XSI_TOOLS.exportQaBatch, { jobs: args.jobs }, this.pay(XSI_TOOLS.exportQaBatch), args.idempotencyKey));
   }
 
+
+  @CreateAction({ name: "xsi_invoice_to_pay_dossier_eu", description: XSI_TOOLS.invoiceToPayDossierEu.description, schema: InvoiceDossierSchema })
+  async invoiceToPayDossierEu(args: z.infer<typeof InvoiceDossierSchema>): Promise<string> {
+    const { idempotencyKey, ...body } = args;
+    return JSON.stringify(await callTool(XSI_TOOLS.invoiceToPayDossierEu, body, this.pay(XSI_TOOLS.invoiceToPayDossierEu), idempotencyKey));
+  }
 
   @CreateAction({ name: "xsi_supplier_payment_screen_eu", description: XSI_TOOLS.supplierPaymentScreenEu.description, schema: SupplierScreenSchema })
   async supplierPaymentScreenEu(args: z.infer<typeof SupplierScreenSchema>): Promise<string> {

@@ -2,7 +2,7 @@
 // Requires Node.js >= 24 (@elizaos/core@2.0.5 engines). Install: npm install @elizaos/core@2.0.5 @x402/fetch@2.34.0 @x402/core@2.34.0 @x402/evm@2.34.0 viem@2.58.14 zod@4.6.7
 // Server-side only: the payment wallet key must never reach a browser bundle
 // and is never part of the agent-facing action parameters.
-// 7 actions (incl. supplier-payment-screen-eu $0.059, supplier-payment-preflight $0.05, product-feed-validator
+// 8 actions (incl. invoice-to-pay-dossier-eu $0.09, supplier-payment-screen-eu $0.059, supplier-payment-preflight $0.05, product-feed-validator
 // $0.09). Per-tool cap = exact listed price, aggregate budget
 // XSI_MAX_TOTAL_USD (default $1 per process).
 // Usage (character plugins):
@@ -78,6 +78,14 @@ const ExportQaSchema = z.object({
   "100 records total max across jobs (rejected locally, not paid)",
 );
 
+const InvoiceDossierSchema = z.object({
+  xml: z.string().min(1).max(524288).describe("One buyer-supplied UBL/CII e-invoice XML (max 512 KiB). Advisory only: not KYB, not a payment authorization, not an official EN 16931/Peppol validator; malformed XML rejected free (400)"),
+  expectedIban: z.string().min(1).max(42).optional().describe("Optional expected supplier IBAN; mismatch vs XML IBAN = block"),
+  supplierCountry: z.string().regex(/^[A-Z]{2}$/).optional(),
+  domains: z.array(z.string().min(1)).min(1).max(5).optional(),
+  urls: z.array(httpsUrl).min(1).max(5).optional(),
+  idempotencyKey: idem,
+});
 const SupplierSchema = z.object({
   supplier_id: z.string().min(1).max(128),
   invoice_number: z.string().min(1).max(128),
@@ -250,6 +258,25 @@ export function createXsiElizaPlugin(options: XsiElizaOptions = {}): Plugin {
       payFetch,
     ),
     makeAction(
+      "XSI_INVOICE_TO_PAY_DOSSIER_EU",
+      XSI_TOOLS.invoiceToPayDossierEu.description,
+      [
+        { name: "xml", description: "Required buyer-supplied UBL/CII e-invoice XML string (max 512 KiB); malformed XML rejected free (400), not an official validator", required: true, schema: { type: "string", minLength: 1, maxLength: 524288 } },
+        { name: "expectedIban", description: "Optional expected supplier IBAN; mismatch vs XML IBAN = block", required: false, schema: { type: "string" } },
+        { name: "supplierCountry", description: "Optional supplier country (ISO 2-letter)", required: false, schema: { type: "string", pattern: "^[A-Z]{2}$" } },
+        { name: "domains", description: "Optional 1-5 domains (RDAP)", required: false, schema: { type: "array", items: { type: "string" } } },
+        { name: "urls", description: "Optional 1-5 public HTTPS URLs (URL safety)", required: false, schema: { type: "array", items: { type: "string", pattern: "^https://" } } },
+        idemParam,
+      ],
+      InvoiceDossierSchema,
+      ["INVOICE_TO_PAY_DOSSIER", "INVOICE_DOSSIER_EU", "PAY_INVOICE_CHECK"],
+      (input: Record<string, unknown> & { idempotencyKey?: string }) => {
+        const { idempotencyKey, ...body } = input;
+        return { toolDef: XSI_TOOLS.invoiceToPayDossierEu, body, idempotencyKey };
+      },
+      payFetch,
+    ),
+    makeAction(
       "XSI_SUPPLIER_PAYMENT_SCREEN_EU",
       XSI_TOOLS.supplierPaymentScreenEu.description,
       [
@@ -312,7 +339,7 @@ export function createXsiElizaPlugin(options: XsiElizaOptions = {}): Plugin {
   ];
   return {
     name: "xsi-ai-x402",
-    description: "XSI-AI pay-per-call x402 tools (USDC on Base): company verify by name, URL safety batch, prompt-injection batch, export-QA batch, supplier-payment screen EU ($0.059, advisory allow/review/block; not KYB, not onboarding/AML compliance, not a payment authorization; unknowns: UN sanctions, IBAN account holder, directors/UBO, UK/PEP sanctions, FR national freezes, invoice authenticity), supplier-payment preflight ($0.05, format checks only, no bank/account-holder verification), product-feed validator ($0.09, ready score is not channel approval). Free quote asserted before paying; per-tool cap = exact listed price.",
+    description: "XSI-AI pay-per-call x402 tools (USDC on Base): company verify by name, URL safety batch, prompt-injection batch, export-QA batch, invoice-to-pay dossier EU ($0.09, advisory allow/review/block; not KYB, not a payment authorization, not an official EN 16931/Peppol validator, UN unknown), supplier-payment screen EU ($0.059, advisory allow/review/block; not KYB, not onboarding/AML compliance, not a payment authorization; unknowns: UN sanctions, IBAN account holder, directors/UBO, UK/PEP sanctions, FR national freezes, invoice authenticity), supplier-payment preflight ($0.05, format checks only, no bank/account-holder verification), product-feed validator ($0.09, ready score is not channel approval). Free quote asserted before paying; per-tool cap = exact listed price.",
     actions,
   };
 }

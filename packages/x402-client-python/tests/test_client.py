@@ -134,7 +134,7 @@ class CallToolTest(unittest.TestCase):
 
 class CatalogTest(unittest.TestCase):
     def test_tools_prices_and_no_paused(self):
-        self.assertEqual(len(TOOLS), 13)
+        self.assertEqual(len(TOOLS), 14)
         self.assertEqual(TOOLS["company_verify_fr_eu"].price_usdc, 0.004)
         self.assertEqual(TOOLS["export_qa_batch"].price_usdc, 0.015)
         self.assertEqual(TOOLS["supplier_payment_screen_eu"].price_usdc, 0.059)

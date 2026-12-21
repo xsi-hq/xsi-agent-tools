@@ -6,9 +6,9 @@ Install the framework yourself, e.g. ``pip install langchain-core``, then:
     tools = make_tools(pay=my_x402_pay_callback)
     tools[0].invoke({"name": "DANONE"})
 
-Seven tools: company verify FR/EU by name (0.004 USDC, no SIREN needed;
+Eight tools: company verify FR/EU by name (0.004 USDC, no SIREN needed;
 EU FSF + OFAC, UN unknown/not checked), URL safety batch 25 (0.012),
-supplier payment screen EU (0.059; advisory allow/review/block; not KYB, not onboarding/AML compliance, not a payment authorization; unknowns: UN sanctions, IBAN account holder, directors/UBO, UK/PEP sanctions, FR national freezes, invoice authenticity), supplier payment preflight (0.05), product feed validator (0.09),
+invoice-to-pay dossier EU (0.09; advisory allow/review/block; not KYB, not onboarding, not a payment authorization, not an official EN 16931/Peppol validator; UN sanctions unknown, malformed XML rejected free (400)), supplier payment screen EU (0.059; advisory allow/review/block; not KYB, not onboarding/AML compliance, not a payment authorization; unknowns: UN sanctions, IBAN account holder, directors/UBO, UK/PEP sanctions, FR national freezes, invoice authenticity), supplier payment preflight (0.05), product feed validator (0.09),
 token safety Base (0.02) and e-invoice diagnostic beta (0.02). Limits
 are in each tool description (from ``xsi_ai_x402.TOOLS``): supplier
 checks are format only, with no bank or account-holder verification,
@@ -115,6 +115,62 @@ def make_url_safety_batch_tool(
         description=TOOLS["url_safety_batch_25"].description
         + " Price 0.012 USDC per call via x402 on Base.",
         args_schema=UrlSafetyInput,
+    )
+
+
+def make_invoice_to_pay_dossier_eu_tool(
+    pay: Optional[Callable] = None,
+    budget: Optional[Budget] = None,
+    idempotency_key: Optional[str] = None,
+):
+    """Invoice-to-pay dossier EU (0.09 USDC/call) as a LangChain tool.
+
+    advisory allow/review/block; not KYB, not onboarding, not a payment authorization, not an official EN 16931/Peppol validator; UN sanctions unknown, malformed XML rejected free (400).
+    """
+    from langchain_core.tools import StructuredTool
+    from pydantic import BaseModel, Field
+
+    class InvoiceToPayDossierEuInput(BaseModel):
+        xml: str = Field(
+            description="Required buyer-supplied UBL/CII e-invoice XML (max 512 KiB)."
+        )
+        expectedIban: Optional[str] = Field(
+            default=None, description="Optional expected supplier IBAN; mismatch = block."
+        )
+        supplierCountry: Optional[str] = Field(
+            default=None, description="Optional supplier country (ISO 2-letter)."
+        )
+        domains: Optional[list[str]] = Field(
+            default=None, description="Optional 1-5 domains (RDAP)."
+        )
+        urls: Optional[list[str]] = Field(
+            default=None, description="Optional 1-5 public URLs (URL safety)."
+        )
+
+    def invoice_to_pay_dossier_eu(
+        xml: str,
+        expectedIban: Optional[str] = None,
+        supplierCountry: Optional[str] = None,
+        domains: Optional[list[str]] = None,
+        urls: Optional[list[str]] = None,
+    ) -> str:
+        body: dict[str, Any] = {"xml": xml}
+        if expectedIban is not None:
+            body["expectedIban"] = expectedIban
+        if supplierCountry is not None:
+            body["supplierCountry"] = supplierCountry
+        if domains is not None:
+            body["domains"] = domains
+        if urls is not None:
+            body["urls"] = urls
+        return _run("invoice_to_pay_dossier_eu", body, pay, budget, idempotency_key)
+
+    return StructuredTool.from_function(
+        func=invoice_to_pay_dossier_eu,
+        name="xsi_invoice_to_pay_dossier_eu",
+        description=TOOLS["invoice_to_pay_dossier_eu"].description
+        + " Price 0.09 USDC per call via x402 on Base.",
+        args_schema=InvoiceToPayDossierEuInput,
     )
 
 
@@ -334,15 +390,16 @@ def make_einvoice_diagnostic_tool(
 def make_tools(
     pay: Optional[Callable] = None, budget_usdc: Optional[float] = None
 ) -> list:
-    """All seven XSI-AI tools, ready for a LangChain agent's tool list.
+    """All eight XSI-AI tools, ready for a LangChain agent's tool list.
 
-    ``budget_usdc`` creates one aggregate Budget shared by all seven tools
+    ``budget_usdc`` creates one aggregate Budget shared by all eight tools
     for this process (see ``xsi_ai_x402.Budget`` limits).
     """
     budget = Budget(budget_usdc) if budget_usdc is not None else None
     return [
         make_company_verify_tool(pay, budget),
         make_url_safety_batch_tool(pay, budget),
+        make_invoice_to_pay_dossier_eu_tool(pay, budget),
         make_supplier_payment_screen_eu_tool(pay, budget),
         make_supplier_payment_preflight_tool(pay, budget),
         make_product_feed_validator_tool(pay, budget),

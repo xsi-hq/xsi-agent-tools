@@ -16,7 +16,7 @@ EXPECTED_ATOMIC = {
     "company_verify_fr_eu": 4000, "hacker_news": 5000,
     "url_safety_preflight": 4000, "url_safety_batch_25": 12000,
     "eu_vat_verify": 2000, "domain_rdap": 2000,
-    "supplier_payment_screen_eu": 59000, "supplier_payment_preflight": 50000, "product_feed_validator": 90000,
+    "invoice_to_pay_dossier_eu": 90000, "supplier_payment_screen_eu": 59000, "supplier_payment_preflight": 50000, "product_feed_validator": 90000,
     "token_safety_base": 20000, "einvoice_diagnostic": 20000,
 }
 
@@ -48,7 +48,7 @@ def http_error(url, code, body):
 
 
 class TestCatalog(unittest.TestCase):
-    def test_eleven_tools_exact_prices(self):
+    def test_twelve_tools_exact_prices(self):
         self.assertEqual(sorted(TOOLS), sorted(EXPECTED_ATOMIC))
         for name, atomic in EXPECTED_ATOMIC.items():
             self.assertEqual(round(TOOLS[name]["price_usdc"] * 1_000_000), atomic, name)

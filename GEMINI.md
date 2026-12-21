@@ -3,13 +3,13 @@
 This extension connects the read-only XSI-AI MCP server
 (`https://api.xsi-ai.com/mcp`). It performs no runs and no payments.
 
-- `list_xsi_tools` lists the 10 priority (Tier 1 non-featured) and 5 featured
+- `list_xsi_tools` lists the 11 priority (Tier 1 non-featured) and 5 featured
   pay-per-call tools with x402 prices (USDC on Base), product routes and
   examples. It does not list the full catalogue.
 - `estimate_xsi_cost` estimates the cost of successful calls for a featured
   or priority product ID; any purchasable catalogue ID is accepted. Paused
   products return an error and no price.
-- Catalogue: 831 routes = 76 products + 755 preset configurations (presets
+- Catalogue: 832 routes = 77 products + 755 preset configurations (presets
   are not distinct products). Discovery: https://api.xsi-ai.com/.well-known/x402
   · OpenAPI: https://api.xsi-ai.com/openapi-priority.json ·
   llms: https://xsi-ai.com/llms.txt
@@ -26,6 +26,9 @@ routes (Google Ads rights, 5 BYOK) return 503 and are not sold.
 
 ## Higher-ticket routes (prices verified live 2026-12-21)
 
+- `POST https://api.xsi-ai.com/v1/invoice-to-pay-dossier-eu` — $0.09/call
+  (402 amount `90000`), PRIORITY #1. Invoice-to-pay dossier (EU), one settlement: advisory allow/review/block before paying 1 buyer-supplied UBL/CII e-invoice XML (max 512 KiB) - deterministic extraction (supplier, VAT/SIREN, masked IBAN, totals) + 59-rule beta e-invoice diagnostic + company/sanctions (EU FSF + OFAC; UN unknown, not checked) + VIES + XML-to-payment cross-checks (expectedIban mismatch = block, IBAN-country mismatch = review). Not KYB, not onboarding, not a payment authorization, not an official EN 16931/Peppol validator. Malformed/DOCTYPE/non-invoice XML and invalid envelope rejected free (400) before payment; any attempted section failure/partial is not settled, retry free.
+  Price check 2026-12-21: comparable invoice-to-pay decision task at Apivend invoice-preflight was $0.25 (402 re-read, A/B benchmark delivered); XSI $0.09 is 64% lower, scope differs (no PDF Factur-X, no UK sanctions, beta diagnostic not official validation).
 - `POST https://api.xsi-ai.com/v1/supplier-payment-screen-eu` — $0.059/call
   (402 amount `59000`). One-call pre-payment supplier screen (EU) for 1 supplier invoice, one settlement: required payment (IBAN format/length/mod-97, duplicate/anomaly vs buyer-supplied history) + company (FR/EU registry/LEI, EU FSF + OFAC sanctions); optional vat (VIES), domains (RDAP 1-5), urls (URL safety 1-5); advisory allow/review/block; not KYB, not onboarding/AML compliance, not a payment authorization; unknowns: UN sanctions, IBAN account holder, directors/UBO, UK/PEP sanctions, FR national freezes, invoice authenticity.
 - `POST https://api.xsi-ai.com/v1/supplier-payment-preflight` — $0.05/call

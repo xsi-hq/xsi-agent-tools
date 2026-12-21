@@ -1,6 +1,6 @@
 """Hermetic CrewAI/AutoGen adapter tests: framework modules are stubbed,
 call_tool is stubbed, no network and no payment. They prove wiring only:
-seven tools each, pay/budget/idempotency outside the agent schema, per-call
+eight tools each, pay/budget/idempotency outside the agent schema, per-call
 cap = listed price (<= 0.10), shared budget object, returned key."""
 import importlib.util
 import json
@@ -101,7 +101,7 @@ class AdapterWiringTest(unittest.TestCase):
         self.assertEqual(out["quote_amount_atomic"], "50000")
         self.assertEqual(out["quote_pay_to"], _Result.quote.pay_to)
 
-    def test_crewai_seven_tools_shared_budget(self):
+    def test_crewai_eight_tools_shared_budget(self):
         crewai, crewai_tools = _stub_crewai()
         mod = _load(
             "crewai_tool",
@@ -113,6 +113,7 @@ class AdapterWiringTest(unittest.TestCase):
             [
                 "xsi_company_verify_fr_eu",
                 "xsi_url_safety_batch_25",
+                "xsi_invoice_to_pay_dossier_eu",
                 "xsi_supplier_payment_screen_eu",
                 "xsi_supplier_payment_preflight",
                 "xsi_product_feed_validator",
@@ -129,30 +130,32 @@ class AdapterWiringTest(unittest.TestCase):
             self.assertNotIn("budget", fields)
         self._check_run(mod)
 
-    def test_autogen_seven_tools_shared_budget(self):
+    def test_autogen_eight_tools_shared_budget(self):
         pkg, tools_mod = _stub_autogen()
         mod = _load(
             "autogen_tool", {"autogen_core": pkg, "autogen_core.tools": tools_mod}
         )
         tools = mod.make_tools(pay=lambda q, r: {}, budget_usdc=0.20)
-        self.assertEqual(len(tools), 7)
-        self.assertEqual(tools[2].name, "xsi_supplier_payment_screen_eu")
-        self.assertIn("not KYB", tools[2].description)
-        self.assertIn("not a payment authorization", tools[3].description)
-        self.assertIn("not channel approval", tools[4].description)
-        self.assertIn("not a trading signal", tools[5].description)
-        self.assertIn("not official Peppol/KoSIT", tools[6].description)
+        self.assertEqual(len(tools), 8)
+        self.assertEqual(tools[2].name, "xsi_invoice_to_pay_dossier_eu")
+        self.assertIn("Not KYB", tools[2].description)
+        self.assertIn("not KYB", tools[3].description)
+        self.assertIn("not a payment authorization", tools[4].description)
+        self.assertIn("not channel approval", tools[5].description)
+        self.assertIn("not a trading signal", tools[6].description)
+        self.assertIn("not official Peppol/KoSIT", tools[7].description)
         self._check_run(mod)
 
 
 
-    # Regression (independent audit 20/12/2026): every one of the seven
+    # Regression (independent audit 20/12/2026): every one of the eight
     # tools in each adapter must forward the SAME shared Budget object
     # (and a supplied idempotency key) to call_tool -- invoking only
     # _run("supplier...") missed AutoGen einvoice dropping both.
     _ARGS = [
         ("DANONE",),
         (["http://github.com"],),
+        ("<Invoice/>",),
         ({"supplier_id": "acme-sas", "invoice_number": "INV-2026-001",
           "amount_cents": 125000, "currency": "EUR",
           "iban": "FR1420041010050500013M02606"}, {"name": "DANONE"}),
@@ -165,13 +168,14 @@ class AdapterWiringTest(unittest.TestCase):
     _NAMES = [
         "company_verify_fr_eu",
         "url_safety_batch_25",
+        "invoice_to_pay_dossier_eu",
         "supplier_payment_screen_eu",
         "supplier_payment_preflight",
         "product_feed_validator",
         "token_safety_base",
         "einvoice_diagnostic",
     ]
-    _CAPS = [0.004, 0.012, 0.059, 0.05, 0.09, 0.02, 0.02]
+    _CAPS = [0.004, 0.012, 0.09, 0.059, 0.05, 0.09, 0.02, 0.02]
 
     def _capture(self, mod):
         seen = []
@@ -194,7 +198,7 @@ class AdapterWiringTest(unittest.TestCase):
         for _, kw in seen:
             self.assertLessEqual(kw["max_price_usdc"], 0.10)
 
-    def test_autogen_all_seven_forward_shared_budget(self):
+    def test_autogen_all_eight_forward_shared_budget(self):
         pkg, tools_mod = _stub_autogen()
         mod = _load(
             "autogen_tool", {"autogen_core": pkg, "autogen_core.tools": tools_mod}
@@ -216,7 +220,7 @@ class AdapterWiringTest(unittest.TestCase):
         self.assertIs(seen[0][1]["budget"], budget)
         self.assertEqual(seen[0][1]["idempotency_key"], "k-einv")
 
-    def test_crewai_all_seven_forward_shared_budget(self):
+    def test_crewai_all_eight_forward_shared_budget(self):
         crewai, crewai_tools = _stub_crewai()
         mod = _load(
             "crewai_tool",
@@ -228,7 +232,7 @@ class AdapterWiringTest(unittest.TestCase):
             tool._run(*args)
         self._assert_all_forward(seen)
 
-    def test_langchain_all_seven_forward_shared_budget(self):
+    def test_langchain_all_eight_forward_shared_budget(self):
         pkg = types.ModuleType("langchain_core")
         tools_mod = types.ModuleType("langchain_core.tools")
 
@@ -251,7 +255,7 @@ class AdapterWiringTest(unittest.TestCase):
             },
         )
         tools = mod.make_tools(pay=lambda q, r: {}, budget_usdc=0.20)
-        self.assertEqual(len(tools), 7)
+        self.assertEqual(len(tools), 8)
         seen = self._capture(mod)
         for tool, args in zip(tools, self._ARGS):
             tool.func(*args)

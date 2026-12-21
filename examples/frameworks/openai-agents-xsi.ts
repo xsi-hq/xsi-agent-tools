@@ -2,7 +2,7 @@
 // Install: npm install @openai/agents@0.24.0 @x402/fetch@2.34.0 @x402/core@2.34.0 @x402/evm@2.34.0 viem@2.58.14 zod@4.6.7
 // Server-side only: the payment wallet key must never reach a browser bundle
 // and is never part of the agent-facing tool schema.
-// 7 tools (incl. supplier-payment-screen-eu $0.059, supplier-payment-preflight $0.05, product-feed-validator
+// 8 tools (incl. invoice-to-pay-dossier-eu $0.09, supplier-payment-screen-eu $0.059, supplier-payment-preflight $0.05, product-feed-validator
 // $0.09). Per-tool cap = exact listed price, aggregate budget
 // XSI_MAX_TOTAL_USD (default $1 per process).
 // Usage:
@@ -86,6 +86,14 @@ const ExportQaSchema = z.object({
 // Optional fields are nullable (strict-mode convention); history/items are
 // arbitrary-key objects, so those two tools use strict:false + zod in
 // execute, exactly like export-QA below.
+const InvoiceDossierSchema = z.object({
+  xml: z.string().min(1).max(524288).describe("One buyer-supplied UBL/CII e-invoice XML (max 512 KiB). Advisory only: not KYB, not a payment authorization, not an official EN 16931/Peppol validator; malformed XML rejected free (400)"),
+  expectedIban: z.string().min(1).max(42).nullable().optional().describe("Optional expected supplier IBAN; mismatch vs XML IBAN = block"),
+  supplierCountry: z.string().regex(/^[A-Z]{2}$/).nullable().optional(),
+  domains: z.array(z.string().min(1)).min(1).max(5).nullable().optional(),
+  urls: z.array(httpsUrl).min(1).max(5).nullable().optional(),
+  idempotencyKey: idem,
+});
 const SupplierSchema = z.object({
   supplier_id: z.string().min(1).max(128).describe("Your supplier id"),
   invoice_number: z.string().min(1).max(128),
@@ -213,6 +221,44 @@ export function xsiOpenAiTools(options: XsiOpenAiOptions = {}) {
     }),
     // strict:false: nested payment/company objects. Zod-validated in
     // execute before any quote or payment.
+    tool({
+      name: "xsi_invoice_to_pay_dossier_eu",
+      description: XSI_TOOLS.invoiceToPayDossierEu.description,
+      strict: false as const,
+      parameters: {
+        type: "object",
+        properties: {
+          xml: { type: "string", description: "Required buyer-supplied UBL/CII e-invoice XML (max 512 KiB); malformed XML rejected free (400)" },
+          expectedIban: { type: ["string", "null"], description: "Optional expected supplier IBAN; mismatch vs XML IBAN = block, or null" },
+          supplierCountry: { type: ["string", "null"], description: "Optional supplier country (ISO 2-letter), or null" },
+          domains: { type: ["array", "null"], items: { type: "string" }, description: "Optional 1-5 domains (RDAP), or null" },
+          urls: { type: ["array", "null"], items: { type: "string" }, description: "Optional 1-5 public HTTPS URLs (URL safety), or null" },
+          idempotencyKey: { type: ["string", "null"] },
+        },
+        required: ["xml"],
+        additionalProperties: true,
+      },
+      timeoutMs: 120_000,
+      execute: async (input: unknown) => {
+        const parsed = InvoiceDossierSchema.safeParse(
+          input && typeof input === "object"
+            ? { expectedIban: null, supplierCountry: null, domains: null, urls: null, idempotencyKey: null, ...input }
+            : input,
+        );
+        if (!parsed.success) {
+          return { ok: false, error: `invalid parameters (not paid): ${parsed.error.issues.map((i) => i.message).join("; ")}` };
+        }
+        const { idempotencyKey, xml, expectedIban, supplierCountry, domains, urls } = parsed.data;
+        const body = {
+          xml,
+          ...(expectedIban ? { expectedIban } : {}),
+          ...(supplierCountry ? { supplierCountry } : {}),
+          ...(domains ? { domains } : {}),
+          ...(urls ? { urls } : {}),
+        };
+        return runTool(XSI_TOOLS.invoiceToPayDossierEu, body, payFetch, idempotencyKey);
+      },
+    }),
     tool({
       name: "xsi_supplier_payment_screen_eu",
       description: XSI_TOOLS.supplierPaymentScreenEu.description,

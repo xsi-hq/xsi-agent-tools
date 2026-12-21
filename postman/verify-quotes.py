@@ -52,8 +52,8 @@ def main():
         match = re.search(r"exact amount (\d+) micro-USDC", scripts)
         if match:
             quotes.append((item, match.group(1)))
-    if len(quotes) != 14:
-        print(f"FAIL expected 14 quote requests, found {len(quotes)}")
+    if len(quotes) != 15:
+        print(f"FAIL expected 15 quote requests, found {len(quotes)}")
         return 1
     passed = 0
     for item, expected_amount in quotes:
