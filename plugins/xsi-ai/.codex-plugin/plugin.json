@@ -1,0 +1,42 @@
+{
+  "name": "xsi-ai",
+  "version": "1.5.1",
+  "description": "Read-only MCP discovery (9 priority + 5 featured tools) and price estimation for any purchasable catalogue tool id for XSI-AI pay-per-call x402 APIs (catalogue 830 routes = 75 products + 755 presets, USDC on Base, no account or API key for discovery). Higher-ticket routes: POST /v1/supplier-payment-preflight $0.05/call (IBAN format/length/mod-97 only, no bank or account-holder verification, decision is not a payment authorization), POST /v1/product-feed-validator $0.09/call (ready is not channel approval; landing-page agreement not checked; fixes are proposals, prices never auto-changed), POST /v1/token-safety-base $0.02/call (facts only, not a trading signal or safety guarantee), POST /v1/einvoice-diagnostic beta $0.02/call (59-rule subset, not full EN 16931/XRechnung/Peppol/Factur-X validation and not an official Peppol/KoSIT/EN 16931 result; malformed/DOCTYPE/non-invoice XML in a valid envelope returns a charged rejected diagnostic, invalid envelope/oversize is rejected free). Execution is a POST to the product route and requires an x402-capable client and a Base USDC wallet; unpaid returns HTTP 402, re-read the live 402 amount before signing. Structurally invalid input is rejected free (HTTP 400) before payment, except the charged e-invoice diagnostic above. Paused routes return 503 and are not sold.",
+  "author": {
+    "name": "XSI-AI",
+    "email": "bilal@xsi-ai.com",
+    "url": "https://xsi-ai.com/"
+  },
+  "homepage": "https://xsi-ai.com/",
+  "repository": "https://github.com/xsi-hq/xsi-agent-tools",
+  "license": "MIT",
+  "keywords": [
+    "x402",
+    "mcp",
+    "pay-per-call",
+    "usdc",
+    "base",
+    "supplier-payment",
+    "product-feed",
+    "token-safety",
+    "e-invoice"
+  ],
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "XSI-AI",
+    "shortDescription": "x402 API discovery",
+    "longDescription": "Read-only MCP discovery (9 priority + 5 featured tools) and price estimation for any purchasable catalogue tool id for XSI-AI pay-per-call x402 APIs (catalogue 830 routes = 75 products + 755 presets, USDC on Base, no account or API key for discovery). Higher-ticket routes: POST /v1/supplier-payment-preflight $0.05/call (IBAN format/length/mod-97 only, no bank or account-holder verification, decision is not a payment authorization), POST /v1/product-feed-validator $0.09/call (ready is not channel approval; landing-page agreement not checked; fixes are proposals, prices never auto-changed), POST /v1/token-safety-base $0.02/call (facts only, not a trading signal or safety guarantee), POST /v1/einvoice-diagnostic beta $0.02/call (59-rule subset, not full EN 16931/XRechnung/Peppol/Factur-X validation and not an official Peppol/KoSIT/EN 16931 result; malformed/DOCTYPE/non-invoice XML in a valid envelope returns a charged rejected diagnostic, invalid envelope/oversize is rejected free). Execution is a POST to the product route and requires an x402-capable client and a Base USDC wallet; unpaid returns HTTP 402, re-read the live 402 amount before signing. Structurally invalid input is rejected free (HTTP 400) before payment, except the charged e-invoice diagnostic above. Paused routes return 503 and are not sold.",
+    "developerName": "XSI-AI",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Read-only discovery",
+      "Price estimation"
+    ],
+    "websiteURL": "https://xsi-ai.com/",
+    "defaultPrompt": [
+      "List XSI-AI priority and featured x402 tools with prices.",
+      "Estimate the cost of one supplier-payment-preflight call.",
+      "Estimate the cost of one product-feed-validator call."
+    ]
+  }
+}

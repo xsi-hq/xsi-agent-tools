@@ -1,0 +1,20 @@
+{
+  "name": "xsi-ai",
+  "interface": {
+    "displayName": "XSI-AI"
+  },
+  "plugins": [
+    {
+      "name": "xsi-ai",
+      "source": {
+        "source": "local",
+        "path": "./plugins/xsi-ai"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}
