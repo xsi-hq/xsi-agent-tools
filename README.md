@@ -1,14 +1,14 @@
 # XSI-Ai Agent Tools
 
-Pay-per-call x402 APIs for AI agents, RAG pipelines and growth teams. Where external data is used, public or official sources only (no logins, no CAPTCHA bypass); buyer-supplied tools process only the input you send. Invalid input is rejected free before payment.
+Pay-per-call x402 APIs for AI agents, RAG pipelines and growth teams. Where external data is used, public or official sources only (no logins, no CAPTCHA bypass); buyer-supplied tools process only the input you send. Structurally invalid input is rejected free before payment, except malformed/DOCTYPE/non-invoice e-invoice XML in a valid envelope, which returns a charged rejected diagnostic (invalid envelope/oversize is free).
 
-**x402 pay-per-call API (agents):** 830 routes = 75 distinct products + 755 preset configurations, settled in USDC on Base, no account or API key needed. Featured 5: company verify by name — no SIREN needed (EU FSF + OFAC, UN unknown not checked) 0.004, Hacker News 0.005, URL safety 0.004, EU VAT 0.002, domain RDAP 0.002 USDC/call. Tier 1 discovery: https://xsi-ai.com/llms.txt · https://api.xsi-ai.com/openapi-priority.json · MCP https://api.xsi-ai.com/mcp · signed Ed25519 proof, verify free at https://api.xsi-ai.com/v1/verify-proof (JWKS https://api.xsi-ai.com/.well-known/jwks.json). Invalid input = HTTP 400 free; unpaid valid POST = HTTP 402 exact amount. Google Ads Transparency and ad-signals are paused/not sold (503); 5 BYOK routes paused. Prices re-verified live 2026-12-20.
+**x402 pay-per-call API (agents):** 830 routes = 75 distinct products + 755 preset configurations, settled in USDC on Base, no account or API key needed. Featured 5: company verify by name — no SIREN needed (EU FSF + OFAC, UN unknown not checked) 0.004, Hacker News 0.005, URL safety 0.004, EU VAT 0.002, domain RDAP 0.002 USDC/call. Tier 1 discovery: https://xsi-ai.com/llms.txt · https://api.xsi-ai.com/openapi-priority.json · MCP https://api.xsi-ai.com/mcp · signed Ed25519 proof, verify free at https://api.xsi-ai.com/v1/verify-proof (JWKS https://api.xsi-ai.com/.well-known/jwks.json). Structurally invalid input = HTTP 400 free (except malformed/DOCTYPE/non-invoice e-invoice XML in a valid envelope: charged rejected diagnostic; invalid envelope/oversize free); unpaid valid POST = HTTP 402 exact amount. Google Ads Transparency and ad-signals are paused/not sold (503); 5 BYOK routes paused. Prices re-verified live 2026-12-20.
 
 **Paused, not sold:** Google Ads Transparency, ad-signals and the 5 BYOK routes (including AI visibility) return HTTP 503 on the x402 API — do not send payment for them. The sections below keep only the live agent-readiness Apify listing for reference; new calls are sold via x402 above.
 
 ## Use from any MCP client (x402 discovery)
 
-Free read-only discovery and price estimation; execution is a POST to the product route (unpaid valid POST = HTTP 402 exact amount, invalid input = HTTP 400 free):
+Free read-only discovery and price estimation; execution is a POST to the product route (unpaid valid POST = HTTP 402 exact amount, structurally invalid input = HTTP 400 free (except malformed/DOCTYPE/non-invoice e-invoice XML in a valid envelope: charged rejected diagnostic; invalid envelope/oversize free)):
 
 ```json
 {
@@ -33,7 +33,7 @@ curl -i -X POST https://api.xsi-ai.com/v1/company-verify-fr-eu \
 Runnable Node examples using `@x402/fetch` (install line in each file). Each
 sets a per-payment spend cap and an `Idempotency-Key` (same key + same body
 within 24h re-reads the settled result, no second charge). Re-read the live
-HTTP 402 amount before authorizing; invalid input is rejected free (400).
+HTTP 402 amount before authorizing; structurally invalid input is rejected free (400), except malformed/DOCTYPE/non-invoice e-invoice XML in a valid envelope, which returns a charged rejected diagnostic (invalid envelope/oversize is free).
 
 - [Verify a company by name — no SIREN needed](examples/company-verify-by-name.mjs) — 0.004 USDC/call, cap $0.01
 - [URL safety batch 25](examples/url-safety-batch-25.mjs) — 0.012 USDC/call, cap $0.02
@@ -49,7 +49,7 @@ Agent-framework tools (Coinbase AgentKit, Vercel AI SDK, Mastra, ElizaOS, OpenAI
 
 ## Tools
 
-Free MCP discovery tools (execution is a paid x402 POST to the product route; unpaid valid POST = HTTP 402 exact amount, invalid input = HTTP 400 free):
+Free MCP discovery tools (execution is a paid x402 POST to the product route; unpaid valid POST = HTTP 402 exact amount, structurally invalid input = HTTP 400 free (except malformed/DOCTYPE/non-invoice e-invoice XML in a valid envelope: charged rejected diagnostic; invalid envelope/oversize free)):
 
 - `list_xsi_tools` — list/search the 830-route catalogue (75 products + 755 presets), featured 5 first.
 - `estimate_xsi_cost` — estimate the exact USDC cost before paying.
@@ -62,7 +62,7 @@ Featured paid x402 tools (USDC on Base, no account/API key):
 - `eu-vat-verify` — EU VAT verification — 0.002/call.
 - `domain-rdap` — domain RDAP lookup — 0.002/call.
 
-Higher-ticket tools (live, not featured; re-read the live HTTP 402 amount before paying, invalid input = HTTP 400 free):
+Higher-ticket tools (live, not featured; re-read the live HTTP 402 amount before paying, structurally invalid input = HTTP 400 free (except malformed/DOCTYPE/non-invoice e-invoice XML in a valid envelope: charged rejected diagnostic; invalid envelope/oversize free)):
 
 - `supplier-payment-preflight` — preflight one buyer-supplied supplier invoice: IBAN format/mod-97, optional RF reference checksum, duplicate fingerprint and amount anomaly against buyer-supplied history, due-date age, decision allow/review/block. Format checks only: no bank or account-holder verification, and the decision is not a payment authorization — 0.05/call. Runnable example: [examples/supplier-payment-preflight.mjs](examples/supplier-payment-preflight.mjs), cap $0.06. Example input (illustrative values, including the IBAN): `{"supplier_id":"acme-sas","invoice_number":"INV-2026-001","amount_cents":125000,"currency":"EUR","iban":"FR1420041010050500013M02606"}`
 - `product-feed-validator` — validate up to 5,000 buyer-supplied product-feed items in one call (2 MiB input, detail capped): duplicate/missing ids, title, price/sale_price, currency, availability/condition enums, HTTPS link/image_link, GTIN checksum, shipping/returns. Landing-page price/stock agreement and channel approval are not checked; a ready score is not channel approval. Fixes are proposals and prices are never auto-changed — 0.09/call. Runnable example: [examples/product-feed-validator.mjs](examples/product-feed-validator.mjs), cap $0.10. Example input (one illustrative item): `{"items":[{"id":"sku-001","title":"Example product","price":49.99,"currency":"EUR","availability":"in_stock","condition":"new","link":"https://example.com/products/sku-001","image_link":"https://example.com/images/sku-001.jpg","gtin":"4006381333931","brand":"ExampleBrand","shipping":"5.99 EUR","returns":"30 days"}]}`
@@ -94,7 +94,7 @@ Google Ads Transparency, ad-signals and AI visibility (BYOK) are paused/not sold
 
 - Where external data is used, public or official data only; robots.txt and site terms respected; buyer-supplied tools process only the input you send; no personal-data harvesting.
 - x402 pay-per-call in USDC on Base; no account, no API key for new calls.
-- Invalid input is rejected free (HTTP 400) before payment; always re-read the live HTTP 402 amount before authorizing.
+- Structurally invalid input is rejected free (HTTP 400) before payment, except malformed/DOCTYPE/non-invoice e-invoice XML in a valid envelope, which returns a charged rejected diagnostic (invalid envelope/oversize is free); always re-read the live HTTP 402 amount before authorizing.
 
 Machine-readable descriptions: [llms.txt](llms.txt) · [llms-full.txt](llms-full.txt) · [A2A agent card example](examples/a2a/agent-card.json) · MCP registry entry: [server.json](server.json) · [API docs (ARA via Apify)](https://xsi-ai.com/api/). Updated 2026-12-21.
 
