@@ -1,9 +1,11 @@
 // Validate up to 5,000 buyer-supplied product-feed items in one call:
 // duplicate/missing ids, title, price/sale_price, currency, availability/
 // condition enums, HTTPS link/image_link, GTIN checksum, shipping/returns.
-// Landing-page price/stock agreement and channel approval are not checked;
+// Description required, strict ISO 4217 currency. JSON items only.
+// ready != channel approval; landing-page price/stock not checked;
+// not a Google/Merchant Center validator;
 // fixes are proposals, prices are never auto-changed.
-// Cost: 0.09 USDC per call on Base (re-read the live 402 before paying).
+// Cost: 0.03 USDC per call on Base (re-read the live 402 before paying).
 // Install: npm install @x402/fetch @x402/core @x402/evm viem
 // Run: EVM_PRIVATE_KEY=0x... node product-feed-validator.mjs
 import { wrapFetchWithPayment } from "@x402/fetch";
@@ -18,7 +20,7 @@ if (!process.env.EVM_PRIVATE_KEY) {
 }
 const signer = privateKeyToAccount(process.env.EVM_PRIVATE_KEY);
 const client = new x402Client();
-client.setSpendControls({ maxAmountPerPayment: "$0.10" });
+client.setSpendControls({ maxAmountPerPayment: "$0.04" });
 client.register("eip155:8453", new ExactEvmScheme(signer));
 const payFetch = wrapFetchWithPayment(fetch, client);
 
@@ -33,6 +35,7 @@ const res = await payFetch("https://api.xsi-ai.com/v1/product-feed-validator", {
     items: [{
       id: "sku-001",
       title: "Example product",
+      description: "Durable example product with a clear plain-text description for merchant feed submission.",
       price: 49.99,
       currency: "EUR",
       availability: "in_stock",

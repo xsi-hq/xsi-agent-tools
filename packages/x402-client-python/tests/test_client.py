@@ -139,7 +139,7 @@ class CatalogTest(unittest.TestCase):
         self.assertEqual(TOOLS["export_qa_batch"].price_usdc, 0.015)
         self.assertEqual(TOOLS["supplier_payment_screen_eu"].price_usdc, 0.059)
         self.assertEqual(TOOLS["supplier_payment_preflight"].price_usdc, 0.05)
-        self.assertEqual(TOOLS["product_feed_validator"].price_usdc, 0.09)
+        self.assertEqual(TOOLS["product_feed_validator"].price_usdc, 0.03)
         self.assertEqual(TOOLS["token_safety_base"].price_usdc, 0.02)
         self.assertEqual(TOOLS["einvoice_diagnostic"].price_usdc, 0.02)
         for name, tool in TOOLS.items():
@@ -172,7 +172,7 @@ def _body402(amount, **over):
 
 HIGHER = [
     ("supplier_payment_preflight", 50000),
-    ("product_feed_validator", 90000),
+    ("product_feed_validator", 30000),
     ("token_safety_base", 20000),
     ("einvoice_diagnostic", 20000),
 ]
@@ -219,8 +219,8 @@ class ExactQuoteTest(unittest.TestCase):
             self.assertEqual(len(transport.calls), 1, field)
 
     def test_budget_aggregate_blocks_second_call(self):
-        budget = Budget(0.09)
-        t1 = fake_transport([(402, _body402(90000)), (200, {"ok": True})])
+        budget = Budget(0.03)
+        t1 = fake_transport([(402, _body402(30000)), (200, {"ok": True})])
         r1 = call_tool(
             "product_feed_validator",
             dict(TOOLS["product_feed_validator"].example),
@@ -229,7 +229,7 @@ class ExactQuoteTest(unittest.TestCase):
             transport=t1,
         )
         self.assertEqual(r1.status, 200)
-        self.assertEqual(budget.spent_usdc, 0.09)
+        self.assertEqual(budget.spent_usdc, 0.03)
         t2 = fake_transport([(402, _body402(20000))])
         called = []
         with self.assertRaises(BudgetExceededError):

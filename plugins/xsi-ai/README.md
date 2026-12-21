@@ -86,7 +86,7 @@ account belongs to the supplier.
 
 Skill: https://github.com/xsi-hq/xsi-agent-tools/blob/main/skills/supplier-payment-preflight/SKILL.md
 
-### product-feed-validator — $0.09/call (402 amount `90000`)
+### product-feed-validator — $0.03/call (402 amount `30000`)
 
 `POST https://api.xsi-ai.com/v1/product-feed-validator`
 
