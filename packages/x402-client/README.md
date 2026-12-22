@@ -2,13 +2,43 @@
 
 Zero-dependency client for XSI-AI pay-per-call data tools for AI agents, settled in USDC on Base via the [x402](https://www.x402.org) protocol. No account or API key: POST a JSON payload, an unpaid call returns HTTP 402 with the exact amount (free quote; structurally invalid input is HTTP 400 before any charge, except malformed/DOCTYPE/non-invoice e-invoice XML in a valid envelope, which returns a charged rejected diagnostic (invalid envelope/oversize is free)), then retry with payment headers from your own x402 stack. This package never holds keys and never signs payments — you inject a `pay` callback.
 
-Prices verified live on 2026-12-20 (unpaid POST = HTTP 402 exact amount). Always re-read the live 402 before authorizing; `callTool` enforces a price cap (default: the listed price) and refuses to call `pay` above it.
+## First paid call in under 2 minutes (pre-equipped)
+
+Pre-equipped means: Node 18+, a wallet holding USDC on Base
+(`eip155:8453`, 0.006 USDC covers the featured tools below) and an x402
+signer stack (e.g. `@x402/fetch` + `viem`). No XSI-AI account, no API key,
+nothing to register. If `npm install @xsi-ai/x402` returns 404, version
+0.1.0 is not published yet — use the runnable examples instead
+(https://github.com/xsi-hq/xsi-agent-tools/tree/main/examples, install
+`@x402/fetch @x402/core @x402/evm viem`, set your wallet key in
+`EVM_PRIVATE_KEY`, run one file).
+
+1. Free quote first (step "Free quote" below): unpaid valid POST returns
+   HTTP 402 with the exact amount — check `amount`/`network`/`asset`/`payTo`
+   before authorizing anything.
+2. Paid call (step "Paid call" below): `callTool` re-reads that quote,
+   enforces the price cap (default: listed price) and only then calls your
+   `pay` callback once for the single retry.
+3. Keep the `Idempotency-Key`: same key + same body within 24h replays the
+   settled result with no second charge — safe to retry after a timeout.
+4. Verify the signed Ed25519 proof free:
+   `POST https://api.xsi-ai.com/v1/verify-proof`
+   (JWKS https://api.xsi-ai.com/.well-known/jwks.json).
+
+Errors: HTTP 400 = invalid input, free, fix the payload (exception:
+malformed/DOCTYPE/non-invoice e-invoice XML in a valid envelope returns a
+charged rejected diagnostic; invalid envelope/oversize is free) ·
+HTTP 402 = unpaid quote, exact amount, no charge yet · HTTP 503 = paused
+route, not sold, do not send payment · price-cap refusal = live quote above
+your cap, `pay` was never called.
+
+Prices verified live on 2026-12-22 (unpaid POST = HTTP 402 exact amount). Always re-read the live 402 before authorizing; `callTool` enforces a price cap (default: the listed price) and refuses to call `pay` above it.
 
 | Tool | Route | Price (USDC/call) | Example payload |
 |---|---|---|---|
 | Company verify FR/EU by name — no SIREN needed (EU FSF + OFAC + UK Sanctions List entity names; UN unknown, not checked) | `POST https://api.xsi-ai.com/v1/company-verify-fr-eu` | 0.006 | `{"name":"DANONE"}` |
 | Hacker News search/top with threaded comments (Markdown) | `POST https://api.xsi-ai.com/v1/actors/hacker-news-for-agents` | 0.006 | `{"input":{"source":"search","query":"x402","maxItems":5}}` |
-| URL safety / phishing preflight (1–5 URLs) | `POST https://api.xsi-ai.com/v1/url-safety-preflight` | 0.006 | `{"urls":["http://github.com"]}` |
+| URL safety / phishing preflight (1–5 URLs) | `POST https://api.xsi-ai.com/v1/url-safety-preflight` | 0.0045 | `{"urls":["http://github.com"]}` |
 | EU VAT (VIES) check, 1–5 numbers per call | `POST https://api.xsi-ai.com/v1/eu-vat-verify` | 0.006 | `{"countryCode":"FR","vatNumber":"27552032534"}` |
 | Domain RDAP lookup, 1–5 domains (registrar, expiry, DNSSEC) | `POST https://api.xsi-ai.com/v1/domain-rdap` | 0.006 | `{"domains":["example.com"]}` |
 | Export QA batch (up to 100 records, 1–10 preset jobs, one settlement) | `POST https://api.xsi-ai.com/v1/export-qa-batch` | 0.015 | `{"jobs":[{"preset":"tool-crm-deal-pipeline-export-qa","records":[{...}]}]}` |
@@ -65,6 +95,6 @@ const { status, body } = await callTool(
 Every call sends an `Idempotency-Key` (auto-generated UUID, or pass your own); the paid retry reuses the same key, and the same key + same body within 24h replays the settled result without a second charge. Signed Ed25519 proof on responses, verify free: `POST https://api.xsi-ai.com/v1/verify-proof` (JWKS https://api.xsi-ai.com/.well-known/jwks.json).
 
 Runnable paid examples with `@x402/fetch`: https://github.com/xsi-hq/xsi-agent-tools/tree/main/examples
-Catalog: https://xsi-ai.com/llms.txt · MCP discovery (free): `https://api.xsi-ai.com/mcp`
+Catalogue size changes as products ship: the live counter at https://api.xsi-ai.com/healthz, https://api.xsi-ai.com/llms.txt and the exact HTTP 402 quote prevail over this page (no frozen counter). Catalog: https://xsi-ai.com/llms.txt · MCP discovery (free): `https://api.xsi-ai.com/mcp`
 
 MIT © 2026 XSI-AI

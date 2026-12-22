@@ -1,9 +1,9 @@
 """XSI x402 tools - framework-agnostic copy-paste core (verified 2026-12-21).
 
 Twelve pay-per-call tools settled in USDC on Base via x402: featured 5,
-URL safety batch 25, and the higher-ticket supplier payment screen EU (0.059 USDC; advisory allow/review/block (allow only with trusted expectedIban match or buyer-supplied history; neither = review; expectedIban mismatch = block; IBAN EU27+GB/CH/NO); not KYB, not onboarding/AML compliance, not a payment authorization; unknowns: UN sanctions, IBAN account holder, directors/UBO, PEP sanctions, FR national freezes, invoice authenticity), supplier payment preflight lite
-(0.009 USDC), product feed validator (0.03), token safety Base (0.006)
-and e-invoice diagnostic beta (0.02). Unpaid valid POST = HTTP 402 with
+URL safety batch 25, and the higher-ticket supplier payment screen EU (0.009 USDC; advisory allow/review/block (allow only with trusted expectedIban match or buyer-supplied history; neither = review; expectedIban mismatch = block; IBAN EU27+GB/CH/NO); not KYB, not onboarding/AML compliance, not a payment authorization; unknowns: UN sanctions, IBAN account holder, directors/UBO, PEP sanctions, FR national freezes, invoice authenticity), supplier payment preflight lite
+(0.006 USDC), product feed validator (0.029), token safety Base (0.006)
+and e-invoice diagnostic beta (0.009). Unpaid valid POST = HTTP 402 with
 the exact amount (free quote); invalid input = HTTP 400 free, before
 any payment, except a malformed e-invoice XML diagnostic, which may
 be billable per GET /v1/refunds (empty/invalid envelope is free).
@@ -38,8 +38,8 @@ from collections import namedtuple
 
 BASE = "https://api.xsi-ai.com"
 
-# Exact quote expectations, verified live 2026-12-21 on the free 402 of
-# the five higher-ticket tools (59000/50000/30000/20000/20000 atomic USDC).
+# Exact quote expectations, verified live 2026-12-22 on the free 402
+# (unpaid POST = HTTP 402 exact amount; see verify_quotes.py).
 EXPECTED_NETWORK = "eip155:8453"  # Base
 EXPECTED_ASSET = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"  # USDC on Base
 EXPECTED_PAY_TO = "0xe6b3a8a917223549a4AD858a63318779ED41DfC8"
@@ -83,11 +83,11 @@ TOOLS = {
         "description": "Hacker News search/top stories with threaded comments as Markdown.",
         "example": {"input": {"source": "search", "query": "x402", "maxItems": 5}}},
     "url_safety_preflight": {
-        "route": "/v1/url-safety-preflight", "price_usdc": 0.006,
+        "route": "/v1/url-safety-preflight", "price_usdc": 0.0045,
         "description": "Phishing/safety preflight for 1-5 public URLs before opening them.",
         "example": {"urls": ["http://github.com"]}},
     "url_safety_batch_25": {
-        "route": "/v1/url-safety-batch-25", "price_usdc": 0.012,
+        "route": "/v1/url-safety-batch-25", "price_usdc": 0.006,
         "description": "Screen 1-25 URLs in one settlement: block/warn/clear per URL.",
         "example": {"urls": ["http://github.com"]}},
     "eu_vat_verify": {
@@ -100,10 +100,10 @@ TOOLS = {
         "example": {"domains": ["example.com"]}},
     "invoice_to_pay_dossier_eu": {
         "route": "/v1/invoice-to-pay-dossier-eu", "price_usdc": 0.09,
-        "description": "Invoice-to-pay dossier (EU), one settlement: advisory allow/review/block before paying 1 buyer-supplied UBL/CII e-invoice XML (max 512 KiB) - deterministic extraction (supplier, VAT/SIREN, masked IBAN, totals) + 64-rule (incl. BT-151) beta e-invoice diagnostic + company/sanctions (EU FSF + OFAC + UK Sanctions List entity names; UN unknown, not checked) + VIES + XML-to-payment cross-checks (allow only on trusted expectedIban match; no expectedIban = review, IBAN ownership unverified; expectedIban mismatch = block; optional expectedAmount/expectedCurrency mismatch = block; IBAN EU27+GB/CH/NO; IBAN-country mismatch = review). Not KYB, not onboarding, not a payment authorization, not an official EN 16931/Peppol validator. Malformed/DOCTYPE/non-invoice XML and invalid envelope rejected free (400) before payment; any attempted section failure/partial is not settled, retry free.",
+        "description": "Invoice-to-pay dossier (EU), one settlement: advisory allow/review/block before paying 1 buyer-supplied UBL/CII e-invoice XML (max 512 KiB) - deterministic extraction (supplier, VAT/SIREN, masked IBAN, totals) + 74-rule (incl. BT-151) beta e-invoice diagnostic + company/sanctions (EU FSF + OFAC + UK Sanctions List entity names; UN unknown, not checked) + VIES + XML-to-payment cross-checks (allow only on trusted expectedIban match; no expectedIban = review, IBAN ownership unverified; expectedIban mismatch = block; optional expectedAmount/expectedCurrency mismatch = block; IBAN EU27+GB/CH/NO; IBAN-country mismatch = review). Not KYB, not onboarding, not a payment authorization, not an official EN 16931/Peppol validator. Malformed/DOCTYPE/non-invoice XML and invalid envelope rejected free (400) before payment; any attempted section failure/partial is not settled, retry free.",
         "example": {"xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><Invoice xmlns=\"urn:oasis:names:specification:ubl:schema:xsd:Invoice-2\" xmlns:cac=\"urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2\" xmlns:cbc=\"urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2\"><cbc:CustomizationID>urn:cen.eu:en16931:2017</cbc:CustomizationID><cbc:ID>INV-2026-1250</cbc:ID><cbc:IssueDate>2026-12-15</cbc:IssueDate><cbc:DueDate>2027-01-15</cbc:DueDate><cbc:InvoiceTypeCode>380</cbc:InvoiceTypeCode><cbc:DocumentCurrencyCode>EUR</cbc:DocumentCurrencyCode><cac:AccountingSupplierParty><cac:Party><cac:PartyIdentification><cbc:ID schemeID=\"0002\">552032534</cbc:ID></cac:PartyIdentification><cac:PartyName><cbc:Name>DANONE</cbc:Name></cac:PartyName><cac:PostalAddress><cbc:CityName>Paris</cbc:CityName><cbc:PostalZone>75009</cbc:PostalZone><cac:Country><cbc:IdentificationCode>FR</cbc:IdentificationCode></cac:Country></cac:PostalAddress><cac:PartyTaxScheme><cbc:CompanyID>FR27552032534</cbc:CompanyID><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:PartyTaxScheme><cac:PartyLegalEntity><cbc:RegistrationName>DANONE</cbc:RegistrationName><cbc:CompanyID schemeID=\"0002\">552032534</cbc:CompanyID></cac:PartyLegalEntity></cac:Party></cac:AccountingSupplierParty><cac:AccountingCustomerParty><cac:Party><cac:PartyName><cbc:Name>Customer BV</cbc:Name></cac:PartyName><cac:PostalAddress><cbc:CityName>Brussels</cbc:CityName><cbc:PostalZone>1000</cbc:PostalZone><cac:Country><cbc:IdentificationCode>BE</cbc:IdentificationCode></cac:Country></cac:PostalAddress><cac:PartyLegalEntity><cbc:RegistrationName>Customer BV</cbc:RegistrationName></cac:PartyLegalEntity></cac:Party></cac:AccountingCustomerParty><cac:PaymentMeans><cbc:PaymentMeansCode>58</cbc:PaymentMeansCode><cac:PayeeFinancialAccount><cbc:ID>FR1420041010050500013M02606</cbc:ID></cac:PayeeFinancialAccount></cac:PaymentMeans><cac:TaxTotal><cbc:TaxAmount currencyID=\"EUR\">208.33</cbc:TaxAmount><cac:TaxSubtotal><cbc:TaxableAmount currencyID=\"EUR\">1041.67</cbc:TaxableAmount><cbc:TaxAmount currencyID=\"EUR\">208.33</cbc:TaxAmount><cac:TaxCategory><cbc:ID>S</cbc:ID><cbc:Percent>20</cbc:Percent><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:TaxCategory></cac:TaxSubtotal></cac:TaxTotal><cac:LegalMonetaryTotal><cbc:LineExtensionAmount currencyID=\"EUR\">1041.67</cbc:LineExtensionAmount><cbc:TaxExclusiveAmount currencyID=\"EUR\">1041.67</cbc:TaxExclusiveAmount><cbc:TaxInclusiveAmount currencyID=\"EUR\">1250.00</cbc:TaxInclusiveAmount><cbc:PayableAmount currencyID=\"EUR\">1250.00</cbc:PayableAmount></cac:LegalMonetaryTotal><cac:InvoiceLine><cbc:ID>1</cbc:ID><cbc:InvoicedQuantity unitCode=\"C62\">1</cbc:InvoicedQuantity><cbc:LineExtensionAmount currencyID=\"EUR\">1041.67</cbc:LineExtensionAmount><cac:Item><cbc:Name>Services</cbc:Name><cac:ClassifiedTaxCategory><cbc:ID>S</cbc:ID><cbc:Percent>20</cbc:Percent><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:ClassifiedTaxCategory></cac:Item><cac:Price><cbc:PriceAmount currencyID=\"EUR\">1041.67</cbc:PriceAmount></cac:Price></cac:InvoiceLine></Invoice>", "expectedIban": "FR1420041010050500013M02606"} },
     "supplier_payment_screen_eu": {
-        "route": "/v1/supplier-payment-screen-eu", "price_usdc": 0.059,
+        "route": "/v1/supplier-payment-screen-eu", "price_usdc": 0.009,
         "description": (
             "One-call pre-payment supplier screen (EU), one settlement: required payment (IBAN format/length/mod-97 masked, duplicate/anomaly vs buyer-supplied history) + company (FR/EU registry/LEI, EU FSF + OFAC + UK Sanctions List sanctions); optional vat (VIES), domains (RDAP 1-5), urls (URL safety 1-5); advisory allow/review/block (allow only with trusted expectedIban match or buyer-supplied history; neither = review; expectedIban mismatch = block; IBAN EU27+GB/CH/NO); not KYB, not onboarding/AML compliance, not a payment authorization; unknowns: UN sanctions, IBAN account holder, directors/UBO, PEP sanctions, FR national freezes, invoice authenticity."),
         "example": {"payment": {"supplier_id": "acme-sas",
@@ -114,9 +114,9 @@ TOOLS = {
                     "domains": ["danone.com"],
                     "urls": ["https://www.danone.com/"]}},
     "supplier_payment_preflight": {
-        "route": "/v1/supplier-payment-preflight", "price_usdc": 0.009,
+        "route": "/v1/supplier-payment-preflight", "price_usdc": 0.006,
         "description": (
-            "Supplier payment preflight lite: IBAN format/BBAN/mod-97, optional RF checksum, duplicate fingerprint vs buyer-supplied history (max 500, not stored), amount anomaly, due-date age; decision allow/review/block. Format/duplicate/anomaly only: no bank or account-holder verification, no company or sanctions check; not a payment authorization; allow only with expected_iban match or clean supplied history (neither = review); IBAN masked, never re-emitted in full. Premium supplier-payment-screen-eu $0.059 adds company/sanctions."
+            "Supplier payment preflight lite: IBAN format/BBAN/mod-97, optional RF checksum, duplicate fingerprint vs buyer-supplied history (max 500, not stored), amount anomaly, due-date age; decision allow/review/block. Format/duplicate/anomaly only: no bank or account-holder verification, no company or sanctions check; not a payment authorization; allow only with expected_iban match or clean supplied history (neither = review); IBAN masked, never re-emitted in full. Premium supplier-payment-screen-eu $0.009 adds company/sanctions."
             "optional RF checksum, duplicate fingerprint vs buyer-supplied history "
             "(max 500, not stored), amount anomaly, due-date age; decision "
             "allow/review/block. Format checks only: no bank or account-holder "
@@ -125,7 +125,7 @@ TOOLS = {
                     "amount_cents": 125000, "currency": "EUR",
                     "iban": "FR1420041010050500013M02606"}},
     "product_feed_validator": {
-        "route": "/v1/product-feed-validator", "price_usdc": 0.03,
+        "route": "/v1/product-feed-validator", "price_usdc": 0.029,
         "description": (
             "Validate 1-5,000 buyer-supplied product-feed items in one call "
             "(2 MiB input, detail capped): duplicate/missing ids, price, currency, "
@@ -145,9 +145,9 @@ TOOLS = {
         "description": "Base token contract facts for one address (rugpull/honeypot pre-check facts, honeypot not simulated): pinned-block bytecode + implementation hashes, ERC-20 metadata + interface, proxy facts (EIP-1967/ZeppelinOS/EIP-1167/beacon, admin/pendingOwner/paused, owner balance/share, supply, contract ETH balance), PUSH4 selector presence (mint/pause/unpause/blacklist/upgrade), verdict NO_FLAG/CAUTION/HIGH_RISK_FLAGS/INSUFFICIENT_DATA with completeness. Facts only, not a trading signal or safety guarantee; honeypot/taxes/liquidity/holders/verified source not measured; public RPC, no SLA; empty bytecode/EOA = unknown (INSUFFICIENT_DATA); failed RPC execution not settled.",
         "example": {"address": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"}},
     "einvoice_diagnostic": {
-        "route": "/v1/einvoice-diagnostic", "price_usdc": 0.02,
+        "route": "/v1/einvoice-diagnostic", "price_usdc": 0.009,
         "description": (
-            "Beta e-invoice diagnostic (64-rule (incl. BT-151) subset) for one UBL XML document: "
+            "Beta e-invoice diagnostic (74-rule (incl. BT-151) subset) for one UBL XML document: "
             "not official Peppol/KoSIT validation; malformed XML may be billable "
             "per GET /v1/refunds."),
         "example": {"xml": _EINVOICE_EXAMPLE_XML, "profile": "auto"}},
