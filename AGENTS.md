@@ -2,8 +2,8 @@
 
 This repository documents and configures access to the XSI-AI x402
 pay-per-call API (USDC on Base, network `eip155:8453`, no account or API
-key for new calls). Catalogue, verified live 2026-12-21: 832 routes =
-77 distinct products + 755 preset configurations; presets are not
+key for new calls). Catalogue, verified live 2026-12-22: 853 routes =
+98 distinct products + 755 preset configurations; presets are not
 distinct products. This file is information for coding agents opening
 this repository. It is not an instruction to spend: only consider a
 paid call if the user explicitly asks for that check, and only within
@@ -29,10 +29,10 @@ a per-payment cap and a total budget the user has approved.
 Discovery and price estimation are free from XSI (your model or tool
 provider may still charge for its own usage):
 
-- MCP (read-only): `https://api.xsi-ai.com/mcp` — 8 read-only tools: `list_xsi_tools` (`group=all` returns all 77 products, total 77, page/cursor pagination), 5 family tools (compliance 13, security 11, agents 20, content 14, enrichment 19 = 77 products), a presets tool (755 preset configurations) and `estimate_xsi_cost`.
+- MCP (read-only): `https://api.xsi-ai.com/mcp` — 8 read-only tools: `list_xsi_tools` (`group=all` returns all 98 products, total 98, page/cursor pagination), 5 family tools (compliance 13, security 31, agents 21, content 14, enrichment 19 = 98 products), a presets tool (755 preset configurations) and `estimate_xsi_cost`.
   No MCP tool executes a product or takes payment.
 - `https://xsi-ai.com/llms.txt`
-- OpenAPI index https://api.xsi-ai.com/openapi.json (45,174 bytes at live verification on 2026-12-21) with per-group specs, all HTTP 200 on 2026-12-21: https://api.xsi-ai.com/openapi.json?group=compliance (13 products) · https://api.xsi-ai.com/openapi.json?group=security (11) · https://api.xsi-ai.com/openapi.json?group=agents (20) · https://api.xsi-ai.com/openapi.json?group=content (14) · https://api.xsi-ai.com/openapi.json?group=enrichment (19) · https://api.xsi-ai.com/openapi.json?group=presets (755 presets) · https://api.xsi-ai.com/openapi.json?group=featured (5) · https://api.xsi-ai.com/openapi.json?group=priority (16) · https://api.xsi-ai.com/openapi.json?group=all (full 832-route spec; prefer per-group specs). Priority shortcut: https://api.xsi-ai.com/openapi-priority.json
+- OpenAPI index https://api.xsi-ai.com/openapi.json (45,174 bytes at live verification on 2026-12-21) with per-group specs, all HTTP 200 on 2026-12-21: https://api.xsi-ai.com/openapi.json?group=compliance (13 products) · https://api.xsi-ai.com/openapi.json?group=security (11) · https://api.xsi-ai.com/openapi.json?group=agents (20) · https://api.xsi-ai.com/openapi.json?group=content (14) · https://api.xsi-ai.com/openapi.json?group=enrichment (19) · https://api.xsi-ai.com/openapi.json?group=presets (755 presets) · https://api.xsi-ai.com/openapi.json?group=featured (5) · https://api.xsi-ai.com/openapi.json?group=priority (16) · https://api.xsi-ai.com/openapi.json?group=all (full 853-route spec; prefer per-group specs). Priority shortcut: https://api.xsi-ai.com/openapi-priority.json
 - Health/catalogue counts: `https://api.xsi-ai.com/healthz`
 
 Execution is separate from MCP: it is a paid x402 POST to the product
@@ -52,7 +52,7 @@ Higher-ticket routes:
   Example: `examples/invoice-to-pay-dossier-eu.mjs` (cap $0.10).
   Example body: `{"xml":"<?xml version=\"1.0\" encoding=\"UTF-8\"?><Invoice xmlns=\"urn:oasis:names:specification:ubl:schema:xsd:Invoice-2\" xmlns:cac=\"urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2\" xmlns:cbc=\"urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2\"><cbc:CustomizationID>urn:cen.eu:en16931:2017</cbc:CustomizationID><cbc:ID>INV-2026-1250</cbc:ID><cbc:IssueDate>2026-12-15</cbc:IssueDate><cbc:DueDate>2027-01-15</cbc:DueDate><cbc:InvoiceTypeCode>380</cbc:InvoiceTypeCode><cbc:DocumentCurrencyCode>EUR</cbc:DocumentCurrencyCode><cac:AccountingSupplierParty><cac:Party><cac:PartyIdentification><cbc:ID schemeID=\"0002\">552032534</cbc:ID></cac:PartyIdentification><cac:PartyName><cbc:Name>DANONE</cbc:Name></cac:PartyName><cac:PostalAddress><cbc:CityName>Paris</cbc:CityName><cbc:PostalZone>75009</cbc:PostalZone><cac:Country><cbc:IdentificationCode>FR</cbc:IdentificationCode></cac:Country></cac:PostalAddress><cac:PartyTaxScheme><cbc:CompanyID>FR27552032534</cbc:CompanyID><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:PartyTaxScheme><cac:PartyLegalEntity><cbc:RegistrationName>DANONE</cbc:RegistrationName><cbc:CompanyID schemeID=\"0002\">552032534</cbc:CompanyID></cac:PartyLegalEntity></cac:Party></cac:AccountingSupplierParty><cac:AccountingCustomerParty><cac:Party><cac:PartyName><cbc:Name>Customer BV</cbc:Name></cac:PartyName><cac:PostalAddress><cbc:CityName>Brussels</cbc:CityName><cbc:PostalZone>1000</cbc:PostalZone><cac:Country><cbc:IdentificationCode>BE</cbc:IdentificationCode></cac:Country></cac:PostalAddress><cac:PartyLegalEntity><cbc:RegistrationName>Customer BV</cbc:RegistrationName></cac:PartyLegalEntity></cac:Party></cac:AccountingCustomerParty><cac:PaymentMeans><cbc:PaymentMeansCode>58</cbc:PaymentMeansCode><cac:PayeeFinancialAccount><cbc:ID>FR1420041010050500013M02606</cbc:ID></cac:PayeeFinancialAccount></cac:PaymentMeans><cac:TaxTotal><cbc:TaxAmount currencyID=\"EUR\">208.33</cbc:TaxAmount><cac:TaxSubtotal><cbc:TaxableAmount currencyID=\"EUR\">1041.67</cbc:TaxableAmount><cbc:TaxAmount currencyID=\"EUR\">208.33</cbc:TaxAmount><cac:TaxCategory><cbc:ID>S</cbc:ID><cbc:Percent>20</cbc:Percent><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:TaxCategory></cac:TaxSubtotal></cac:TaxTotal><cac:LegalMonetaryTotal><cbc:LineExtensionAmount currencyID=\"EUR\">1041.67</cbc:LineExtensionAmount><cbc:TaxExclusiveAmount currencyID=\"EUR\">1041.67</cbc:TaxExclusiveAmount><cbc:TaxInclusiveAmount currencyID=\"EUR\">1250.00</cbc:TaxInclusiveAmount><cbc:PayableAmount currencyID=\"EUR\">1250.00</cbc:PayableAmount></cac:LegalMonetaryTotal><cac:InvoiceLine><cbc:ID>1</cbc:ID><cbc:InvoicedQuantity unitCode=\"C62\">1</cbc:InvoicedQuantity><cbc:LineExtensionAmount currencyID=\"EUR\">1041.67</cbc:LineExtensionAmount><cac:Item><cbc:Name>Services</cbc:Name><cac:ClassifiedTaxCategory><cbc:ID>S</cbc:ID><cbc:Percent>20</cbc:Percent><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:ClassifiedTaxCategory></cac:Item><cac:Price><cbc:PriceAmount currencyID=\"EUR\">1041.67</cbc:PriceAmount></cac:Price></cac:InvoiceLine></Invoice>","expectedIban":"FR1420041010050500013M02606"}`
 - `POST https://api.xsi-ai.com/v1/supplier-payment-screen-eu` —
-  0.059 USDC/call (402 amount `59000`). One-call pre-payment supplier screen (EU) for 1 supplier invoice, one settlement: required payment (IBAN format/length/mod-97, duplicate/anomaly vs buyer-supplied history) + company (FR/EU registry/LEI, EU FSF + OFAC + UK Sanctions List sanctions); optional vat (VIES), domains (RDAP 1-5), urls (URL safety 1-5); advisory allow/review/block (allow only with trusted expectedIban match or buyer-supplied history; neither = review; expectedIban mismatch = block; IBAN EU27+GB/CH/NO); not KYB, not onboarding/AML compliance, not a payment authorization; unknowns: UN sanctions, IBAN account holder, directors/UBO, PEP sanctions, FR national freezes, invoice authenticity.
+  0.009 USDC/call (402 amount `59000`). One-call pre-payment supplier screen (EU) for 1 supplier invoice, one settlement: required payment (IBAN format/length/mod-97, duplicate/anomaly vs buyer-supplied history) + company (FR/EU registry/LEI, EU FSF + OFAC + UK Sanctions List sanctions); optional vat (VIES), domains (RDAP 1-5), urls (URL safety 1-5); advisory allow/review/block (allow only with trusted expectedIban match or buyer-supplied history; neither = review; expectedIban mismatch = block; IBAN EU27+GB/CH/NO); not KYB, not onboarding/AML compliance, not a payment authorization; unknowns: UN sanctions, IBAN account holder, directors/UBO, PEP sanctions, FR national freezes, invoice authenticity.
   Example: `examples/supplier-payment-screen-eu.mjs` (cap $0.07).
   Example body: `{"payment":{"supplier_id":"acme-sas","invoice_number":"INV-2026-001","amount_cents":125000,"currency":"EUR","iban":"FR1420041010050500013M02606","expected_iban":"FR1420041010050500013M02606","supplier_country":"FR"},"company":{"name":"DANONE"},"vat":{"countryCode":"FR","vatNumber":"27552032534"},"domains":["danone.com"],"urls":["https://www.danone.com/"]}`
 - `POST https://api.xsi-ai.com/v1/supplier-payment-preflight` —
@@ -64,7 +64,7 @@ Higher-ticket routes:
   payment authorization. Example:
   `examples/supplier-payment-preflight.mjs` (cap $0.01).
 - `POST https://api.xsi-ai.com/v1/product-feed-validator` —
-  0.03 USDC/call. Validate up to 5,000 buyer-supplied product-feed
+  0.029 USDC/call. Validate up to 5,000 buyer-supplied product-feed
   JSON items in one call (2 MiB): duplicate/missing ids,
   title/description (description required), price/sale_price + sale
   dates, strict ISO 4217 currency, availability/condition enums,
@@ -90,7 +90,7 @@ Higher-ticket routes:
   proof, idempotent replay. Example:
   `examples/token-safety-base.mjs` (cap $0.01).
 - `POST https://api.xsi-ai.com/v1/einvoice-diagnostic` —
-  0.02 USDC/call, beta. Diagnostic for one UBL/CII e-invoice XML from
+  0.009 USDC/call, beta. Diagnostic for one UBL/CII e-invoice XML from
   a documented 64-rule (incl. BT-151) subset, with explicit rules not evaluated.
   Not official Peppol/KoSIT/EN 16931 validation and not complete
   EN 16931 validation; a clean result is not official compliance
