@@ -1,6 +1,6 @@
 # XSI-Ai Agent Tools: full descriptions
 
-Updated 2026-12-21. New calls are sold via x402 pay-per-call APIs (USDC on Base, no account or API key): 853 routes = 98 distinct products + 755 preset configurations. Discovery: https://xsi-ai.com/llms.txt · OpenAPI https://api.xsi-ai.com/openapi-priority.json · MCP https://api.xsi-ai.com/mcp · Ed25519 verify https://api.xsi-ai.com/v1/verify-proof. Structurally invalid input is rejected free (HTTP 400), except malformed/DOCTYPE/non-invoice e-invoice XML in a valid envelope, which returns a charged rejected diagnostic (invalid envelope/oversize is free); an unpaid valid POST returns HTTP 402 with the exact amount — always re-read that amount before authorizing.
+Updated 2026-12-22. New calls are sold via x402 pay-per-call APIs (USDC on Base, no account or API key): 855 routes = 100 distinct products + 755 preset configurations. Discovery: https://xsi-ai.com/llms.txt · OpenAPI https://api.xsi-ai.com/openapi-priority.json · MCP https://api.xsi-ai.com/mcp · Ed25519 verify https://api.xsi-ai.com/v1/verify-proof. Structurally invalid input is rejected free (HTTP 400), except malformed/DOCTYPE/non-invoice e-invoice XML in a valid envelope, which returns a charged rejected diagnostic (invalid envelope/oversize is free); an unpaid valid POST returns HTTP 402 with the exact amount — always re-read that amount before authorizing.
 
 ## Paused, not sold (HTTP 503 — do not send payment)
 
