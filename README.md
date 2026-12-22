@@ -1,5 +1,19 @@
 # XSI-Ai Agent Tools
 
+## Start in 60 seconds
+
+```bash
+# Discover (free)
+curl https://api.xsi-ai.com/.well-known/x402
+curl https://api.xsi-ai.com/llms.txt
+curl https://api.xsi-ai.com/healthz
+
+# Quote (free, exact HTTP 402)
+curl -i -X POST https://api.xsi-ai.com/v1/company-verify-fr-eu \
+  -H 'content-type: application/json' -d '{"name":"DANONE"}'
+# Pay the exact quoted amount via x402; receive result + signed Ed25519 proof.
+```
+
 Pay-per-call x402 APIs for AI agents, RAG pipelines and growth teams. Where external data is used, public or official sources only (no logins, no CAPTCHA bypass); buyer-supplied tools process only the input you send. Structurally invalid input is rejected free before payment, except malformed/DOCTYPE/non-invoice e-invoice XML in a valid envelope, which returns a charged rejected diagnostic (invalid envelope/oversize is free).
 
 **x402 pay-per-call API (agents):** 855 routes = 100 distinct products + 755 preset configurations (live-verified 2026-12-22; the live counter at https://api.xsi-ai.com/healthz and the exact HTTP 402 quote always prevail), settled in USDC on Base, no account or API key needed. Featured 5: company verify by name — no SIREN needed (EU FSF + OFAC + UK Sanctions List entity names, UN unknown not checked) 0.006, Hacker News 0.006, URL safety 0.0045, EU VAT 0.006, domain RDAP 0.006 USDC/call. Tier 1 discovery: https://xsi-ai.com/llms.txt · OpenAPI index https://api.xsi-ai.com/openapi.json (45,174 bytes at live verification on 2026-12-21) with per-group specs, all HTTP 200 on 2026-12-21: https://api.xsi-ai.com/openapi.json?group=compliance (13 products) · https://api.xsi-ai.com/openapi.json?group=security (33) · https://api.xsi-ai.com/openapi.json?group=agents (21) · https://api.xsi-ai.com/openapi.json?group=content (14) · https://api.xsi-ai.com/openapi.json?group=enrichment (19) · https://api.xsi-ai.com/openapi.json?group=presets (755 presets) · https://api.xsi-ai.com/openapi.json?group=featured (5) · https://api.xsi-ai.com/openapi.json?group=priority (41) · https://api.xsi-ai.com/openapi.json?group=all (full 855-route spec; prefer per-group specs). Priority shortcut: https://api.xsi-ai.com/openapi-priority.json · MCP https://api.xsi-ai.com/mcp (8 read-only tools: `list_xsi_tools` (`group=all` returns all 100 products, total 100, page/cursor pagination), 5 family tools (compliance 13, security 33, agents 21, content 14, enrichment 19 = 100 products), a presets tool (755 preset configurations) and `estimate_xsi_cost`; no MCP tool executes a product or takes payment) · signed Ed25519 proof, verify free at https://api.xsi-ai.com/v1/verify-proof (JWKS https://api.xsi-ai.com/.well-known/jwks.json). Structurally invalid input = HTTP 400 free (except malformed/DOCTYPE/non-invoice e-invoice XML in a valid envelope: charged rejected diagnostic; invalid envelope/oversize free); unpaid valid POST = HTTP 402 exact amount. Google Ads Transparency and ad-signals are paused/not sold (503); 5 BYOK routes paused. Prices re-verified live 2026-12-21.
