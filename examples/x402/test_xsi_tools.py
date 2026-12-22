@@ -14,10 +14,10 @@ from xsi_tools import (
 
 EXPECTED_ATOMIC = {
     "company_verify_fr_eu": 6000, "hacker_news": 6000,
-    "url_safety_preflight": 6000, "url_safety_batch_25": 12000,
+    "url_safety_preflight": 4500, "url_safety_batch_25": 6000,
     "eu_vat_verify": 6000, "domain_rdap": 6000,
-    "invoice_to_pay_dossier_eu": 90000, "supplier_payment_screen_eu": 59000, "supplier_payment_preflight": 9000, "product_feed_validator": 30000,
-    "token_safety_base": 6000, "einvoice_diagnostic": 20000,
+    "invoice_to_pay_dossier_eu": 90000, "supplier_payment_screen_eu": 9000, "supplier_payment_preflight": 9000, "product_feed_validator": 29000,
+    "token_safety_base": 6000, "einvoice_diagnostic": 9000,
 }
 
 
@@ -125,7 +125,7 @@ class TestCallTool(unittest.TestCase):
         self.assertEqual(paid, [])
 
     def test_shared_budget_reserved_before_pay(self):
-        budget = Budget(0.039)  # supplier 0.009 + feed 0.03 exactly
+        budget = Budget(0.038)  # supplier 0.009 + feed 0.029 exactly
 
         def make_opener(amount):
             calls = []
@@ -142,7 +142,7 @@ class TestCallTool(unittest.TestCase):
                   pay=lambda p: {}, budget=budget, opener=make_opener(9000))
         call_tool("product_feed_validator",
                   TOOLS["product_feed_validator"]["example"],
-                  pay=lambda p: {}, budget=budget, opener=make_opener(30000))
+                  pay=lambda p: {}, budget=budget, opener=make_opener(29000))
         self.assertEqual(budget.remaining_usdc, 0)
         with self.assertRaises(BudgetExceededError):
             call_tool("token_safety_base", TOOLS["token_safety_base"]["example"],
@@ -152,7 +152,7 @@ class TestCallTool(unittest.TestCase):
         budget = Budget(1.0)
 
         def opener(req, timeout=None):
-            raise http_error(req.full_url, 402, quote_body(20000))
+            raise http_error(req.full_url, 402, quote_body(9000))
 
         result = call_tool("einvoice_diagnostic",
                            TOOLS["einvoice_diagnostic"]["example"],

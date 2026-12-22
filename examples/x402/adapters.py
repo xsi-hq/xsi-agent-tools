@@ -2,9 +2,9 @@
 
 Install the pinned framework yourself (not a dependency of this
 example): ``pip install langchain-core==1.9.5``. Twelve tools are exposed,
-including invoice-to-pay dossier EU (0.09 USDC; advisory, not KYB/not onboarding/not a payment authorization, not an official EN 16931/Peppol validator, UN unknown), supplier payment screen EU (0.059 USDC; advisory, not KYB/not onboarding/not a payment authorization), supplier payment preflight (0.009 USDC), product feed
-validator (0.03), token safety Base (0.006) and e-invoice diagnostic
-beta (0.02); each description carries its honest limits (format checks
+including invoice-to-pay dossier EU (0.09 USDC; advisory, not KYB/not onboarding/not a payment authorization, not an official EN 16931/Peppol validator, UN unknown), supplier payment screen EU (0.009 USDC; advisory, not KYB/not onboarding/not a payment authorization), supplier payment preflight (0.009 USDC), product feed
+validator (0.029), token safety Base (0.006) and e-invoice diagnostic
+beta (0.009); each description carries its honest limits (format checks
 only / ready score is not channel approval / not a trading signal /
 not official Peppol/KoSIT validation).
 
