@@ -137,11 +137,11 @@ class CatalogTest(unittest.TestCase):
         self.assertEqual(len(TOOLS), 14)
         self.assertEqual(TOOLS["company_verify_fr_eu"].price_usdc, 0.006)
         self.assertEqual(TOOLS["export_qa_batch"].price_usdc, 0.015)
-        self.assertEqual(TOOLS["supplier_payment_screen_eu"].price_usdc, 0.059)
+        self.assertEqual(TOOLS["supplier_payment_screen_eu"].price_usdc, 0.009)
         self.assertEqual(TOOLS["supplier_payment_preflight"].price_usdc, 0.009)
-        self.assertEqual(TOOLS["product_feed_validator"].price_usdc, 0.03)
+        self.assertEqual(TOOLS["product_feed_validator"].price_usdc, 0.029)
         self.assertEqual(TOOLS["token_safety_base"].price_usdc, 0.006)
-        self.assertEqual(TOOLS["einvoice_diagnostic"].price_usdc, 0.02)
+        self.assertEqual(TOOLS["einvoice_diagnostic"].price_usdc, 0.009)
         for name, tool in TOOLS.items():
             self.assertNotIn("google-ads", tool.route, name)
             self.assertNotIn("kyb", name)
@@ -172,9 +172,9 @@ def _body402(amount, **over):
 
 HIGHER = [
     ("supplier_payment_preflight", 9000),
-    ("product_feed_validator", 30000),
+    ("product_feed_validator", 29000),
     ("token_safety_base", 6000),
-    ("einvoice_diagnostic", 20000),
+    ("einvoice_diagnostic", 9000),
 ]
 
 
@@ -219,8 +219,8 @@ class ExactQuoteTest(unittest.TestCase):
             self.assertEqual(len(transport.calls), 1, field)
 
     def test_budget_aggregate_blocks_second_call(self):
-        budget = Budget(0.03)
-        t1 = fake_transport([(402, _body402(30000)), (200, {"ok": True})])
+        budget = Budget(0.029)
+        t1 = fake_transport([(402, _body402(29000)), (200, {"ok": True})])
         r1 = call_tool(
             "product_feed_validator",
             dict(TOOLS["product_feed_validator"].example),
@@ -229,7 +229,7 @@ class ExactQuoteTest(unittest.TestCase):
             transport=t1,
         )
         self.assertEqual(r1.status, 200)
-        self.assertEqual(budget.spent_usdc, 0.03)
+        self.assertEqual(budget.spent_usdc, 0.029)
         t2 = fake_transport([(402, _body402(6000))])
         called = []
         with self.assertRaises(BudgetExceededError):

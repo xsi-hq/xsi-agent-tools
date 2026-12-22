@@ -58,8 +58,8 @@ __version__ = "0.1.0"
 
 BASE = "https://api.xsi-ai.com"
 
-# Exact quote expectations, verified live 2026-12-21 on the free 402 of
-# every listed tool (supplier 9000, feed 30000, token 5000, einvoice 20000
+# Exact quote expectations, verified live 2026-12-22 on the free 402 of
+# every listed tool (supplier 9000, feed 29000, token 6000, einvoice 9000
 # atomic). ``call_tool`` refuses to call ``pay`` on any deviation; pass
 # explicit ``expected_*`` overrides only for a different deployment.
 EXPECTED_NETWORK = "eip155:8453"  # Base
@@ -93,7 +93,7 @@ TOOLS: dict[str, ToolInfo] = {
     ),
     "url_safety_preflight": ToolInfo(
         route="/v1/url-safety-preflight",
-        price_usdc=0.006,
+        price_usdc=0.0045,
         description="Phishing/safety preflight for 1-5 public URLs before opening them.",
         example={"urls": ["http://github.com"]},
     ),
@@ -140,7 +140,7 @@ TOOLS: dict[str, ToolInfo] = {
     ),
     "url_safety_batch_25": ToolInfo(
         route="/v1/url-safety-batch-25",
-        price_usdc=0.012,
+        price_usdc=0.006,
         description="Screen 1-25 URLs in one settlement: block/warn/clear per URL.",
         example={"urls": ["http://github.com"]},
     ),
@@ -154,7 +154,7 @@ TOOLS: dict[str, ToolInfo] = {
     ),
     "supplier_payment_screen_eu": ToolInfo(
         route="/v1/supplier-payment-screen-eu",
-        price_usdc=0.059,
+        price_usdc=0.009,
         description=(
             "One-call pre-payment supplier screen (EU), one settlement: required payment (IBAN format/length/mod-97 masked, duplicate/anomaly vs buyer-supplied history) + company (FR/EU registry/LEI, EU FSF + OFAC + UK Sanctions List sanctions); optional vat (VIES), domains (RDAP 1-5), urls (URL safety 1-5); advisory allow/review/block (allow only with trusted expectedIban match or buyer-supplied history; neither = review; expectedIban mismatch = block; IBAN EU27+GB/CH/NO); not KYB, not onboarding/AML compliance, not a payment authorization; unknowns: UN sanctions, IBAN account holder, directors/UBO, PEP sanctions, FR national freezes, invoice authenticity."
         ),
@@ -176,7 +176,7 @@ TOOLS: dict[str, ToolInfo] = {
         route="/v1/supplier-payment-preflight",
         price_usdc=0.009,
         description=(
-            "Supplier payment preflight lite: IBAN format/BBAN/mod-97, optional RF checksum, duplicate fingerprint vs buyer-supplied history (max 500, not stored), amount anomaly, due-date age; decision allow/review/block. Format/duplicate/anomaly only: no bank or account-holder verification, no company or sanctions check; not a payment authorization; allow only with expected_iban match or clean supplied history (neither = review); IBAN masked, never re-emitted in full. Premium supplier-payment-screen-eu $0.059 adds company/sanctions."
+            "Supplier payment preflight lite: IBAN format/BBAN/mod-97, optional RF checksum, duplicate fingerprint vs buyer-supplied history (max 500, not stored), amount anomaly, due-date age; decision allow/review/block. Format/duplicate/anomaly only: no bank or account-holder verification, no company or sanctions check; not a payment authorization; allow only with expected_iban match or clean supplied history (neither = review); IBAN masked, never re-emitted in full. Premium supplier-payment-screen-eu $0.009 adds company/sanctions."
         ),
         example={
             "supplier_id": "acme-sas",
@@ -190,7 +190,7 @@ TOOLS: dict[str, ToolInfo] = {
     ),
     "product_feed_validator": ToolInfo(
         route="/v1/product-feed-validator",
-        price_usdc=0.03,
+        price_usdc=0.029,
         description=(
             "Validate up to 5,000 buyer-supplied product-feed items in one call (2 MiB input, detail capped): duplicate/missing ids, title/description (description required), price/sale_price + sale dates, strict ISO 4217 currency, availability/condition, HTTPS links, strict GTIN, brand/identifiers, shipping/returns; errors/warnings with suggestions. JSON items only, no feed_text/feed_url; ready is not channel approval; landing-page price/stock not checked; not a Google/Merchant Center validator; fixes are proposals and prices are never auto-changed."
         ),
@@ -222,7 +222,7 @@ TOOLS: dict[str, ToolInfo] = {
     ),
     "einvoice_diagnostic": ToolInfo(
         route="/v1/einvoice-diagnostic",
-        price_usdc=0.02,
+        price_usdc=0.009,
         description=(
             "Beta e-invoice diagnostic (64-rule (incl. BT-151) subset) for one UBL XML document: not official Peppol/KoSIT validation; malformed XML may be billable per GET /v1/refunds."
         ),

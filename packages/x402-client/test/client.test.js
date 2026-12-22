@@ -28,18 +28,18 @@ test("TOOLS lists 5 + 3 batches + 6 higher-ticket at exact prices, paused routes
   assert.deepEqual(prices, {
     company_verify_fr_eu: 0.006,
     hacker_news: 0.006,
-    url_safety_preflight: 0.006,
+    url_safety_preflight: 0.0045,
     eu_vat_verify: 0.006,
     domain_rdap: 0.006,
     export_qa_batch: 0.015,
     prompt_injection_batch_20: 0.015,
-    url_safety_batch_25: 0.012,
+    url_safety_batch_25: 0.006,
     invoice_to_pay_dossier_eu: 0.09,
-    supplier_payment_screen_eu: 0.059,
+    supplier_payment_screen_eu: 0.009,
     supplier_payment_preflight: 0.009,
-    product_feed_validator: 0.03,
+    product_feed_validator: 0.029,
     token_safety_base: 0.006,
-    einvoice_diagnostic: 0.02,
+    einvoice_diagnostic: 0.009,
   });
   for (const tool of Object.values(TOOLS)) {
     assert.ok(!/google-ads|byok|kyb/i.test(tool.route), tool.route);
@@ -159,9 +159,9 @@ test("invalid input 400 is returned free, pay not called; unknown tool throws", 
 
 test("createClient binds defaults", async () => {
   const calls = [];
-  const fetchImpl = fakeFetch([{ status: 402, body: body402(12000) }], calls);
+  const fetchImpl = fakeFetch([{ status: 402, body: body402(6000) }], calls);
   const client = createClient({ fetchImpl });
   const res = await client.quote("url_safety_batch_25", { urls: ["http://github.com"] });
-  assert.equal(res.quote.amountUsdc, 0.012);
+  assert.equal(res.quote.amountUsdc, 0.006);
   assert.equal(client.tools.url_safety_batch_25.route, "/v1/url-safety-batch-25");
 });
