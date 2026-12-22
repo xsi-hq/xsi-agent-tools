@@ -1,3 +1,5 @@
+<p align="center"><img src="https://xsi-ai.com/xsi-logo-anime-rond-v24.gif" alt="XSI-AI" width="120" height="120"></p>
+
 # XSI-Ai Agent Tools
 
 Pay-per-call x402 APIs for AI agents, RAG pipelines and growth teams. Where external data is used, public or official sources only (no logins, no CAPTCHA bypass); buyer-supplied tools process only the input you send. Structurally invalid input is rejected free before payment, except malformed/DOCTYPE/non-invoice e-invoice XML in a valid envelope, which returns a charged rejected diagnostic (invalid envelope/oversize is free).
