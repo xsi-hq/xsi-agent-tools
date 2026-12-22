@@ -1,7 +1,7 @@
 // XSI x402 tools — zero-dependency JS/TS-friendly copy-paste core
 // (verified 2026-12-21). Twelve pay-per-call tools settled in USDC on Base
 // via x402: featured 5, URL safety batch 25, and the higher-ticket
-// supplier payment screen EU (0.009 USDC; advisory allow/review/block (allow only with trusted expectedIban match or buyer-supplied history; neither = review; expectedIban mismatch = block; IBAN EU27+GB/CH/NO); not KYB, not onboarding/AML compliance, not a payment authorization; unknowns: UN sanctions, IBAN account holder, directors/UBO, PEP sanctions, FR national freezes, invoice authenticity), supplier payment preflight lite (0.009 USDC; format/duplicate/anomaly only; no bank or account-holder verification, no company or sanctions check; not a payment authorization; allow only with expected_iban match or clean supplied history (neither = review); IBAN masked, never re-emitted in full), product feed validator
+// supplier payment screen EU (0.009 USDC; advisory allow/review/block (allow only with trusted expectedIban match or buyer-supplied history; neither = review; expectedIban mismatch = block; IBAN EU27+GB/CH/NO); not KYB, not onboarding/AML compliance, not a payment authorization; unknowns: UN sanctions, IBAN account holder, directors/UBO, PEP sanctions, FR national freezes, invoice authenticity), supplier payment preflight lite (0.006 USDC; format/duplicate/anomaly only; no bank or account-holder verification, no company or sanctions check; not a payment authorization; allow only with expected_iban match or clean supplied history (neither = review); IBAN masked, never re-emitted in full), product feed validator
 // (0.029), token safety Base (0.006) and e-invoice diagnostic beta
 // (0.009). Unpaid valid POST = HTTP 402 exact amount (free quote);
 // invalid input = HTTP 400 free, before any payment, except a malformed
@@ -101,7 +101,7 @@ export const TOOLS = {
                vat: { countryCode: "FR", vatNumber: "27552032534" },
                domains: ["danone.com"], urls: ["https://www.danone.com/"] } },
   supplier_payment_preflight: {
-    route: "/v1/supplier-payment-preflight", price_usdc: 0.009,
+    route: "/v1/supplier-payment-preflight", price_usdc: 0.006,
     description: "Supplier payment preflight lite: IBAN format/BBAN/mod-97, optional RF checksum, duplicate fingerprint vs buyer-supplied history (max 500, not stored), amount anomaly, due-date age; decision allow/review/block. Format/duplicate/anomaly only: no bank or account-holder verification, no company or sanctions check; not a payment authorization; allow only with expected_iban match or clean supplied history (neither = review); IBAN masked, never re-emitted in full. Premium supplier-payment-screen-eu $0.009 adds company/sanctions.",
     example: { supplier_id: "acme-sas", invoice_number: "INV-2026-001",
                amount_cents: 125000, currency: "EUR",

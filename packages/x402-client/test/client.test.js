@@ -36,7 +36,7 @@ test("TOOLS lists 5 + 3 batches + 6 higher-ticket at exact prices, paused routes
     url_safety_batch_25: 0.006,
     invoice_to_pay_dossier_eu: 0.09,
     supplier_payment_screen_eu: 0.009,
-    supplier_payment_preflight: 0.009,
+    supplier_payment_preflight: 0.006,
     product_feed_validator: 0.029,
     token_safety_base: 0.006,
     einvoice_diagnostic: 0.009,

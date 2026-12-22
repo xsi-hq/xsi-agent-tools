@@ -122,7 +122,7 @@ export const TOOLS = {
   },
   supplier_payment_preflight: {
     route: "/v1/supplier-payment-preflight",
-    priceUsdc: 0.009,
+    priceUsdc: 0.006,
     description:
       "Supplier payment preflight lite: IBAN format/BBAN/mod-97, optional RF checksum, duplicate fingerprint vs buyer-supplied history (max 500, not stored), amount anomaly, due-date age; decision allow/review/block. Format/duplicate/anomaly only: no bank or account-holder verification, no company or sanctions check; not a payment authorization; allow only with expected_iban match or clean supplied history (neither = review); IBAN masked, never re-emitted in full. Premium supplier-payment-screen-eu $0.009 adds company/sanctions.",
     example: {
