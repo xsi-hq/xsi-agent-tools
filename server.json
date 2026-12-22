@@ -27,7 +27,7 @@
   "_meta": {
     "io.modelcontextprotocol.registry/publisher-provided": {
       "channel": "x402 only (USDC on Base); no account, no API key, no subscription",
-      "catalogue": "855 routes = 100 products + 755 preset configurations (presets are not distinct products); live-verified 2026-12-22, live counter https://api.xsi-ai.com/healthz prevails",
+      "catalogue": "live catalogue (count and exact prices: https://api.xsi-ai.com/healthz and https://api.xsi-ai.com/llms.txt prevail; exact HTTP 402 quote prevails over this page) — products + 755 preset configurations (presets are not distinct products); live-verified 2026-12-22, live counter https://api.xsi-ai.com/healthz prevails",
       "discovery": "https://api.xsi-ai.com/.well-known/x402",
       "openapi": "https://api.xsi-ai.com/openapi.json",
       "llms": "https://xsi-ai.com/llms.txt",
@@ -42,13 +42,13 @@
       "higherTicketPricesUsdcPerCallVerifiedLive2026-12-22": {
         "invoice-to-pay-dossier-eu": 0.09,
         "supplier-payment-screen-eu": 0.009,
-        "supplier-payment-preflight": 0.009,
+        "supplier-payment-preflight": 0.006,
         "product-feed-validator": 0.029,
         "token-safety-base": 0.006,
         "einvoice-diagnostic-beta": 0.009
       },
-      "mcpRole": "Free read-only discovery/price estimation (8 tools, 100 products + 755 presets). Execution: POST product route, unpaid=402 exact USDC Base; invalid input=400 free before payment.",
-      "priorityRoutes": "invoice-to-pay-dossier-eu $0.09; supplier-payment-screen-eu $0.009; supplier-payment-preflight $0.009; product-feed-validator $0.029; einvoice-diagnostic-beta $0.009 (not official validator); token-safety-base $0.006. Sanctions EU+OFAC+UK, UN unknown where applicable."
+      "mcpRole": "Free read-only discovery/price estimation (8 tools; live product count + 755 presets, healthz prevails). Execution: POST product route, unpaid=402 exact USDC Base; invalid input=400 free before payment.",
+      "priorityRoutes": "invoice-to-pay-dossier-eu $0.09; supplier-payment-screen-eu $0.009; supplier-payment-preflight $0.006; product-feed-validator $0.029; einvoice-diagnostic-beta $0.009 (not official validator); token-safety-base $0.006. Sanctions EU+OFAC+UK, UN unknown where applicable."
     }
   }
 }
