@@ -23,8 +23,8 @@ export const XSI_TOOLS = {
   },
   urlSafetyBatch25: {
     path: "/v1/url-safety-batch-25",
-    priceUsd: 0.012,
-    description: "URL safety preflight for 1-25 URLs in one settlement. Costs $0.012 per call.",
+    priceUsd: 0.006,
+    description: "URL safety preflight for 1-25 URLs in one settlement. Costs $0.006 per call.",
     example: { urls: ["https://example.com"] },
   },
   promptInjectionBatch20: {
@@ -55,9 +55,9 @@ export const XSI_TOOLS = {
   },
   supplierPaymentScreenEu: {
     path: "/v1/supplier-payment-screen-eu",
-    priceUsd: 0.059,
+    priceUsd: 0.009,
     description:
-      "One-call pre-payment supplier screen (EU), one settlement: required payment (IBAN format/length/mod-97 masked, duplicate/anomaly vs buyer-supplied history) + company (FR/EU registry/LEI, EU FSF + OFAC + UK Sanctions List sanctions); optional vat (VIES), domains (RDAP 1-5), urls (URL safety 1-5); advisory allow/review/block (allow only with trusted expectedIban match or buyer-supplied history; neither = review; expectedIban mismatch = block; IBAN EU27+GB/CH/NO); not KYB, not onboarding/AML compliance, not a payment authorization; unknowns: UN sanctions, IBAN account holder, directors/UBO, PEP sanctions, FR national freezes, invoice authenticity. Costs $0.059 per call.",
+      "One-call pre-payment supplier screen (EU), one settlement: required payment (IBAN format/length/mod-97 masked, duplicate/anomaly vs buyer-supplied history) + company (FR/EU registry/LEI, EU FSF + OFAC + UK Sanctions List sanctions); optional vat (VIES), domains (RDAP 1-5), urls (URL safety 1-5); advisory allow/review/block (allow only with trusted expectedIban match or buyer-supplied history; neither = review; expectedIban mismatch = block; IBAN EU27+GB/CH/NO); not KYB, not onboarding/AML compliance, not a payment authorization; unknowns: UN sanctions, IBAN account holder, directors/UBO, PEP sanctions, FR national freezes, invoice authenticity. Costs $0.009 per call.",
     example: {
       payment: {
         supplier_id: "acme-sas",
@@ -74,9 +74,9 @@ export const XSI_TOOLS = {
   },
   supplierPaymentPreflight: {
     path: "/v1/supplier-payment-preflight",
-    priceUsd: 0.009,
+    priceUsd: 0.006,
     description:
-      "Supplier payment preflight lite: IBAN format/BBAN/mod-97, optional RF checksum, duplicate fingerprint vs buyer-supplied history (max 500, not stored), amount anomaly, due-date age; decision allow/review/block. Format/duplicate/anomaly only: no bank or account-holder verification, no company or sanctions check; not a payment authorization; allow only with expected_iban match or clean supplied history (neither = review); IBAN masked, never re-emitted in full. Premium supplier-payment-screen-eu $0.059 adds company/sanctions. Costs $0.009 per call.",
+      "Supplier payment preflight lite: IBAN format/BBAN/mod-97, optional RF checksum, duplicate fingerprint vs buyer-supplied history (max 500, not stored), amount anomaly, due-date age; decision allow/review/block. Format/duplicate/anomaly only: no bank or account-holder verification, no company or sanctions check; not a payment authorization; allow only with expected_iban match or clean supplied history (neither = review); IBAN masked, never re-emitted in full. Premium supplier-payment-screen-eu $0.009 adds company/sanctions. Costs $0.006 per call.",
     example: {
       supplier_id: "acme-sas",
       invoice_number: "INV-2026-001",
@@ -89,9 +89,9 @@ export const XSI_TOOLS = {
   },
   productFeedValidator: {
     path: "/v1/product-feed-validator",
-    priceUsd: 0.03,
+    priceUsd: 0.029,
     description:
-      "Validate 1-5,000 buyer-supplied product-feed items in one call (2 MiB input, detail capped): duplicate/missing ids, price, currency, availability/condition, HTTPS links, GTIN checksum. Landing-page price/stock and channel approval are not checked; a ready score is not channel approval, fixes are proposals and prices are never auto-changed. Costs $0.03 per call.",
+      "Validate 1-5,000 buyer-supplied product-feed items in one call (2 MiB input, detail capped): duplicate/missing ids, price, currency, availability/condition, HTTPS links, GTIN checksum. Landing-page price/stock and channel approval are not checked; a ready score is not channel approval, fixes are proposals and prices are never auto-changed. Costs $0.029 per call.",
     example: {
       items: [{
         id: "sku-001", title: "Example product", description: "Durable example product with a clear plain-text description for merchant feed submission.", price: 49.99, currency: "EUR",
@@ -111,9 +111,9 @@ export const XSI_TOOLS = {
   },
   einvoiceDiagnostic: {
     path: "/v1/einvoice-diagnostic",
-    priceUsd: 0.02,
+    priceUsd: 0.009,
     description:
-      "Beta e-invoice diagnostic (64-rule (incl. BT-151) subset) for one UBL XML document. Not official Peppol/KoSIT validation; malformed XML may be billable per GET /v1/refunds. Costs $0.02 per call.",
+      "Beta e-invoice diagnostic (64-rule (incl. BT-151) subset) for one UBL XML document. Not official Peppol/KoSIT validation; malformed XML may be billable per GET /v1/refunds. Costs $0.009 per call.",
     example: { xml: "<?xml version=\"1.0\" encoding=\"UTF-8\"?><Invoice xmlns=\"urn:oasis:names:specification:ubl:schema:xsd:Invoice-2\" xmlns:cac=\"urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2\" xmlns:cbc=\"urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2\"><cbc:ID>INV-2026-001</cbc:ID><cbc:IssueDate>2026-12-01</cbc:IssueDate><cbc:InvoiceTypeCode>380</cbc:InvoiceTypeCode><cbc:DocumentCurrencyCode>EUR</cbc:DocumentCurrencyCode><cac:AccountingSupplierParty><cac:Party><cac:PartyName><cbc:Name>Supplier SAS</cbc:Name></cac:PartyName></cac:Party></cac:AccountingSupplierParty><cac:AccountingCustomerParty><cac:Party><cac:PartyName><cbc:Name>Customer BV</cbc:Name></cac:PartyName></cac:Party></cac:AccountingCustomerParty><cac:TaxTotal><cbc:TaxAmount currencyID=\"EUR\">21.00</cbc:TaxAmount></cac:TaxTotal><cac:LegalMonetaryTotal><cbc:LineExtensionAmount currencyID=\"EUR\">100.00</cbc:LineExtensionAmount><cbc:TaxExclusiveAmount currencyID=\"EUR\">100.00</cbc:TaxExclusiveAmount><cbc:TaxInclusiveAmount currencyID=\"EUR\">121.00</cbc:TaxInclusiveAmount><cbc:PayableAmount currencyID=\"EUR\">121.00</cbc:PayableAmount></cac:LegalMonetaryTotal><cac:InvoiceLine><cbc:ID>1</cbc:ID><cbc:InvoicedQuantity unitCode=\"C62\">1</cbc:InvoicedQuantity><cbc:LineExtensionAmount currencyID=\"EUR\">100.00</cbc:LineExtensionAmount><cac:Item><cbc:Name>Service</cbc:Name></cac:Item><cac:Price><cbc:PriceAmount currencyID=\"EUR\">100.00</cbc:PriceAmount></cac:Price></cac:InvoiceLine></Invoice>", profile: "auto" },
   },
 };
