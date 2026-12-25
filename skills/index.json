@@ -88,5 +88,83 @@
   "price": "$0.0035 per `company` (FREE plan, paid on Apify)",
   "title": "Official Company Registries: France SIRENE + GLEIF LEI",
   "what": "Returns official company records from France SIRENE and GLEIF LEI: legal name, registration number, status, office and activity code. Paid on Apify, pay per event; does not require a Base USDC wallet."
+ },
+ {
+  "name": "erc8004-agent-registration-validator",
+  "price": "$0.001 per `erc8004-report` (FREE plan, paid on Apify)",
+  "title": "ERC-8004 Agent Registration Validator",
+  "what": "Validates ERC-8004 agent registration files: type, name, description, services and x402 support. Paid on Apify, pay per event; does not require a Base USDC wallet."
+ },
+ {
+  "name": "oauth-protected-resource-validator",
+  "price": "$0.001 per `oauth-pr-report` (FREE plan, paid on Apify)",
+  "title": "OAuth Protected Resource Validator for MCP (RFC 9728)",
+  "what": "Validates OAuth protected-resource and authorization-server metadata (RFC 9728/8414) that MCP clients need. Paid on Apify, pay per event; does not require a Base USDC wallet."
+ },
+ {
+  "name": "mcp-server-card-validator",
+  "price": "$0.001 per `mcp-card-report` (FREE plan, paid on Apify)",
+  "title": "MCP Server Card Validator: .well-known/mcp.json QA",
+  "what": "Finds and validates MCP server cards at .well-known locations: name, version and remote endpoints. Paid on Apify, pay per event; does not require a Base USDC wallet."
+ },
+ {
+  "name": "agent-skills-discovery",
+  "price": "$0.001 per `agent-skills-report` (FREE plan, paid on Apify)",
+  "title": "Agent Skills Discovery: SKILL.md Index Finder",
+  "what": "Discovers published Agent Skills indexes (/.well-known/agent-skills) and validates skill names, descriptions and locations. Paid on Apify, pay per event; does not require a Base USDC wallet."
+ },
+ {
+  "name": "agents-md-validator",
+  "price": "$0.001 per `agents-md-report` (FREE plan, paid on Apify)",
+  "title": "AGENTS.md Validator: Coding-Agent Instructions QA",
+  "what": "Finds and scores AGENTS.md coding-agent instructions: headings, build and test commands, style, security and PR guidance. Paid on Apify, pay per event; does not require a Base USDC wallet."
+ },
+ {
+  "name": "mcp-remote-conformance-interop-qa",
+  "price": "$0.25 per `conformance-interop-report` (FREE plan, paid on Apify)",
+  "title": "MCP Conformance & Interop QA: Auth, Staging vs Prod",
+  "what": "Checks remote MCP servers: initialize handshake, tools, resources and prompts, OAuth discovery, client interop matrix, staging vs prod diff and hashed proof, without calling tools. Paid on Apify, pay per event; does not require a Base USDC wallet."
+ },
+ {
+  "name": "agent-tool-schema-linter",
+  "price": "$0.02 per `tool-schema-report` (FREE plan, paid on Apify)",
+  "title": "Agent Tool Schema Linter: Strict, MCP, Anthropic",
+  "what": "Lints agent tool schemas for strict-mode readiness, missing descriptions, sensitive parameters and token footprint, with per-provider verdicts and fixes. Paid on Apify, pay per event; does not require a Base USDC wallet."
+ },
+ {
+  "name": "web-bot-auth-identity-monitor",
+  "price": "$0.03 per `agent-domain-checked` (FREE plan, paid on Apify)",
+  "title": "Web Bot Auth Monitor: JWKS, Agent Card, Key Health",
+  "what": "Checks Web Bot Auth identity signals of agent domains: JWKS or signature directory, agent card, key health, robots.txt Signature-Agent coherence and rotation diff. Paid on Apify, pay per event; does not require a Base USDC wallet."
+ },
+ {
+  "name": "c2pa-ai-disclosure-validator",
+  "price": "$0.02 per `disclosure-report` (FREE plan, paid on Apify)",
+  "title": "C2PA & AI Disclosure Validator: Credentials, IPTC, Diff",
+  "what": "Detects C2PA and Content Credentials, IPTC digitalSourceType, AI disclosure, manifest links and JSON-LD on public pages, and diffs original vs published pages. Paid on Apify, pay per event; does not require a Base USDC wallet."
+ },
+ {
+  "name": "x402-payment-requirements-verifier",
+  "price": "$0.02 per `x402-requirements-report` (FREE plan, paid on Apify)",
+  "title": "x402 Payment Verifier: 402, Bazaar, Expected vs Observed",
+  "what": "Verifies unpaid x402 HTTP 402 responses: accepts, scheme, CAIP-2 network, asset, payTo, amount and Bazaar extension, and compares expected vs observed requirements. Paid on Apify, pay per event; does not require a Base USDC wallet."
+ },
+ {
+  "name": "mcp-tool-change-monitor",
+  "price": "$0.001 per `check` (FREE plan, paid on Apify)",
+  "title": "MCP Tool Change & Agent Skills Security Monitor",
+  "what": "Watches MCP servers for tool changes, rug pulls and tool poisoning, and audits public Agent Skills (SKILL.md) with an alert when a skill changes. Paid on Apify, pay per event; does not require a Base USDC wallet."
+ },
+ {
+  "name": "openapi-spec-finder-diff",
+  "price": "$0.003 per `spec` (FREE plan, paid on Apify)",
+  "title": "OpenAPI Spec Finder & Breaking-Change Diff + Agent Tools",
+  "what": "Finds the OpenAPI or Swagger spec of an API domain and diffs it against the previous run, or compares two specs and lists breaking vs non-breaking changes; optional agent tool definitions. Paid on Apify, pay per event; does not require a Base USDC wallet."
+ },
+ {
+  "name": "federal-register-ecfr-for-agents",
+  "price": "$0.0014 per `record-returned` (FREE plan, paid on Apify)",
+  "title": "Federal Register and eCFR for AI Agents",
+  "what": "Returns official US Federal Register documents and in-force eCFR sections as JSON and Markdown, from the official no-key APIs. Paid on Apify, pay per event; does not require a Base USDC wallet."
  }
 ]
