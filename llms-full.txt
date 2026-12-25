@@ -58,8 +58,8 @@ Keywords: ai readiness audit, gptbot robots.txt checker, llms.txt checker, ai se
 
 ## Calling the AI Agent Readiness Audit through Apify (REST and MCP)
 
-- Page: https://tools.xsi-ai.com/api/
-- OpenAPI: https://tools.xsi-ai.com/api/openapi.json
+- Page: https://apify.com/xsi/agent-readiness-audit
+- OpenAPI: https://apify.com/xsi/agent-readiness-audit
 - Actor: https://apify.com/xsi/agent-readiness-audit (public build 1.0.7, `GET https://api.apify.com/v2/actor-builds/PdbbPKUSKWvmhDfnq`, read-only, without running the Actor)
 
 The full audit is the public Apify Actor xsi/agent-readiness-audit (20 checks, a 0–100 score, fixes). There is no xsi endpoint and no xsi key: you call Apify's official endpoints directly with your own Apify API token. xsi runs no proxy and no extra server.
