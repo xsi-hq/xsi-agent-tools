@@ -31,6 +31,13 @@
 
 ## Paid Apify Actors
 
+Public paid Apify resources. The buyer uses their own Apify token and pays on Apify.
+
+- Catalog repository: https://github.com/xsi-hq/paid-apify-catalog
+- Catalog page: https://xsi-hq.github.io/paid-apify-catalog/
+- Node and Python client: https://github.com/xsi-hq/paid-apify-client
+- Local MCP server: https://github.com/xsi-hq/paid-apify-mcp
+
 These live Actors are paid on Apify, pay per event, without a Base USDC wallet. AI visibility, Google Ads Transparency and ad-signals stay paused and are not listed.
 
 - [PDF to Markdown for AI & RAG: Tables, OCR, Chunks](https://apify.com/xsi/pdf-to-markdown): Paid on Apify. Price: $0.002 / PDF converted.
