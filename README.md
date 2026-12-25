@@ -285,6 +285,8 @@ Google Ads Transparency, ad-signals and AI visibility (BYOK) are paused/not sold
 | [Official Company Registries: France SIRENE + GLEIF LEI](https://apify.com/xsi/official-company-registries) | Paid on Apify, pay per event. | $0.0035 / company |
 | [Federal Register and eCFR for AI Agents](https://apify.com/xsi/federal-register-ecfr-for-agents) | Paid on Apify, pay per event. | $0.0014 / record |
 
+GitHub Action usage path for PDF to Markdown: [pdf-to-markdown-action](https://github.com/xsi-hq/pdf-to-markdown-action). The buyer uses their own Apify token and pays on Apify.
+
 
 ## Questions people ask
 
