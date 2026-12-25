@@ -264,7 +264,7 @@ Google Ads Transparency, ad-signals and AI visibility (BYOK) are paused/not sold
 |---|---|---|
 | [AI Agent & AI Search Readiness Audit: llms.txt, Schema](https://apify.com/xsi/agent-readiness-audit) | Scores how well AI assistants, AI search crawlers and AI shopping agents can read a website (0–100): AI crawler rules in robots.txt, bot walls, JavaScript-only content, schema.org, llms.txt, sitemap, OpenGraph, MCP/OpenAPI discovery, with fixes sorted by impact. | $4 / 1,000 sites |
 | [Web Bot Auth Monitor: JWKS, Agent Card, Key Health](https://apify.com/xsi/web-bot-auth-identity-monitor) | Paid on Apify, pay per event. | $0.03 / domain checked |
-| [Agent Tool Schema Linter: Strict, MCP, Anthropic, Gemini](https://apify.com/xsi/agent-tool-schema-linter) | Paid on Apify, pay per event. | $0.02 / report |
+| [Agent Tool Schema Linter: Strict, MCP, Anthropic](https://apify.com/xsi/agent-tool-schema-linter) | Paid on Apify, pay per event. | $0.02 / report |
 | [C2PA & AI Disclosure Validator: Credentials, IPTC, Diff](https://apify.com/xsi/c2pa-ai-disclosure-validator) | Paid on Apify, pay per event. | $0.02 / report |
 | [x402 Payment Verifier: 402, Bazaar, Expected vs Observed](https://apify.com/xsi/x402-payment-requirements-verifier) | Paid on Apify, pay per event. | $0.02 / report |
 | [MCP Conformance & Interop QA: Auth, Staging vs Prod](https://apify.com/xsi/mcp-remote-conformance-interop-qa) | Paid on Apify, pay per event. | $0.25 / conformance report |
