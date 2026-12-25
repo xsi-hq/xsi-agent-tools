@@ -40,5 +40,23 @@
   "price": "$0.004 per `domain-audited` (FREE plan)",
   "title": "AI Agent & AI Search Readiness Audit: llms.txt, Schema",
   "what": "Audits whether AI assistants, AI search crawlers and AI shopping agents can read a website: 20 checks on AI crawler rules in robots.txt, bot walls, content without JavaScript, schema.org Product/Offer, llms.txt, sitemap, noindex/nosnippet, speed and MCP/OpenAPI discovery, with a 0-100 score and fixes"
+ },
+ {
+  "name": "pdf-to-markdown",
+  "price": "$0.002 per `pdf-converted` (FREE plan, paid on Apify)",
+  "title": "PDF to Markdown for AI & RAG: Tables, OCR, Chunks",
+  "what": "Converts PDF files to Markdown for LLMs and RAG: headings, lists, tables, 2-column reading order, page-cited chunks, OCR for scanned pages. Paid on Apify, pay per event; does not require a Base USDC wallet."
+ },
+ {
+  "name": "sitemap-url-extractor",
+  "price": "$0.0002 per `url` (FREE plan, paid on Apify)",
+  "title": "Sitemap URL Extractor: All URLs, Lastmod & Status",
+  "what": "Extracts every URL of a website from its sitemaps, with lastmod and an optional live HTTP status check. Paid on Apify, pay per event; does not require a Base USDC wallet."
+ },
+ {
+  "name": "ats-jobs-api",
+  "price": "$0.0025 per `job` (FREE plan, paid on Apify)",
+  "title": "Career Site Jobs API: Company Job Postings Feed",
+  "what": "Live job postings from company career sites (Greenhouse, Lever, Ashby, Workable) as structured records. Paid on Apify, pay per event; does not require a Base USDC wallet."
  }
 ]
