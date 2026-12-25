@@ -293,6 +293,20 @@ GitHub Action usage path for Domain Availability Checker: [domain-rdap-checker-a
 GitHub Action usage path for Website Brand Kit: [website-brand-kit-action](https://github.com/xsi-hq/website-brand-kit-action). The buyer uses their own Apify token and pays on Apify.
 GitHub Action usage path for SaaS Pricing Page Extractor: [saas-pricing-page-extractor-action](https://github.com/xsi-hq/saas-pricing-page-extractor-action). The buyer uses their own Apify token and pays on Apify.
 GitHub Action usage path for Official Company Registries: [official-company-registries-action](https://github.com/xsi-hq/official-company-registries-action). The buyer uses their own Apify token and pays on Apify.
+GitHub Action usage path for AI Agent Readiness Audit: [agent-readiness-audit-action](https://github.com/xsi-hq/agent-readiness-audit-action). The buyer uses their own Apify token and pays on Apify.
+GitHub Action usage path for Web Bot Auth Monitor: [web-bot-auth-identity-monitor-action](https://github.com/xsi-hq/web-bot-auth-identity-monitor-action). The buyer uses their own Apify token and pays on Apify.
+GitHub Action usage path for MCP Conformance and Interop QA: [mcp-remote-conformance-interop-qa-action](https://github.com/xsi-hq/mcp-remote-conformance-interop-qa-action). The buyer uses their own Apify token and pays on Apify.
+GitHub Action usage path for ERC-8004 Agent Registration Validator: [erc8004-agent-registration-validator-action](https://github.com/xsi-hq/erc8004-agent-registration-validator-action). The buyer uses their own Apify token and pays on Apify.
+GitHub Action usage path for AGENTS.md Validator: [agents-md-validator-action](https://github.com/xsi-hq/agents-md-validator-action). The buyer uses their own Apify token and pays on Apify.
+GitHub Action usage path for Agent Skills Discovery: [agent-skills-discovery-action](https://github.com/xsi-hq/agent-skills-discovery-action). The buyer uses their own Apify token and pays on Apify.
+GitHub Action usage path for MCP Server Card Validator: [mcp-server-card-validator-action](https://github.com/xsi-hq/mcp-server-card-validator-action). The buyer uses their own Apify token and pays on Apify.
+GitHub Action usage path for OAuth Protected Resource Validator: [oauth-protected-resource-validator-action](https://github.com/xsi-hq/oauth-protected-resource-validator-action). The buyer uses their own Apify token and pays on Apify.
+GitHub Action usage path for C2PA and AI Disclosure Validator: [c2pa-ai-disclosure-validator-action](https://github.com/xsi-hq/c2pa-ai-disclosure-validator-action). The buyer uses their own Apify token and pays on Apify.
+GitHub Action usage path for x402 Payment Requirements Verifier: [x402-payment-requirements-verifier-action](https://github.com/xsi-hq/x402-payment-requirements-verifier-action). The buyer uses their own Apify token and pays on Apify.
+GitHub Action usage path for Agent Tool Schema Linter: [agent-tool-schema-linter-action](https://github.com/xsi-hq/agent-tool-schema-linter-action). The buyer uses their own Apify token and pays on Apify.
+GitHub Action usage path for MCP Tool Change Monitor: [mcp-tool-change-monitor-action](https://github.com/xsi-hq/mcp-tool-change-monitor-action). The buyer uses their own Apify token and pays on Apify.
+GitHub Action usage path for OpenAPI Spec Finder and Diff: [openapi-spec-finder-diff-action](https://github.com/xsi-hq/openapi-spec-finder-diff-action). The buyer uses their own Apify token and pays on Apify.
+GitHub Action usage path for Federal Register and eCFR: [federal-register-ecfr-for-agents-action](https://github.com/xsi-hq/federal-register-ecfr-for-agents-action). The buyer uses their own Apify token and pays on Apify.
 
 
 ## Questions people ask

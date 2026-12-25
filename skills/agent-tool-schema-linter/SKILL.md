@@ -71,6 +71,10 @@ The input schema (default build 0.1.17, read 2026-12-25) lists no required field
 
 Plain HTTP alternative: `POST https://api.apify.com/v2/acts/xsi~agent-tool-schema-linter/run-sync-get-dataset-items` with the same input as JSON and `Authorization: Bearer <APIFY_TOKEN>`.
 
+## GitHub Action
+
+GitHub Action usage path: https://github.com/xsi-hq/agent-tool-schema-linter-action (release v1.0.0, tag v1). The buyer uses their own Apify token and pays on Apify. No Base USDC wallet is required.
+
 ## Price (pay per event, paid on Apify)
 
 Read from the public Apify API (`https://api.apify.com/v2/acts/xsi~agent-tool-schema-linter`, `pricingInfos`) on 2026-12-25 10:44 Europe/Brussels. Current pricing model `PAY_PER_EVENT`, in effect since 2026-12-11. Prices are per event, in USD, by Apify plan (FREE, BRONZE, SILVER, GOLD). Minimum value for `maxTotalChargeUsd`: $0.05. Payment is on Apify; no Base USDC wallet is required.
