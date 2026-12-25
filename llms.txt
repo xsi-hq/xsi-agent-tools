@@ -57,7 +57,7 @@ These live Actors are paid on Apify, pay per event, without a Base USDC wallet. 
 
 ## API documentation
 
-- [Calling the AI Agent Readiness Audit through Apify (REST and MCP)](https://tools.xsi-ai.com/api/): How to run the public Actor xsi/agent-readiness-audit through Apify's official REST API and MCP. There is no xsi endpoint and no xsi key. The OpenAPI document was checked against the public build 1.0.7 (`GET https://api.apify.com/v2/actor-builds/PdbbPKUSKWvmhDfnq`, read-only, without running the Actor).
+- [Calling the AI Agent Readiness Audit through Apify (REST and MCP)](https://apify.com/xsi/agent-readiness-audit): How to run the public Actor xsi/agent-readiness-audit through Apify's official REST API and MCP. There is no xsi endpoint and no xsi key. The OpenAPI document was checked against the public build 1.0.7 (`GET https://api.apify.com/v2/actor-builds/PdbbPKUSKWvmhDfnq`, read-only, without running the Actor).
 
 ## Optional
 
@@ -66,10 +66,10 @@ These live Actors are paid on Apify, pay per event, without a Base USDC wallet. 
 
 ## Guides and research
 
-- [Is there a Google Ads Transparency Center API? 6 ways to get the data (2026)](https://tools.xsi-ai.com/guides/google-ads-transparency-api.html): No. Google has no public API for the Ads Transparency Center: the Google Ads API team said so on its forum on 15 July 2024, and no public API had been announced
-- [Best tools to test a brand’s AI visibility in 2026 (brand mentions in AI answers)](https://tools.xsi-ai.com/guides/best-ai-visibility-trackers.html): It depends on the job. For a one-off or pay-as-you-go check that includes Google AI Overviews and AI Mode, SagBot sells a $1 five-engine check, then $0.035 or $
-- [How to check if your website is ready for AI agents (llms.txt, GPTBot, schema)](https://tools.xsi-ai.com/guides/website-ai-agent-readiness.html): For one site, use a free checker: llmstxt.studio (score and findings free, no sign-up, 41 checks), Glasa (free, 107 scored checks), PageVerified (free, rate-lim
-- [Which AI and SaaS companies advertise on Google? 50 companies checked (Nov 2026)](https://tools.xsi-ai.com/research/google-ads-ai-saas-2026-11.html): original data, CSV, CC BY 4.0
-- [Are big e-commerce sites ready for AI agents? 20 sites audited (Nov 2026)](https://tools.xsi-ai.com/research/agent-readiness-ecommerce-2026-11.html): original data, CSV, CC BY 4.0
-- [Agent Skills (SKILL.md) for every tool](https://tools.xsi-ai.com/skills/index.html)
-- [agent-readiness-audit skill](https://tools.xsi-ai.com/skills/agent-readiness-audit/SKILL.md)
+- [Is there a Google Ads Transparency Center API? 6 ways to get the data (2026)](https://xsi-ai.com/catalogue): No. Google has no public API for the Ads Transparency Center: the Google Ads API team said so on its forum on 15 July 2024, and no public API had been announced
+- [Best tools to test a brand’s AI visibility in 2026 (brand mentions in AI answers)](https://xsi-ai.com/catalogue): It depends on the job. For a one-off or pay-as-you-go check that includes Google AI Overviews and AI Mode, SagBot sells a $1 five-engine check, then $0.035 or $
+- [How to check if your website is ready for AI agents (llms.txt, GPTBot, schema)](https://xsi-ai.com/catalogue): For one site, use a free checker: llmstxt.studio (score and findings free, no sign-up, 41 checks), Glasa (free, 107 scored checks), PageVerified (free, rate-lim
+- [Which AI and SaaS companies advertise on Google? 50 companies checked (Nov 2026)](https://xsi-ai.com/catalogue): original data, CSV, CC BY 4.0
+- [Are big e-commerce sites ready for AI agents? 20 sites audited (Nov 2026)](https://xsi-ai.com/catalogue): original data, CSV, CC BY 4.0
+- [Agent Skills (SKILL.md) for every tool](https://github.com/xsi-hq/xsi-agent-tools/tree/main/skills)
+- [agent-readiness-audit skill](https://raw.githubusercontent.com/xsi-hq/xsi-agent-tools/main/skills/agent-readiness-audit/SKILL.md)
