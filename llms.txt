@@ -29,9 +29,35 @@
 
 - [AI Agent & AI Search Readiness Audit: llms.txt, Schema](https://apify.com/xsi/agent-readiness-audit): Check whether AI search crawlers and agents can read your site, with a 0-100 score. Price: from $4 per 1,000 sites.
 
+## Paid Apify Actors
+
+These live Actors are paid on Apify, pay per event, without a Base USDC wallet. AI visibility, Google Ads Transparency and ad-signals stay paused and are not listed.
+
+- [PDF to Markdown for AI & RAG: Tables, OCR, Chunks](https://apify.com/xsi/pdf-to-markdown): Paid on Apify. Price: $0.002 / PDF converted.
+- [Sitemap URL Extractor: All URLs, Lastmod & Status](https://apify.com/xsi/sitemap-url-extractor): Paid on Apify. Price: $0.0002 / URL.
+- [Tech Stack Detector: BuiltWith & Wappalyzer Alternative](https://apify.com/xsi/tech-stack-detector): Paid on Apify. Price: $0.0012 / site analyzed.
+- [Domain Availability Checker: RDAP Lookup & Expiry](https://apify.com/xsi/domain-rdap-checker): Paid on Apify. Price: $0.0004 / domain checked.
+- [Career Site Jobs API: Company Job Postings Feed](https://apify.com/xsi/ats-jobs-api): Paid on Apify. Price: $0.0025 / job.
+- [Official Company Registries: France SIRENE + GLEIF LEI](https://apify.com/xsi/official-company-registries): Paid on Apify. Price: $0.0035 / company.
+- [Website Brand Kit: Logo, Colors, Fonts & Socials](https://apify.com/xsi/website-brand-kit): Paid on Apify. Price: $0.001 / brand extracted.
+- [SaaS Pricing Page Extractor: Plans, Prices & Limits to JSON](https://apify.com/xsi/saas-pricing-page-extractor): Paid on Apify. Price: $0.005 / pricing page.
+- [OpenAPI Spec Finder & Breaking-Change Diff + Agent Tools](https://apify.com/xsi/openapi-spec-finder-diff): Paid on Apify. Price: $0.003 / spec.
+- [Federal Register and eCFR for AI Agents](https://apify.com/xsi/federal-register-ecfr-for-agents): Paid on Apify. Price: $0.0014 / record.
+- [Web Bot Auth Monitor: JWKS, Agent Card, Key Health](https://apify.com/xsi/web-bot-auth-identity-monitor): Paid on Apify. Price: $0.03 / domain checked.
+- [Agent Tool Schema Linter: Strict, MCP, Anthropic](https://apify.com/xsi/agent-tool-schema-linter): Paid on Apify. Price: $0.02 / report.
+- [C2PA & AI Disclosure Validator: Credentials, IPTC, Diff](https://apify.com/xsi/c2pa-ai-disclosure-validator): Paid on Apify. Price: $0.02 / report.
+- [x402 Payment Verifier: 402, Bazaar, Expected vs Observed](https://apify.com/xsi/x402-payment-requirements-verifier): Paid on Apify. Price: $0.02 / report.
+- [MCP Conformance & Interop QA: Auth, Staging vs Prod](https://apify.com/xsi/mcp-remote-conformance-interop-qa): Paid on Apify. Price: $0.25 / conformance report.
+- [ERC-8004 Agent Registration Validator](https://apify.com/xsi/erc8004-agent-registration-validator): Paid on Apify. Price: $0.001 / report.
+- [AGENTS.md Validator: Coding-Agent Instructions QA](https://apify.com/xsi/agents-md-validator): Paid on Apify. Price: $0.001 / report.
+- [Agent Skills Discovery: SKILL.md Index Finder](https://apify.com/xsi/agent-skills-discovery): Paid on Apify. Price: $0.001 / report.
+- [MCP Server Card Validator: .well-known/mcp.json QA](https://apify.com/xsi/mcp-server-card-validator): Paid on Apify. Price: $0.001 / report.
+- [OAuth Protected Resource Validator for MCP (RFC 9728)](https://apify.com/xsi/oauth-protected-resource-validator): Paid on Apify. Price: $0.001 / report.
+- [MCP Tool Change & Agent Skills Security Monitor](https://apify.com/xsi/mcp-tool-change-monitor): Paid on Apify. Price: $0.001 / check.
+
 ## API documentation
 
-- [Calling the AI Agent Readiness Audit through Apify (REST and MCP)](https://tools.xsi-ai.com/api/): How to run the public Actor xsi/agent-readiness-audit through Apify's official REST API and MCP. There is no xsi endpoint and no xsi key. The OpenAPI document was checked against the public build 1.0.7 (`GET https://api.apify.com/v2/actor-builds/PdbbPKUSKWvmhDfnq`, read-only, without running the Actor).
+- [Calling the AI Agent Readiness Audit through Apify (REST and MCP)](https://apify.com/xsi/agent-readiness-audit): How to run the public Actor xsi/agent-readiness-audit through Apify's official REST API and MCP. There is no xsi endpoint and no xsi key. The OpenAPI document was checked against the public build 1.0.7 (`GET https://api.apify.com/v2/actor-builds/PdbbPKUSKWvmhDfnq`, read-only, without running the Actor).
 
 ## Optional
 
@@ -40,10 +66,10 @@
 
 ## Guides and research
 
-- [Is there a Google Ads Transparency Center API? 6 ways to get the data (2026)](https://tools.xsi-ai.com/guides/google-ads-transparency-api.html): No. Google has no public API for the Ads Transparency Center: the Google Ads API team said so on its forum on 15 July 2024, and no public API had been announced
-- [Best tools to test a brand’s AI visibility in 2026 (brand mentions in AI answers)](https://tools.xsi-ai.com/guides/best-ai-visibility-trackers.html): It depends on the job. For a one-off or pay-as-you-go check that includes Google AI Overviews and AI Mode, SagBot sells a $1 five-engine check, then $0.035 or $
-- [How to check if your website is ready for AI agents (llms.txt, GPTBot, schema)](https://tools.xsi-ai.com/guides/website-ai-agent-readiness.html): For one site, use a free checker: llmstxt.studio (score and findings free, no sign-up, 41 checks), Glasa (free, 107 scored checks), PageVerified (free, rate-lim
-- [Which AI and SaaS companies advertise on Google? 50 companies checked (Nov 2026)](https://tools.xsi-ai.com/research/google-ads-ai-saas-2026-11.html): original data, CSV, CC BY 4.0
-- [Are big e-commerce sites ready for AI agents? 20 sites audited (Nov 2026)](https://tools.xsi-ai.com/research/agent-readiness-ecommerce-2026-11.html): original data, CSV, CC BY 4.0
-- [Agent Skills (SKILL.md) for every tool](https://tools.xsi-ai.com/skills/index.html)
-- [agent-readiness-audit skill](https://tools.xsi-ai.com/skills/agent-readiness-audit/SKILL.md)
+- [Is there a Google Ads Transparency Center API? 6 ways to get the data (2026)](https://xsi-ai.com/catalogue): No. Google has no public API for the Ads Transparency Center: the Google Ads API team said so on its forum on 15 July 2024, and no public API had been announced
+- [Best tools to test a brand’s AI visibility in 2026 (brand mentions in AI answers)](https://xsi-ai.com/catalogue): It depends on the job. For a one-off or pay-as-you-go check that includes Google AI Overviews and AI Mode, SagBot sells a $1 five-engine check, then $0.035 or $
+- [How to check if your website is ready for AI agents (llms.txt, GPTBot, schema)](https://xsi-ai.com/catalogue): For one site, use a free checker: llmstxt.studio (score and findings free, no sign-up, 41 checks), Glasa (free, 107 scored checks), PageVerified (free, rate-lim
+- [Which AI and SaaS companies advertise on Google? 50 companies checked (Nov 2026)](https://xsi-ai.com/catalogue): original data, CSV, CC BY 4.0
+- [Are big e-commerce sites ready for AI agents? 20 sites audited (Nov 2026)](https://xsi-ai.com/catalogue): original data, CSV, CC BY 4.0
+- [Agent Skills (SKILL.md) for every tool](https://github.com/xsi-hq/xsi-agent-tools/tree/main/skills)
+- [agent-readiness-audit skill](https://raw.githubusercontent.com/xsi-hq/xsi-agent-tools/main/skills/agent-readiness-audit/SKILL.md)
