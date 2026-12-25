@@ -31,4 +31,14 @@ Prices read live on 2026-12-20/21; always re-read the HTTP 402 amount before pay
 |---|---|---|---|
 | [agent-readiness-audit](agent-readiness-audit/SKILL.md) | [AI Agent & AI Search Readiness Audit: llms.txt, Schema](https://apify.com/xsi/agent-readiness-audit) | Audits whether AI assistants, AI search crawlers and AI shopping agents can read a website: 20 checks on AI crawler rules in robots.txt, bot walls, content without JavaScript, schema.org Product/Offer, llms.txt, sitemap, noindex/nosnippet, speed and MCP/OpenAPI discovery, with a 0-100 score and fixes | $0.004 per `domain-audited` (FREE plan) |
 
+## Paid on Apify, no Base USDC wallet
+
+These three Actors are public and paid on Apify, pay per event. Running them needs an Apify account; it does not require a Base USDC wallet. Prices read from the public Apify API on 2026-12-25 10:27 Europe/Brussels (FREE plan).
+
+| Skill | Actor | What it does | Base price |
+|---|---|---|---|
+| [pdf-to-markdown](pdf-to-markdown/SKILL.md) | [PDF to Markdown for AI & RAG: Tables, OCR, Chunks](https://apify.com/xsi/pdf-to-markdown) | Converts PDF files to Markdown for LLMs and RAG: headings, lists, tables, 2-column reading order, page-cited chunks, OCR for scanned pages | $0.002 per `pdf-converted` (FREE plan) |
+| [sitemap-url-extractor](sitemap-url-extractor/SKILL.md) | [Sitemap URL Extractor: All URLs, Lastmod & Status](https://apify.com/xsi/sitemap-url-extractor) | Extracts every URL of a website from its sitemaps, with lastmod and an optional live HTTP status check | $0.0002 per `url` (FREE plan) |
+| [ats-jobs-api](ats-jobs-api/SKILL.md) | [Career Site Jobs API: Company Job Postings Feed](https://apify.com/xsi/ats-jobs-api) | Live job postings from company career sites (Greenhouse, Lever, Ashby, Workable) as structured records | $0.0025 per `job` (FREE plan) |
+
 Prices change: the live skill states the date its price was read. Website: https://xsi-ai.com/skills/index.html
