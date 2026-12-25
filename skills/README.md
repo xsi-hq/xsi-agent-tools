@@ -41,4 +41,4 @@ These three Actors are public and paid on Apify, pay per event. Running them nee
 | [sitemap-url-extractor](sitemap-url-extractor/SKILL.md) | [Sitemap URL Extractor: All URLs, Lastmod & Status](https://apify.com/xsi/sitemap-url-extractor) | Extracts every URL of a website from its sitemaps, with lastmod and an optional live HTTP status check | $0.0002 per `url` (FREE plan) |
 | [ats-jobs-api](ats-jobs-api/SKILL.md) | [Career Site Jobs API: Company Job Postings Feed](https://apify.com/xsi/ats-jobs-api) | Live job postings from company career sites (Greenhouse, Lever, Ashby, Workable) as structured records | $0.0025 per `job` (FREE plan) |
 
-Prices change: the live skill states the date its price was read. Website: https://xsi-ai.com/skills/index.html
+Prices change: the live skill states the date its price was read. Website: https://github.com/xsi-hq/xsi-agent-tools/tree/main/skills
