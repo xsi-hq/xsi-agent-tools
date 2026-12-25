@@ -81,3 +81,16 @@ These live Actors are paid on Apify, pay per event, without a Base USDC wallet. 
 - [website-brand-kit skill](https://raw.githubusercontent.com/xsi-hq/xsi-agent-tools/main/skills/website-brand-kit/SKILL.md): Paid on Apify. Does not require a Base USDC wallet.
 - [saas-pricing-page-extractor skill](https://raw.githubusercontent.com/xsi-hq/xsi-agent-tools/main/skills/saas-pricing-page-extractor/SKILL.md): Paid on Apify. Does not require a Base USDC wallet.
 - [official-company-registries skill](https://raw.githubusercontent.com/xsi-hq/xsi-agent-tools/main/skills/official-company-registries/SKILL.md): Paid on Apify. Does not require a Base USDC wallet.
+- [erc8004-agent-registration-validator skill](https://raw.githubusercontent.com/xsi-hq/xsi-agent-tools/main/skills/erc8004-agent-registration-validator/SKILL.md): Paid on Apify. Does not require a Base USDC wallet.
+- [oauth-protected-resource-validator skill](https://raw.githubusercontent.com/xsi-hq/xsi-agent-tools/main/skills/oauth-protected-resource-validator/SKILL.md): Paid on Apify. Does not require a Base USDC wallet.
+- [mcp-server-card-validator skill](https://raw.githubusercontent.com/xsi-hq/xsi-agent-tools/main/skills/mcp-server-card-validator/SKILL.md): Paid on Apify. Does not require a Base USDC wallet.
+- [agent-skills-discovery skill](https://raw.githubusercontent.com/xsi-hq/xsi-agent-tools/main/skills/agent-skills-discovery/SKILL.md): Paid on Apify. Does not require a Base USDC wallet.
+- [agents-md-validator skill](https://raw.githubusercontent.com/xsi-hq/xsi-agent-tools/main/skills/agents-md-validator/SKILL.md): Paid on Apify. Does not require a Base USDC wallet.
+- [mcp-remote-conformance-interop-qa skill](https://raw.githubusercontent.com/xsi-hq/xsi-agent-tools/main/skills/mcp-remote-conformance-interop-qa/SKILL.md): Paid on Apify. Does not require a Base USDC wallet.
+- [agent-tool-schema-linter skill](https://raw.githubusercontent.com/xsi-hq/xsi-agent-tools/main/skills/agent-tool-schema-linter/SKILL.md): Paid on Apify. Does not require a Base USDC wallet.
+- [web-bot-auth-identity-monitor skill](https://raw.githubusercontent.com/xsi-hq/xsi-agent-tools/main/skills/web-bot-auth-identity-monitor/SKILL.md): Paid on Apify. Does not require a Base USDC wallet.
+- [c2pa-ai-disclosure-validator skill](https://raw.githubusercontent.com/xsi-hq/xsi-agent-tools/main/skills/c2pa-ai-disclosure-validator/SKILL.md): Paid on Apify. Does not require a Base USDC wallet.
+- [x402-payment-requirements-verifier skill](https://raw.githubusercontent.com/xsi-hq/xsi-agent-tools/main/skills/x402-payment-requirements-verifier/SKILL.md): Paid on Apify. Does not require a Base USDC wallet.
+- [mcp-tool-change-monitor skill](https://raw.githubusercontent.com/xsi-hq/xsi-agent-tools/main/skills/mcp-tool-change-monitor/SKILL.md): Paid on Apify. Does not require a Base USDC wallet.
+- [openapi-spec-finder-diff skill](https://raw.githubusercontent.com/xsi-hq/xsi-agent-tools/main/skills/openapi-spec-finder-diff/SKILL.md): Paid on Apify. Does not require a Base USDC wallet.
+- [federal-register-ecfr-for-agents skill](https://raw.githubusercontent.com/xsi-hq/xsi-agent-tools/main/skills/federal-register-ecfr-for-agents/SKILL.md): Paid on Apify. Does not require a Base USDC wallet.
