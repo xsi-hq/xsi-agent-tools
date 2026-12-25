@@ -18,7 +18,7 @@ Pay-per-call x402 APIs for AI agents, RAG pipelines and growth teams. Where exte
 
 **x402 pay-per-call API (agents):** live catalogue (count and exact prices: https://api.xsi-ai.com/healthz and https://api.xsi-ai.com/llms.txt prevail; exact HTTP 402 quote prevails over this page) — distinct products + 755 preset configurations (live-verified 2026-12-22; the live counter at https://api.xsi-ai.com/healthz and the exact HTTP 402 quote always prevail), settled in USDC on Base, no account or API key needed. Featured 5: company verify by name — no SIREN needed (EU FSF + OFAC + UK Sanctions List entity names, UN unknown not checked) 0.006, Hacker News 0.006, URL safety 0.0045, EU VAT 0.006, domain RDAP 0.006 USDC/call. Tier 1 discovery: https://xsi-ai.com/llms.txt · OpenAPI index https://api.xsi-ai.com/openapi.json (45,174 bytes at live verification on 2026-12-21) with per-group specs, all HTTP 200 on 2026-12-21: https://api.xsi-ai.com/openapi.json?group=compliance (13 products) · https://api.xsi-ai.com/openapi.json?group=security (33) · https://api.xsi-ai.com/openapi.json?group=agents (21) · https://api.xsi-ai.com/openapi.json?group=content (14) · https://api.xsi-ai.com/openapi.json?group=enrichment (19) · https://api.xsi-ai.com/openapi.json?group=presets (755 presets) · https://api.xsi-ai.com/openapi.json?group=featured (5) · https://api.xsi-ai.com/openapi.json?group=priority (41) · https://api.xsi-ai.com/openapi.json?group=all (full live spec; prefer per-group specs). Priority shortcut: https://api.xsi-ai.com/openapi-priority.json · MCP https://api.xsi-ai.com/mcp (8 read-only tools: `list_xsi_tools` (`group=all` returns all live products (total from live MCP/healthz), page/cursor pagination), 5 family tools (compliance 13, security 33, agents 21, content 14, enrichment 19; live total prevails), a presets tool (755 preset configurations) and `estimate_xsi_cost`; no MCP tool executes a product or takes payment) · signed Ed25519 proof, verify free at https://api.xsi-ai.com/v1/verify-proof (JWKS https://api.xsi-ai.com/.well-known/jwks.json). Structurally invalid input = HTTP 400 free (except malformed/DOCTYPE/non-invoice e-invoice XML in a valid envelope: charged rejected diagnostic; invalid envelope/oversize free); unpaid valid POST = HTTP 402 exact amount. Google Ads Transparency and ad-signals are paused/not sold (503); 5 BYOK routes paused. Prices re-verified live 2026-12-21.
 
-**Paused, not sold:** Google Ads Transparency, ad-signals and the 5 BYOK routes (including AI visibility) return HTTP 503 on the x402 API — do not send payment for them. The sections below keep only the live agent-readiness Apify listing for reference; new calls are sold via x402 above.
+**Paused, not sold:** Google Ads Transparency, ad-signals and the 5 BYOK routes (including AI visibility) return HTTP 503 on the x402 API — do not send payment for them. The sections below list the live paid Apify Actors, where a buyer can pay on Apify without a Base USDC wallet. The x402 pay-per-call API stays available above.
 
 Coding agents: this repository ships a root [`AGENTS.md`](AGENTS.md)
 (the open Markdown format many coding agents read when opening a
@@ -256,13 +256,34 @@ Higher-ticket tools (live, not featured; re-read the live HTTP 402 amount before
 
 Discovery: https://xsi-ai.com/llms.txt · OpenAPI index https://api.xsi-ai.com/openapi.json (45,174 bytes at live verification on 2026-12-21) with per-group specs, all HTTP 200 on 2026-12-21: https://api.xsi-ai.com/openapi.json?group=compliance (13 products) · https://api.xsi-ai.com/openapi.json?group=security (33) · https://api.xsi-ai.com/openapi.json?group=agents (21) · https://api.xsi-ai.com/openapi.json?group=content (14) · https://api.xsi-ai.com/openapi.json?group=enrichment (19) · https://api.xsi-ai.com/openapi.json?group=presets (755 presets) · https://api.xsi-ai.com/openapi.json?group=featured (5) · https://api.xsi-ai.com/openapi.json?group=priority (41) · https://api.xsi-ai.com/openapi.json?group=all (full live spec; prefer per-group specs). Priority shortcut: https://api.xsi-ai.com/openapi-priority.json · MCP https://api.xsi-ai.com/mcp (8 read-only tools, see Tools above)
 
-## Live listing kept for reference
+## Paid Apify Actors
 
 Google Ads Transparency, ad-signals and AI visibility (BYOK) are paused/not sold (503) and intentionally omitted from this table.
 
 | Tool | What it does | Price |
 |---|---|---|
 | [AI Agent & AI Search Readiness Audit: llms.txt, Schema](https://apify.com/xsi/agent-readiness-audit) | Scores how well AI assistants, AI search crawlers and AI shopping agents can read a website (0–100): AI crawler rules in robots.txt, bot walls, JavaScript-only content, schema.org, llms.txt, sitemap, OpenGraph, MCP/OpenAPI discovery, with fixes sorted by impact. | $4 / 1,000 sites |
+| [Web Bot Auth Monitor: JWKS, Agent Card, Key Health](https://apify.com/xsi/web-bot-auth-identity-monitor) | Paid on Apify, pay per event. | $0.03 / domain checked |
+| [Agent Tool Schema Linter: Strict, MCP, Anthropic, Gemini](https://apify.com/xsi/agent-tool-schema-linter) | Paid on Apify, pay per event. | $0.02 / report |
+| [C2PA & AI Disclosure Validator: Credentials, IPTC, Diff](https://apify.com/xsi/c2pa-ai-disclosure-validator) | Paid on Apify, pay per event. | $0.02 / report |
+| [x402 Payment Verifier: 402, Bazaar, Expected vs Observed](https://apify.com/xsi/x402-payment-requirements-verifier) | Paid on Apify, pay per event. | $0.02 / report |
+| [MCP Conformance & Interop QA: Auth, Staging vs Prod](https://apify.com/xsi/mcp-remote-conformance-interop-qa) | Paid on Apify, pay per event. | $0.25 / conformance report |
+| [ERC-8004 Agent Registration Validator](https://apify.com/xsi/erc8004-agent-registration-validator) | Paid on Apify, pay per event. | $0.001 / report |
+| [AGENTS.md Validator: Coding-Agent Instructions QA](https://apify.com/xsi/agents-md-validator) | Paid on Apify, pay per event. | $0.001 / report |
+| [Agent Skills Discovery: SKILL.md Index Finder](https://apify.com/xsi/agent-skills-discovery) | Paid on Apify, pay per event. | $0.001 / report |
+| [MCP Server Card Validator: .well-known/mcp.json QA](https://apify.com/xsi/mcp-server-card-validator) | Paid on Apify, pay per event. | $0.001 / report |
+| [OAuth Protected Resource Validator for MCP (RFC 9728)](https://apify.com/xsi/oauth-protected-resource-validator) | Paid on Apify, pay per event. | $0.001 / report |
+| [PDF to Markdown for AI & RAG: Tables, OCR, Chunks](https://apify.com/xsi/pdf-to-markdown) | Paid on Apify, pay per event. | $0.002 / PDF converted |
+| [Tech Stack Detector: BuiltWith & Wappalyzer Alternative](https://apify.com/xsi/tech-stack-detector) | Paid on Apify, pay per event. | $0.0012 / site analyzed |
+| [Domain Availability Checker: RDAP Lookup & Expiry](https://apify.com/xsi/domain-rdap-checker) | Paid on Apify, pay per event. | $0.0004 / domain checked |
+| [Website Brand Kit: Logo, Colors, Fonts & Socials](https://apify.com/xsi/website-brand-kit) | Paid on Apify, pay per event. | $0.001 / brand extracted |
+| [Sitemap URL Extractor: All URLs, Lastmod & Status](https://apify.com/xsi/sitemap-url-extractor) | Paid on Apify, pay per event. | $0.0002 / URL |
+| [MCP Tool Change & Agent Skills Security Monitor](https://apify.com/xsi/mcp-tool-change-monitor) | Paid on Apify, pay per event. | $0.001 / check |
+| [Career Site Jobs API: Company Job Postings Feed](https://apify.com/xsi/ats-jobs-api) | Paid on Apify, pay per event. | $0.0025 / job |
+| [SaaS Pricing Page Extractor: Plans, Prices & Limits to JSON](https://apify.com/xsi/saas-pricing-page-extractor) | Paid on Apify, pay per event. | $0.005 / pricing page |
+| [OpenAPI Spec Finder & Breaking-Change Diff + Agent Tools](https://apify.com/xsi/openapi-spec-finder-diff) | Paid on Apify, pay per event. | $0.003 / spec |
+| [Official Company Registries: France SIRENE + GLEIF LEI](https://apify.com/xsi/official-company-registries) | Paid on Apify, pay per event. | $0.0035 / company |
+| [Federal Register and eCFR for AI Agents](https://apify.com/xsi/federal-register-ecfr-for-agents) | Paid on Apify, pay per event. | $0.0014 / record |
 
 
 ## Questions people ask
