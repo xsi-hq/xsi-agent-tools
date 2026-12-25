@@ -258,6 +258,13 @@ Discovery: https://xsi-ai.com/llms.txt · OpenAPI index https://api.xsi-ai.com/o
 
 ## Paid Apify Actors
 
+Public paid Apify resources. The buyer uses their own Apify token and pays on Apify.
+
+- Catalog repository: https://github.com/xsi-hq/paid-apify-catalog
+- Catalog page: https://xsi-hq.github.io/paid-apify-catalog/
+- Node and Python client: https://github.com/xsi-hq/paid-apify-client
+- Local MCP server: https://github.com/xsi-hq/paid-apify-mcp
+
 Google Ads Transparency, ad-signals and AI visibility (BYOK) are paused/not sold (503) and intentionally omitted from this table.
 
 | Tool | What it does | Price |
