@@ -74,8 +74,8 @@ These live Actors are paid on Apify, pay per event, without a Base USDC wallet. 
 - [Agent Skills (SKILL.md) for every tool](https://github.com/xsi-hq/xsi-agent-tools/tree/main/skills)
 - [agent-readiness-audit skill](https://raw.githubusercontent.com/xsi-hq/xsi-agent-tools/main/skills/agent-readiness-audit/SKILL.md)
 - [pdf-to-markdown skill](https://raw.githubusercontent.com/xsi-hq/xsi-agent-tools/main/skills/pdf-to-markdown/SKILL.md): Paid on Apify. Does not require a Base USDC wallet. GitHub Action usage path: https://github.com/xsi-hq/pdf-to-markdown-action. The buyer uses their own Apify token and pays on Apify.
-- [sitemap-url-extractor skill](https://raw.githubusercontent.com/xsi-hq/xsi-agent-tools/main/skills/sitemap-url-extractor/SKILL.md): Paid on Apify. Does not require a Base USDC wallet.
-- [ats-jobs-api skill](https://raw.githubusercontent.com/xsi-hq/xsi-agent-tools/main/skills/ats-jobs-api/SKILL.md): Paid on Apify. Does not require a Base USDC wallet.
+- [sitemap-url-extractor skill](https://raw.githubusercontent.com/xsi-hq/xsi-agent-tools/main/skills/sitemap-url-extractor/SKILL.md): Paid on Apify. Does not require a Base USDC wallet. GitHub Action usage path: https://github.com/xsi-hq/sitemap-url-extractor-action. The buyer uses their own Apify token and pays on Apify.
+- [ats-jobs-api skill](https://raw.githubusercontent.com/xsi-hq/xsi-agent-tools/main/skills/ats-jobs-api/SKILL.md): Paid on Apify. Does not require a Base USDC wallet. GitHub Action usage path: https://github.com/xsi-hq/ats-jobs-api-action. The buyer uses their own Apify token and pays on Apify.
 - [tech-stack-detector skill](https://raw.githubusercontent.com/xsi-hq/xsi-agent-tools/main/skills/tech-stack-detector/SKILL.md): Paid on Apify. Does not require a Base USDC wallet.
 - [domain-rdap-checker skill](https://raw.githubusercontent.com/xsi-hq/xsi-agent-tools/main/skills/domain-rdap-checker/SKILL.md): Paid on Apify. Does not require a Base USDC wallet.
 - [website-brand-kit skill](https://raw.githubusercontent.com/xsi-hq/xsi-agent-tools/main/skills/website-brand-kit/SKILL.md): Paid on Apify. Does not require a Base USDC wallet.

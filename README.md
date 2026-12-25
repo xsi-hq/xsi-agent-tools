@@ -286,6 +286,8 @@ Google Ads Transparency, ad-signals and AI visibility (BYOK) are paused/not sold
 | [Federal Register and eCFR for AI Agents](https://apify.com/xsi/federal-register-ecfr-for-agents) | Paid on Apify, pay per event. | $0.0014 / record |
 
 GitHub Action usage path for PDF to Markdown: [pdf-to-markdown-action](https://github.com/xsi-hq/pdf-to-markdown-action). The buyer uses their own Apify token and pays on Apify.
+GitHub Action usage path for Sitemap URL Extractor: [sitemap-url-extractor-action](https://github.com/xsi-hq/sitemap-url-extractor-action). The buyer uses their own Apify token and pays on Apify.
+GitHub Action usage path for Career Site Jobs API: [ats-jobs-api-action](https://github.com/xsi-hq/ats-jobs-api-action). The buyer uses their own Apify token and pays on Apify.
 
 
 ## Questions people ask
