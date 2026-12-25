@@ -304,7 +304,7 @@ Google Ads Transparency, ad-signals and AI visibility (BYOK) are paused/not sold
 - x402 pay-per-call in USDC on Base; no account, no API key for new calls.
 - Structurally invalid input is rejected free (HTTP 400) before payment, except malformed/DOCTYPE/non-invoice e-invoice XML in a valid envelope, which returns a charged rejected diagnostic (invalid envelope/oversize is free); always re-read the live HTTP 402 amount before authorizing.
 
-Machine-readable descriptions: [llms.txt](llms.txt) · [llms-full.txt](llms-full.txt) · [A2A agent card example](examples/a2a/agent-card.json) · MCP registry entry: [server.json](server.json) · [API docs (ARA via Apify)](https://xsi-ai.com/api/). Updated 2026-12-21.
+Machine-readable descriptions: [llms.txt](llms.txt) · [llms-full.txt](llms-full.txt) · [A2A agent card example](examples/a2a/agent-card.json) · MCP registry entry: [server.json](server.json) · [API docs (ARA via Apify)](https://apify.com/xsi/agent-readiness-audit). Updated 2026-12-21.
 
 License of this repository: MIT.
 
@@ -315,7 +315,7 @@ Website: https://xsi-ai.com/
 - [Is there a Google Ads Transparency Center API? 6 ways to get the data (2026)](https://xsi-ai.com/guides/google-ads-transparency-api.html)
 - [Best tools to test a brand’s AI visibility in 2026 (brand mentions in AI answers)](https://xsi-ai.com/guides/best-ai-visibility-trackers.html)
 - [How to check if your website is ready for AI agents (llms.txt, GPTBot, schema)](https://xsi-ai.com/guides/website-ai-agent-readiness.html)
-- [Calling the AI Agent Readiness Audit through Apify (REST and MCP)](https://xsi-ai.com/api/)
+- [Calling the AI Agent Readiness Audit through Apify (REST and MCP)](https://apify.com/xsi/agent-readiness-audit)
 - [Which AI and SaaS companies advertise on Google? 50 companies checked (Nov 2026)](https://xsi-ai.com/research/google-ads-ai-saas-2026-11.html) (CC BY 4.0)
 - [Are big e-commerce sites ready for AI agents? 20 sites audited (Nov 2026)](https://xsi-ai.com/research/agent-readiness-ecommerce-2026-11.html) (CC BY 4.0)
 
