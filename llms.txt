@@ -76,3 +76,8 @@ These live Actors are paid on Apify, pay per event, without a Base USDC wallet. 
 - [pdf-to-markdown skill](https://raw.githubusercontent.com/xsi-hq/xsi-agent-tools/main/skills/pdf-to-markdown/SKILL.md): Paid on Apify. Does not require a Base USDC wallet.
 - [sitemap-url-extractor skill](https://raw.githubusercontent.com/xsi-hq/xsi-agent-tools/main/skills/sitemap-url-extractor/SKILL.md): Paid on Apify. Does not require a Base USDC wallet.
 - [ats-jobs-api skill](https://raw.githubusercontent.com/xsi-hq/xsi-agent-tools/main/skills/ats-jobs-api/SKILL.md): Paid on Apify. Does not require a Base USDC wallet.
+- [tech-stack-detector skill](https://raw.githubusercontent.com/xsi-hq/xsi-agent-tools/main/skills/tech-stack-detector/SKILL.md): Paid on Apify. Does not require a Base USDC wallet.
+- [domain-rdap-checker skill](https://raw.githubusercontent.com/xsi-hq/xsi-agent-tools/main/skills/domain-rdap-checker/SKILL.md): Paid on Apify. Does not require a Base USDC wallet.
+- [website-brand-kit skill](https://raw.githubusercontent.com/xsi-hq/xsi-agent-tools/main/skills/website-brand-kit/SKILL.md): Paid on Apify. Does not require a Base USDC wallet.
+- [saas-pricing-page-extractor skill](https://raw.githubusercontent.com/xsi-hq/xsi-agent-tools/main/skills/saas-pricing-page-extractor/SKILL.md): Paid on Apify. Does not require a Base USDC wallet.
+- [official-company-registries skill](https://raw.githubusercontent.com/xsi-hq/xsi-agent-tools/main/skills/official-company-registries/SKILL.md): Paid on Apify. Does not require a Base USDC wallet.

@@ -58,5 +58,35 @@
   "price": "$0.0025 per `job` (FREE plan, paid on Apify)",
   "title": "Career Site Jobs API: Company Job Postings Feed",
   "what": "Live job postings from company career sites (Greenhouse, Lever, Ashby, Workable) as structured records. Paid on Apify, pay per event; does not require a Base USDC wallet."
+ },
+ {
+  "name": "tech-stack-detector",
+  "price": "$0.0012 per `site-analyzed` (FREE plan, paid on Apify)",
+  "title": "Tech Stack Detector: BuiltWith & Wappalyzer Alternative",
+  "what": "Detects the technology stack of websites: technologies with versions and evidence, plus email provider, SPF and DNS. Paid on Apify, pay per event; does not require a Base USDC wallet."
+ },
+ {
+  "name": "domain-rdap-checker",
+  "price": "$0.0004 per `domain-checked` (FREE plan, paid on Apify)",
+  "title": "Domain Availability Checker: RDAP Lookup & Expiry",
+  "what": "Checks domain availability and expiry from official RDAP: registrar, dates, days to expiry, status and nameservers. Paid on Apify, pay per event; does not require a Base USDC wallet."
+ },
+ {
+  "name": "website-brand-kit",
+  "price": "$0.001 per `brand-extracted` (FREE plan, paid on Apify)",
+  "title": "Website Brand Kit: Logo, Colors, Fonts & Socials",
+  "what": "Extracts a brand kit from a website: logo, favicon and app icons, og:image, colors, fonts, company name, tagline and social links. Paid on Apify, pay per event; does not require a Base USDC wallet."
+ },
+ {
+  "name": "saas-pricing-page-extractor",
+  "price": "$0.005 per `pricing-page` (FREE plan, paid on Apify)",
+  "title": "SaaS Pricing Page Extractor: Plans, Prices & Limits to JSON",
+  "what": "Extracts public SaaS pricing pages to stable JSON: plans, prices, currency, billing period, limits, free tier, trial and enterprise or contact-sales plans. Paid on Apify, pay per event; does not require a Base USDC wallet."
+ },
+ {
+  "name": "official-company-registries",
+  "price": "$0.0035 per `company` (FREE plan, paid on Apify)",
+  "title": "Official Company Registries: France SIRENE + GLEIF LEI",
+  "what": "Returns official company records from France SIRENE and GLEIF LEI: legal name, registration number, status, office and activity code. Paid on Apify, pay per event; does not require a Base USDC wallet."
  }
 ]
