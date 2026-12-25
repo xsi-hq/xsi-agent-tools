@@ -55,6 +55,10 @@ Required input fields: `urls`. The example uses only fields from the Actor's inp
 
 Plain HTTP alternative: `POST https://api.apify.com/v2/acts/xsi~agent-readiness-audit/run-sync-get-dataset-items` with the same input as JSON and `Authorization: Bearer <APIFY_TOKEN>`.
 
+## GitHub Action
+
+GitHub Action usage path: https://github.com/xsi-hq/agent-readiness-audit-action (release v1.0.0, tag v1). The buyer uses their own Apify token and pays on Apify. No Base USDC wallet is required.
+
 ## Price (pay per event)
 
 Read from the public Apify API (`https://api.apify.com/v2/acts/xsi~agent-readiness-audit`, `pricingInfos`) on 2026-11-30 11:17 Europe/Brussels. Pricing model `PAY_PER_EVENT`, in effect since 2026-11-26. Prices are per event, in USD, by Apify plan (FREE, BRONZE, SILVER, GOLD, PLATINUM, DIAMOND). There is no start event. Minimum value for `maxTotalChargeUsd`: $0.01.
