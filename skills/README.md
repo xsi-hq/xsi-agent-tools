@@ -33,12 +33,17 @@ Prices read live on 2026-12-20/21; always re-read the HTTP 402 amount before pay
 
 ## Paid on Apify, no Base USDC wallet
 
-These three Actors are public and paid on Apify, pay per event. Running them needs an Apify account; it does not require a Base USDC wallet. Prices read from the public Apify API on 2026-12-25 10:27 Europe/Brussels (FREE plan).
+These eight Actors are public and paid on Apify, pay per event. Running them needs an Apify account; it does not require a Base USDC wallet. Prices read from the public Apify API on 2026-12-25 10:27 Europe/Brussels for the first three and 10:38 Europe/Brussels for the five added after them (FREE plan).
 
 | Skill | Actor | What it does | Base price |
 |---|---|---|---|
 | [pdf-to-markdown](pdf-to-markdown/SKILL.md) | [PDF to Markdown for AI & RAG: Tables, OCR, Chunks](https://apify.com/xsi/pdf-to-markdown) | Converts PDF files to Markdown for LLMs and RAG: headings, lists, tables, 2-column reading order, page-cited chunks, OCR for scanned pages | $0.002 per `pdf-converted` (FREE plan) |
 | [sitemap-url-extractor](sitemap-url-extractor/SKILL.md) | [Sitemap URL Extractor: All URLs, Lastmod & Status](https://apify.com/xsi/sitemap-url-extractor) | Extracts every URL of a website from its sitemaps, with lastmod and an optional live HTTP status check | $0.0002 per `url` (FREE plan) |
 | [ats-jobs-api](ats-jobs-api/SKILL.md) | [Career Site Jobs API: Company Job Postings Feed](https://apify.com/xsi/ats-jobs-api) | Live job postings from company career sites (Greenhouse, Lever, Ashby, Workable) as structured records | $0.0025 per `job` (FREE plan) |
+| [tech-stack-detector](tech-stack-detector/SKILL.md) | [Tech Stack Detector: BuiltWith & Wappalyzer Alternative](https://apify.com/xsi/tech-stack-detector) | Detects the technology stack of websites: technologies with versions and evidence, plus email provider, SPF and DNS | $0.0012 per `site-analyzed` (FREE plan) |
+| [domain-rdap-checker](domain-rdap-checker/SKILL.md) | [Domain Availability Checker: RDAP Lookup & Expiry](https://apify.com/xsi/domain-rdap-checker) | Checks domain availability and expiry from official RDAP: registrar, dates, days to expiry, status and nameservers | $0.0004 per `domain-checked` (FREE plan) |
+| [website-brand-kit](website-brand-kit/SKILL.md) | [Website Brand Kit: Logo, Colors, Fonts & Socials](https://apify.com/xsi/website-brand-kit) | Extracts a brand kit from a website: logo, favicon and app icons, og:image, colors, fonts, company name, tagline and social links | $0.001 per `brand-extracted` (FREE plan) |
+| [saas-pricing-page-extractor](saas-pricing-page-extractor/SKILL.md) | [SaaS Pricing Page Extractor: Plans, Prices & Limits to JSON](https://apify.com/xsi/saas-pricing-page-extractor) | Extracts public SaaS pricing pages to stable JSON: plans, prices, currency, billing period, limits, free tier, trial and enterprise or contact-sales plans | $0.005 per `pricing-page` (FREE plan) |
+| [official-company-registries](official-company-registries/SKILL.md) | [Official Company Registries: France SIRENE + GLEIF LEI](https://apify.com/xsi/official-company-registries) | Returns official company records from France SIRENE and GLEIF LEI: legal name, registration number, status, office and activity code | $0.0035 per `company` (FREE plan) |
 
 Prices change: the live skill states the date its price was read. Website: https://github.com/xsi-hq/xsi-agent-tools/tree/main/skills
