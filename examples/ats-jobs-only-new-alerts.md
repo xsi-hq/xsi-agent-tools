@@ -12,7 +12,7 @@ same postings every day.
 ## The source
 
 [`xsi/ats-jobs-api`](https://apify.com/xsi/ats-jobs-api) on Apify searches an
-index counted 26 Dec 2026 at 380,000+ open jobs across 16,800+ active career
+index counted 26 Dec 2026 at 395,000+ open jobs across 17,200+ active career
 sites on 9 ATS platforms (Greenhouse, Ashby, Personio, Teamtailor, Recruitee,
 Lever, Pinpoint, plus JazzHR/Breezy pilots). One normalized schema:
 `title`, `company`, `location`, `country`, `remote`, `postedAt`, `url`,
@@ -69,8 +69,8 @@ Sheets, Airtable or a Slack message.
 
 - Partial, growing index — absence of a job does not prove it does not exist.
 - No Workday. JazzHR/Breezy are pilots with partial coverage.
-- Country is unknown for 28.1% of indexed jobs (108,620 of 386,620, measured
-  26 Dec 2026 12:31 CET); those never match a `countries` filter — add a
+- Country is unknown for about 13.0% of indexed jobs (51,504 of 395,148,
+  measured 26 Dec 2026 15:18 CET); those never match a `countries` filter — add a
   `locations` text filter if you need wider recall.
 - Posting date is missing for 6.7% of indexed jobs; some postings lack a
   description or salary.
