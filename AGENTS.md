@@ -29,10 +29,10 @@ a per-payment cap and a total budget the user has approved.
 Discovery and price estimation are free from XSI (your model or tool
 provider may still charge for its own usage):
 
-- MCP (read-only): `https://api.xsi-ai.com/mcp` — 8 read-only tools: `list_xsi_tools` (`group=all` returns all live products (total from live MCP/healthz), page/cursor pagination), 5 family tools (compliance 13, security 33, agents 21, content 14, enrichment 19; live total prevails), a presets tool (755 preset configurations) and `estimate_xsi_cost`.
+- MCP (read-only): `https://api.xsi-ai.com/mcp` — 4 read-only tools: `list_xsi_tools` (search/list, `group=featured` first), `get_xsi_tool` (price + inputSchema + example), `estimate_xsi_cost`, `prepare_xsi_call` (exact POST + x402 terms; MCP holds no wallet and never pays).
   No MCP tool executes a product or takes payment.
 - `https://xsi-ai.com/llms.txt`
-- OpenAPI index https://api.xsi-ai.com/openapi.json (45,174 bytes at live verification on 2026-12-21) with per-group specs, all HTTP 200 on 2026-12-21: https://api.xsi-ai.com/openapi.json?group=compliance (13 products) · https://api.xsi-ai.com/openapi.json?group=security (33) · https://api.xsi-ai.com/openapi.json?group=agents (21) · https://api.xsi-ai.com/openapi.json?group=content (14) · https://api.xsi-ai.com/openapi.json?group=enrichment (19) · https://api.xsi-ai.com/openapi.json?group=presets (755 presets) · https://api.xsi-ai.com/openapi.json?group=featured (5) · https://api.xsi-ai.com/openapi.json?group=priority (41) · https://api.xsi-ai.com/openapi.json?group=all (full live spec; prefer per-group specs). Priority shortcut: https://api.xsi-ai.com/openapi-priority.json
+- OpenAPI index https://api.xsi-ai.com/openapi.json (live-verified 2026-12-26) with per-group specs, all HTTP 200 on 2026-12-26: https://api.xsi-ai.com/openapi.json?group=compliance (13 products) · https://api.xsi-ai.com/openapi.json?group=security (106) · https://api.xsi-ai.com/openapi.json?group=agents (146) · https://api.xsi-ai.com/openapi.json?group=content (14) · https://api.xsi-ai.com/openapi.json?group=enrichment (583) · https://api.xsi-ai.com/openapi.json?group=presets (755 presets) · https://api.xsi-ai.com/openapi.json?group=featured (6) · https://api.xsi-ai.com/openapi.json?group=priority (19) · https://api.xsi-ai.com/openapi.json?group=all (full live spec; prefer per-group specs). Priority shortcut: https://api.xsi-ai.com/openapi-priority.json
 - Health/catalogue counts: `https://api.xsi-ai.com/healthz`
 
 Execution is separate from MCP: it is a paid x402 POST to the product
@@ -99,7 +99,23 @@ Higher-ticket routes:
   oversize input is rejected free (HTTP 400), and `POST {}` is free.
   Example: `examples/einvoice-diagnostic.mjs` (cap $0.03).
 
-Featured routes:
+Featured routes (6, Jobs first):
+
+- `POST https://api.xsi-ai.com/v1/actors/ats-jobs-api` —
+  0.009 USDC/call. Career-site jobs search: 395,000+ open jobs across
+  17,200+ active career sites (Greenhouse, Ashby, Personio, Teamtailor,
+  Recruitee, Lever, Pinpoint; JazzHR/Breezy pilots; counted 2026-12-26),
+  no company list needed. Free sample 10 jobs:
+  https://jobs-index.xsi-ai.com/free-search?q=engineer&country=BE ·
+  full search + only-new alerts on Apify: https://apify.com/xsi/ats-jobs-api
+  $1.50/1,000 jobs returned until 2027-01-09.
+- `POST https://api.xsi-ai.com/v1/invoice-to-pay-dossier-eu` — 0.090 USDC/call.
+- `POST https://api.xsi-ai.com/v1/product-feed-validator` — 0.029 USDC/call.
+- `POST https://api.xsi-ai.com/v1/supplier-payment-screen-eu` — 0.009 USDC/call.
+- `POST https://api.xsi-ai.com/v1/supplier-payment-preflight` — 0.006 USDC/call.
+- `POST https://api.xsi-ai.com/v1/einvoice-diagnostic` — 0.009 USDC/call (beta).
+
+Also available:
 
 - `POST https://api.xsi-ai.com/v1/company-verify-fr-eu` —
   0.006 USDC/call. Verify a French/EU company by name, no SIREN
