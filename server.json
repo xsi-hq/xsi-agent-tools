@@ -1,54 +1,48 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.xsi-hq/xsi-agent-tools",
-  "title": "XSI-AI x402 tools",
-  "description": "x402 EU invoice/supplier checks, company verify and feed validation. USDC on Base.",
-  "version": "1.5.6",
-  "websiteUrl": "https://xsi-ai.com/",
-  "repository": {
-    "url": "https://github.com/xsi-hq/xsi-agent-tools",
-    "source": "github"
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "catalogue": "1617 routes = 862 products + 755 export-QA preset routes served by 1 export-QA engine (863 distinct capabilities incl. the engine, which has no route of its own); presets are not distinct products; new variants frozen. Live-verified 2026-12-26 via MCP list_xsi_tools; exact HTTP 402 quote prevails over this page.",
+      "channel": "x402 only (USDC on Base); no account, no API key, no subscription",
+      "discovery": "https://api.xsi-ai.com/.well-known/x402",
+      "featuredJobs": "actor-ats-jobs-api (POST https://api.xsi-ai.com/v1/actors/ats-jobs-api): career-site jobs search across Greenhouse, Ashby, Personio, Teamtailor, Recruitee, Lever, Pinpoint, JazzHR and Breezy employer boards; 380,000+ open jobs across 16,800+ active company career sites counted 2026-12-26 (partial index, grows daily; absence of a job does not prove it does not exist). $0.009/call via x402 (USDC on Base, no account). Also on Apify as xsi/ats-jobs-api at $1.50 per 1,000 jobs returned (price test 2026-12-26 to 2027-01-09; exact live quote prevails).",
+      "featuredPricesUsdcPerCallVerifiedLive2026-12-26": {
+        "actor-ats-jobs-api": 0.009,
+        "einvoice-diagnostic": 0.009,
+        "invoice-to-pay-dossier-eu": 0.09,
+        "product-feed-validator": 0.029,
+        "supplier-payment-preflight": 0.006,
+        "supplier-payment-screen-eu": 0.009
+      },
+      "llms": "https://xsi-ai.com/llms.txt",
+      "mcpRole": "Free read-only discovery/price estimation (4 tools: list_xsi_tools, get_xsi_tool, estimate_xsi_cost, prepare_xsi_call). Execution: POST product route with your own x402 client, unpaid=402 exact USDC Base; invalid input=400 free before payment. This server holds no wallet and never pays for you.",
+      "openapi": "https://api.xsi-ai.com/openapi.json",
+      "pausedNotSold": "google-ads-transparency, ad-signals-clay + 5 BYOK routes (503)",
+      "priorityRoutes": "actor-ats-jobs-api $0.009/call (career-site jobs search, 380,000+ open jobs / 16,800+ active sites counted 2026-12-26, partial index); invoice-to-pay-dossier-eu $0.09; product-feed-validator $0.029; supplier-payment-screen-eu $0.009; supplier-payment-preflight $0.006; einvoice-diagnostic $0.009 (beta diagnostic, not official EN 16931/Peppol/KoSIT validation)."
+    }
   },
+  "description": "x402 tools incl. career-site jobs search. USDC on Base, no account.",
   "icons": [
     {
-      "src": "https://xsi-ai.com/favicon.svg",
       "mimeType": "image/svg+xml",
       "sizes": [
         "any"
-      ]
+      ],
+      "src": "https://xsi-ai.com/favicon.svg"
     }
   ],
+  "name": "io.github.xsi-hq/xsi-agent-tools",
   "remotes": [
     {
       "type": "streamable-http",
       "url": "https://api.xsi-ai.com/mcp"
     }
   ],
-  "_meta": {
-    "io.modelcontextprotocol.registry/publisher-provided": {
-      "channel": "x402 only (USDC on Base); no account, no API key, no subscription",
-      "catalogue": "live catalogue (count and exact prices: https://api.xsi-ai.com/healthz and https://api.xsi-ai.com/llms.txt prevail; exact HTTP 402 quote prevails over this page) — products + 755 preset configurations (presets are not distinct products); live-verified 2026-12-22, live counter https://api.xsi-ai.com/healthz prevails",
-      "discovery": "https://api.xsi-ai.com/.well-known/x402",
-      "openapi": "https://api.xsi-ai.com/openapi.json",
-      "llms": "https://xsi-ai.com/llms.txt",
-      "pausedNotSold": "google-ads-transparency, ad-signals-clay + 5 BYOK routes (503)",
-      "featuredPricesUsdcPerCallVerifiedLive2026-12-22": {
-        "company-verify-fr-eu": 0.006,
-        "hacker-news-for-agents": 0.006,
-        "url-safety-preflight": 0.0045,
-        "eu-vat-verify": 0.006,
-        "domain-rdap": 0.006
-      },
-      "higherTicketPricesUsdcPerCallVerifiedLive2026-12-22": {
-        "invoice-to-pay-dossier-eu": 0.09,
-        "supplier-payment-screen-eu": 0.009,
-        "supplier-payment-preflight": 0.006,
-        "product-feed-validator": 0.029,
-        "token-safety-base": 0.006,
-        "einvoice-diagnostic-beta": 0.009
-      },
-      "mcpRole": "Free read-only discovery/price estimation (8 tools; live product count + 755 presets, healthz prevails). Execution: POST product route, unpaid=402 exact USDC Base; invalid input=400 free before payment.",
-      "priorityRoutes": "invoice-to-pay-dossier-eu $0.09; supplier-payment-screen-eu $0.009; supplier-payment-preflight $0.006; product-feed-validator $0.029; einvoice-diagnostic-beta $0.009 (not official validator); token-safety-base $0.006. Sanctions EU+OFAC+UK, UN unknown where applicable."
-    }
-  }
+  "repository": {
+    "source": "github",
+    "url": "https://github.com/xsi-hq/xsi-agent-tools"
+  },
+  "title": "XSI-AI x402 tools (jobs search + compliance checks)",
+  "version": "1.5.7",
+  "websiteUrl": "https://xsi-ai.com/"
 }
