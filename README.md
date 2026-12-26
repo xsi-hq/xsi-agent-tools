@@ -286,7 +286,7 @@ Google Ads Transparency, ad-signals and AI visibility (BYOK) are paused/not sold
 | [Website Brand Kit: Logo, Colors, Fonts & Socials](https://apify.com/xsi/website-brand-kit) | Paid on Apify, pay per event. | $0.001 / brand extracted |
 | [Sitemap URL Extractor: All URLs, Lastmod & Status](https://apify.com/xsi/sitemap-url-extractor) | Paid on Apify, pay per event. | $0.0002 / URL |
 | [MCP Tool Change & Agent Skills Security Monitor](https://apify.com/xsi/mcp-tool-change-monitor) | Paid on Apify, pay per event. | $0.001 / check |
-| [Career Site Jobs API: Company Job Postings Feed](https://apify.com/xsi/ats-jobs-api) | Paid on Apify, pay per event. | $0.0025 / job |
+| [Career Site Jobs API: Company Job Postings Feed](https://apify.com/xsi/ats-jobs-api) | Paid on Apify, pay per event. 395,000+ open jobs / 17,200+ career sites, 9 ATS platforms (26 Dec 2026). | $0.0015 / job ($1.50/1,000, price test until 9 Jan 2027) |
 | [SaaS Pricing Page Extractor: Plans, Prices & Limits to JSON](https://apify.com/xsi/saas-pricing-page-extractor) | Paid on Apify, pay per event. | $0.005 / pricing page |
 | [OpenAPI Spec Finder & Breaking-Change Diff + Agent Tools](https://apify.com/xsi/openapi-spec-finder-diff) | Paid on Apify, pay per event. | $0.003 / spec |
 | [Official Company Registries: France SIRENE + GLEIF LEI](https://apify.com/xsi/official-company-registries) | Paid on Apify, pay per event. | $0.0035 / company |
