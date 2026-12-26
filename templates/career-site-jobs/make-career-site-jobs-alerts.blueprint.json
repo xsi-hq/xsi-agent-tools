@@ -1,0 +1,125 @@
+{
+ "name": "Send only-new career-site jobs in Europe to Google Sheets with Career Site Jobs API",
+ "flow": [
+  {
+   "id": 1,
+   "module": "http:ActionSendData",
+   "version": 3,
+   "parameters": {
+    "handleErrors": false
+   },
+   "mapper": {
+    "url": "https://api.apify.com/v2/acts/xsi~ats-jobs-api/run-sync-get-dataset-items",
+    "method": "post",
+    "headers": [
+     {
+      "name": "Authorization",
+      "value": "Bearer YOUR_APIFY_TOKEN"
+     },
+     {
+      "name": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "qs": [],
+    "bodyType": "raw",
+    "contentType": "application/json",
+    "data": "{\"keywords\":[\"data analyst\"],\"countries\":[\"DE\"],\"onlyNew\":true,\"stateStore\":\"my-jobs-alerts\",\"maxJobs\":20}",
+    "parseResponse": true,
+    "timeout": 120
+   },
+   "metadata": {
+    "designer": {
+     "x": 0,
+     "y": 0
+    },
+    "restore": {
+     "expect": {
+      "url": {
+       "label": "URL"
+      },
+      "method": {
+       "label": "Method"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": 2,
+   "module": "builtin:BasicIterator",
+   "version": 1,
+   "parameters": {},
+   "mapper": {
+    "array": "{{1.data}}"
+   },
+   "metadata": {
+    "designer": {
+     "x": 300,
+     "y": 0
+    }
+   }
+  },
+  {
+   "id": 3,
+   "module": "google-sheets:addRow",
+   "version": 2,
+   "parameters": {},
+   "mapper": {
+    "values": {
+     "0": "{{2.title}}",
+     "1": "{{2.company}}",
+     "2": "{{2.url}}",
+     "3": "{{2.postedAt}}"
+    },
+    "from": "drive",
+    "mode": "select",
+    "spreadsheetId": "",
+    "sheetId": "Jobs",
+    "includesHeaders": true,
+    "insertDataOption": "INSERT_ROWS",
+    "valueInputOption": "USER_ENTERED",
+    "insertUnformatted": false
+   },
+   "metadata": {
+    "designer": {
+     "x": 600,
+     "y": 0
+    },
+    "restore": {
+     "parameters": {
+      "__IMTCONN__": {
+       "label": "My Google connection"
+      }
+     }
+    }
+   }
+  }
+ ],
+ "metadata": {
+  "instant": false,
+  "version": 1,
+  "scenario": {
+   "roundtrips": 1,
+   "maxErrors": 3,
+   "autoCommit": true,
+   "autoCommitTriggerLast": true,
+   "sequential": false,
+   "confidential": false,
+   "dataloss": false,
+   "dlq": false,
+   "freshVariables": false
+  },
+  "designer": {
+   "orphans": []
+  },
+  "notes": [
+   "Replace YOUR_APIFY_TOKEN with your Apify token; never share an export containing it.",
+   "Default example: data analyst jobs in Germany (DE), in Europe. No company list needed: edit keywords/countries in module 1 for other countries, or remove countries to search everywhere. First run maxJobs 20 = at most $0.03 on Apify Free plan ($1.50/1,000 jobs returned; filtered-out and already-seen jobs free).",
+   "Index measured 26 Dec 2026: at least 17,200 active career sites, 395,000 open jobs counted 26 Dec 2026 (partial index, growing daily). Platforms: Greenhouse, Ashby, Personio, Teamtailor, Recruitee, Lever + more.",
+   "One stateStore per scenario. First only-new run returns current matching stock capped by maxJobs; later runs return only new postings.",
+   "Connect your own Google account and pick spreadsheet/sheet after import.",
+   "Limits: some postings lack postedAt, country or description when the source does not publish them; country filters only match jobs with a known country. Partial index: absence of a job does not prove it does not exist."
+  ]
+ }
+}
