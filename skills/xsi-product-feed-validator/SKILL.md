@@ -1,6 +1,6 @@
 ---
 name: xsi-product-feed-validator
-description: "Product Feed Validator via XSI-AI x402 ($0.029/call, USDC on Base, no account/API key). Validate a merchant product feed before submission: id/title/description, price/sale_price+dates, ISO currency, availability/condition, HTTPS link/image_link, strict GTIN checksum, brand, shipping/returns. Limits: ready is not channel approval; landing-page price/stock agreement is not checked; not a Google/Merchant Center validator."
+description: "Product Feed Validator via XSI-AI x402 ($0.01/call, USDC on Base, no account/API key). Validate a merchant product feed before submission: id/title/description, price/sale_price+dates, ISO currency, availability/condition, HTTPS link/image_link, strict GTIN checksum, brand, shipping/returns. Limits: ready is not channel approval; landing-page price/stock agreement is not checked; not a Google/Merchant Center validator."
 license: MIT
 version: 1.0.0
 compatibility: Needs an x402-capable HTTP client and a Base wallet holding USDC. No account, API key or subscription.
@@ -9,8 +9,8 @@ metadata:
     homepage: https://xsi-ai.com
   publisher: xsi-ai
   endpoint: https://api.xsi-ai.com/v1/product-feed-validator
-  price-usd: "0.029"
-  amount-micro-usdc: "29000"
+  price-usd: "0.01"
+  amount-micro-usdc: "10000"
   pricing-checked: "2026-12-27 Europe/Brussels"
   tier: "1"
   rank: "3"
@@ -55,12 +55,12 @@ ready is not channel approval; landing-page price/stock agreement is not checked
 
 ## Price, caps and idempotence
 
-- Price read live 2026-12-27 (api v0.24.1013): **$0.029 per call**
-  (HTTP 402 amount `29000` micro-USDC, USDC on Base `eip155:8453`,
+- Price read live 2026-12-27 (api v0.24.1026): **$0.01 per call**
+  (HTTP 402 amount `10000` micro-USDC, USDC on Base `eip155:8453`,
   maxTimeoutSeconds 300). Batch: up to 5,000 items per call (JSON items, or feed_text CSV/TSV/XML max 2 MiB).
-- Per-payment cap: **$0.029 exactly** — set the x402 client's
+- Per-payment cap: **$0.01 exactly** — set the x402 client's
   maxAmountPerPayment to the live `accepts[0].amount`, never above it.
-  Suggested session ceiling without re-asking: $0.29 (10 calls); the
+  Suggested session ceiling without re-asking: $0.10 (10 calls); the
   user's approved total budget always wins if lower.
 - Idempotence: send `Idempotency-Key: <UUID or >=32 random chars>`, unique per
   logical call. Lost response? Resend the identical body + same
@@ -113,6 +113,6 @@ ready/block verdict, score, per-item errors/warnings with safe proposed fixes.
 # 1) Exact example + inputSchema (HTTP 400, free):
 curl -sS -X POST https://api.xsi-ai.com/v1/product-feed-validator -H 'Content-Type: application/json' -d '{}'
 # 2) Post that example unpaid -> HTTP 402 quote; verify accepts[0].amount
-#    == 29000 micro-USDC, network eip155:8453, recipient above.
+#    == 10000 micro-USDC, network eip155:8453, recipient above.
 #    Any difference: STOP, report it, do not sign.
 ```

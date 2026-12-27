@@ -13,9 +13,9 @@
  },
  {
   "name": "xsi-product-feed-validator",
-  "price": "$0.029 per call",
+  "price": "$0.01 per call",
   "title": "Product Feed Validator (x402, Tier 1)",
-  "what": "Tier-1 skill, endpoint https://api.xsi-ai.com/v1/product-feed-validator, batch: up to 5,000 items per call (JSON items, or feed_text CSV/TSV/XML max 2 MiB). Price re-verified live 2026-12-27 free 400->402 exact 29000 micro-USDC. Paid call only with explicit approval + exact cap; see skills/xsi-product-feed-validator/SKILL.md and skills/TIER1.md."
+  "what": "Tier-1 skill, endpoint https://api.xsi-ai.com/v1/product-feed-validator, batch: up to 5,000 items per call (JSON items, or feed_text CSV/TSV/XML max 2 MiB). Price re-verified live 2026-12-27 free 400->402 exact 10000 micro-USDC. Paid call only with explicit approval + exact cap; see skills/xsi-product-feed-validator/SKILL.md and skills/TIER1.md."
  },
  {
   "name": "xsi-supplier-payment-screen-eu",
@@ -85,7 +85,7 @@
  },
  {
   "name": "product-feed-validator",
-  "price": "$0.029 per call (superseded, use xsi-product-feed-validator)",
+  "price": "$0.01 per call (superseded, use xsi-product-feed-validator)",
   "title": "Product Feed Validator (x402)",
   "what": "SUPERSEDED 2026-12-27 by xsi-product-feed-validator. Validate up to 5,000 buyer-supplied feed items in one settlement: duplicate/missing ids, price/sale_price, currency, availability/condition, HTTPS links, GTIN checksum, brand+MPN, variants, shipping/returns; ready/block verdict, score, per-item errors, safe proposed fixes. Landing-page agreement and channel approval are not checked"
  },

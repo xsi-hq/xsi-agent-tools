@@ -46,7 +46,7 @@ a Base wallet with USDC + an x402 client is needed only for a paid call.
 |---|---|---|---:|---|
 | 1 | xsi-ats-jobs-search | /v1/actors/ats-jobs-api | $0.009 | search maxJobs 1-48, or 1-6 companies ×8 |
 | 2 | xsi-invoice-to-pay-dossier-eu | /v1/invoice-to-pay-dossier-eu | $0.090 | 1 invoice |
-| 3 | xsi-product-feed-validator | /v1/product-feed-validator | $0.029 | ≤5,000 items / 2 MiB |
+| 3 | xsi-product-feed-validator | /v1/product-feed-validator | $0.01 | ≤5,000 items / 2 MiB |
 | 4 | xsi-supplier-payment-screen-eu | /v1/supplier-payment-screen-eu | $0.009 | 1 invoice + company |
 | 5 | xsi-supplier-payment-preflight | /v1/supplier-payment-preflight | $0.006 | 1-5 payments |
 | 6 | xsi-export-qa-batch | /v1/export-qa-batch | $0.015 | 1-10 jobs, ≤100 records |
