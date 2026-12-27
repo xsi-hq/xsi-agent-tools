@@ -57,7 +57,7 @@ Facts only: not a trading signal and not a safety guarantee; a clean result does
 
 - Price read live 2026-12-27 (api v0.24.1013): **$0.006 per call**
   (HTTP 402 amount `6000` micro-USDC, USDC on Base `eip155:8453`,
-  maxTimeoutSeconds 300). Batch: 1 token address, or batch of 1-3 addresses per call, one settlement.
+  maxTimeoutSeconds 300). Batch: 1 token address, or batch of 1-10 addresses per call, one settlement.
 - Per-payment cap: **$0.006 exactly** — set the x402 client's
   maxAmountPerPayment to the live `accepts[0].amount`, never above it.
   Suggested session ceiling without re-asking: $0.06 (10 calls); the

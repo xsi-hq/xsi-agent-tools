@@ -51,9 +51,9 @@ a Base wallet with USDC + an x402 client is needed only for a paid call.
 | 5 | xsi-supplier-payment-preflight | /v1/supplier-payment-preflight | $0.006 | 1-5 payments |
 | 6 | xsi-export-qa-batch | /v1/export-qa-batch | $0.015 | 1-10 jobs, ≤100 records |
 | 7 | xsi-mcp-server-trust | /v1/mcp-server-trust-dossier | $0.010 | 1 MCP server |
-| 8 | xsi-domain-rdap | /v1/domain-rdap | $0.006 | 1-6 domains |
-| 9 | xsi-company-verify-fr-eu | /v1/company-verify-fr-eu | $0.006 | 1 company |
-| 10 | xsi-token-safety-base | /v1/token-safety-base | $0.006 | 1-3 addresses |
+| 8 | xsi-domain-rdap | /v1/domain-rdap | $0.006 | 1-60 domains |
+| 9 | xsi-company-verify-fr-eu | /v1/company-verify-fr-eu | $0.006 | 1-10 companies |
+| 10 | xsi-token-safety-base | /v1/token-safety-base | $0.006 | 1-10 addresses |
 | 11 | xsi-agent-readiness-audit | /v1/agent-readiness-batch-10 | $0.008 | 1-10 URLs |
 
 Recipient (verify in live 402): `0xe6b3a8a917223549a4AD858a63318779ED41DfC8`,

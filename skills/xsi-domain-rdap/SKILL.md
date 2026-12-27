@@ -57,7 +57,7 @@ RDAP data is registry data, not proof of legitimacy. Settles only when every dom
 
 - Price read live 2026-12-27 (api v0.24.1013): **$0.006 per call**
   (HTTP 402 amount `6000` micro-USDC, USDC on Base `eip155:8453`,
-  maxTimeoutSeconds 300). Batch: 1-6 unique bare domains per call, one settlement.
+  maxTimeoutSeconds 300). Batch: 1-60 unique bare domains per call, one settlement.
 - Per-payment cap: **$0.006 exactly** — set the x402 client's
   maxAmountPerPayment to the live `accepts[0].amount`, never above it.
   Suggested session ceiling without re-asking: $0.06 (10 calls); the

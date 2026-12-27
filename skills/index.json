@@ -45,19 +45,19 @@
   "name": "xsi-domain-rdap",
   "price": "$0.006 per call",
   "title": "Domain RDAP Lookup (x402, Tier 1)",
-  "what": "Tier-1 skill, endpoint https://api.xsi-ai.com/v1/domain-rdap, batch: 1-6 unique bare domains per call, one settlement. Price re-verified live 2026-12-27 free 400->402 exact 6000 micro-USDC. Paid call only with explicit approval + exact cap; see skills/xsi-domain-rdap/SKILL.md and skills/TIER1.md."
+  "what": "Tier-1 skill, endpoint https://api.xsi-ai.com/v1/domain-rdap, batch: 1-60 unique bare domains per call, one settlement. Price re-verified live 2026-12-27 free 400->402 exact 6000 micro-USDC. Paid call only with explicit approval + exact cap; see skills/xsi-domain-rdap/SKILL.md and skills/TIER1.md."
  },
  {
   "name": "xsi-company-verify-fr-eu",
   "price": "$0.006 per call",
   "title": "Company Verify FR/EU + Sanctions (x402, Tier 1)",
-  "what": "Tier-1 skill, endpoint https://api.xsi-ai.com/v1/company-verify-fr-eu, batch: 1 company per call by SIREN/SIRET, LEI or exact name (batch items form also accepted — see free 400 schema). Price re-verified live 2026-12-27 free 400->402 exact 6000 micro-USDC. Paid call only with explicit approval + exact cap; see skills/xsi-company-verify-fr-eu/SKILL.md and skills/TIER1.md."
+  "what": "Tier-1 skill, endpoint https://api.xsi-ai.com/v1/company-verify-fr-eu, batch: 1-10 companies per call (items form; single by SIREN/SIRET, LEI or exact name — see free 400 schema). Price re-verified live 2026-12-27 free 400->402 exact 6000 micro-USDC. Paid call only with explicit approval + exact cap; see skills/xsi-company-verify-fr-eu/SKILL.md and skills/TIER1.md."
  },
  {
   "name": "xsi-token-safety-base",
   "price": "$0.006 per call",
   "title": "Base Token Safety Facts (x402, Tier 1)",
-  "what": "Tier-1 skill, endpoint https://api.xsi-ai.com/v1/token-safety-base, batch: 1 token address, or batch of 1-3 addresses per call, one settlement. Price re-verified live 2026-12-27 free 400->402 exact 6000 micro-USDC. Paid call only with explicit approval + exact cap; see skills/xsi-token-safety-base/SKILL.md and skills/TIER1.md."
+  "what": "Tier-1 skill, endpoint https://api.xsi-ai.com/v1/token-safety-base, batch: 1 token address, or batch of 1-10 addresses per call, one settlement. Price re-verified live 2026-12-27 free 400->402 exact 6000 micro-USDC. Paid call only with explicit approval + exact cap; see skills/xsi-token-safety-base/SKILL.md and skills/TIER1.md."
  },
  {
   "name": "xsi-agent-readiness-audit",

@@ -57,7 +57,7 @@ Not KYB/onboarding compliance. Sanctions: UN lists unknown, persons and non-asse
 
 - Price read live 2026-12-27 (api v0.24.1013): **$0.006 per call**
   (HTTP 402 amount `6000` micro-USDC, USDC on Base `eip155:8453`,
-  maxTimeoutSeconds 300). Batch: 1 company per call by SIREN/SIRET, LEI or exact name (batch items form also accepted — see free 400 schema).
+  maxTimeoutSeconds 300). Batch: 1-10 companies per call (items form; single company by SIREN/SIRET, LEI or exact name — see free 400 schema).
 - Per-payment cap: **$0.006 exactly** — set the x402 client's
   maxAmountPerPayment to the live `accepts[0].amount`, never above it.
   Suggested session ceiling without re-asking: $0.06 (10 calls); the
