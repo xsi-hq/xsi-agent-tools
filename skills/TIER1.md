@@ -57,8 +57,8 @@ a Base wallet with USDC + an x402 client is needed only for a paid call.
 | 11 | xsi-agent-readiness-audit | /v1/agent-readiness-batch-10 | $0.008 | 1-10 URLs |
 
 Recipient (verify in live 402): `0xe6b3a8a917223549a4AD858a63318779ED41DfC8`,
-USDC on Base `eip155:8453`, maxTimeoutSeconds 300. Catalogue: 1,615 routes =
-860 products + 755 export-QA presets (presets are not products); this pack is
+USDC on Base `eip155:8453`, maxTimeoutSeconds 300. Catalogue: 1,590 routes =
+860 products + 730 export-QA presets (presets are not products); this pack is
 the Tier-1 façade only — long tail via https://api.xsi-ai.com/search?q=<terms>.
 
 ## Routing (cheapest sufficient primitive first)

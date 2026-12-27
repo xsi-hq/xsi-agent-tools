@@ -22,7 +22,7 @@ $1.50/1,000 until 2027-01-09) remain as listed.
 
 # xsi Agent Skills
 
-[Agent Skills](https://agentskills.io/specification) for xsi tools, updated 2026-12-27. New calls are sold via x402 pay-per-call APIs (USDC on Base, no account or API key): 1,615 routes = 860 products + 755 export-QA presets (presets are not products). Discovery: https://xsi-ai.com/llms.txt · https://api.xsi-ai.com/openapi-priority.json · MCP https://api.xsi-ai.com/mcp. Structurally invalid input is rejected free (HTTP 400), except malformed/DOCTYPE/non-invoice e-invoice XML in a valid envelope, which returns a charged rejected diagnostic (invalid envelope/oversize is free); an unpaid valid POST returns HTTP 402 with the exact amount.
+[Agent Skills](https://agentskills.io/specification) for xsi tools, updated 2026-12-27. New calls are sold via x402 pay-per-call APIs (USDC on Base, no account or API key): 1,590 routes = 860 products + 730 export-QA presets (presets are not products). Discovery: https://xsi-ai.com/llms.txt · https://api.xsi-ai.com/openapi-priority.json · MCP https://api.xsi-ai.com/mcp. Structurally invalid input is rejected free (HTTP 400), except malformed/DOCTYPE/non-invoice e-invoice XML in a valid envelope, which returns a charged rejected diagnostic (invalid envelope/oversize is free); an unpaid valid POST returns HTTP 402 with the exact amount.
 
 ## Paused, not sold (HTTP 503 — do not send payment)
 

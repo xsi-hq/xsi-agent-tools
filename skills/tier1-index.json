@@ -3,7 +3,7 @@
  "version": "1.0.0",
  "status": "Published in xsi-hq/xsi-agent-tools skills/ (branch PR, merge = live)",
  "pricingChecked": "2026-12-27 Europe/Brussels (re-verified free 400->402, 11/11 exact, no payment; facade corrected after deletions)",
- "apiVersion": "0.24.1016",
+ "apiVersion": "0.24.1019",
  "network": "eip155:8453",
  "payTo": "0xe6b3a8a917223549a4AD858a63318779ED41DfC8",
  "skills": [
@@ -163,7 +163,7 @@
   }
  ],
  "install": "npx skills add xsi-hq/xsi-agent-tools --skill <name>",
- "catalogue": "1615 routes = 860 products + 755 presets",
+ "catalogue": "1590 routes = 860 products + 730 presets",
  "removed20261227": [
   "xsi-eu-vat-verify (route deleted HTTP 410)",
   "xsi-url-safety-preflight (route deleted HTTP 410)",
