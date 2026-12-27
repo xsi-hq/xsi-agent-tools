@@ -3,7 +3,7 @@
 Send only-new career-site jobs (Europe first) to Google Sheets, Airtable, Slack or email,
 using the [Career Site Jobs API](https://apify.com/xsi/ats-jobs-api) Actor on Apify.
 
-- Index: 395,000+ open jobs across 17,200+ active career sites counted 26 Dec 2026
+- Index: 405,000+ open jobs across 17,900+ active career sites counted 26 Dec 2026
   (Greenhouse, Ashby, Personio, Teamtailor, Recruitee, Lever, Pinpoint; JazzHR/Breezy pilots).
   Partial index, growing daily: absence of a job does not prove it does not exist.
 - No company list needed: search by keywords/countries. `onlyNew` + one `stateStore`
