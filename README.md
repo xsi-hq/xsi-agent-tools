@@ -11,7 +11,7 @@ curl https://api.xsi-ai.com/healthz
 # Quote (free, exact HTTP 402)
 curl -i -X POST https://api.xsi-ai.com/v1/actors/ats-jobs-api \
   -H 'content-type: application/json' \
-  -H 'Idempotency-Key: replace-with-16-to-128-chars' \
+  -H 'Idempotency-Key: replace-with-32-to-128-random-chars' \
   -d '{"input":{"keywords":["engineer"],"countries":["BE"],"maxJobs":5}}'
 # Free sample (10 jobs, no payment): https://jobs-index.xsi-ai.com/free-search?q=engineer&country=BE
 # Pay the exact quoted amount via x402; receive result + signed Ed25519 proof.
@@ -328,6 +328,34 @@ GitHub Action usage path for Federal Register and eCFR: [federal-register-ecfr-f
 
 
 
+
+## Versioning, deprecation, support
+
+- Live API version and counters: `GET https://api.xsi-ai.com/healthz` (api
+  v0.24.1007, 1617 routes = 862 products + 755 presets, live-verified
+  2026-12-27). The exact HTTP 402 quote always prevails over any listed price.
+- Versioning: `/v1` paths stay stable; a breaking change ships as a new major
+  path (`/v2`) and `/v1` is kept at least 90 days after the deprecation notice
+  in [CHANGELOG.md](CHANGELOG.md) and `llms.txt`. Deprecated routes will carry
+  `Deprecation` and `Sunset` (RFC 8594) headers once deprecated; no route is
+  deprecated as of 2026-12-27, so those headers are not claimed live yet.
+- Price changes: announced in `llms.txt` + CHANGELOG at least 7 days before
+  they apply, except price decreases; the live 402 quote prevails.
+- SDKs `@xsi-ai/x402` (npm) and `xsi-ai-x402` (PyPI) follow semver; while
+  0.x, a minor release may break, always with a CHANGELOG entry. Not yet
+  published as of 2026-12-27 — do not install from a registry until this
+  README says otherwise.
+- Idempotency: send `Idempotency-Key` with at least 32 random characters;
+  replaying the identical body + `PAYMENT-SIGNATURE` + key within 24 hours
+  returns the stored result, never a second charge. A server failure after
+  settlement issues a free single-use rerun voucher (same route, 30 days,
+  non-transferable).
+- Support: ticket or email via https://xsi-ai.com/support
+  (bilal@xsi-ai.com), machine-readable queue status at
+  `GET https://api.xsi-ai.com/v1/support/status`. No response-time SLA is
+  sold or guaranteed; invalid input is free and failed execution is not
+  settled, so no money waits on a support reply. Include the route, UTC
+  time, HTTP status and Base transaction hash if paid; never send secrets.
 
 ## Principles
 

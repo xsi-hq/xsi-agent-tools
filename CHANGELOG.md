@@ -1,5 +1,22 @@
 # Changelog
 
+## 2026-12-27 — api v0.24.1007: Jobs counters, support/versioning docs
+
+Machine-readable summary (live-verified 2026-12-27; healthz prevails):
+
+```json
+{"date":"2026-12-27","apiVersion":"0.24.1007","routes":1617,"products":862,"presets":755,"jobs":{"openJobsAtLeast":413000,"activeCareerSitesAtLeast":18000,"counted":"2026-12-27","x402UsdPerCall":0.009,"apifyUsdPer1000Jobs":1.50,"apifyPriceUntil":"2027-01-09"},"support":{"url":"https://xsi-ai.com/support","email":"bilal@xsi-ai.com","status":"https://api.xsi-ai.com/v1/support/status","sla":"none sold or guaranteed"},"deprecation":{"noticeDays":90,"sunsetHeader":"Sunset (RFC 8594), sent once a route is deprecated; none deprecated 2026-12-27","breakingChange":"new major path /v2, /v1 kept >=90 days after notice","priceChange":"live 402 quote prevails; increases announced >=7 days before in llms.txt + changelog"},"sdk":{"npm":"@xsi-ai/x402","pypi":"xsi-ai-x402","published":false,"semver":"0.x minor may break with changelog entry"}}
+```
+
+### Changed
+
+- README: versioning/deprecation/support section added; the example
+  `Idempotency-Key` placeholder now states the real 32–128 character rule
+  (the old 16-character placeholder would have been rejected free, HTTP 400).
+- Jobs index counters aligned on the 27 Dec 2026 count (at least 413,000 open
+  jobs / 18,000+ active career sites) on the live surfaces; repo counter
+  alignment rides PR #157, templates PR #158.
+
 ## 2026-12-05 — QX-43: About label (H1, nav, breadcrumb) from catalog.yaml
 
 ### Changed
