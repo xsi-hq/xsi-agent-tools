@@ -1,278 +1,280 @@
 {
- "name": "Send only-new career-site jobs in Europe to Sheets or Slack with Career Site Jobs API",
- "nodes": [
-  {
-   "id": "note-overview",
-   "name": "Sticky Note",
-   "type": "n8n-nodes-base.stickyNote",
-   "typeVersion": 1,
-   "position": [
-    -320,
-    -320
-   ],
-   "parameters": {
-    "content": "## Send only-new career-site jobs in Europe to Sheets or Slack\n\n**How it works**\nEvery morning this workflow searches open jobs across indexed company career sites (Greenhouse, Ashby, Personio, Teamtailor, Recruitee, Lever + more; at least 17,200 active sites and 395,000 open jobs counted 26 Dec 2026, partial index growing daily) with the Career Site Jobs API Actor on Apify. The default example searches data analyst jobs in Germany (DE), in Europe. No company list is needed: edit the keyword and country in \"Your search\" for other countries, or remove countries to search everywhere. Only-new mode returns each job once per stateStore: the first run returns current matching stock capped by maxJobs, later runs surface only postings you have not seen.\n\n**Setup**\n1. Create a free Apify account and copy your API token.\n2. In the HTTP node, replace YOUR_APIFY_TOKEN (better: use an n8n Header Auth credential).\n3. Edit keywords/countries, keep maxJobs at 20 for the first test (at most $0.03 on the Apify Free plan; $1.50 per 1,000 jobs returned, filtered-out and already-seen jobs are free).\n4. Connect your destination (Sheets, Airtable, Slack, email) after the last node.\n\n**Customization**\nAdd companies, locations, workplaceTypes, postedWithinDays or minSalary to the search node. One stateStore name per alert.\n\n**Limits** Some postings lack postedAt, country or description when the source does not publish them; country filters only match jobs with a known country. Partial index: absence of a job does not prove it does not exist.",
-    "height": 560,
-    "width": 520,
-    "color": 4
-   }
-  },
-  {
-   "id": "note-section",
-   "name": "Sticky Note1",
-   "type": "n8n-nodes-base.stickyNote",
-   "typeVersion": 1,
-   "position": [
-    200,
-    -220
-   ],
-   "parameters": {
-    "content": "Search filters live here. All fields optional; remove countries to search everywhere.",
-    "height": 80,
-    "width": 320,
-    "color": 7
-   }
-  },
-  {
-   "id": "schedule",
-   "name": "Every morning 07:00",
-   "type": "n8n-nodes-base.scheduleTrigger",
-   "typeVersion": 1.2,
-   "position": [
-    0,
-    0
-   ],
-   "parameters": {
-    "rule": {
-     "interval": [
-      {
-       "field": "days",
-       "daysInterval": 1,
-       "triggerAtHour": 7
+  "name": "Send only-new career-site jobs in Europe to Sheets or Slack with Career Site Jobs API",
+  "nodes": [
+    {
+      "id": "note-overview",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -320,
+        -320
+      ],
+      "parameters": {
+        "content": "## Send only-new career-site jobs in Europe to Sheets or Slack\n\n**How it works**\nEvery morning this workflow searches at least 413,000 open jobs across 18,000+ active career sites counted 27 Dec 2026 (Greenhouse, Ashby, Personio, Teamtailor, Recruitee, Lever, Pinpoint; JazzHR/Breezy pilots; partial index, growing daily) with the Career Site Jobs API Actor on Apify (https://apify.com/xsi/ats-jobs-api). The default example searches data analyst jobs in Germany (DE), in Europe. No company list is needed: edit the keyword and country in \"Your search\" for other countries, or remove countries to search everywhere. Only-new mode returns each job once per stateStore: the first run returns current matching stock capped by maxJobs, later runs surface only postings you have not seen.\n\n**Setup**\n1. Create a free Apify account and copy your API token.\n2. In the HTTP node, replace YOUR_APIFY_TOKEN (better: use an n8n Header Auth credential).\n3. Edit keywords/countries, keep maxJobs at 20 for the first test (at most $0.03 on the Apify Free plan; $1.50 per 1,000 jobs returned until 9 Jan 2027, filtered-out and already-seen jobs are free).\n4. Connect your destination (Sheets, Airtable, Slack, email) after the last node.\n\n**Customization**\nAdd companies, locations, workplaceTypes, postedWithinDays or minSalary to the search node. One stateStore name per alert.\n\n**Agent alternative (no Apify account): the same search is a pay-per-call x402 API at $0.009 USDC/call (maxJobs 1-48, Base eip155:8453; external payers sign Base only — the Sepolia eip155:84532 accept in the quote is internal-test only) — POST https://api.xsi-ai.com/v1/actors/ats-jobs-api with body {\"input\":{\"keywords\":[\"data analyst\"],\"countries\":[\"DE\"],\"maxJobs\":20}}. Unpaid valid call = HTTP 402 exact quote (cap at accepts amount, 9000 = $0.009); invalid input = free HTTP 400; send an Idempotency-Key (UUID) and replay the identical body + PAYMENT-SIGNATURE on retry (24h, no double charge); response carries a signed Ed25519 proof (payment.signed_proof), verify free via POST https://api.xsi-ai.com/v1/verify-proof. onlyNew alerts are Apify-only (not offered on the x402 route). Free 10-job sample, no payment: https://jobs-index.xsi-ai.com/free-search?q=data%20analyst**\n\n**Limits: partial index, growing daily — absence of a job does not prove it does not exist. Some postings lack postedAt, country or description when the source does not publish them; country is missing for 7.83% of indexed jobs (counted 27 Dec 2026) and country filters only match jobs with a known country. Salary is included only when published. Independent project; not affiliated with the ATS platforms indexed.**",
+        "height": 560,
+        "width": 520,
+        "color": 4
       }
-     ]
-    }
-   }
-  },
-  {
-   "id": "search",
-   "name": "Your search (edit me)",
-   "type": "n8n-nodes-base.set",
-   "typeVersion": 3.4,
-   "position": [
-    220,
-    0
-   ],
-   "parameters": {
-    "assignments": {
-     "assignments": [
-      {
-       "id": "a2",
-       "name": "keywords",
-       "type": "array",
-       "value": "=[\"data analyst\"]"
-      },
-      {
-       "id": "a3",
-       "name": "countries",
-       "type": "array",
-       "value": "=[\"DE\"]"
-      },
-      {
-       "id": "a4",
-       "name": "onlyNew",
-       "type": "boolean",
-       "value": true
-      },
-      {
-       "id": "a5",
-       "name": "stateStore",
-       "type": "string",
-       "value": "my-jobs-alerts"
-      },
-      {
-       "id": "a6",
-       "name": "maxJobs",
-       "type": "number",
-       "value": 20
-      }
-     ]
-    }
-   }
-  },
-  {
-   "id": "apify",
-   "name": "XSI Jobs API (xsi/ats-jobs-api)",
-   "type": "n8n-nodes-base.httpRequest",
-   "typeVersion": 4.2,
-   "position": [
-    440,
-    0
-   ],
-   "notes": "Replace YOUR_APIFY_TOKEN with your Apify token, ideally via an n8n Header Auth credential. Never share an export containing your token. First test: maxJobs 20 = at most $0.03 on the Apify Free plan ($1.50 per 1,000 jobs returned).",
-   "parameters": {
-    "method": "POST",
-    "url": "https://api.apify.com/v2/acts/xsi~ats-jobs-api/run-sync-get-dataset-items",
-    "sendHeaders": true,
-    "headerParameters": {
-     "parameters": [
-      {
-       "name": "Authorization",
-       "value": "Bearer YOUR_APIFY_TOKEN"
-      },
-      {
-       "name": "Content-Type",
-       "value": "application/json"
-      }
-     ]
     },
-    "sendBody": true,
-    "specifyBody": "json",
-    "jsonBody": "={{ JSON.stringify($json) }}",
-    "options": {
-     "timeout": 120000
-    }
-   }
-  },
-  {
-   "id": "onlyjobs",
-   "name": "Keep job rows only",
-   "type": "n8n-nodes-base.filter",
-   "typeVersion": 2.2,
-   "position": [
-    660,
-    0
-   ],
-   "notes": "Keeps records that carry a job title and link; drops per-company status rows. Works whether or not a recordType field exists.",
-   "parameters": {
-    "conditions": {
-     "combinator": "and",
-     "conditions": [
-      {
-       "id": "c1",
-       "leftValue": "={{ $json.title }}",
-       "rightValue": "",
-       "operator": {
-        "type": "string",
-        "operation": "notEmpty"
-       }
-      },
-      {
-       "id": "c2",
-       "leftValue": "={{ $json.url }}",
-       "rightValue": "",
-       "operator": {
-        "type": "string",
-        "operation": "notEmpty"
-       }
+    {
+      "id": "note-section",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        200,
+        -220
+      ],
+      "parameters": {
+        "content": "Search filters live here. All fields optional; remove countries to search everywhere.",
+        "height": 80,
+        "width": 320,
+        "color": 7
       }
-     ],
-     "options": {
-      "caseSensitive": true,
-      "leftValue": "",
-      "typeValidation": "loose"
-     }
-    }
-   }
-  },
-  {
-   "id": "shape",
-   "name": "Shape for Sheets/Airtable/Slack",
-   "type": "n8n-nodes-base.set",
-   "typeVersion": 3.4,
-   "position": [
-    880,
-    0
-   ],
-   "notes": "Connect your destination here: Google Sheets append, Airtable create, Slack post, or email digest. Fields verified on a bounded live run 26 Dec 2026, Actor build 1.4.23 (title/company/locations/url/postedAt; 20/20 job rows for data analyst + DE).",
-   "parameters": {
-    "assignments": {
-     "assignments": [
-      {
-       "id": "b1",
-       "name": "title",
-       "type": "string",
-       "value": "={{ $json.title }}"
-      },
-      {
-       "id": "b2",
-       "name": "company",
-       "type": "string",
-       "value": "={{ $json.company }}"
-      },
-      {
-       "id": "b3",
-       "name": "location",
-       "type": "string",
-       "value": "={{ Array.isArray($json.locations) ? $json.locations.join(', ') : ($json.location || '') }}"
-      },
-      {
-       "id": "b4",
-       "name": "url",
-       "type": "string",
-       "value": "={{ $json.url }}"
-      },
-      {
-       "id": "b5",
-       "name": "postedAt",
-       "type": "string",
-       "value": "={{ $json.postedAt || '' }}"
+    },
+    {
+      "id": "schedule",
+      "name": "Every morning 07:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "triggerAtHour": 7
+            }
+          ]
+        }
       }
-     ]
+    },
+    {
+      "id": "search",
+      "name": "Your search (edit me)",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a2",
+              "name": "keywords",
+              "type": "array",
+              "value": "=[\"data analyst\"]"
+            },
+            {
+              "id": "a3",
+              "name": "countries",
+              "type": "array",
+              "value": "=[\"DE\"]"
+            },
+            {
+              "id": "a4",
+              "name": "onlyNew",
+              "type": "boolean",
+              "value": true
+            },
+            {
+              "id": "a5",
+              "name": "stateStore",
+              "type": "string",
+              "value": "my-jobs-alerts"
+            },
+            {
+              "id": "a6",
+              "name": "maxJobs",
+              "type": "number",
+              "value": 20
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "apify",
+      "name": "XSI Jobs API (xsi/ats-jobs-api)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        0
+      ],
+      "notes": "Replace YOUR_APIFY_TOKEN with your Apify token, ideally via an n8n Header Auth credential. Never share an export containing your token. First test: maxJobs 20 = at most $0.03 on the Apify Free plan ($1.50 per 1,000 jobs returned).",
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/xsi~ats-jobs-api/run-sync-get-dataset-items",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer YOUR_APIFY_TOKEN"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "timeout": 120000
+        }
+      }
+    },
+    {
+      "id": "onlyjobs",
+      "name": "Keep job rows only",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        660,
+        0
+      ],
+      "notes": "Keeps records that carry a job title and link; drops per-company status rows. Works whether or not a recordType field exists.",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ $json.title }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty"
+              }
+            },
+            {
+              "id": "c2",
+              "leftValue": "={{ $json.url }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty"
+              }
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          }
+        }
+      }
+    },
+    {
+      "id": "shape",
+      "name": "Shape for Sheets/Airtable/Slack",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        880,
+        0
+      ],
+      "notes": "Connect your destination here: Google Sheets append, Airtable create, Slack post, or email digest. Fields title/company/locations/url/postedAt verified on a bounded live run 26 Dec 2026, Actor 1.4.53 (20/20 job rows for data analyst + DE).",
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b1",
+              "name": "title",
+              "type": "string",
+              "value": "={{ $json.title }}"
+            },
+            {
+              "id": "b2",
+              "name": "company",
+              "type": "string",
+              "value": "={{ $json.company }}"
+            },
+            {
+              "id": "b3",
+              "name": "location",
+              "type": "string",
+              "value": "={{ Array.isArray($json.locations) ? $json.locations.join(', ') : ($json.location || '') }}"
+            },
+            {
+              "id": "b4",
+              "name": "url",
+              "type": "string",
+              "value": "={{ $json.url }}"
+            },
+            {
+              "id": "b5",
+              "name": "postedAt",
+              "type": "string",
+              "value": "={{ $json.postedAt || '' }}"
+            }
+          ]
+        }
+      }
     }
-   }
+  ],
+  "connections": {
+    "Every morning 07:00": {
+      "main": [
+        [
+          {
+            "node": "Your search (edit me)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Your search (edit me)": {
+      "main": [
+        [
+          {
+            "node": "XSI Jobs API (xsi/ats-jobs-api)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "XSI Jobs API (xsi/ats-jobs-api)": {
+      "main": [
+        [
+          {
+            "node": "Keep job rows only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Keep job rows only": {
+      "main": [
+        [
+          {
+            "node": "Shape for Sheets/Airtable/Slack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "meta": {
+    "actor": "https://apify.com/xsi/ats-jobs-api",
+    "priceNote": "$1.50 per 1,000 jobs returned on Apify Free plan until 9 Jan 2027; filtered-out and already-seen only-new jobs are free. maxJobs 20 caps one run at $0.03.",
+    "x402Note": "$0.009 USDC/call via x402: POST https://api.xsi-ai.com/v1/actors/ats-jobs-api (maxJobs 1-48, onlyNew is Apify-only). Unpaid = HTTP 402 exact quote; invalid = free HTTP 400; Idempotency-Key UUID, replay identical body+PAYMENT-SIGNATURE; Ed25519 proof verify free at https://api.xsi-ai.com/v1/verify-proof.",
+    "freeSample": "https://jobs-index.xsi-ai.com/free-search?q=data%20analyst",
+    "counts": "413,000+ open jobs / 18,000+ active career sites counted 27 Dec 2026 (partial index, growing daily)",
+    "templateVersion": "2026-12-27"
   }
- ],
- "connections": {
-  "Every morning 07:00": {
-   "main": [
-    [
-     {
-      "node": "Your search (edit me)",
-      "type": "main",
-      "index": 0
-     }
-    ]
-   ]
-  },
-  "Your search (edit me)": {
-   "main": [
-    [
-     {
-      "node": "XSI Jobs API (xsi/ats-jobs-api)",
-      "type": "main",
-      "index": 0
-     }
-    ]
-   ]
-  },
-  "XSI Jobs API (xsi/ats-jobs-api)": {
-   "main": [
-    [
-     {
-      "node": "Keep job rows only",
-      "type": "main",
-      "index": 0
-     }
-    ]
-   ]
-  },
-  "Keep job rows only": {
-   "main": [
-    [
-     {
-      "node": "Shape for Sheets/Airtable/Slack",
-      "type": "main",
-      "index": 0
-     }
-    ]
-   ]
-  }
- },
- "meta": {
-  "actor": "https://apify.com/xsi/ats-jobs-api",
-  "priceNote": "$1.50 per 1,000 jobs returned on Apify Free plan until 9 Jan 2027; filtered-out and already-seen only-new jobs are free. maxJobs 20 caps one run at $0.03.",
-  "freeSample": "https://jobs-index.xsi-ai.com/free-search?q=data%20analyst",
-  "counts": "395,000+ open jobs / 17,200+ active career sites counted 26 Dec 2026 (partial index, growing daily)"
- }
 }
