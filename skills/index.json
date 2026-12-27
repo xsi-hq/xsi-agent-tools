@@ -1,39 +1,135 @@
 [
  {
+  "name": "xsi-ats-jobs-search",
+  "price": "$0.009 per call",
+  "title": "ATS Jobs Search (x402, Tier 1)",
+  "what": "Tier-1 skill, endpoint https://api.xsi-ai.com/v1/actors/ats-jobs-api, batch: 1 call = index search (maxJobs 1-48) OR 1-6 named companies (up to 8 jobs each); arrays max 3 items. Price re-verified live 2026-12-27 free 400->402 exact 9000 micro-USDC. Paid call only with explicit approval + exact cap; see skills/xsi-ats-jobs-search/SKILL.md and skills/TIER1.md."
+ },
+ {
+  "name": "xsi-invoice-to-pay-dossier-eu",
+  "price": "$0.090 per call",
+  "title": "Invoice-to-Pay Dossier (EU) (x402, Tier 1)",
+  "what": "Tier-1 skill, endpoint https://api.xsi-ai.com/v1/invoice-to-pay-dossier-eu, batch: 1 invoice per call (UBL/CII XML max 512 KiB or Factur-X/ZUGFeRD PDF base64 max 512 KiB decoded). Price re-verified live 2026-12-27 free 400->402 exact 90000 micro-USDC. Paid call only with explicit approval + exact cap; see skills/xsi-invoice-to-pay-dossier-eu/SKILL.md and skills/TIER1.md."
+ },
+ {
+  "name": "xsi-product-feed-validator",
+  "price": "$0.029 per call",
+  "title": "Product Feed Validator (x402, Tier 1)",
+  "what": "Tier-1 skill, endpoint https://api.xsi-ai.com/v1/product-feed-validator, batch: up to 5,000 items per call (JSON items, or feed_text CSV/TSV/XML max 2 MiB). Price re-verified live 2026-12-27 free 400->402 exact 29000 micro-USDC. Paid call only with explicit approval + exact cap; see skills/xsi-product-feed-validator/SKILL.md and skills/TIER1.md."
+ },
+ {
+  "name": "xsi-supplier-payment-screen-eu",
+  "price": "$0.009 per call",
+  "title": "Supplier Payment Screen (EU) (x402, Tier 1)",
+  "what": "Tier-1 skill, endpoint https://api.xsi-ai.com/v1/supplier-payment-screen-eu, batch: 1 supplier invoice per call (payment + company required; optional expectedIban, vat, domains, urls). Price re-verified live 2026-12-27 free 400->402 exact 9000 micro-USDC. Paid call only with explicit approval + exact cap; see skills/xsi-supplier-payment-screen-eu/SKILL.md and skills/TIER1.md."
+ },
+ {
+  "name": "xsi-supplier-payment-preflight",
+  "price": "$0.006 per call",
+  "title": "Supplier Payment Preflight (lite) (x402, Tier 1)",
+  "what": "Tier-1 skill, endpoint https://api.xsi-ai.com/v1/supplier-payment-preflight, batch: 1-5 invoice payments per call, one settlement ($0.0012/payment at full batch). Price re-verified live 2026-12-27 free 400->402 exact 6000 micro-USDC. Paid call only with explicit approval + exact cap; see skills/xsi-supplier-payment-preflight/SKILL.md and skills/TIER1.md."
+ },
+ {
+  "name": "xsi-einvoice-diagnostic",
+  "price": "$0.009 per call",
+  "title": "UBL/CII E-Invoice Pre-Check (beta) (x402, Tier 1)",
+  "what": "Tier-1 skill, endpoint https://api.xsi-ai.com/v1/einvoice-diagnostic, batch: 1-3 documents per call via {items:[{xml,profile?}]} ($0.003/document at full batch), each XML max 512 KiB. Price re-verified live 2026-12-27 free 400->402 exact 9000 micro-USDC. Paid call only with explicit approval + exact cap; see skills/xsi-einvoice-diagnostic/SKILL.md and skills/TIER1.md."
+ },
+ {
+  "name": "xsi-prompt-injection-scan",
+  "price": "$0.015 per call",
+  "title": "Prompt-Injection Scanner Batch (x402, Tier 1)",
+  "what": "Tier-1 skill, endpoint https://api.xsi-ai.com/v1/actors/prompt-injection-scanner-batch-20, batch: 1-20 public HTTPS URLs OR 1-20 supplied texts (max 8,000 chars each) per call, one settlement. Price re-verified live 2026-12-27 free 400->402 exact 15000 micro-USDC. Paid call only with explicit approval + exact cap; see skills/xsi-prompt-injection-scan/SKILL.md and skills/TIER1.md."
+ },
+ {
+  "name": "xsi-export-qa-batch",
+  "price": "$0.015 per call",
+  "title": "Export-QA Batch (x402, Tier 1)",
+  "what": "Tier-1 skill, endpoint https://api.xsi-ai.com/v1/export-qa-batch, batch: 1-10 export-QA preset jobs, up to 100 user-supplied records total per call, one settlement. Price re-verified live 2026-12-27 free 400->402 exact 15000 micro-USDC. Paid call only with explicit approval + exact cap; see skills/xsi-export-qa-batch/SKILL.md and skills/TIER1.md."
+ },
+ {
+  "name": "xsi-mcp-server-trust",
+  "price": "$0.010 per call",
+  "title": "MCP Server Trust Dossier (x402, Tier 1)",
+  "what": "Tier-1 skill, endpoint https://api.xsi-ai.com/v1/mcp-server-trust-dossier, batch: 1 remote MCP server per call (public https URL or official-registry serverName). Price re-verified live 2026-12-27 free 400->402 exact 10000 micro-USDC. Paid call only with explicit approval + exact cap; see skills/xsi-mcp-server-trust/SKILL.md and skills/TIER1.md."
+ },
+ {
+  "name": "xsi-agent-action-guard",
+  "price": "$0.010 per call",
+  "title": "Agent Action Guard (x402, Tier 1)",
+  "what": "Tier-1 skill, endpoint https://api.xsi-ai.com/v1/agent-action-guard, batch: 1 planned action, or batch of 1-10 actions per call ($0.001/action at full batch); total args max 48 KiB. Price re-verified live 2026-12-27 free 400->402 exact 10000 micro-USDC. Paid call only with explicit approval + exact cap; see skills/xsi-agent-action-guard/SKILL.md and skills/TIER1.md."
+ },
+ {
+  "name": "xsi-eu-vat-verify",
+  "price": "$0.006 per call",
+  "title": "EU VAT Validation (VIES) (x402, Tier 1)",
+  "what": "Tier-1 skill, endpoint https://api.xsi-ai.com/v1/eu-vat-verify, batch: 1-10 VAT numbers per call, one settlement ($0.0006 each at 10). Price re-verified live 2026-12-27 free 400->402 exact 6000 micro-USDC. Paid call only with explicit approval + exact cap; see skills/xsi-eu-vat-verify/SKILL.md and skills/TIER1.md."
+ },
+ {
+  "name": "xsi-domain-rdap",
+  "price": "$0.006 per call",
+  "title": "Domain RDAP Lookup (x402, Tier 1)",
+  "what": "Tier-1 skill, endpoint https://api.xsi-ai.com/v1/domain-rdap, batch: 1-6 unique bare domains per call, one settlement. Price re-verified live 2026-12-27 free 400->402 exact 6000 micro-USDC. Paid call only with explicit approval + exact cap; see skills/xsi-domain-rdap/SKILL.md and skills/TIER1.md."
+ },
+ {
+  "name": "xsi-url-safety-preflight",
+  "price": "$0.006 per call",
+  "title": "URL Safety & Phishing Check (x402, Tier 1)",
+  "what": "Tier-1 skill, endpoint https://api.xsi-ai.com/v1/url-safety-preflight, batch: 1-5 public http(s) URLs per call, one settlement ($0.0012/URL at 5). Price re-verified live 2026-12-27 free 400->402 exact 6000 micro-USDC. Paid call only with explicit approval + exact cap; see skills/xsi-url-safety-preflight/SKILL.md and skills/TIER1.md."
+ },
+ {
+  "name": "xsi-company-verify-fr-eu",
+  "price": "$0.006 per call",
+  "title": "Company Verify FR/EU + Sanctions (x402, Tier 1)",
+  "what": "Tier-1 skill, endpoint https://api.xsi-ai.com/v1/company-verify-fr-eu, batch: 1 company per call by SIREN/SIRET, LEI or exact name (batch items form also accepted \u2014 see free 400 schema). Price re-verified live 2026-12-27 free 400->402 exact 6000 micro-USDC. Paid call only with explicit approval + exact cap; see skills/xsi-company-verify-fr-eu/SKILL.md and skills/TIER1.md."
+ },
+ {
+  "name": "xsi-token-safety-base",
+  "price": "$0.006 per call",
+  "title": "Base Token Safety Facts (x402, Tier 1)",
+  "what": "Tier-1 skill, endpoint https://api.xsi-ai.com/v1/token-safety-base, batch: 1 token address, or batch of 1-3 addresses per call, one settlement. Price re-verified live 2026-12-27 free 400->402 exact 6000 micro-USDC. Paid call only with explicit approval + exact cap; see skills/xsi-token-safety-base/SKILL.md and skills/TIER1.md."
+ },
+ {
+  "name": "xsi-agent-readiness-audit",
+  "price": "$0.008 per call",
+  "title": "AI Agent Readiness Audit Batch (x402, Tier 1)",
+  "what": "Tier-1 skill, endpoint https://api.xsi-ai.com/v1/agent-readiness-batch-10, batch: 1-10 public URLs per call, one settlement ($0.0008/URL at 10). Price re-verified live 2026-12-27 free 400->402 exact 8000 micro-USDC. Paid call only with explicit approval + exact cap; see skills/xsi-agent-readiness-audit/SKILL.md and skills/TIER1.md."
+ },
+ {
   "name": "invoice-to-pay-dossier-eu",
-  "price": "$0.09 per call",
+  "price": "$0.090 per call (superseded, use xsi-invoice-to-pay-dossier-eu)",
   "title": "Invoice-to-Pay Dossier (EU) (x402)",
-  "what": "Invoice-to-pay dossier (EU), one settlement: advisory allow/review/block before paying 1 buyer-supplied UBL/CII e-invoice XML (max 512 KiB) - extraction + 64-rule (incl. BT-151) beta diagnostic + company/sanctions (EU FSF + OFAC + UK Sanctions List entity names; UN unknown) + VIES + XML-to-payment cross-checks (expectedIban mismatch = block). Not KYB, not onboarding, not a payment authorization, not an official EN 16931/Peppol validator. Malformed XML rejected free (400). Price check 2026-12-21: Apivend invoice-preflight was $0.25 (402 re-read); XSI $0.09 priced lower for a narrower scope (64-rule beta incl. BT-151, not official Schematron; no PDF Factur-X; UK Sanctions List entity names screened since 2026-12-21) - not like-for-like."
+  "what": "SUPERSEDED 2026-12-27 by xsi-invoice-to-pay-dossier-eu. Invoice-to-pay dossier (EU), one settlement: advisory allow/review/block before paying 1 buyer-supplied UBL/CII e-invoice XML (max 512 KiB) - extraction + 64-rule (incl. BT-151) beta diagnostic + company/sanctions (EU FSF + OFAC + UK Sanctions List entity names; UN unknown) + VIES + XML-to-payment cross-checks (expectedIban mismatch = block). Not KYB, not onboarding, not a payment authorization, not an official EN 16931/Peppol validator. Malformed XML rejected free (400). Price check 2026-12-21: Apivend invoice-preflight was $0.25 (402 re-read); XSI $0.09 priced lower for a narrower scope (64-rule beta incl. BT-151, not official Schematron; no PDF Factur-X; UK Sanctions List entity names screened since 2026-12-21) - not like-for-like."
  },
  {
   "name": "supplier-payment-screen-eu",
-  "price": "$0.059 per call",
+  "price": "$0.009 per call (superseded, use xsi-supplier-payment-screen-eu)",
   "title": "Supplier Payment Screen (EU) (x402)",
-  "what": "One-call pre-payment screen for 1 supplier invoice: required payment (IBAN format/mod-97 masked, duplicate/anomaly vs buyer-supplied history) + company (FR/EU registry/LEI, EU FSF + OFAC + UK Sanctions List sanctions); optional vat/domains/urls; advisory allow/review/block (allow only with trusted expectedIban match or buyer-supplied history; neither = review; expectedIban mismatch = block; IBAN EU27+GB/CH/NO); not KYB, not onboarding/AML compliance, not a payment authorization; unknowns: UN sanctions, IBAN account holder, directors/UBO, PEP sanctions, FR national freezes, invoice authenticity"
+  "what": "SUPERSEDED 2026-12-27 by xsi-supplier-payment-screen-eu. One-call pre-payment screen for 1 supplier invoice: required payment (IBAN format/mod-97 masked, duplicate/anomaly vs buyer-supplied history) + company (FR/EU registry/LEI, EU FSF + OFAC + UK Sanctions List sanctions); optional vat/domains/urls; advisory allow/review/block (allow only with trusted expectedIban match or buyer-supplied history; neither = review; expectedIban mismatch = block; IBAN EU27+GB/CH/NO); not KYB, not onboarding/AML compliance, not a payment authorization; unknowns: UN sanctions, IBAN account holder, directors/UBO, PEP sanctions, FR national freezes, invoice authenticity"
  },
  {
   "name": "supplier-payment-preflight",
-  "price": "$0.009 per call",
+  "price": "$0.006 per call (superseded, use xsi-supplier-payment-preflight)",
   "title": "Supplier Payment Preflight (x402)",
-  "what": "Preflight 1 supplier invoice payment: IBAN format/mod-97 checksum (masked in output), optional RF reference checksum, duplicate fingerprint vs buyer-supplied history (max 500), amount anomaly, due-date age; allow/review/block with named reasons. Limits: format/duplicate/anomaly only; no bank or account-holder verification, no company or sanctions check; not a payment authorization; allow only with expected_iban match or clean supplied history (neither = review); IBAN masked, never re-emitted in full"
+  "what": "SUPERSEDED 2026-12-27 by xsi-supplier-payment-preflight. Preflight 1 supplier invoice payment: IBAN format/mod-97 checksum (masked in output), optional RF reference checksum, duplicate fingerprint vs buyer-supplied history (max 500), amount anomaly, due-date age; allow/review/block with named reasons. Limits: format/duplicate/anomaly only; no bank or account-holder verification, no company or sanctions check; not a payment authorization; allow only with expected_iban match or clean supplied history (neither = review); IBAN masked, never re-emitted in full"
  },
  {
   "name": "product-feed-validator",
-  "price": "$0.03 per call",
+  "price": "$0.029 per call (superseded, use xsi-product-feed-validator)",
   "title": "Product Feed Validator (x402)",
-  "what": "Validate up to 5,000 buyer-supplied feed items in one settlement: duplicate/missing ids, price/sale_price, currency, availability/condition, HTTPS links, GTIN checksum, brand+MPN, variants, shipping/returns; ready/block verdict, score, per-item errors, safe proposed fixes. Landing-page agreement and channel approval are not checked"
+  "what": "SUPERSEDED 2026-12-27 by xsi-product-feed-validator. Validate up to 5,000 buyer-supplied feed items in one settlement: duplicate/missing ids, price/sale_price, currency, availability/condition, HTTPS links, GTIN checksum, brand+MPN, variants, shipping/returns; ready/block verdict, score, per-item errors, safe proposed fixes. Landing-page agreement and channel approval are not checked"
  },
  {
   "name": "token-safety-base",
-  "price": "$0.006 per call",
+  "price": "$0.006 per call (superseded, use xsi-token-safety-base)",
   "title": "Base Token Safety Facts (x402)",
-  "what": "Verifiable Base token contract facts for 1 address: pinned-block bytecode/implementation hashes, ERC-20 metadata and selector presence, owner share of supply, proxy detection, privileged selectors, flags and explicit unknowns with evidence hash. Facts only, not a trading signal or safety guarantee; honeypot/liquidity/holders/source not measured; public RPC, no SLA; EOA = unknown (INSUFFICIENT_DATA); failed RPC execution not settled; Ed25519 proof + replay"
+  "what": "SUPERSEDED 2026-12-27 by xsi-token-safety-base. Verifiable Base token contract facts for 1 address: pinned-block bytecode/implementation hashes, ERC-20 metadata and selector presence, owner share of supply, proxy detection, privileged selectors, flags and explicit unknowns with evidence hash. Facts only, not a trading signal or safety guarantee; honeypot/liquidity/holders/source not measured; public RPC, no SLA; EOA = unknown (INSUFFICIENT_DATA); failed RPC execution not settled; Ed25519 proof + replay"
  },
  {
   "name": "einvoice-diagnostic",
-  "price": "$0.02 per call",
+  "price": "$0.009 per call (superseded, use xsi-einvoice-diagnostic)",
   "title": "UBL/CII E-Invoice Pre-Check, Beta (x402)",
-  "what": "Beta pre-check of 1 UBL/CII e-invoice XML (max 512 KiB): findings with rule/severity/XPath/correction, ordered repair_plan, 64-rule (incl. BT-151) EN 16931 subset plus XRechnung BR-DE, explicit rules_not_evaluated. Not official, not full EN 16931/XRechnung/Peppol/Factur-X validation; malformed/DOCTYPE/non-invoice XML in a valid envelope is charged"
+  "what": "SUPERSEDED 2026-12-27 by xsi-einvoice-diagnostic. Beta pre-check of 1 UBL/CII e-invoice XML (max 512 KiB): findings with rule/severity/XPath/correction, ordered repair_plan, 64-rule (incl. BT-151) EN 16931 subset plus XRechnung BR-DE, explicit rules_not_evaluated. Not official, not full EN 16931/XRechnung/Peppol/Factur-X validation; malformed/DOCTYPE/non-invoice XML in a valid envelope is charged"
  },
  {
   "name": "agent-readiness-audit",
