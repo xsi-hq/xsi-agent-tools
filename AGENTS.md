@@ -102,9 +102,9 @@ Higher-ticket routes:
 Featured routes (6, Jobs first):
 
 - `POST https://api.xsi-ai.com/v1/actors/ats-jobs-api` —
-  0.009 USDC/call. Career-site jobs search: 395,000+ open jobs across
-  17,200+ active career sites (Greenhouse, Ashby, Personio, Teamtailor,
-  Recruitee, Lever, Pinpoint; JazzHR/Breezy pilots; counted 2026-12-26),
+  0.009 USDC/call. Career-site jobs search: 413,000+ open jobs across
+  18,000+ active career sites (Greenhouse, Ashby, Personio, Teamtailor,
+  Recruitee, Lever, Pinpoint; JazzHR/Breezy pilots; counted 2026-12-27),
   no company list needed. Free sample 10 jobs:
   https://jobs-index.xsi-ai.com/free-search?q=engineer&country=BE ·
   full search + only-new alerts on Apify: https://apify.com/xsi/ats-jobs-api

@@ -1,6 +1,6 @@
 ---
 name: ats-jobs-api
-description: "Search 395,000+ open jobs across 17,200+ company career sites (Greenhouse, Ashby, Personio, Teamtailor, Recruitee, Lever, Pinpoint; JazzHR/Breezy pilots, counted 26 Dec 2026) in one JSON schema: title, company, department, locations, remote flag, employment type, salary range when published, posting date, job and apply links, Markdown description. No company list needed; keyword/country/location/salary filters and an only-new monitoring mode (already-seen jobs free). Strong Europe coverage. Use when an agent needs current job openings or only-new job alerts. Paid on Apify, $1.50 per 1,000 jobs returned on the Free plan until 9 Jan 2027; does not require a Base USDC wallet."
+description: "Search 413,000+ open jobs across 18,000+ company career sites (Greenhouse, Ashby, Personio, Teamtailor, Recruitee, Lever, Pinpoint; JazzHR/Breezy pilots, counted 27 Dec 2026) in one JSON schema: title, company, department, locations, remote flag, employment type, salary range when published, posting date, job and apply links, Markdown description. No company list needed; keyword/country/location/salary filters and an only-new monitoring mode (already-seen jobs free). Strong Europe coverage. Use when an agent needs current job openings or only-new job alerts. Paid on Apify, $1.50 per 1,000 jobs returned on the Free plan until 9 Jan 2027; does not require a Base USDC wallet."
 license: MIT
 compatibility: Needs the Apify MCP server (https://mcp.apify.com) or the Apify API, and an Apify account (runs are paid per result on Apify).
 metadata:
@@ -18,7 +18,7 @@ Paid on Apify, pay per result. It does not require a Base USDC wallet: the run i
 billed to the Apify account that runs it. Free 10-job sample, no payment:
 https://jobs-index.xsi-ai.com/free-search?q=data%20analyst
 
-Index counted 26 Dec 2026: 395,000+ open jobs across 17,200+ active career sites
+Index counted 27 Dec 2026: 413,000+ open jobs across 18,000+ active career sites
 (Greenhouse, Ashby, Personio, Teamtailor, Recruitee, Lever, Pinpoint; JazzHR and
 Breezy pilots). Partial index, growing daily: absence of a job does not prove it
 does not exist.
