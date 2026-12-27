@@ -116,7 +116,7 @@
   "notes": [
    "Replace YOUR_APIFY_TOKEN with your Apify token; never share an export containing it.",
    "Default example: data analyst jobs in Germany (DE), in Europe. No company list needed: edit keywords/countries in module 1 for other countries, or remove countries to search everywhere. First run maxJobs 20 = at most $0.03 on Apify Free plan ($1.50/1,000 jobs returned; filtered-out and already-seen jobs free).",
-   "Index measured 26 Dec 2026: at least 17,200 active career sites, 395,000 open jobs counted 26 Dec 2026 (partial index, growing daily). Platforms: Greenhouse, Ashby, Personio, Teamtailor, Recruitee, Lever + more.",
+   "Index measured 27 Dec 2026: at least 18,000 active career sites, 413,000 open jobs counted 27 Dec 2026 (partial index, growing daily). Platforms: Greenhouse, Ashby, Personio, Teamtailor, Recruitee, Lever + more.",
    "One stateStore per scenario. First only-new run returns current matching stock capped by maxJobs; later runs return only new postings.",
    "Connect your own Google account and pick spreadsheet/sheet after import.",
    "Limits: some postings lack postedAt, country or description when the source does not publish them; country filters only match jobs with a known country. Partial index: absence of a job does not prove it does not exist."
