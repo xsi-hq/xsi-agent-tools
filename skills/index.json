@@ -57,7 +57,7 @@
   "name": "ats-jobs-api",
   "price": "$0.0015 per `job` (FREE plan, $1.50/1,000 until 2027-01-09, paid on Apify)",
   "title": "Career Site Jobs API",
-  "what": "Search 395,000+ open jobs across 17,200+ career sites (Greenhouse, Ashby, Personio, Teamtailor, Recruitee, Lever, Pinpoint; counted 2026-12-26), no company list needed, only-new alerts. Paid on Apify, pay per result; does not require a Base USDC wallet."
+  "what": "Search 413,000+ open jobs across 18,000+ career sites (Greenhouse, Ashby, Personio, Teamtailor, Recruitee, Lever, Pinpoint; counted 2026-12-27), no company list needed, only-new alerts. Paid on Apify, pay per result; does not require a Base USDC wallet."
  },
  {
   "name": "tech-stack-detector",

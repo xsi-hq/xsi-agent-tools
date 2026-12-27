@@ -1,20 +1,20 @@
 # XSI-Ai Agent Tools
 
-> x402 pay-per-call APIs for agents: live catalogue (count and exact prices: https://api.xsi-ai.com/healthz and https://api.xsi-ai.com/llms.txt prevail; exact HTTP 402 quote prevails over this page) — distinct products + 755 preset configurations, USDC on Base, no account/API key. Featured 5: company verify by name — no SIREN needed 0.006, Hacker News 0.006, URL safety 0.0045, EU VAT 0.006, domain RDAP 0.006 USDC/call. Discovery: https://xsi-ai.com/llms.txt · OpenAPI index https://api.xsi-ai.com/openapi.json (45,174 bytes at live verification on 2026-12-21) with per-group specs, all HTTP 200 on 2026-12-21: https://api.xsi-ai.com/openapi.json?group=compliance (13 products) · https://api.xsi-ai.com/openapi.json?group=security (33) · https://api.xsi-ai.com/openapi.json?group=agents (21) · https://api.xsi-ai.com/openapi.json?group=content (14) · https://api.xsi-ai.com/openapi.json?group=enrichment (19) · https://api.xsi-ai.com/openapi.json?group=presets (755 presets) · https://api.xsi-ai.com/openapi.json?group=featured (5) · https://api.xsi-ai.com/openapi.json?group=priority (41) · https://api.xsi-ai.com/openapi.json?group=all (full live spec; prefer per-group specs). Priority shortcut: https://api.xsi-ai.com/openapi-priority.json · MCP https://api.xsi-ai.com/mcp (8 read-only tools: `list_xsi_tools` (`group=all` returns all live products (total from live MCP/healthz), page/cursor pagination), 5 family tools (compliance 13, security 33, agents 21, content 14, enrichment 19; live total prevails), a presets tool (755 preset configurations) and `estimate_xsi_cost`; no MCP tool executes a product or takes payment) · Ed25519 verify https://api.xsi-ai.com/v1/verify-proof. Structurally invalid input HTTP 400 free (except malformed/DOCTYPE/non-invoice e-invoice XML in a valid envelope: charged rejected diagnostic; invalid envelope/oversize free); unpaid valid POST HTTP 402 exact amount.
+> x402 pay-per-call APIs for agents: 1617 routes = 862 distinct products + 755 preset configurations (live count at https://api.xsi-ai.com/healthz prevails; exact HTTP 402 quote prevails over this page), USDC on Base, no account/API key. Featured 6 (Jobs first): Career Site Jobs API 0.009 — search 413,000+ open jobs across 18,000+ active career sites counted 2026-12-27, no company list needed, free sample https://jobs-index.xsi-ai.com/free-search?q=engineer&country=BE, Apify $1.50/1,000 jobs returned; invoice-to-pay dossier EU 0.090; product-feed validator 0.029; supplier payment screen EU 0.009; supplier payment preflight 0.006; e-invoice diagnostic (beta, not official EN 16931/Peppol) 0.009 USDC/call. Compact discovery: https://api.xsi-ai.com/llms.txt?compact=1 · featured compact https://api.xsi-ai.com/featured?compact=1 · OpenAPI https://api.xsi-ai.com/openapi.json?group=featured (6) · group=priority (19) · MCP https://api.xsi-ai.com/mcp (4 read-only tools: list_xsi_tools, get_xsi_tool, estimate_xsi_cost, prepare_xsi_call; MCP holds no wallet and never pays) · Ed25519 verify https://api.xsi-ai.com/v1/verify-proof. Invalid input HTTP 400 free; unpaid valid POST HTTP 402 exact amount; select the eip155:8453 accept, cap spend at its amount; Idempotency-Key 32-128 chars.
 
 ## Paused, not sold (HTTP 503 — do not send payment)
 
 - Google Ads Transparency and ad-signals: paused for source-rights review.
 - AI visibility and the other 4 BYOK routes: paused pending remediation.
 
-## Featured x402 (live)
+## Featured x402 (live, Jobs first)
 
-- [Company Verify FR/EU + Sanctions](https://api.xsi-ai.com/v1/company-verify-fr-eu): verify a French/EU counterparty by company name — no SIREN needed (EU FSF + OFAC + UK Sanctions List entity names; UN unknown, not checked). 0.006 USDC/call. Example: {"name":"DANONE"}
-- [Hacker News for Agents](https://api.xsi-ai.com/v1/actors/hacker-news-for-agents): 0.006 USDC/call.
-- [URL Safety Preflight](https://api.xsi-ai.com/v1/url-safety-preflight): 0.006 USDC/call.
-- [EU VAT Verify](https://api.xsi-ai.com/v1/eu-vat-verify): 0.006 USDC/call.
-- [Domain RDAP](https://api.xsi-ai.com/v1/domain-rdap): 0.006 USDC/call.
-
+- [Career Site Jobs API](https://api.xsi-ai.com/v1/actors/ats-jobs-api): search 413,000+ open jobs across 18,000+ active career sites counted 2026-12-27 (partial index), no company list needed. 0.009 USDC/call. Example: {"input":{"keywords":["engineer"],"countries":["BE"],"maxJobs":20}}
+- [Invoice-to-Pay Dossier EU](https://api.xsi-ai.com/v1/invoice-to-pay-dossier-eu): 0.090 USDC/call.
+- [Product Feed Validator](https://api.xsi-ai.com/v1/product-feed-validator): 0.029 USDC/call.
+- [Supplier Payment Screen EU](https://api.xsi-ai.com/v1/supplier-payment-screen-eu): 0.009 USDC/call.
+- [Supplier Payment Preflight](https://api.xsi-ai.com/v1/supplier-payment-preflight): 0.006 USDC/call.
+- [E-Invoice Diagnostic](https://api.xsi-ai.com/v1/einvoice-diagnostic): beta, not official EN 16931/Peppol/KoSIT. 0.009 USDC/call.
 
 ## Higher-ticket x402 (live, not featured)
 
