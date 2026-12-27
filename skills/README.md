@@ -1,7 +1,10 @@
 # xsi Agent Skills — Tier 1 pack (2026-12-27, Jobs first)
 
-16 Tier-1 x402 primitives, prices re-verified live 2026-12-27 free
-400→402 (16/16 exact, no payment): install with
+11 Tier-1 x402 primitives, prices re-verified live 2026-12-27 free
+400→402 (11/11 exact, no payment). Removed from the façade 2026-12-27:
+eu-vat-verify + url-safety-preflight (deleted, HTTP 410), e-invoice
+diagnostic, prompt-injection scan, agent-action guard (free/cheaper
+alternatives; routes long-tail, unpromoted): install with
 `npx skills add xsi-hq/xsi-agent-tools --skill <name>` (e.g.
 `xsi-ats-jobs-search`, $0.009/call). Full table, routing, recipes and
 limits: [TIER1.md](TIER1.md) · machine index: [tier1-index.json](tier1-index.json).
@@ -10,15 +13,16 @@ Visible honest instructions only: no hidden instruction, no
 total budget, STOP if the live 402 differs. Six older x402 skills below
 (invoice-to-pay-dossier-eu, supplier-payment-screen-eu,
 supplier-payment-preflight, product-feed-validator, token-safety-base,
-einvoice-diagnostic) are SUPERSEDED by their `xsi-*` Tier-1 replacements
-in this same release; Apify-channel skills (e.g. ats-jobs-api
+token-safety-base) are SUPERSEDED by their `xsi-*` Tier-1 replacements
+in this same release; einvoice-diagnostic is long-tail only (not Tier-1,
+free official validators first for format); Apify-channel skills (e.g. ats-jobs-api
 $1.50/1,000 until 2027-01-09) remain as listed.
 
 ---
 
 # xsi Agent Skills
 
-[Agent Skills](https://agentskills.io/specification) for xsi tools, updated 2026-12-27. New calls are sold via x402 pay-per-call APIs (USDC on Base, no account or API key): 1,617 routes = 862 products + 755 export-QA presets (presets are not products). Discovery: https://xsi-ai.com/llms.txt · https://api.xsi-ai.com/openapi-priority.json · MCP https://api.xsi-ai.com/mcp. Structurally invalid input is rejected free (HTTP 400), except malformed/DOCTYPE/non-invoice e-invoice XML in a valid envelope, which returns a charged rejected diagnostic (invalid envelope/oversize is free); an unpaid valid POST returns HTTP 402 with the exact amount.
+[Agent Skills](https://agentskills.io/specification) for xsi tools, updated 2026-12-27. New calls are sold via x402 pay-per-call APIs (USDC on Base, no account or API key): 1,615 routes = 860 products + 755 export-QA presets (presets are not products). Discovery: https://xsi-ai.com/llms.txt · https://api.xsi-ai.com/openapi-priority.json · MCP https://api.xsi-ai.com/mcp. Structurally invalid input is rejected free (HTTP 400), except malformed/DOCTYPE/non-invoice e-invoice XML in a valid envelope, which returns a charged rejected diagnostic (invalid envelope/oversize is free); an unpaid valid POST returns HTTP 402 with the exact amount.
 
 ## Paused, not sold (HTTP 503 — do not send payment)
 
@@ -41,7 +45,7 @@ Prices read live on 2026-12-20/21; always re-read the HTTP 402 amount before pay
 | [supplier-payment-preflight](supplier-payment-preflight/SKILL.md) | `POST https://api.xsi-ai.com/v1/supplier-payment-preflight` | Preflight 1 supplier invoice payment: IBAN format/mod-97 checksum (masked in output), optional RF reference checksum, duplicate fingerprint vs buyer-supplied history (max 500), amount anomaly, due-date age; allow/review/block with named reasons. Limits: format/duplicate/anomaly only; no bank or account-holder verification, no company or sanctions check; not a payment authorization; allow only with expected_iban match or clean supplied history (neither = review); IBAN masked, never re-emitted in full | $0.009 per call |
 | [product-feed-validator](product-feed-validator/SKILL.md) | `POST https://api.xsi-ai.com/v1/product-feed-validator` | Validate up to 5,000 buyer-supplied JSON feed items (body max 2 MiB) in one settlement: duplicate/missing ids, title/description (description required), price/sale_price + dates, strict ISO 4217 currency, availability/condition, HTTPS links, strict GTIN, brand/identifiers, variants, shipping/returns; ready/block verdict, score (warnings count), per-item errors/warnings with suggestions (max 500 detailed), safe proposed fixes. JSON only, no feed_text/feed_url; ready != channel approval; landing-page price/stock not checked; not a Google/Merchant Center validator | $0.03 per call |
 | [token-safety-base](token-safety-base/SKILL.md) | `POST https://api.xsi-ai.com/v1/token-safety-base` | Verifiable Base token contract facts for 1 address: pinned-block bytecode/implementation hashes, ERC-20 metadata and selector presence, owner share of supply, proxy detection, privileged selectors, flags and explicit unknowns with evidence hash. Facts only, not a trading signal or safety guarantee; honeypot/liquidity/holders/source not measured; public RPC, no SLA; EOA = unknown (INSUFFICIENT_DATA); failed RPC execution not settled | $0.006 per call |
-| [einvoice-diagnostic](einvoice-diagnostic/SKILL.md) | `POST https://api.xsi-ai.com/v1/einvoice-diagnostic` | Beta pre-check of 1 UBL/CII e-invoice XML (max 512 KiB): findings with rule/severity/XPath/correction, ordered repair_plan, 64-rule (incl. BT-151) EN 16931 subset plus XRechnung BR-DE, explicit rules_not_evaluated. Not official, not full EN 16931/XRechnung/Peppol/Factur-X validation; malformed/DOCTYPE/non-invoice XML in a valid envelope is charged | $0.009 per call (superseded skill, use xsi-einvoice-diagnostic) |
+| [einvoice-diagnostic](einvoice-diagnostic/SKILL.md) | `POST https://api.xsi-ai.com/v1/einvoice-diagnostic` | Beta pre-check of 1 UBL/CII e-invoice XML (max 512 KiB): findings with rule/severity/XPath/correction, ordered repair_plan, 64-rule (incl. BT-151) EN 16931 subset plus XRechnung BR-DE, explicit rules_not_evaluated. Not official, not full EN 16931/XRechnung/Peppol/Factur-X validation; malformed/DOCTYPE/non-invoice XML in a valid envelope is charged | $0.009 per call (long-tail, not Tier-1) |
 
 ## Live skill kept for reference
 

@@ -30,18 +30,6 @@
   "what": "Tier-1 skill, endpoint https://api.xsi-ai.com/v1/supplier-payment-preflight, batch: 1-5 invoice payments per call, one settlement ($0.0012/payment at full batch). Price re-verified live 2026-12-27 free 400->402 exact 6000 micro-USDC. Paid call only with explicit approval + exact cap; see skills/xsi-supplier-payment-preflight/SKILL.md and skills/TIER1.md."
  },
  {
-  "name": "xsi-einvoice-diagnostic",
-  "price": "$0.009 per call",
-  "title": "UBL/CII E-Invoice Pre-Check (beta) (x402, Tier 1)",
-  "what": "Tier-1 skill, endpoint https://api.xsi-ai.com/v1/einvoice-diagnostic, batch: 1-3 documents per call via {items:[{xml,profile?}]} ($0.003/document at full batch), each XML max 512 KiB. Price re-verified live 2026-12-27 free 400->402 exact 9000 micro-USDC. Paid call only with explicit approval + exact cap; see skills/xsi-einvoice-diagnostic/SKILL.md and skills/TIER1.md."
- },
- {
-  "name": "xsi-prompt-injection-scan",
-  "price": "$0.015 per call",
-  "title": "Prompt-Injection Scanner Batch (x402, Tier 1)",
-  "what": "Tier-1 skill, endpoint https://api.xsi-ai.com/v1/actors/prompt-injection-scanner-batch-20, batch: 1-20 public HTTPS URLs OR 1-20 supplied texts (max 8,000 chars each) per call, one settlement. Price re-verified live 2026-12-27 free 400->402 exact 15000 micro-USDC. Paid call only with explicit approval + exact cap; see skills/xsi-prompt-injection-scan/SKILL.md and skills/TIER1.md."
- },
- {
   "name": "xsi-export-qa-batch",
   "price": "$0.015 per call",
   "title": "Export-QA Batch (x402, Tier 1)",
@@ -54,34 +42,16 @@
   "what": "Tier-1 skill, endpoint https://api.xsi-ai.com/v1/mcp-server-trust-dossier, batch: 1 remote MCP server per call (public https URL or official-registry serverName). Price re-verified live 2026-12-27 free 400->402 exact 10000 micro-USDC. Paid call only with explicit approval + exact cap; see skills/xsi-mcp-server-trust/SKILL.md and skills/TIER1.md."
  },
  {
-  "name": "xsi-agent-action-guard",
-  "price": "$0.010 per call",
-  "title": "Agent Action Guard (x402, Tier 1)",
-  "what": "Tier-1 skill, endpoint https://api.xsi-ai.com/v1/agent-action-guard, batch: 1 planned action, or batch of 1-10 actions per call ($0.001/action at full batch); total args max 48 KiB. Price re-verified live 2026-12-27 free 400->402 exact 10000 micro-USDC. Paid call only with explicit approval + exact cap; see skills/xsi-agent-action-guard/SKILL.md and skills/TIER1.md."
- },
- {
-  "name": "xsi-eu-vat-verify",
-  "price": "$0.006 per call",
-  "title": "EU VAT Validation (VIES) (x402, Tier 1)",
-  "what": "Tier-1 skill, endpoint https://api.xsi-ai.com/v1/eu-vat-verify, batch: 1-10 VAT numbers per call, one settlement ($0.0006 each at 10). Price re-verified live 2026-12-27 free 400->402 exact 6000 micro-USDC. Paid call only with explicit approval + exact cap; see skills/xsi-eu-vat-verify/SKILL.md and skills/TIER1.md."
- },
- {
   "name": "xsi-domain-rdap",
   "price": "$0.006 per call",
   "title": "Domain RDAP Lookup (x402, Tier 1)",
   "what": "Tier-1 skill, endpoint https://api.xsi-ai.com/v1/domain-rdap, batch: 1-6 unique bare domains per call, one settlement. Price re-verified live 2026-12-27 free 400->402 exact 6000 micro-USDC. Paid call only with explicit approval + exact cap; see skills/xsi-domain-rdap/SKILL.md and skills/TIER1.md."
  },
  {
-  "name": "xsi-url-safety-preflight",
-  "price": "$0.006 per call",
-  "title": "URL Safety & Phishing Check (x402, Tier 1)",
-  "what": "Tier-1 skill, endpoint https://api.xsi-ai.com/v1/url-safety-preflight, batch: 1-5 public http(s) URLs per call, one settlement ($0.0012/URL at 5). Price re-verified live 2026-12-27 free 400->402 exact 6000 micro-USDC. Paid call only with explicit approval + exact cap; see skills/xsi-url-safety-preflight/SKILL.md and skills/TIER1.md."
- },
- {
   "name": "xsi-company-verify-fr-eu",
   "price": "$0.006 per call",
   "title": "Company Verify FR/EU + Sanctions (x402, Tier 1)",
-  "what": "Tier-1 skill, endpoint https://api.xsi-ai.com/v1/company-verify-fr-eu, batch: 1 company per call by SIREN/SIRET, LEI or exact name (batch items form also accepted \u2014 see free 400 schema). Price re-verified live 2026-12-27 free 400->402 exact 6000 micro-USDC. Paid call only with explicit approval + exact cap; see skills/xsi-company-verify-fr-eu/SKILL.md and skills/TIER1.md."
+  "what": "Tier-1 skill, endpoint https://api.xsi-ai.com/v1/company-verify-fr-eu, batch: 1 company per call by SIREN/SIRET, LEI or exact name (batch items form also accepted — see free 400 schema). Price re-verified live 2026-12-27 free 400->402 exact 6000 micro-USDC. Paid call only with explicit approval + exact cap; see skills/xsi-company-verify-fr-eu/SKILL.md and skills/TIER1.md."
  },
  {
   "name": "xsi-token-safety-base",
@@ -127,9 +97,9 @@
  },
  {
   "name": "einvoice-diagnostic",
-  "price": "$0.009 per call (superseded, use xsi-einvoice-diagnostic)",
+  "price": "$0.009 per call (long-tail, not Tier-1; free official validators first for format)",
   "title": "UBL/CII E-Invoice Pre-Check, Beta (x402)",
-  "what": "SUPERSEDED 2026-12-27 by xsi-einvoice-diagnostic. Beta pre-check of 1 UBL/CII e-invoice XML (max 512 KiB): findings with rule/severity/XPath/correction, ordered repair_plan, 64-rule (incl. BT-151) EN 16931 subset plus XRechnung BR-DE, explicit rules_not_evaluated. Not official, not full EN 16931/XRechnung/Peppol/Factur-X validation; malformed/DOCTYPE/non-invoice XML in a valid envelope is charged"
+  "what": "LONG-TAIL 2026-12-27, removed from Tier-1 façade. Beta pre-check of 1 UBL/CII e-invoice XML (max 512 KiB): findings with rule/severity/XPath/correction, ordered repair_plan, 64-rule (incl. BT-151) EN 16931 subset plus XRechnung BR-DE, explicit rules_not_evaluated. Not official, not full EN 16931/XRechnung/Peppol/Factur-X validation; malformed/DOCTYPE/non-invoice XML in a valid envelope is charged"
  },
  {
   "name": "agent-readiness-audit",

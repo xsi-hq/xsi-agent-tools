@@ -2,8 +2,8 @@
  "pack": "xsi-tier1-agent-skills",
  "version": "1.0.0",
  "status": "Published in xsi-hq/xsi-agent-tools skills/ (branch PR, merge = live)",
- "pricingChecked": "2026-12-27 Europe/Brussels (re-verified free 400->402, 16/16 exact, no payment)",
- "apiVersion": "0.24.1013",
+ "pricingChecked": "2026-12-27 Europe/Brussels (re-verified free 400->402, 11/11 exact, no payment; facade corrected after deletions)",
+ "apiVersion": "0.24.1016",
  "network": "eip155:8453",
  "payTo": "0xe6b3a8a917223549a4AD858a63318779ED41DfC8",
  "skills": [
@@ -30,8 +30,8 @@
    "amountMicroUsdc": 90000,
    "batch": "1 invoice per call (UBL/CII XML max 512 KiB or Factur-X/ZUGFeRD PDF base64 max 512 KiB decoded)",
    "path": "skills/xsi-invoice-to-pay-dossier-eu/SKILL.md",
-   "sha256": "41592b8555e14bdca72caff646841f04866fddb22f744eb1bf22a07f3f5d6c6d",
-   "bytes": 8530,
+   "sha256": "278725b4fa8c2c3eada76bb409a993bcfdfc5df5abc63813bc86b0354b18272d",
+   "bytes": 8656,
    "live402Verified": "2026-12-27 Europe/Brussels",
    "liveAmountMicroUsdc": 90000
   },
@@ -79,34 +79,6 @@
   },
   {
    "rank": 6,
-   "name": "xsi-einvoice-diagnostic",
-   "title": "UBL/CII E-Invoice Pre-Check (beta)",
-   "endpoint": "https://api.xsi-ai.com/v1/einvoice-diagnostic",
-   "priceUsd": 0.009,
-   "amountMicroUsdc": 9000,
-   "batch": "1-3 documents per call via {items:[{xml,profile?}]} ($0.003/document at full batch), each XML max 512 KiB",
-   "path": "skills/xsi-einvoice-diagnostic/SKILL.md",
-   "sha256": "d58743cfabfab2891e876a1aa4663965bd73f7e17754907c93125284d90a47ff",
-   "bytes": 6901,
-   "live402Verified": "2026-12-27 Europe/Brussels",
-   "liveAmountMicroUsdc": 9000
-  },
-  {
-   "rank": 7,
-   "name": "xsi-prompt-injection-scan",
-   "title": "Prompt-Injection Scanner Batch",
-   "endpoint": "https://api.xsi-ai.com/v1/actors/prompt-injection-scanner-batch-20",
-   "priceUsd": 0.015,
-   "amountMicroUsdc": 15000,
-   "batch": "1-20 public HTTPS URLs OR 1-20 supplied texts (max 8,000 chars each) per call, one settlement",
-   "path": "skills/xsi-prompt-injection-scan/SKILL.md",
-   "sha256": "58654efdad3ddde31641adf4295130b41dfccc14d2d277b05eda58f588eb46c5",
-   "bytes": 5319,
-   "live402Verified": "2026-12-27 Europe/Brussels",
-   "liveAmountMicroUsdc": 15000
-  },
-  {
-   "rank": 8,
    "name": "xsi-export-qa-batch",
    "title": "Export-QA Batch",
    "endpoint": "https://api.xsi-ai.com/v1/export-qa-batch",
@@ -114,13 +86,13 @@
    "amountMicroUsdc": 15000,
    "batch": "1-10 export-QA preset jobs, up to 100 user-supplied records total per call, one settlement",
    "path": "skills/xsi-export-qa-batch/SKILL.md",
-   "sha256": "c85dd279d2625cbb124a88b1b6fc819dd8788311d9a86240c721cc7c98a37ffc",
+   "sha256": "c5fe1c1418cb9a2af3334c90d90a9e71ba2912a5f37e4b5b060830a204d6c9cd",
    "bytes": 5316,
    "live402Verified": "2026-12-27 Europe/Brussels",
    "liveAmountMicroUsdc": 15000
   },
   {
-   "rank": 9,
+   "rank": 7,
    "name": "xsi-mcp-server-trust",
    "title": "MCP Server Trust Dossier",
    "endpoint": "https://api.xsi-ai.com/v1/mcp-server-trust-dossier",
@@ -128,41 +100,13 @@
    "amountMicroUsdc": 10000,
    "batch": "1 remote MCP server per call (public https URL or official-registry serverName)",
    "path": "skills/xsi-mcp-server-trust/SKILL.md",
-   "sha256": "f238589b8718e81099b9d710beebbfdf12d077ad00037291a04d5fed34bee67e",
+   "sha256": "af3a4fd1ddcc3936347575fd2ae671437960c54dfb9d3d9a95f918f89899ac08",
    "bytes": 5285,
    "live402Verified": "2026-12-27 Europe/Brussels",
    "liveAmountMicroUsdc": 10000
   },
   {
-   "rank": 10,
-   "name": "xsi-agent-action-guard",
-   "title": "Agent Action Guard",
-   "endpoint": "https://api.xsi-ai.com/v1/agent-action-guard",
-   "priceUsd": 0.01,
-   "amountMicroUsdc": 10000,
-   "batch": "1 planned action, or batch of 1-10 actions per call ($0.001/action at full batch); total args max 48 KiB",
-   "path": "skills/xsi-agent-action-guard/SKILL.md",
-   "sha256": "a8c46e5d5877ce85a3bf0a44cac535026176aeeb397db8d39f24f0c792b9de34",
-   "bytes": 5803,
-   "live402Verified": "2026-12-27 Europe/Brussels",
-   "liveAmountMicroUsdc": 10000
-  },
-  {
-   "rank": 11,
-   "name": "xsi-eu-vat-verify",
-   "title": "EU VAT Validation (VIES)",
-   "endpoint": "https://api.xsi-ai.com/v1/eu-vat-verify",
-   "priceUsd": 0.006,
-   "amountMicroUsdc": 6000,
-   "batch": "1-10 VAT numbers per call, one settlement ($0.0006 each at 10)",
-   "path": "skills/xsi-eu-vat-verify/SKILL.md",
-   "sha256": "2212185e80d5f42cfc61c194e5e9fa110d592c9265c41e470afb6a4e1a55567d",
-   "bytes": 5175,
-   "live402Verified": "2026-12-27 Europe/Brussels",
-   "liveAmountMicroUsdc": 6000
-  },
-  {
-   "rank": 12,
+   "rank": 8,
    "name": "xsi-domain-rdap",
    "title": "Domain RDAP Lookup",
    "endpoint": "https://api.xsi-ai.com/v1/domain-rdap",
@@ -170,41 +114,27 @@
    "amountMicroUsdc": 6000,
    "batch": "1-6 unique bare domains per call, one settlement",
    "path": "skills/xsi-domain-rdap/SKILL.md",
-   "sha256": "5bcab841eac0e3ed32f06426c725ec36067813d3bb3a4d9560257d9513e6b106",
-   "bytes": 5200,
+   "sha256": "d2ac7cffd4eaecc7eac6ed98c9ad46937f344cf540c5452c288067b1303756f4",
+   "bytes": 5199,
    "live402Verified": "2026-12-27 Europe/Brussels",
    "liveAmountMicroUsdc": 6000
   },
   {
-   "rank": 13,
-   "name": "xsi-url-safety-preflight",
-   "title": "URL Safety & Phishing Check",
-   "endpoint": "https://api.xsi-ai.com/v1/url-safety-preflight",
-   "priceUsd": 0.006,
-   "amountMicroUsdc": 6000,
-   "batch": "1-5 public http(s) URLs per call, one settlement ($0.0012/URL at 5)",
-   "path": "skills/xsi-url-safety-preflight/SKILL.md",
-   "sha256": "b889b7f4a7f3190fbbf6f8bd5b46bbdbe4a3efc96b7da706e156404eca1820ad",
-   "bytes": 5017,
-   "live402Verified": "2026-12-27 Europe/Brussels",
-   "liveAmountMicroUsdc": 6000
-  },
-  {
-   "rank": 14,
+   "rank": 9,
    "name": "xsi-company-verify-fr-eu",
    "title": "Company Verify FR/EU + Sanctions",
    "endpoint": "https://api.xsi-ai.com/v1/company-verify-fr-eu",
    "priceUsd": 0.006,
    "amountMicroUsdc": 6000,
-   "batch": "1 company per call by SIREN/SIRET, LEI or exact name (batch items form also accepted \u2014 see free 400 schema)",
+   "batch": "1 company per call by SIREN/SIRET, LEI or exact name (batch items form also accepted — see free 400 schema)",
    "path": "skills/xsi-company-verify-fr-eu/SKILL.md",
-   "sha256": "2063427c228927cc687709f819f67608c0b3eb3794b6a8134a487f5af54a09ce",
-   "bytes": 5231,
+   "sha256": "0f7af52c14aa646236361d52c61df39ee4ef9cff3c7c584f1cf62c72cd3899e3",
+   "bytes": 5230,
    "live402Verified": "2026-12-27 Europe/Brussels",
    "liveAmountMicroUsdc": 6000
   },
   {
-   "rank": 15,
+   "rank": 10,
    "name": "xsi-token-safety-base",
    "title": "Base Token Safety Facts",
    "endpoint": "https://api.xsi-ai.com/v1/token-safety-base",
@@ -212,13 +142,13 @@
    "amountMicroUsdc": 6000,
    "batch": "1 token address, or batch of 1-3 addresses per call, one settlement",
    "path": "skills/xsi-token-safety-base/SKILL.md",
-   "sha256": "0ce3a4dd7bcba0bdf4f2cfcf6bc9e61f5d8dad357f5e940a9d68575e80630565",
+   "sha256": "50c1d0690398fca490e06c5a986e15f58de761be303e28b102da847f632d9e34",
    "bytes": 5339,
    "live402Verified": "2026-12-27 Europe/Brussels",
    "liveAmountMicroUsdc": 6000
   },
   {
-   "rank": 16,
+   "rank": 11,
    "name": "xsi-agent-readiness-audit",
    "title": "AI Agent Readiness Audit Batch",
    "endpoint": "https://api.xsi-ai.com/v1/agent-readiness-batch-10",
@@ -226,29 +156,37 @@
    "amountMicroUsdc": 8000,
    "batch": "1-10 public URLs per call, one settlement ($0.0008/URL at 10)",
    "path": "skills/xsi-agent-readiness-audit/SKILL.md",
-   "sha256": "43603a8459c151b470bb77f79f665394b1b184073b80ab529bd6804e123c3144",
+   "sha256": "dd42eda237ef8590aa783d6427e36142b1963f81d164690e7660687c30e3f1c4",
    "bytes": 5125,
    "live402Verified": "2026-12-27 Europe/Brussels",
    "liveAmountMicroUsdc": 8000
   }
  ],
- "comingSoon": [
-  {
-   "name": "xsi-agent-action-preflight",
-   "status": "\u00e0 venir \u2014 route not live 2026-12-27, do not pay, no price claimed"
-  },
-  {
-   "name": "xsi-delta-trust-batch",
-   "status": "\u00e0 venir \u2014 route not live 2026-12-27, do not pay, no price claimed"
-  },
-  {
-   "name": "xsi-payee-change-bec-guard",
-   "status": "\u00e0 venir \u2014 route not live 2026-12-27, do not pay, no price claimed"
-  },
-  {
-   "name": "xsi-evidence-pack",
-   "status": "\u00e0 venir \u2014 route not live 2026-12-27, do not pay, no price claimed"
-  }
+ "install": "npx skills add xsi-hq/xsi-agent-tools --skill <name>",
+ "catalogue": "1615 routes = 860 products + 755 presets",
+ "removed20261227": [
+  "xsi-eu-vat-verify (route deleted HTTP 410)",
+  "xsi-url-safety-preflight (route deleted HTTP 410)",
+  "xsi-einvoice-diagnostic (facade inferior, route long-tail)",
+  "xsi-prompt-injection-scan (facade inferior, route long-tail)",
+  "xsi-agent-action-guard (facade inferior, route long-tail)"
  ],
- "install": "npx skills add xsi-hq/xsi-agent-tools --skill <name>"
+ "notOffered": [
+  {
+   "name": "evidence-pack-standalone",
+   "status": "not offered; internal code only, no product, do not pay"
+  },
+  {
+   "name": "delta-trust-standalone",
+   "status": "not offered; internal code only, no product, do not pay"
+  },
+  {
+   "name": "payee-change-checklist",
+   "status": "conditional prototype; IBAN-change checklist only, NOT anti-BEC protection, no live route, do not pay"
+  },
+  {
+   "name": "agent-action-preflight",
+   "status": "conditional prototype; structural preflight only, NOT injection-proofing, no live route, do not pay"
+  }
+ ]
 }

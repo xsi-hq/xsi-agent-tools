@@ -16,7 +16,7 @@ metadata:
   rank: "9"
 ---
 
-# MCP Server Trust Dossier (x402) — XSI Tier 1 #9
+# MCP Server Trust Dossier (x402) — XSI Tier 1 #7
 
 Endpoint: `POST https://api.xsi-ai.com/v1/mcp-server-trust-dossier`
 Pay-per-call by XSI-AI, sold only via x402 (USDC on Base, `eip155:8453`).

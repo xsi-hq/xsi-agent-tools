@@ -16,7 +16,7 @@ metadata:
   rank: "8"
 ---
 
-# Export-QA Batch (x402) — XSI Tier 1 #8
+# Export-QA Batch (x402) — XSI Tier 1 #6
 
 Endpoint: `POST https://api.xsi-ai.com/v1/export-qa-batch`
 Pay-per-call by XSI-AI, sold only via x402 (USDC on Base, `eip155:8453`).

@@ -16,7 +16,7 @@ metadata:
   rank: "15"
 ---
 
-# Base Token Safety Facts (x402) — XSI Tier 1 #15
+# Base Token Safety Facts (x402) — XSI Tier 1 #10
 
 Endpoint: `POST https://api.xsi-ai.com/v1/token-safety-base`
 Pay-per-call by XSI-AI, sold only via x402 (USDC on Base, `eip155:8453`).

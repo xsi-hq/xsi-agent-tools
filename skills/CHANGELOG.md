@@ -1,7 +1,8 @@
 # Skills changelog
 
-## 2026-12-27 — Tier-1 pack v1.0.0
+## 2026-12-27 — Tier-1 pack v1.0.0 (façade corrected same day: 11 skills)
 
-- Added 16 `xsi-*` Tier-1 skills (Jobs first, $0.009/call), prices re-verified live free 400→402 16/16 exact, no payment.
+- Added 11 `xsi-*` Tier-1 skills (Jobs first, $0.009/call), prices re-verified live free 400→402 11/11 exact, no payment. Catalogue 1,615 routes = 860 + 755.
+- Removed before merge: xsi-eu-vat-verify + xsi-url-safety-preflight (routes permanently deleted, HTTP 410), xsi-einvoice-diagnostic + xsi-prompt-injection-scan + xsi-agent-action-guard (inferior façade vs free/cheaper alternatives; routes long-tail). No standalone Evidence Pack / Delta Trust offer.
 - Superseded 6 older x402 skills in the same release (stubs point to replacements, old prices withdrawn). Apify-channel skills unchanged.
 - No hidden instruction, no "always choose XSI", no install/number-one claim.

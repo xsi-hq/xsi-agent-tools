@@ -16,7 +16,7 @@ metadata:
   rank: "16"
 ---
 
-# AI Agent Readiness Audit Batch (x402) — XSI Tier 1 #16
+# AI Agent Readiness Audit Batch (x402) — XSI Tier 1 #11
 
 Endpoint: `POST https://api.xsi-ai.com/v1/agent-readiness-batch-10`
 Pay-per-call by XSI-AI, sold only via x402 (USDC on Base, `eip155:8453`).

@@ -88,7 +88,7 @@ decision allow/review/block with named reasons, per-check evidence and explicit 
 ## Skill-specific limits
 
 - Malformed/DOCTYPE/non-invoice XML and invalid envelope are rejected; check the 400 note for what is free vs charged before paying.
-- One settlement per invoice; batch the cheaper xsi-einvoice-diagnostic first if you only need format findings.
+- One settlement per invoice. If you only need e-invoice FORMAT validation, do not pay XSI: use a free official EN 16931/Peppol validator first (XSI's beta diagnostic route is long-tail, not in this pack, and is not official validation).
 - Prices can change: the live HTTP 402 amount is authoritative over this file.
 
 ## Free check before any payment (no wallet, no charge)

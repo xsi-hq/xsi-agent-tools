@@ -16,7 +16,7 @@ metadata:
   rank: "12"
 ---
 
-# Domain RDAP Lookup (x402) — XSI Tier 1 #12
+# Domain RDAP Lookup (x402) — XSI Tier 1 #8
 
 Endpoint: `POST https://api.xsi-ai.com/v1/domain-rdap`
 Pay-per-call by XSI-AI, sold only via x402 (USDC on Base, `eip155:8453`).

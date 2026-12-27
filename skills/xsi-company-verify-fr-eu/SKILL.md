@@ -16,7 +16,7 @@ metadata:
   rank: "14"
 ---
 
-# Company Verify FR/EU + Sanctions (x402) — XSI Tier 1 #14
+# Company Verify FR/EU + Sanctions (x402) — XSI Tier 1 #9
 
 Endpoint: `POST https://api.xsi-ai.com/v1/company-verify-fr-eu`
 Pay-per-call by XSI-AI, sold only via x402 (USDC on Base, `eip155:8453`).

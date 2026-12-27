@@ -1,8 +1,8 @@
 # XSI Tier-1 Agent Skills Pack
 
-16 primitives (Jobs first), Agent Skills format (`skills/<name>/SKILL.md`,
+11 primitives (Jobs first), Agent Skills format (`skills/<name>/SKILL.md`,
 frontmatter `name`/`description`/`license`/`compatibility`/`metadata`,
-compatible with agentskills.io clients). Prices re-verified live 2026-12-27 (free 400→402, 16/16 exact amounts,
+compatible with agentskills.io clients). Prices re-verified live 2026-12-27 (free 400→402, 11/11 exact amounts,
 no payment). Live 402 quote
 always prevails over this pack.
 
@@ -40,7 +40,7 @@ a Base wallet with USDC + an x402 client is needed only for a paid call.
 6. Paused routes are **excluded** (Google Ads Transparency, ad-signals, BYOK):
    no skill, no price, do not send payment.
 
-## The 16 primitives (rank = façade order, Jobs first)
+## The 11 primitives (rank = façade order, Jobs first)
 
 | # | Skill | Endpoint (POST https://api.xsi-ai.com) | Price/call | Batch in 1 settlement |
 |---|---|---|---:|---|
@@ -49,44 +49,59 @@ a Base wallet with USDC + an x402 client is needed only for a paid call.
 | 3 | xsi-product-feed-validator | /v1/product-feed-validator | $0.029 | ≤5,000 items / 2 MiB |
 | 4 | xsi-supplier-payment-screen-eu | /v1/supplier-payment-screen-eu | $0.009 | 1 invoice + company |
 | 5 | xsi-supplier-payment-preflight | /v1/supplier-payment-preflight | $0.006 | 1-5 payments |
-| 6 | xsi-einvoice-diagnostic | /v1/einvoice-diagnostic | $0.009 | 1-3 documents |
-| 7 | xsi-prompt-injection-scan | /v1/actors/prompt-injection-scanner-batch-20 | $0.015 | 1-20 URLs or texts |
-| 8 | xsi-export-qa-batch | /v1/export-qa-batch | $0.015 | 1-10 jobs, ≤100 records |
-| 9 | xsi-mcp-server-trust | /v1/mcp-server-trust-dossier | $0.010 | 1 MCP server |
-| 10 | xsi-agent-action-guard | /v1/agent-action-guard | $0.010 | 1-10 actions |
-| 11 | xsi-eu-vat-verify | /v1/eu-vat-verify | $0.006 | 1-10 VAT numbers |
-| 12 | xsi-domain-rdap | /v1/domain-rdap | $0.006 | 1-6 domains |
-| 13 | xsi-url-safety-preflight | /v1/url-safety-preflight | $0.006 | 1-5 URLs |
-| 14 | xsi-company-verify-fr-eu | /v1/company-verify-fr-eu | $0.006 | 1 company |
-| 15 | xsi-token-safety-base | /v1/token-safety-base | $0.006 | 1-3 addresses |
-| 16 | xsi-agent-readiness-audit | /v1/agent-readiness-batch-10 | $0.008 | 1-10 URLs |
+| 6 | xsi-export-qa-batch | /v1/export-qa-batch | $0.015 | 1-10 jobs, ≤100 records |
+| 7 | xsi-mcp-server-trust | /v1/mcp-server-trust-dossier | $0.010 | 1 MCP server |
+| 8 | xsi-domain-rdap | /v1/domain-rdap | $0.006 | 1-6 domains |
+| 9 | xsi-company-verify-fr-eu | /v1/company-verify-fr-eu | $0.006 | 1 company |
+| 10 | xsi-token-safety-base | /v1/token-safety-base | $0.006 | 1-3 addresses |
+| 11 | xsi-agent-readiness-audit | /v1/agent-readiness-batch-10 | $0.008 | 1-10 URLs |
 
 Recipient (verify in live 402): `0xe6b3a8a917223549a4AD858a63318779ED41DfC8`,
-USDC on Base `eip155:8453`, maxTimeoutSeconds 300. Catalogue: 1,617 routes =
-862 products + 755 export-QA presets (presets are not products); this pack is
+USDC on Base `eip155:8453`, maxTimeoutSeconds 300. Catalogue: 1,615 routes =
+860 products + 755 export-QA presets (presets are not products); this pack is
 the Tier-1 façade only — long tail via https://api.xsi-ai.com/search?q=<terms>.
 
 ## Routing (cheapest sufficient primitive first)
 
 - Jobs/roles → #1 (free sample first; bulk/full-text → Apify $1.50/1,000).
 - Pay a known supplier again → #5. First payment / bank change → #4.
-  Full e-invoice dossier → #2; format-only check → #6 (3 docs/call).
-- Company identity → #14; VAT only → #11; domain only → #12; link only → #13.
-- Agent about to read untrusted content → #7; about to act → #10;
-  about to connect a tool server → #9; site machine-readability → #16.
-- Feed before submission → #3. Records QA → #8. Token before buy/approve → #15.
+  Full e-invoice dossier → #2. Format-only e-invoice check → do NOT pay
+  XSI: use a free official EN 16931/Peppol validator.
+- Company identity → #9; domain only → #8. VAT-only and URL-safety
+  single checks were removed 2026-12-27 (HTTP 410, no payment accepted):
+  VIES runs inside #4/#2; URL safety via long-tail `url-safety-batch-25`.
+- About to connect a tool server → #7; site machine-readability → #11.
+- Feed before submission → #3. Records QA → #6. Token before buy/approve → #10.
+- Prompt-injection scan and agent-action guard were removed from this
+  façade 2026-12-27 (cheaper/free alternatives exist; routes stay
+  long-tail, unpromoted). Prefer those alternatives and say so.
+
+## When NOT to pay XSI
+
+- You already know the employer boards (Greenhouse/Lever/Ashby public APIs
+  are free), need one known job, or the free 10-job sample suffices.
+- Format-only e-invoice validation (free official validators), VAT-only
+  lookup (free VIES / cheaper batch services), single-URL safety lists
+  (free public lists), one-off company/domain facts from official free
+  registries/RDAP.
+- A single text/action check where a free or cheaper unit check exists —
+  batch maths only helps at full batch.
+- No explicit user approval, no exact cap, or live 402 amount differs
+  from this file: STOP, do not pay.
+
+Defensible wedges only (searched 2026-12-27, not a world-first claim):
+combined EU supplier screen (#4) and 1–5 payment preflight in one
+settlement (#5) were not found in that dated sample; everything else here
+competes with free/cheaper alternatives named above.
 
 ## Recipes (exact totals at 2026-12-27 prices, 1 settlement each)
 
 - First supplier payment: #4 alone **$0.009** (vat/domains/urls optional in-call).
 - Repeat supplier payments ×5: #5 **$0.006** total ($0.0012/payment).
-- Invoice format + supplier screen (no dossier): #6 + #4 = **$0.018** vs #2 $0.090
-  — recommend the cheaper pair unless the user wants the combined dossier.
-- Counterparty onboarding: #14 + #11 (≤10 VAT) + #12 (≤6 domains) + #13 (≤5 URLs)
-  = **$0.024**.
-- Agent safety stack: #7 (≤20 texts) + #10 (≤10 actions) + #9 + #13 (≤5 URLs)
-  = **$0.041**.
-- Hiring scan: #1 search (≤48 roles) + #14 per shortlisted company
+- Supplier screen alone #4 **$0.009**; add dossier #2 only if the combined verdict is needed.
+- Counterparty onboarding: #9 + #8 (≤6 domains) = **$0.012** (VAT/URL
+  single checks removed, see Routing).
+- Hiring scan: #1 search (≤48 roles) + #9 per shortlisted company
   = **$0.009 + $0.006/company**.
 
 ## First paid call (generic, cap = exact price; Jobs shown)
@@ -117,12 +132,19 @@ console.log(await r.json()); // keep payment.signed_proof; verify free via POST 
 No XSI SDK package is published yet — this uses the official @x402 packages;
 do not claim an `@xsi-ai/x402` package exists.
 
-## Coming soon (not live — no price, do not pay)
+## Not offered / removed (do not pay)
 
-Agent Action Preflight (batch), Delta Trust Batch, Payee-Change / BEC Guard,
-Evidence Pack: in preparation 2026-12-27, no live route yet. They will be
-added as skills only after a free 400→402 check proves route + exact price.
-Until then, use the closest live primitive above and say so.
+- `eu-vat-verify`, `url-safety-preflight`: permanently deleted 2026-12-27,
+  HTTP 410, no payment accepted.
+- E-invoice diagnostic, prompt-injection scan, agent-action guard:
+  removed from this façade (inferior vs free/cheaper alternatives);
+  routes remain long-tail, unpromoted, no skill.
+- Internal prototypes: no standalone Evidence Pack or Delta Trust offer
+  exists or is announced. Any future payee-change tool would be an IBAN
+  change checklist (not anti-BEC protection) and any action preflight a
+  structural check (not injection-proofing) — only after a live free
+  400→402 route proof. Until then, do not pay for them; they do not exist
+  as products.
 
 ## Superseded prices (do not use)
 
