@@ -1,18 +1,12 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.xsi-hq/xsi-agent-tools",
-  "title": "XSI-AI \u2014 withdrawn",
-  "description": "Withdrawn 2026-12-28 by owner decision. No product, API or MCP tool is offered. Do not use or send payment.",
+  "title": "XSI-AI — withdrawn",
+  "description": "Withdrawn 2026-12-28. All XSI-AI products deleted. Do not use or send payment.",
   "version": "1.5.11",
   "websiteUrl": "https://xsi-ai.com/",
   "repository": {
     "source": "github",
     "url": "https://github.com/xsi-hq/xsi-agent-tools"
-  },
-  "remotes": [
-    {
-      "type": "streamable-http",
-      "url": "https://api.xsi-ai.com/mcp"
-    }
-  ]
+  }
 }
