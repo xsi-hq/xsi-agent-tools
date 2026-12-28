@@ -57,8 +57,8 @@ a Base wallet with USDC + an x402 client is needed only for a paid call.
 | 11 | xsi-agent-readiness-audit | /v1/agent-readiness-batch-10 | $0.008 | 1-10 URLs |
 
 Recipient (verify in live 402): `0xe6b3a8a917223549a4AD858a63318779ED41DfC8`,
-USDC on Base `eip155:8453`, maxTimeoutSeconds 300. Catalogue: 1,590 routes =
-860 products + 730 export-QA presets (presets are not products); this pack is
+USDC on Base `eip155:8453`, maxTimeoutSeconds 300. Catalogue: 1,586 routes =
+856 products + 730 export-QA presets (presets are not products); this pack is
 the Tier-1 façade only — long tail via https://api.xsi-ai.com/search?q=<terms>.
 
 ## Routing (cheapest sufficient primitive first)
@@ -99,7 +99,7 @@ competes with free/cheaper alternatives named above.
 - First supplier payment: #4 alone **$0.009** (vat/domains/urls optional in-call).
 - Repeat supplier payments ×5: #5 **$0.006** total ($0.0012/payment).
 - Supplier screen alone #4 **$0.009**; add dossier #2 only if the combined verdict is needed.
-- Counterparty onboarding: #9 + #8 (≤6 domains) = **$0.012** (VAT/URL
+- Counterparty onboarding: #9 + #8 (≤60 domains) = **$0.012** (VAT/URL
   single checks removed, see Routing).
 - Hiring scan: #1 search (≤48 roles) + #9 per shortlisted company
   = **$0.009 + $0.006/company**.

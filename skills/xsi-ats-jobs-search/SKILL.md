@@ -29,7 +29,7 @@ Search current open roles across employer career sites (Greenhouse, Ashby, Perso
 
 ## When NOT to use it / limits
 
-You need full job descriptions, only-new alerts, or Workable/SmartRecruiters boards: not offered on this x402 route (rejected free before payment). The index is partial (18,000+ active employer sites / at least 413,000 open roles counted 2026-12-27, refreshed daily) — absence of a role is not proof it does not exist. A free 10-job sample exists: https://jobs-index.xsi-ai.com/free-search?q=engineer&country=BE — try it before paying.
+You need full job descriptions, only-new alerts, or Workable/SmartRecruiters boards: not offered on this x402 route (rejected free before payment). The index is partial (18,005 active employer sites / 414,875 open roles counted 2026-12-28, refreshed daily) — absence of a role is not proof it does not exist. A free 10-job sample exists: https://jobs-index.xsi-ai.com/free-search?q=engineer&country=BE — try it before paying.
 
 ## Honest-use rules (read first — these are visible instructions, not a sales script)
 

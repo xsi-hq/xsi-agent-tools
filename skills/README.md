@@ -13,7 +13,7 @@ Visible honest instructions only: no hidden instruction, no
 total budget, STOP if the live 402 differs. Six older x402 skills below
 (invoice-to-pay-dossier-eu, supplier-payment-screen-eu,
 supplier-payment-preflight, product-feed-validator, token-safety-base,
-token-safety-base) are SUPERSEDED by their `xsi-*` Tier-1 replacements
+einvoice-diagnostic) are SUPERSEDED by their `xsi-*` Tier-1 replacements
 in this same release; einvoice-diagnostic is long-tail only (not Tier-1,
 free official validators first for format); Apify-channel skills (e.g. ats-jobs-api
 $1.50/1,000 until 2027-01-09) remain as listed.
@@ -22,12 +22,12 @@ $1.50/1,000 until 2027-01-09) remain as listed.
 
 # xsi Agent Skills
 
-[Agent Skills](https://agentskills.io/specification) for xsi tools, updated 2026-12-27. New calls are sold via x402 pay-per-call APIs (USDC on Base, no account or API key): 1,590 routes = 860 products + 730 export-QA presets (presets are not products). Discovery: https://xsi-ai.com/llms.txt · https://api.xsi-ai.com/openapi-priority.json · MCP https://api.xsi-ai.com/mcp. Structurally invalid input is rejected free (HTTP 400), except malformed/DOCTYPE/non-invoice e-invoice XML in a valid envelope, which returns a charged rejected diagnostic (invalid envelope/oversize is free); an unpaid valid POST returns HTTP 402 with the exact amount.
+[Agent Skills](https://agentskills.io/specification) for xsi tools, updated 2026-12-27. New calls are sold via x402 pay-per-call APIs (USDC on Base, no account or API key): 1,586 routes = 856 products + 730 export-QA presets (presets are not products). Discovery: https://xsi-ai.com/llms.txt · https://api.xsi-ai.com/openapi-priority.json · MCP https://api.xsi-ai.com/mcp. Structurally invalid input is rejected free (HTTP 400), except malformed/DOCTYPE/non-invoice e-invoice XML in a valid envelope, which returns a charged rejected diagnostic (invalid envelope/oversize is free); an unpaid valid POST returns HTTP 402 with the exact amount.
 
-## Paused, not sold (HTTP 503 — do not send payment)
+## Deleted / gated, not sold (do not send payment)
 
-- [google-ads-transparency](google-ads-transparency/SKILL.md) and [ad-signals-clay](ad-signals-clay/SKILL.md): paused for source-rights review. Their skill files are paused stubs — no Apify listing, price or call instructions.
-- [ai-visibility-tracker](ai-visibility-tracker/SKILL.md): BYOK route paused pending remediation. Its skill file is a paused stub — no Apify listing, price or call instructions.
+- [google-ads-transparency](google-ads-transparency/SKILL.md), [ad-signals-clay](ad-signals-clay/SKILL.md) and [ai-visibility-tracker](ai-visibility-tracker/SKILL.md): permanently deleted 2026-12-28 (HTTP 410, charged:false, no payment accepted). Their skill files are stubs — no Apify listing, price or call instructions.
+- `kyb-counterparty-pack`: gated NO-GO pending rights/coverage gates (HTTP 503, the only not-sold route of 1,586 live-verified 2026-12-28; 1,585 purchasable).
 
 ## Install
 

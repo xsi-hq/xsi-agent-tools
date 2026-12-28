@@ -2,11 +2,11 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "_meta": {
     "io.modelcontextprotocol.registry/publisher-provided": {
-      "catalogue": "1590 routes = 860 products + 730 export-QA preset routes served by 1 export-QA engine (861 distinct capabilities incl. the engine, which has no route of its own); presets are not distinct products; new variants frozen. Live-verified 2026-12-27 via api.xsi-ai.com/healthz (v0.24.1029) and MCP list_xsi_tools featured; exact HTTP 402 quote prevails over this page.",
+      "catalogue": "1586 routes = 856 products + 730 export-QA preset routes served by 1 export-QA engine (857 distinct capabilities incl. the engine, which has no route of its own); presets are not distinct products; new variants frozen. Live-verified 2026-12-28 via api.xsi-ai.com/healthz (v0.24.1062, 1585 purchasable / 1 not sold) and MCP list_xsi_tools featured; exact HTTP 402 quote prevails over this page.",
       "channel": "x402 only (USDC on Base); no account, no API key, no subscription",
       "discovery": "https://api.xsi-ai.com/.well-known/x402",
-      "featuredJobs": "actor-ats-jobs-api (POST https://api.xsi-ai.com/v1/actors/ats-jobs-api): career-site jobs search across Greenhouse, Ashby, Personio, Teamtailor, Recruitee, Lever, Pinpoint, JazzHR and Breezy employer boards; 413,000+ open jobs across 18,000+ active company career sites counted 2026-12-27 (partial index, grows daily; absence of a job does not prove it does not exist). $0.009/call via x402 (USDC on Base, no account). Also on Apify as xsi/ats-jobs-api at $1.50 per 1,000 jobs returned (price test 2026-12-26 to 2027-01-09; exact live quote prevails).",
-      "featuredPricesUsdcPerCallVerifiedLive2026-12-27": {
+      "featuredJobs": "actor-ats-jobs-api (POST https://api.xsi-ai.com/v1/actors/ats-jobs-api): career-site jobs search across Greenhouse, Ashby, Personio, Teamtailor, Recruitee, Lever, Pinpoint, JazzHR and Breezy employer boards; 414,875 open jobs across 18,005 active company career sites counted 2026-12-28 (partial index, grows daily; absence of a job does not prove it does not exist). $0.009/call via x402 (USDC on Base, no account). Also on Apify as xsi/ats-jobs-api at $1.50 per 1,000 jobs returned (price test 2026-12-26 to 2027-01-09; exact live quote prevails).",
+      "featuredPricesUsdcPerCallVerifiedLive2026-12-28": {
         "actor-ats-jobs-api": 0.009,
         "einvoice-diagnostic": 0.009,
         "invoice-to-pay-dossier-eu": 0.09,
@@ -17,11 +17,11 @@
       "llms": "https://xsi-ai.com/llms.txt",
       "mcpRole": "Free read-only discovery/price estimation (4 tools: list_xsi_tools, get_xsi_tool, estimate_xsi_cost, prepare_xsi_call). Execution: POST product route with your own x402 client, unpaid=402 exact USDC Base; invalid input=400 free before payment. This server holds no wallet and never pays for you.",
       "openapi": "https://api.xsi-ai.com/openapi.json",
-      "pausedNotSold": "google-ads-transparency, ad-signals-clay + 5 BYOK routes (503)",
-      "priorityRoutes": "actor-ats-jobs-api $0.009/call (career-site jobs search, 413,000+ open jobs / 18,000+ active sites counted 2026-12-27, partial index); invoice-to-pay-dossier-eu $0.09; product-feed-validator $0.01; supplier-payment-screen-eu $0.009; supplier-payment-preflight $0.006; einvoice-diagnostic $0.009 (beta diagnostic, not official EN 16931/Peppol/KoSIT validation)."
+      "deletedNotSold": "google-ads-transparency, ad-signals-clay, ai-visibility-tracker permanently deleted 2026-12-28 (410); kyb-counterparty-pack gated not sold (503), only not-sold route",
+      "priorityRoutes": "actor-ats-jobs-api $0.009/call (career-site jobs search, 414,875 open jobs / 18,005 active sites counted 2026-12-28, partial index); invoice-to-pay-dossier-eu $0.09; product-feed-validator $0.01; supplier-payment-screen-eu $0.009; supplier-payment-preflight $0.006; einvoice-diagnostic $0.009 (beta diagnostic, not official EN 16931/Peppol/KoSIT validation)."
     }
   },
-  "description": "x402 tools: career-site jobs search (413,000+ roles) + EU compliance. USDC Base, no account.",
+  "description": "x402 tools: career-site jobs search (414,875 roles) + EU compliance. USDC Base, no account.",
   "icons": [
     {
       "mimeType": "image/svg+xml",
